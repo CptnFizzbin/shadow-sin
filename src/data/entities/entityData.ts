@@ -1,4 +1,5 @@
 import type { GameEffectData } from "#data/gameEffects/gameEffectData.ts"
+import type { EntityMatrixData } from "#data/matrix/matrixNodeData.ts"
 import type { SourceData } from "#data/source/sourceData.ts"
 
 import type { DamageTrackKey } from "./damageTrackKey.ts"
@@ -27,4 +28,9 @@ export interface EntityData {
   source?: SourceData
   effects?: GameEffectData[]
   rating?: number
+  /**
+   * The Entity's Matrix presence: `false` for none, or the parts of its node it sets itself.
+   * Absent means its type's default — see `isMatrixOffByDefault`.
+   */
+  matrix?: false | EntityMatrixData
 }

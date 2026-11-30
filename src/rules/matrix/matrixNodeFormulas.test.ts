@@ -1,0 +1,342 @@
+import { describe, expect, it } from "vitest"
+
+import { AttributeKey } from "#data/attributes/attributeKey.ts"
+import type { EntityData } from "#data/entities/entityData.ts"
+import { EntityKind } from "#data/entities/entityKind.ts"
+import { ItemType } from "#data/items/itemType.ts"
+import type { MatrixNodeData } from "#data/matrix/matrixNodeData.ts"
+import { NodeType } from "#data/matrix/nodeType.ts"
+
+import type { GetParentEntity } from "./matrixNodeFormulas.ts"
+import { MatrixNodeFormulas } from "./matrixNodeFormulas.ts"
+
+type TestEntity = EntityData & { itemType?: ItemType, parentId?: string, attributes?: Partial<Record<AttributeKey, number>> }
+
+const makeItem = (overrides: Partial<TestEntity> & { id: string }): TestEntity => ({
+  kind: EntityKind.item,
+  name: `Item ${overrides.id}`,
+  itemType: ItemType.device,
+  ...overrides,
+})
+
+const parentLookup = (...entities: TestEntity[]): GetParentEntity => {
+  const byId = new Map(entities.map((entity) => [entity.id, entity]))
+  return (entity) => {
+    const parentId = byId.get(entity.id)?.parentId
+    return parentId === undefined ? undefined : byId.get(parentId)
+  }
+}
+
+const noParent: GetParentEntity = () => undefined
+
+describe.concurrent("MatrixNodeFormulas.resolveNode", () => {
+  it("resolves a Known Node to itself", () => {
+    // Arrange
+    const knownNode: MatrixNodeData = {
+      kind: EntityKind.matrixNode,
+      id: "node-1",
+      name: "Corp Host",
+      nodeType: NodeType.nexus,
+      attributes: { system: 6 },
+    }
+
+    // Act
+    const node = MatrixNodeFormulas.resolveNode(knownNode, noParent)
+
+    // Assert
+    expect(node).toBe(knownNode)
+  })
+
+  it("gives an Item's node the id `${itemId}:matrix`", () => {
+    // Arrange
+    const commlink = makeItem({ id: "commlink" })
+
+    // Act
+    const node = MatrixNodeFormulas.resolveNode(commlink, noParent)
+
+    // Assert
+    expect(node?.id).toBe("commlink:matrix")
+    expect(node?.kind).toBe(EntityKind.matrixNode)
+  })
+
+  it("resolves an unset matrix the same as an empty one", () => {
+    // Arrange
+    const unset = makeItem({ id: "item", rating: 3 })
+    const empty = makeItem({ id: "item", rating: 3, matrix: {} })
+
+    // Act
+    const unsetNode = MatrixNodeFormulas.resolveNode(unset, noParent)
+    const emptyNode = MatrixNodeFormulas.resolveNode(empty, noParent)
+
+    // Assert
+    expect(unsetNode).toEqual(emptyNode)
+  })
+
+  it("resolves matrix: false to no node", () => {
+    // Arrange
+    const item = makeItem({ id: "item", matrix: false })
+
+    // Act
+    const node = MatrixNodeFormulas.resolveNode(item, noParent)
+
+    // Assert
+    expect(node).toBeNull()
+  })
+
+  it("resolves an off-by-default kind with no matrix to no node", () => {
+    // Arrange
+    const spell: TestEntity = { kind: EntityKind.spell, id: "spell", name: "Stunbolt" }
+
+    // Act
+    const node = MatrixNodeFormulas.resolveNode(spell, noParent)
+
+    // Assert
+    expect(node).toBeNull()
+  })
+
+  it("resolves an off-by-default Item type with no matrix to no node", () => {
+    // Arrange
+    const focus = makeItem({ id: "focus", itemType: ItemType.magical })
+
+    // Act
+    const node = MatrixNodeFormulas.resolveNode(focus, noParent)
+
+    // Assert
+    expect(node).toBeNull()
+  })
+
+  it("gives an off-by-default Item type a node once its matrix is set", () => {
+    // Arrange
+    const focus = makeItem({ id: "focus", itemType: ItemType.magical, matrix: {} })
+
+    // Act
+    const node = MatrixNodeFormulas.resolveNode(focus, noParent)
+
+    // Assert
+    expect(node?.id).toBe("focus:matrix")
+  })
+
+  it("fills name, source and rating from the Entity, and defaults the node type to general", () => {
+    // Arrange
+    const item = makeItem({ id: "item", name: "Hermes Ikon", rating: 4, source: { book: "SR4A", page: 0 } })
+
+    // Act
+    const node = MatrixNodeFormulas.resolveNode(item, noParent)
+
+    // Assert
+    expect(node).toMatchObject({ name: "Hermes Ikon", rating: 4, source: item.source, nodeType: NodeType.general })
+  })
+
+  it("prefers the matrix field's own name, rating and node type over the Entity's", () => {
+    // Arrange
+    const item = makeItem({ id: "item", name: "Box", rating: 2, matrix: { name: "PAN", rating: 5, nodeType: NodeType.nexus } })
+
+    // Act
+    const node = MatrixNodeFormulas.resolveNode(item, noParent)
+
+    // Assert
+    expect(node).toMatchObject({ name: "PAN", rating: 5, nodeType: NodeType.nexus })
+  })
+
+  it("takes effects only from the matrix field, never from the Entity", () => {
+    // Arrange
+    const nodeEffect = { type: "nodeEffect", value: 2 }
+    const item = makeItem({ id: "item", effects: [{ type: "itemEffect", value: 1 }], matrix: { effects: [nodeEffect] } })
+
+    // Act
+    const node = MatrixNodeFormulas.resolveNode(item, noParent)
+
+    // Assert
+    expect(node?.effects).toEqual([nodeEffect])
+  })
+
+  describe.concurrent("Matrix attribute priority", () => {
+    it("uses the Entity's own attributes first", () => {
+      // Arrange
+      const agent = makeItem({
+        id: "agent",
+        rating: 3,
+        attributes: { response: 6 },
+        matrix: { attributes: { response: 5 } },
+      })
+
+      // Act
+      const node = MatrixNodeFormulas.resolveNode(agent, noParent)
+
+      // Assert
+      expect(node?.attributes[AttributeKey.response]).toBe(6)
+    })
+
+    it("uses matrix.attributes when the Entity has none", () => {
+      // Arrange
+      const item = makeItem({ id: "item", rating: 3, matrix: { attributes: { response: 5 } } })
+
+      // Act
+      const node = MatrixNodeFormulas.resolveNode(item, noParent)
+
+      // Assert
+      expect(node?.attributes[AttributeKey.response]).toBe(5)
+    })
+
+    it("falls back to the node's Rating", () => {
+      // Arrange
+      const item = makeItem({ id: "item", rating: 3 })
+
+      // Act
+      const node = MatrixNodeFormulas.resolveNode(item, noParent)
+
+      // Assert
+      expect(node?.attributes).toMatchObject({ system: 3, firewall: 3, response: 3, signal: 3 })
+    })
+
+    it("falls back to 1 with no Rating", () => {
+      // Arrange
+      const item = makeItem({ id: "item" })
+
+      // Act
+      const node = MatrixNodeFormulas.resolveNode(item, noParent)
+
+      // Assert
+      expect(node?.attributes).toMatchObject({ system: 1, firewall: 1, response: 1, signal: 1 })
+    })
+  })
+
+  describe.concurrent("inheriting", () => {
+    it("gives an attached Item with no matrix its parent's node", () => {
+      // Arrange
+      const commlink = makeItem({ id: "commlink", rating: 4 })
+      const smartlink = makeItem({ id: "smartlink", itemType: ItemType.weapon, parentId: "commlink" })
+      const getParent = parentLookup(commlink, smartlink)
+
+      // Act
+      const node = MatrixNodeFormulas.resolveNode(smartlink, getParent)
+
+      // Assert
+      expect(node?.id).toBe("commlink:matrix")
+      expect(node?.attributes[AttributeKey.system]).toBe(4)
+    })
+
+    it("gives an attached Item with its own matrix its own node", () => {
+      // Arrange
+      const commlink = makeItem({ id: "commlink" })
+      const accessory = makeItem({ id: "accessory", parentId: "commlink", matrix: {} })
+      const getParent = parentLookup(commlink, accessory)
+
+      // Act
+      const node = MatrixNodeFormulas.resolveNode(accessory, getParent)
+
+      // Assert
+      expect(node?.id).toBe("accessory:matrix")
+    })
+
+    it("ignores the Item's own stats when inherit is set", () => {
+      // Arrange
+      const commlink = makeItem({ id: "commlink", rating: 4 })
+      const child = makeItem({ id: "child", parentId: "commlink", matrix: { inherit: true, attributes: { system: 6 } } })
+      const getParent = parentLookup(commlink, child)
+
+      // Act
+      const node = MatrixNodeFormulas.resolveNode(child, getParent)
+
+      // Assert
+      expect(node?.id).toBe("commlink:matrix")
+      expect(node?.attributes[AttributeKey.system]).toBe(4)
+    })
+
+    it("skips ancestors with no node of their own", () => {
+      // Arrange
+      const commlink = makeItem({ id: "commlink" })
+      const offline = makeItem({ id: "offline", parentId: "commlink", matrix: false })
+      const focus = makeItem({ id: "focus", itemType: ItemType.magical, parentId: "offline" })
+      const child = makeItem({ id: "child", parentId: "focus", matrix: { inherit: true } })
+      const getParent = parentLookup(commlink, offline, focus, child)
+
+      // Act
+      const node = MatrixNodeFormulas.resolveNode(child, getParent)
+
+      // Assert
+      expect(node?.id).toBe("commlink:matrix")
+    })
+
+    it("resolves to no node when no ancestor has one", () => {
+      // Arrange
+      const offline = makeItem({ id: "offline", matrix: false })
+      const child = makeItem({ id: "child", parentId: "offline" })
+      const getParent = parentLookup(offline, child)
+
+      // Act
+      const node = MatrixNodeFormulas.resolveNode(child, getParent)
+
+      // Assert
+      expect(node).toBeNull()
+    })
+
+    it("resolves a top-level Item set to inherit to no node", () => {
+      // Arrange
+      const item = makeItem({ id: "item", matrix: { inherit: true } })
+
+      // Act
+      const node = MatrixNodeFormulas.resolveNode(item, noParent)
+
+      // Assert
+      expect(node).toBeNull()
+    })
+
+    it("gives an attached off-by-default Item no node rather than inheriting", () => {
+      // Arrange
+      const commlink = makeItem({ id: "commlink" })
+      const focus = makeItem({ id: "focus", itemType: ItemType.magical, parentId: "commlink" })
+      const getParent = parentLookup(commlink, focus)
+
+      // Act
+      const node = MatrixNodeFormulas.resolveNode(focus, getParent)
+
+      // Assert
+      expect(node).toBeNull()
+    })
+  })
+})
+
+describe.concurrent("MatrixNodeFormulas.getAttribute", () => {
+  const makeNode = (overrides: Partial<MatrixNodeData>): MatrixNodeData => ({
+    kind: EntityKind.matrixNode,
+    id: "node",
+    name: "Node",
+    nodeType: NodeType.general,
+    attributes: {},
+    ...overrides,
+  })
+
+  it("reads the node's own value", () => {
+    // Arrange
+    const node = makeNode({ rating: 2, attributes: { firewall: 5 } })
+
+    // Act
+    const firewall = MatrixNodeFormulas.getAttribute(node, AttributeKey.firewall)
+
+    // Assert
+    expect(firewall).toBe(5)
+  })
+
+  it("falls back to the node's Rating", () => {
+    // Arrange
+    const node = makeNode({ rating: 2 })
+
+    // Act
+    const firewall = MatrixNodeFormulas.getAttribute(node, AttributeKey.firewall)
+
+    // Assert
+    expect(firewall).toBe(2)
+  })
+
+  it("falls back to 1 with no Rating", () => {
+    // Arrange
+    const node = makeNode({})
+
+    // Act
+    const firewall = MatrixNodeFormulas.getAttribute(node, AttributeKey.firewall)
+
+    // Assert
+    expect(firewall).toBe(1)
+  })
+})

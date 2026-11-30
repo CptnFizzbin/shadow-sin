@@ -9,7 +9,7 @@ const defaultValues: KnownNode = {
   kind: EntityKind.matrixNode,
   id: NullUuid,
   name: "",
-  matrix: {
+  attributes: {
     system: 0,
     firewall: 0,
     response: 0,
@@ -29,7 +29,7 @@ export const useKnownNodeForm = (options: KnownNodeFormOptions) => {
     defaultValues: {
       ...defaultValues,
       ...options.node,
-      matrix: { ...defaultValues.matrix, ...options.node?.matrix },
+      attributes: { ...defaultValues.attributes, ...options.node?.attributes },
     },
     onSubmit: ({ value }) => options.onSubmit(value),
   })

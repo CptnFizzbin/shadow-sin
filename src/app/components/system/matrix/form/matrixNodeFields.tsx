@@ -39,25 +39,25 @@ export const MatrixNodeFields: FC<MatrixNodeFieldsProps> = ({ form }) => {
       </Stack>
 
       <Stack direction="row" sx={{ flexWrap: "wrap" }}>
-        <form.AppField name="matrix.system">
+        <form.AppField name="attributes.system">
           {(field) => (
             <field.CounterField label="System" size="small" min={NODE_STAT_MIN} max={NODE_STAT_MAX} />
           )}
         </form.AppField>
 
-        <form.AppField name="matrix.firewall">
+        <form.AppField name="attributes.firewall">
           {(field) => (
             <field.CounterField label="Firewall" size="small" min={NODE_STAT_MIN} max={NODE_STAT_MAX} />
           )}
         </form.AppField>
 
-        <form.AppField name="matrix.response">
+        <form.AppField name="attributes.response">
           {(field) => (
             <field.CounterField label="Response" size="small" min={NODE_STAT_MIN} max={NODE_STAT_MAX} />
           )}
         </form.AppField>
 
-        <form.AppField name="matrix.signal">
+        <form.AppField name="attributes.signal">
           {(field) => (
             <field.CounterField label="Signal" size="small" min={NODE_STAT_MIN} max={NODE_STAT_MAX} />
           )}

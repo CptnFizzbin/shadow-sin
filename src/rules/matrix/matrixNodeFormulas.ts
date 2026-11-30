@@ -1,0 +1,115 @@
+import { AttributeKey } from "#data/attributes/attributeKey.ts"
+import type { EntityData } from "#data/entities/entityData.ts"
+import { EntityKind } from "#data/entities/entityKind.ts"
+import type { EntityMatrixData, MatrixNodeData } from "#data/matrix/matrixNodeData.ts"
+import { isMatrixOffByDefault } from "#data/matrix/matrixPresenceDefaults.ts"
+import { NodeType } from "#data/matrix/nodeType.ts"
+
+/** The four attributes every Matrix node has, whatever Entity presents it. */
+const matrixAttributeKeys = [
+  AttributeKey.system,
+  AttributeKey.firewall,
+  AttributeKey.response,
+  AttributeKey.signal,
+] as const
+
+export type MatrixAttributeKey = typeof matrixAttributeKeys[number]
+
+/** The value a Matrix attribute takes when nothing sets it and there's no Rating to fall back to. */
+const defaultMatrixAttribute = 1
+
+/**
+ * Looks up the Entity `entity` is attached to, or `undefined` for a top-level Entity.
+ */
+export type GetParentEntity = (entity: EntityData) => EntityData | undefined
+
+const inheritsNode = Symbol("inheritsNode")
+
+const isMatrixNodeEntity = (entity: EntityData): entity is MatrixNodeData => entity.kind === EntityKind.matrixNode
+
+/**
+ * The node `entity` presents itself, ignoring its ancestors: a {@link MatrixNodeData}, `null` when
+ * it has none, or {@link inheritsNode} when it takes its nearest ancestor's node.
+ */
+function resolveOwnNode(entity: EntityData, isAttached: boolean): MatrixNodeData | null | typeof inheritsNode {
+  if (isMatrixNodeEntity(entity)) return entity
+
+  const presence = entity.matrix
+  if (presence === false) return null
+  if (presence === undefined && isMatrixOffByDefault(entity)) return null
+  if (presence === undefined && isAttached) return inheritsNode
+  if (presence?.inherit) return inheritsNode
+
+  return buildNode(entity, presence ?? {})
+}
+
+function buildNode(entity: EntityData, presence: EntityMatrixData): MatrixNodeData {
+  const rating = presence.rating ?? entity.rating
+  const parentAttributes = "attributes" in entity
+    ? entity.attributes as Partial<Record<AttributeKey, number>>
+    : {}
+
+  const attributes: Partial<Record<AttributeKey, number>> = { ...presence.attributes }
+  for (const key of matrixAttributeKeys) {
+    attributes[key] = parentAttributes[key] ?? presence.attributes?.[key] ?? rating ?? defaultMatrixAttribute
+  }
+
+  return {
+    kind: EntityKind.matrixNode,
+    id: `${entity.id}:matrix`,
+    name: presence.name ?? entity.name,
+    description: presence.description,
+    source: presence.source ?? entity.source,
+    effects: presence.effects,
+    rating,
+    nodeType: presence.nodeType ?? NodeType.general,
+    attributes,
+  }
+}
+
+export const MatrixNodeFormulas = {
+  /**
+   * The Matrix node `entity` presents, filled in from the Entity itself wherever its own `matrix`
+   * field leaves a gap. A Known Node is its own node. An Entity whose node inherits — an attached
+   * Item that sets no `matrix` of its own, or any Entity with `matrix.inherit` — gets the node of
+   * its nearest ancestor that has one, skipping ancestors with none.
+   *
+   * Each Matrix attribute comes from the first of: the Entity's own `attributes`, its
+   * `matrix.attributes`, the node's Rating, then 1.
+   *
+   * @param entity - the Entity whose node to resolve
+   * @param getParent - looks up the Entity each Entity is attached to
+   * @returns the node, with `id` `${entity.id}:matrix` for a node an Entity presents, or `null` when
+   *   neither `entity` nor any ancestor it inherits from has one
+   */
+  resolveNode: (entity: EntityData, getParent: GetParentEntity): MatrixNodeData | null => {
+    let parent = getParent(entity)
+    const ownNode = resolveOwnNode(entity, parent !== undefined)
+    if (ownNode !== inheritsNode) return ownNode
+
+    // Stops a corrupt attachment loop from walking forever.
+    const visited = new Set<string>([entity.id])
+    while (parent !== undefined && !visited.has(parent.id)) {
+      visited.add(parent.id)
+      const grandparent = getParent(parent)
+      const ancestorNode = resolveOwnNode(parent, grandparent !== undefined)
+      if (ancestorNode !== null && ancestorNode !== inheritsNode) return ancestorNode
+      parent = grandparent
+    }
+
+    return null
+  },
+
+  /**
+   * One of a node's Matrix attributes: its own value, else its Rating, else 1.
+   *
+   * @param node - a resolved node, such as a Known Node or {@link MatrixNodeFormulas.resolveNode}'s result
+   * @param key - the Matrix attribute to read
+   * @returns the attribute's value
+   */
+  getAttribute: (node: MatrixNodeData, key: MatrixAttributeKey): number =>
+    node.attributes[key] ?? node.rating ?? defaultMatrixAttribute,
+
+  isMatrixAttribute: (key: AttributeKey): key is MatrixAttributeKey =>
+    (matrixAttributeKeys as readonly AttributeKey[]).includes(key),
+}

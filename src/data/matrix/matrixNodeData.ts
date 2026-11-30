@@ -3,30 +3,43 @@ import { z } from "zod"
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import type { EntityData } from "#data/entities/entityData.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
+import type { EntityWithAttrs } from "#data/entities/traits/entityWithAttrs.ts"
 import { GameEffectDataSchema } from "#data/gameEffects/gameEffectData.ts"
 import { SourceDataSchema } from "#data/source/sourceData.ts"
 
 import { NodeType } from "./nodeType.ts"
 
 /**
- * A hackable system in the Matrix — a corp server, security system, or other host a Runner can
- * connect to and gain an account on. See GLOSSARY.md's **Node** and **Known Node** glossary entries.
- *
- * `matrix` is always fully specced (never derived from a Rating) — a `MatrixNode`'s entire
- * purpose is being a Matrix presence, so it carries no separate `rating` fallback.
+ * A Matrix presence — a corp server, a security system, or the node a piece of gear presents. A
+ * Known Node stores one whole; any other Entity stores only the parts it sets in its own `matrix`
+ * field (see {@link EntityMatrixData}). See GLOSSARY.md's **Node** and **Known Node** glossary
+ * entries.
  */
-export interface MatrixNodeData extends EntityData {
+export interface MatrixNodeData extends EntityData, EntityWithAttrs {
   kind: EntityKind.matrixNode
-  matrix: Partial<Record<AttributeKey, number>> // TODO: move this to attributes
   nodeType: NodeType
+  /** When `true`, the node has no stats of its own: it uses the nearest ancestor's node instead. */
+  inherit?: boolean
+  /** A node can't present a node of its own. */
+  matrix?: never
 }
+
+/**
+ * The parts of a {@link MatrixNodeData} an Entity sets on its own `matrix` field. Anything left out
+ * is filled from the Entity itself when the node is resolved.
+ */
+export type EntityMatrixData = Partial<Omit<MatrixNodeData, "kind" | "id" | "matrix">>
+
+const matrixAttributesSchema = z.partialRecord(z.nativeEnum(AttributeKey), z.number())
 
 export const MatrixNodeDataSchema = z.object({
   kind: z.literal(EntityKind.matrixNode),
   id: z.string(),
   name: z.string().min(1, "Name is required"),
-  matrix: z.partialRecord(z.nativeEnum(AttributeKey), z.number()),
+  attributes: matrixAttributesSchema,
   nodeType: z.nativeEnum(NodeType),
+  inherit: z.boolean().optional(),
+  rating: z.number().optional(),
   description: z.string().optional(),
   source: SourceDataSchema.optional(),
   effects: z.array(GameEffectDataSchema).optional(),

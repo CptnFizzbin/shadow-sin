@@ -20,7 +20,7 @@ const makeNode = (overrides: Partial<KnownNode> = {}): KnownNode => ({
   kind: EntityKind.matrixNode,
   id: "node-1",
   name: "Renraku Arcology",
-  matrix: { system: 4, firewall: 5, response: 3, signal: 6 },
+  attributes: { system: 4, firewall: 5, response: 3, signal: 6 },
   nodeType: NodeType.general,
   accessLevel: AccessLevel.public,
   ...overrides,

@@ -49,6 +49,7 @@ import v20261114_00_replaceEquippedStashedWithState from "./steps/20261114_00_re
 import v20261115_00_addNotes from "./steps/20261115_00_addNotes.ts"
 import v20261118_00_addSpellSustainedBy from "./steps/20261118_00_addSpellSustainedBy.ts"
 import v20261120_00_flattenFeatureFlags from "./steps/20261120_00_flattenFeatureFlags.ts"
+import v20261130_00_renameMatrixNodeStatsToAttributes from "./steps/20261130_00_renameMatrixNodeStatsToAttributes.ts"
 
 export const migrations: AnyCharacterMigration[] = [
   v20250101_00_normalizeOldFormatCharacter,
@@ -101,6 +102,7 @@ export const migrations: AnyCharacterMigration[] = [
   v20261115_00_addNotes,
   v20261118_00_addSpellSustainedBy,
   v20261120_00_flattenFeatureFlags,
+  v20261130_00_renameMatrixNodeStatsToAttributes,
 ]
 
 migrations.forEach((migration, index) => {

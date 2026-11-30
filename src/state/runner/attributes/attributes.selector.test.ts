@@ -279,7 +279,7 @@ const knownNodeFixture = (matrix: Partial<Record<AttributeKey, number>>): KnownN
   name: "Test Node",
   nodeType: NodeType.general,
   accessLevel: AccessLevel.user,
-  matrix,
+  attributes: matrix,
 })
 
 describe.concurrent("AttrSelectors.selectHasMaxxed", () => {
