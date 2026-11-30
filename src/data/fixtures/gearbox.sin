@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2f-73aa-b7cf-a96a165371e2
 name: Gearbox
 _meta_:
-  sinVersion: '2026-11-30T21:50:00Z'
+  sinVersion: '2026-11-30T22:05:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -166,14 +166,16 @@ gear:
     deviceType: other
     customDeviceType: RCC
     state: equipped
-    deviceRating: 5
-    response: 5
-    signal: 5
-    system: 5
-    firewall: 5
     cost: 13000
     id: 92092775-1cb9-4f93-92a6-a41aff97dcf9
     kind: item
+    matrix:
+      rating: 5
+      attributes:
+        response: 5
+        system: 5
+        firewall: 5
+        signal: 5
     children:
       - name: Maneuver Autosoft
         itemType: software
@@ -325,14 +327,16 @@ gear:
     itemType: device
     deviceType: commlink
     state: equipped
-    deviceRating: 4
-    response: 4
-    signal: 4
-    system: 4
-    firewall: 4
     cost: 4000
     id: 2e106b7a-3e8c-4865-afce-66aa6856d409
     kind: item
+    matrix:
+      rating: 4
+      attributes:
+        response: 4
+        system: 4
+        firewall: 4
+        signal: 4
   - name: Armor Clothing
     itemType: armor
     state: equipped

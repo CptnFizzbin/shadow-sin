@@ -45,6 +45,12 @@ export const MatrixNodeDataSchema = z.object({
   effects: z.array(GameEffectDataSchema).optional(),
 }) satisfies z.ZodType<MatrixNodeData>
 
+/** Validates an Entity's `matrix` field: `false`, or the parts of a node it sets itself. */
+export const EntityMatrixDataSchema = z.union([
+  z.literal(false),
+  MatrixNodeDataSchema.omit({ kind: true, id: true }).partial(),
+]) satisfies z.ZodType<false | EntityMatrixData>
+
 export function isMatrixNode(obj: object): obj is MatrixNodeData {
   return MatrixNodeDataSchema.safeParse(obj).success
 }

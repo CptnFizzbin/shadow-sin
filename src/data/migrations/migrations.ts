@@ -50,6 +50,7 @@ import v20261115_00_addNotes from "./steps/20261115_00_addNotes.ts"
 import v20261118_00_addSpellSustainedBy from "./steps/20261118_00_addSpellSustainedBy.ts"
 import v20261120_00_flattenFeatureFlags from "./steps/20261120_00_flattenFeatureFlags.ts"
 import v20261130_00_renameMatrixNodeStatsToAttributes from "./steps/20261130_00_renameMatrixNodeStatsToAttributes.ts"
+import v20261130_01_moveItemMatrixToMatrixField from "./steps/20261130_01_moveItemMatrixToMatrixField.ts"
 
 export const migrations: AnyCharacterMigration[] = [
   v20250101_00_normalizeOldFormatCharacter,
@@ -103,6 +104,7 @@ export const migrations: AnyCharacterMigration[] = [
   v20261118_00_addSpellSustainedBy,
   v20261120_00_flattenFeatureFlags,
   v20261130_00_renameMatrixNodeStatsToAttributes,
+  v20261130_01_moveItemMatrixToMatrixField,
 ]
 
 migrations.forEach((migration, index) => {

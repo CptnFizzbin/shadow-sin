@@ -35,13 +35,6 @@ export interface ItemData extends EntityData, EntityWithItems {
     enabled?: boolean
     removed?: boolean
   }
-
-  /**
-   * Whether this item opts out of having a Matrix presence: when `true` it isn't a node and shows
-   * no Matrix stats; when `false` it is one. Absent means its type's default — Magical gear has no
-   * Matrix presence, every other item does.
-   */
-  matrixDisabled?: boolean
 }
 
 /**

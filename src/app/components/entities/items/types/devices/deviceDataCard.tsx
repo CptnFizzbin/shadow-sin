@@ -2,6 +2,7 @@ import type { FC } from "react"
 
 import { ItemAttachmentTree } from "#app/components/entities/items/card/itemAttachmentTree.tsx"
 import { ItemCard } from "#app/components/ui/cards/itemCard/itemCard.tsx"
+import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import type { DeviceData } from "#data/items/deviceData.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
@@ -18,6 +19,7 @@ export const DeviceDataCard: FC<DeviceDataCardProps> = ({ device, onOpen, onEdit
   const dispatch = useRunnerStoreDispatch()
   const programs = useRunnerSelector(ItemSelectors.selectChildrenOf, { itemId: device.id })
   const hasPrograms = Object.keys(programs).length > 0
+  const ownMatrix = device.matrix || undefined
 
   const deviceTypeLabel =
     device.deviceType === "commlink"
@@ -30,11 +32,11 @@ export const DeviceDataCard: FC<DeviceDataCardProps> = ({ device, onOpen, onEdit
     <ItemCard item={device} onOpen={onOpen} onEdit={onEdit} onRemove={removeDevice}>
       <ItemCard.SubType label={deviceTypeLabel} />
 
-      <ItemCard.Stat label="Rating" value={device.deviceRating} type="rating" />
-      <ItemCard.Stat label="Res" value={device.response} />
-      <ItemCard.Stat label="Sig" value={device.signal} />
-      <ItemCard.Stat label="Sys" value={device.system} />
-      <ItemCard.Stat label="FW" value={device.firewall} />
+      <ItemCard.Stat label="Rating" value={ownMatrix?.rating} type="rating" />
+      <ItemCard.Stat label="Res" value={ownMatrix?.attributes?.[AttributeKey.response]} />
+      <ItemCard.Stat label="Sig" value={ownMatrix?.attributes?.[AttributeKey.signal]} />
+      <ItemCard.Stat label="Sys" value={ownMatrix?.attributes?.[AttributeKey.system]} />
+      <ItemCard.Stat label="FW" value={ownMatrix?.attributes?.[AttributeKey.firewall]} />
 
       {hasPrograms && (
         <ItemCard.Layout.BodyRow

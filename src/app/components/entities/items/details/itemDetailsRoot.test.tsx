@@ -204,7 +204,7 @@ describe("ItemDetailsRoot", () => {
 
     it("marks only the stats a device doesn't set as default", () => {
       // Arrange
-      const device: DeviceData = { ...baseItem, itemType: ItemType.device, deviceRating: 4, response: 3 }
+      const device: DeviceData = { ...baseItem, itemType: ItemType.device, matrix: { rating: 4, attributes: { response: 3 } } }
 
       // Act
       renderWithRunner(<ItemDetailsRoot item={device} />, createItemMap(device))
@@ -218,7 +218,7 @@ describe("ItemDetailsRoot", () => {
 
     it("shows no Matrix section for an item that opted out", () => {
       // Arrange
-      const weapon: ItemData = { ...baseItem, itemType: ItemType.weapon, matrixDisabled: true }
+      const weapon: ItemData = { ...baseItem, itemType: ItemType.weapon, matrix: false }
 
       // Act
       renderWithRunner(<ItemDetailsRoot item={weapon} />, createItemMap(weapon))

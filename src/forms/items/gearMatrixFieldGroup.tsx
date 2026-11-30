@@ -3,29 +3,34 @@ import FormControlLabel from "@mui/material/FormControlLabel"
 
 import { withFieldGroup } from "#forms/tanstackForm/useAppForm.ts"
 
+import { isMatrixPresenceChecked, matrixValueForPresence } from "./itemMatrixValue.ts"
 import { itemFormOpts } from "./useItemForm.tsx"
 
 /**
- * Checkbox for whether the item has a Matrix presence: checked unless `matrixDisabled` is set, and
- * writing `matrixDisabled` either way.
+ * Checkbox for whether the item has a Matrix presence, writing its `matrix` field: unset when the
+ * choice matches the item type's default, `false` or `{}` when it overrides it.
  */
 export const GearMatrixFieldGroup = withFieldGroup({
   ...itemFormOpts,
   render: ({ group }) => {
     return (
-      <group.Field name="matrixDisabled">
-        {(field) => (
-          <FormControlLabel
-            label="Has Matrix presence"
-            control={(
-              <Checkbox
-                checked={!field.state.value}
-                onChange={(_, checked) => field.handleChange(!checked)}
+      <group.Subscribe selector={(state) => state.values}>
+        {(item) => (
+          <group.Field name="matrix">
+            {(field) => (
+              <FormControlLabel
+                label="Has Matrix presence"
+                control={(
+                  <Checkbox
+                    checked={isMatrixPresenceChecked({ ...item, matrix: field.state.value })}
+                    onChange={(_, checked) => field.handleChange(matrixValueForPresence(item, checked))}
+                  />
+                )}
               />
             )}
-          />
+          </group.Field>
         )}
-      </group.Field>
+      </group.Subscribe>
     )
   },
 })
