@@ -16,6 +16,12 @@ will be built on. It supersedes the `matrix?: true | MatrixStats` presence flag 
 
 ## Decisions so far
 
+> [ADR-0023](../adr/0023-matrix-presence-on-the-entity.md) supersedes the storage decisions below:
+> an Item's Matrix Entity is worked out from the Item's own `matrix` field rather than stored
+> separately and referenced by id, so the `_data_.entities` store and loading Programs as
+> attachment children of a stored Matrix Entity need redesigning against that. See
+> `docs/features/0015-entity-interface-decomposition.md` → "Matrix presence".
+
 Settled in a design grilling session; see [ADR 0020](../adr/0020-matrix-entity-by-reference.md)
 for the structural "why".
 
