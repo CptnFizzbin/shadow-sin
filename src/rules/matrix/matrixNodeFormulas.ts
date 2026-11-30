@@ -25,6 +25,8 @@ export type GetParentEntity = (entity: EntityData) => EntityData | undefined
 
 const inheritsNode = Symbol("inheritsNode")
 
+const getNodeId = (entity: EntityData): string => `${entity.id}:matrix`
+
 const isMatrixNodeEntity = (entity: EntityData): entity is MatrixNodeData => entity.kind === EntityKind.matrixNode
 
 /**
@@ -56,7 +58,7 @@ function buildNode(entity: EntityData, presence: EntityMatrixData): MatrixNodeDa
 
   return {
     kind: EntityKind.matrixNode,
-    id: `${entity.id}:matrix`,
+    id: getNodeId(entity),
     name: presence.name ?? entity.name,
     description: presence.description,
     source: presence.source ?? entity.source,
@@ -68,6 +70,14 @@ function buildNode(entity: EntityData, presence: EntityMatrixData): MatrixNodeDa
 }
 
 export const MatrixNodeFormulas = {
+  /**
+   * The id of the node `entity` presents itself (rather than inherits).
+   *
+   * @param entity - an Entity other than a Known Node, which keeps its own id
+   * @returns the node's id
+   */
+  getNodeId,
+
   /**
    * The Matrix node `entity` presents, filled in from the Entity itself wherever its own `matrix`
    * field leaves a gap. A Known Node is its own node. An Entity whose node inherits — an attached

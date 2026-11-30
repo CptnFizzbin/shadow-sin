@@ -1,34 +1,23 @@
+import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import type { ItemData } from "#data/items/itemData.ts"
-import { ItemType } from "#data/items/itemType.ts"
-import { itemIsType } from "#data/items/itemUtils.ts"
+import type { MatrixNodeData } from "#data/matrix/matrixNodeData.ts"
+import { MatrixNodeFormulas } from "#rules/matrix/matrixNodeFormulas.ts"
 
 /** The stats making up an Item's Matrix node, in display order. */
 export const itemMatrixStatKeys = ["rating", "response", "system", "firewall", "signal"] as const
 
 export type ItemMatrixStatKey = typeof itemMatrixStatKeys[number]
 
-/** The value every Matrix stat takes when the Item doesn't set its own. */
-const defaultItemMatrixStat = 1
+/** The Rating a node shows when neither it nor its Item sets one. */
+const defaultItemMatrixRating = 1
 
 /** An Item's Matrix node: its Rating and Matrix attributes. */
 export interface ItemMatrixStats {
   values: Record<ItemMatrixStatKey, number>
-  /** The stats the Item doesn't set, which show {@link defaultItemMatrixStat} instead. */
+  /** The stats the Item doesn't set itself, which show a fallback value instead. */
   defaulted: ItemMatrixStatKey[]
   /** `false` while the Item's wireless is off or removed. */
   online: boolean
-}
-
-function explicitMatrixStats(item: ItemData): Partial<Record<ItemMatrixStatKey, number>> {
-  if (!itemIsType(item, ItemType.device)) return {}
-
-  return {
-    rating: item.deviceRating,
-    response: item.response,
-    system: item.system,
-    firewall: item.firewall,
-    signal: item.signal,
-  }
 }
 
 function isOnline(item: ItemData): boolean {
@@ -36,41 +25,28 @@ function isOnline(item: ItemData): boolean {
   return !item.wireless.removed && (item.wireless.enabled ?? false)
 }
 
-/** Item types with no Matrix presence unless an Item opts in (`matrixDisabled: false`). */
-const offlineByDefaultItemTypes: readonly ItemType[] = [ItemType.magical]
-
 /**
- * Whether `item` has a Matrix presence: whatever its `matrixDisabled` says, or, when that's unset,
- * its type's default — Magical gear (such as a Focus) has none, every other Item does.
+ * The Matrix stats of the node `item` presents itself, or `undefined` when it presents none of its
+ * own: `node` is `null`, or is an ancestor's node that `item` inherits.
+ *
+ * @param item - the Item whose stats to show
+ * @param node - `item`'s resolved node (see {@link MatrixNodeFormulas.resolveNode})
+ * @returns the stats, marking each one `item` doesn't set itself as defaulted
  */
-function hasMatrixPresence(item: Pick<ItemData, "itemType" | "matrixDisabled">): boolean {
-  return item.matrixDisabled === undefined
-    ? !offlineByDefaultItemTypes.includes(item.itemType)
-    : !item.matrixDisabled
-}
+export function getItemMatrixStats(item: ItemData, node: MatrixNodeData | null): ItemMatrixStats | undefined {
+  if (node === null || node.id !== MatrixNodeFormulas.getNodeId(item)) return undefined
 
-/**
- * The Matrix node `item` presents, or `undefined` when it has none: it has no Matrix presence
- * (see {@link hasMatrixPresence}), or it's attached to another Item, whose node it shares.
- */
-export function getItemMatrixStats(item: ItemData): ItemMatrixStats | undefined {
-  if (!hasMatrixPresence(item)) return undefined
-  if (item.items.parentId !== null) return undefined
-
-  const explicit = explicitMatrixStats(item)
-  const defaulted: ItemMatrixStatKey[] = []
-  const values = {} as Record<ItemMatrixStatKey, number>
-
-  for (const key of itemMatrixStatKeys) {
-    const value = explicit[key]
-    // The device form saves an untouched stat as 0, which no Matrix attribute can be.
-    if (value !== undefined && value > 0) {
-      values[key] = value
-    } else {
-      values[key] = defaultItemMatrixStat
-      defaulted.push(key)
-    }
+  const ownAttributes = item.matrix ? item.matrix.attributes : undefined
+  const values: Record<ItemMatrixStatKey, number> = {
+    rating: node.rating ?? defaultItemMatrixRating,
+    response: MatrixNodeFormulas.getAttribute(node, AttributeKey.response),
+    system: MatrixNodeFormulas.getAttribute(node, AttributeKey.system),
+    firewall: MatrixNodeFormulas.getAttribute(node, AttributeKey.firewall),
+    signal: MatrixNodeFormulas.getAttribute(node, AttributeKey.signal),
   }
+  const defaulted = itemMatrixStatKeys.filter((key) => key === "rating"
+    ? node.rating === undefined
+    : ownAttributes?.[AttributeKey[key]] === undefined)
 
   return { values, defaulted, online: isOnline(item) }
 }

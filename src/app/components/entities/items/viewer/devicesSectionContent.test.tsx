@@ -16,11 +16,7 @@ const commlink: DeviceData = {
   name: "Renraku Sensei",
   itemType: ItemType.device,
   deviceType: "commlink",
-  deviceRating: 4,
-  response: 4,
-  signal: 3,
-  system: 4,
-  firewall: 3,
+  matrix: { rating: 4, attributes: { response: 4, signal: 3, system: 4, firewall: 3 } },
 }
 
 describe("DevicesSectionContent", () => {

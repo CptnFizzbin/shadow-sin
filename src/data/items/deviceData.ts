@@ -11,11 +11,6 @@ export interface DeviceData extends ItemData {
   deviceModel?: string
   deviceOS?: string
 
-  deviceRating?: number
-  response?: number
-  signal?: number
-  system?: number
-  firewall?: number
   dataProcessing?: number
   programSlots?: number
 }

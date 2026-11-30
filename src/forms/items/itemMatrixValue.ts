@@ -1,0 +1,61 @@
+import type { ItemData } from "#data/items/itemData.ts"
+import type { EntityMatrixData } from "#data/matrix/matrixNodeData.ts"
+import { isMatrixOffByDefault } from "#data/matrix/matrixPresenceDefaults.ts"
+
+// A Matrix stat form field saves an untouched stat as 0, which no Matrix stat can be.
+const isSetStat = (value: number | undefined): value is number => value !== undefined && value > 0
+
+/**
+ * Whether `item` has a Matrix presence, as the "Has Matrix presence" checkbox shows it.
+ *
+ * @param item - the Item being edited
+ * @returns `false` when its `matrix` turns the node off, or leaves it unset on a type with none by default
+ */
+export function isMatrixPresenceChecked(item: ItemData): boolean {
+  if (item.matrix === undefined) return !isMatrixOffByDefault(item)
+  return item.matrix !== false
+}
+
+/**
+ * The `matrix` value that gives `item` a Matrix presence or takes it away, storing as little as
+ * possible: unset when the presence matches the Item type's default.
+ *
+ * @param item - the Item being edited
+ * @param hasPresence - whether it should have a Matrix presence
+ * @returns the value to store in its `matrix` field
+ */
+export function matrixValueForPresence(item: ItemData, hasPresence: boolean): ItemData["matrix"] {
+  const offByDefault = isMatrixOffByDefault(item)
+  if (hasPresence) return offByDefault ? {} : undefined
+  return offByDefault ? undefined : false
+}
+
+/**
+ * Cleans up the `matrix` value an Item form submits: leaves out unset (0) stats, drops a node
+ * that sets nothing the Item's type doesn't already default to, and has an attachment's node keep
+ * inheriting its parent's.
+ *
+ * @param item - the Item as submitted
+ * @returns the value to store in its `matrix` field
+ */
+export function normalizeItemMatrix(item: ItemData): ItemData["matrix"] {
+  const { matrix } = item
+  if (matrix === undefined || matrix === false) return matrix
+
+  const { rating, attributes, ...rest } = matrix
+  const setAttributes = Object.fromEntries(
+    Object.entries(attributes ?? {}).filter(([, value]) => isSetStat(value)),
+  )
+  const cleaned: EntityMatrixData = {
+    ...rest,
+    ...(isSetStat(rating) && { rating }),
+    ...(Object.keys(setAttributes).length > 0 && { attributes: setAttributes }),
+  }
+
+  const isAttached = item.items.parentId !== null
+  const setsNothing = Object.values(cleaned).every((value) => value === undefined)
+  if (setsNothing) return !isAttached && isMatrixOffByDefault(item) ? {} : undefined
+  // The Matrix presence toggle is hidden for attachments: they always share their parent's node.
+  if (isAttached) return { ...cleaned, inherit: cleaned.inherit ?? true }
+  return cleaned
+}

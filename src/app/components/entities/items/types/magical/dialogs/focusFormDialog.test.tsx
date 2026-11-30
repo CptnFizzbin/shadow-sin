@@ -41,9 +41,10 @@ describe("FocusFormDialog", () => {
         spiritType: SpiritType.fire,
         force: 1,
         bonded: false,
-        matrixDisabled: true,
       })
     })
+    // Magical gear has no Matrix presence by default, so the Focus stores no `matrix` at all.
+    expect(savedFocus).not.toHaveProperty("matrix")
   })
 
   it("shows the Karma it costs to Bond the Focus", () => {

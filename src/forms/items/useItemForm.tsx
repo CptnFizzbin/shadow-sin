@@ -10,6 +10,7 @@ import { useAppForm } from "#forms/tanstackForm/useAppForm.ts"
 
 import type { GearSubmitMeta } from "./gearSubmitMeta.ts"
 import { defaultGearSubmitMeta } from "./gearSubmitMeta.ts"
+import { normalizeItemMatrix } from "./itemMatrixValue.ts"
 
 interface ItemFormOptions<TData extends ItemData = ItemData> {
   item?: TData
@@ -38,7 +39,7 @@ export const itemDefaults: ItemData = {
   items: { parentId: null, childIds: [] },
   effects: [],
   state: ItemState.available,
-  matrixDisabled: false,
+  matrix: undefined,
 }
 
 export const itemFieldMap = createFieldMap(itemDefaults)
@@ -46,6 +47,19 @@ export const itemFieldMap = createFieldMap(itemDefaults)
 export const itemFormOpts = formOptions({
   defaultValues: itemDefaults,
 })
+
+/**
+ * `item` with its `matrix` field cleaned up by {@link normalizeItemMatrix}, leaving the key out
+ * altogether when it ends up unset.
+ *
+ * @param item - the Item as submitted
+ * @returns the Item to save
+ */
+export function withNormalizedMatrix<TData extends ItemData>(item: TData): TData {
+  const { matrix: _submitted, ...rest } = item
+  const matrix = normalizeItemMatrix(item)
+  return (matrix === undefined ? rest : { ...rest, matrix }) as TData
+}
 
 export const useItemForm = <TData extends ItemData>({
   item,
@@ -59,7 +73,7 @@ export const useItemForm = <TData extends ItemData>({
   return useAppForm({
     defaultValues: defaults,
     onSubmitMeta: defaultGearSubmitMeta,
-    onSubmit: ({ value, meta }) => onSubmit(value, meta),
+    onSubmit: ({ value, meta }) => onSubmit(withNormalizedMatrix(value), meta),
   })
 }
 
