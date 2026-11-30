@@ -1,5 +1,4 @@
 import type { UUID } from "#common/uuid/uuidUtils.ts"
-import type { EntityData } from "#data/entities/entityData.ts"
 import type { ItemCatalog } from "#data/items/itemUtils.ts"
 import type { KnownNode } from "#data/matrix/knownNode.ts"
 import type { MatrixNodeData } from "#data/matrix/matrixNodeData.ts"
@@ -43,12 +42,32 @@ export namespace MatrixSelectors {
       (items, itemId) => {
         const item = items[itemId]
         if (item === undefined) return null
-
-        const getParent = (entity: EntityData) => {
-          const parentId = items[entity.id]?.items.parentId
-          return parentId ? items[parentId] : undefined
-        }
-        return MatrixNodeFormulas.resolveNode(item, getParent)
+        return MatrixNodeFormulas.resolveNode(item, MatrixNodeFormulas.getParentInCatalog(items))
       },
     )
+
+  /** Every node the Runner's Items present, each listed once — see `MatrixNodeFormulas.resolveItemNodes`. */
+  export const selectItemNodes: Selector<{ items: ItemCatalog }, MatrixNodeData[]> = createMemoizedSelector(
+    ViewerStateSelectors.selectItems,
+    (items) => MatrixNodeFormulas.resolveItemNodes(items),
+  )
+
+  /** Every node a Program can run on: the Known Nodes, then the nodes the Runner's own Items present. */
+  export const selectAllNodes: Selector<{ runner: RunnerData, items: ItemCatalog }, MatrixNodeData[]> =
+    createMemoizedSelector(
+      selectKnownNodes,
+      selectItemNodes,
+      (knownNodes, itemNodes) => [...knownNodes, ...itemNodes],
+    )
+
+  /** The node with id `nodeId` among {@link selectAllNodes}, or `undefined` when there's none. */
+  export const selectNodeById: Selector<
+    { runner: RunnerData, items: ItemCatalog },
+    MatrixNodeData | undefined,
+    { nodeId: string }
+  > = createMemoizedSelector(
+    selectAllNodes,
+    SelectorOptions.nodeId,
+    (nodes, nodeId) => nodes.find((node) => node.id === nodeId),
+  )
 }

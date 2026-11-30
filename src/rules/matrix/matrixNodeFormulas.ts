@@ -1,6 +1,7 @@
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import type { EntityData } from "#data/entities/entityData.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
+import type { ItemCatalog } from "#data/items/itemUtils.ts"
 import type { EntityMatrixData, MatrixNodeData } from "#data/matrix/matrixNodeData.ts"
 import { isMatrixOffByDefault } from "#data/matrix/matrixPresenceDefaults.ts"
 import { NodeType } from "#data/matrix/nodeType.ts"
@@ -69,6 +70,35 @@ function buildNode(entity: EntityData, presence: EntityMatrixData): MatrixNodeDa
   }
 }
 
+/**
+ * A {@link GetParentEntity} that looks each Entity's parent up in `items`.
+ *
+ * @param items - the Items to look parents up in
+ * @returns a lookup giving the Item an Entity is attached to, or `undefined` for a top-level Item
+ */
+const getParentInCatalog = (items: ItemCatalog): GetParentEntity => (entity) => {
+  const parentId = items[entity.id]?.items.parentId
+  return parentId ? items[parentId] : undefined
+}
+
+const resolveNode = (entity: EntityData, getParent: GetParentEntity): MatrixNodeData | null => {
+  let parent = getParent(entity)
+  const ownNode = resolveOwnNode(entity, parent !== undefined)
+  if (ownNode !== inheritsNode) return ownNode
+
+  // Stops a corrupt attachment loop from walking forever.
+  const visited = new Set<string>([entity.id])
+  while (parent !== undefined && !visited.has(parent.id)) {
+    visited.add(parent.id)
+    const grandparent = getParent(parent)
+    const ancestorNode = resolveOwnNode(parent, grandparent !== undefined)
+    if (ancestorNode !== null && ancestorNode !== inheritsNode) return ancestorNode
+    parent = grandparent
+  }
+
+  return null
+}
+
 export const MatrixNodeFormulas = {
   /**
    * The id of the node `entity` presents itself (rather than inherits).
@@ -92,22 +122,23 @@ export const MatrixNodeFormulas = {
    * @returns the node, with `id` `${entity.id}:matrix` for a node an Entity presents, or `null` when
    *   neither `entity` nor any ancestor it inherits from has one
    */
-  resolveNode: (entity: EntityData, getParent: GetParentEntity): MatrixNodeData | null => {
-    let parent = getParent(entity)
-    const ownNode = resolveOwnNode(entity, parent !== undefined)
-    if (ownNode !== inheritsNode) return ownNode
+  resolveNode,
 
-    // Stops a corrupt attachment loop from walking forever.
-    const visited = new Set<string>([entity.id])
-    while (parent !== undefined && !visited.has(parent.id)) {
-      visited.add(parent.id)
-      const grandparent = getParent(parent)
-      const ancestorNode = resolveOwnNode(parent, grandparent !== undefined)
-      if (ancestorNode !== null && ancestorNode !== inheritsNode) return ancestorNode
-      parent = grandparent
-    }
+  getParentInCatalog,
 
-    return null
+  /**
+   * Every node the Items in `items` present themselves, each listed once: an Item that inherits an
+   * ancestor's node adds nothing of its own.
+   *
+   * @param items - the Items to collect nodes from
+   * @returns the nodes, in the order of `items`
+   */
+  resolveItemNodes: (items: ItemCatalog): MatrixNodeData[] => {
+    const getParent = getParentInCatalog(items)
+    return Object.values(items).flatMap((item) => {
+      const node = resolveNode(item, getParent)
+      return node?.id === `${item.id}:matrix` ? [node] : []
+    })
   },
 
   /**
