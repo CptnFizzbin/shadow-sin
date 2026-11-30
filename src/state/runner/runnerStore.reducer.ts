@@ -15,6 +15,7 @@ import { damageReducer } from "./damage/damage.state.ts"
 import { edgeReducer } from "./edge/edge.state.ts"
 import { extendedTestsReducer } from "./extendedTests/extendedTests.state.ts"
 import { featureFlagsReducer } from "./featureFlags/featureFlags.state.ts"
+import { pruneDanglingActivePrograms } from "./gameState/matrix/matrix.cascade.ts"
 import { matrixReducer } from "./gameState/matrix/matrix.state.ts"
 import { initiativeReducer } from "./initiative/initiative.state.ts"
 import { gearReducer } from "./items/items.state.ts"
@@ -136,6 +137,8 @@ export const runnerRootReducer: Reducer<RunnerData> = (state = runnerDataFactory
   if (BuilderActions.reset.match(action)) return runnerDataFactory()
   if (RunnerActions.load.match(action)) return action.payload
 
-  const next = domainReducer(state, action)
+  // A node an Item presents isn't stored anywhere the matrix reducer can see, so Active Programs
+  // running on it are pruned here, once the Item change has been applied.
+  const next = pruneDanglingActivePrograms(state, domainReducer(state, action))
   return { ...next, name: nameReducer(next.profile) }
 }

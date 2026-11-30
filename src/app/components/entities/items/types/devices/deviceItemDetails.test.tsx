@@ -195,6 +195,24 @@ describe("DeviceItemDetails", () => {
     })
   })
 
+  it("runs a Program on the node the Runner's own device presents", async () => {
+    // Arrange
+    const store = renderDevice([arcologyNode])
+
+    // Act
+    fireEvent.click(screen.getAllByRole("button", { name: "Run" })[0])
+    const dialog = await screen.findByRole("dialog")
+    fireEvent.click(within(dialog).getByRole("radio", { name: /Hermes Ikon/ }))
+    fireEvent.click(within(dialog).getByRole("button", { name: "Run" }))
+
+    // Assert
+    await waitFor(() => {
+      expect(store.getState().runner.gameState.matrix.activePrograms).toEqual([
+        { sourceId: browse.id, nodeId: `${commlink.id}:matrix` },
+      ])
+    })
+  })
+
   it("adds a new Known Node and runs the Program on it", async () => {
     // Arrange
     const store = renderDevice()
@@ -202,6 +220,7 @@ describe("DeviceItemDetails", () => {
     // Act
     fireEvent.click(screen.getAllByRole("button", { name: "Run" })[1])
     const dialog = await screen.findByRole("dialog")
+    fireEvent.click(within(dialog).getByRole("radio", { name: "New Node" }))
     fireEvent.change(within(dialog).getByLabelText(/Name/), { target: { value: "Stuffer Shack" } })
     fireEvent.click(within(dialog).getByRole("button", { name: "Run" }))
 
