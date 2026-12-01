@@ -42,6 +42,7 @@ export const SelectorOptions = {
   halveArmor: selectorOption<{ halveArmor?: boolean }>("halveArmor"),
   isNative: selectorOption<{ isNative: boolean }>("isNative"),
   itemId: selectorOption<{ itemId: UUID }>("itemId"),
+  nodeId: selectorOption<{ nodeId: string }>("nodeId"),
   itemType: selectorOption<{ itemType: ItemType }>("itemType"),
   knowledge: selectorOption<{ knowledge: string }>("knowledge"),
   language: selectorOption<{ language: string }>("language"),

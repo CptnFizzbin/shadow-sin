@@ -149,6 +149,21 @@ export const MatrixNodeFormulas = {
   getParentInCatalog,
 
   /**
+   * Every node the Items in `items` present themselves, each listed once: an Item that inherits an
+   * ancestor's node adds nothing of its own.
+   *
+   * @param items - the Items to collect nodes from
+   * @returns the nodes, in the order of `items`
+   */
+  resolveItemNodes: (items: ItemCatalog): MatrixNodeData[] => {
+    const getParent = getParentInCatalog(items)
+    return Object.values(items).flatMap((item) => {
+      const ownNode = resolveOwnNode(item, getParent(item) !== undefined)
+      return ownNode === null || ownNode === inheritsNode ? [] : [ownNode]
+    })
+  },
+
+  /**
    * One of a node's Matrix attributes: its own value, else its Rating, else 1.
    *
    * @param node - a resolved node, such as a Known Node or {@link MatrixNodeFormulas.resolveNode}'s result
