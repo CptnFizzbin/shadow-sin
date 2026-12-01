@@ -1,6 +1,6 @@
 # Each Item type sets a default Matrix presence
 
-**Status:** implemented
+**Status:** accepted
 
 **Supersedes:** in [ADR-0023](./0023-matrix-presence-on-the-entity.md), "Matrix is on by default" (one master list of
 types that default to off), that `true` or `{}` gives a node filled entirely from the Entity, and the attribute order
