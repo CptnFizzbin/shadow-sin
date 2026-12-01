@@ -202,16 +202,23 @@ describe("DefenseCalculatorDialogContent", () => {
     })
 
     it("uses the runner's own rating for From Yourself", () => {
+      // Arrange
       renderDialog((sheet) => {
         sheet.skills.activeSkills = [{ name: SkillKey.counterspelling, rating: 5 }]
       })
 
+      // Act
       fireEvent.click(screen.getByRole("button", { name: /spell/i }))
       fireEvent.click(screen.getByRole("checkbox", { name: /counterspelling/i }))
+
+      // Assert
       expect(screen.getByText(/from yourself \(5\)/i)).toBeTruthy()
 
+      // Act
       goNext()
       goNext()
+
+      // Assert
       const poolContainer = screen.getByText(/^Defense$/).parentElement!.parentElement!
       expect(poolContainer.textContent).toContain(`5${SkillKey.counterspelling}`)
     })
@@ -356,6 +363,7 @@ describe("DefenseCalculatorDialogContent", () => {
     })
 
     it("Indirect: defense uses Reaction + Counterspelling, resist uses Body + half Impact armor", () => {
+      // Arrange
       renderDialog((sheet) => {
         sheet.attributes[AttributeKey.reaction] = 3
         // Body high enough that the jacket's armor doesn't encumber Reaction.
@@ -374,24 +382,28 @@ describe("DefenseCalculatorDialogContent", () => {
         getItemCatalog(sheet)[jacket.id] = jacket
       })
 
+      // Act
       fireEvent.click(screen.getByRole("button", { name: /spell/i }))
       fireEvent.click(screen.getByRole("button", { name: /^indirect$/i }))
 
-      // Damage Type (Physical/Mana) only matters for Direct spells.
+      // Assert — Damage Type (Physical/Mana) only matters for Direct spells.
       expect(screen.queryByRole("button", { name: /physical \(body\)/i })).toBeNull()
 
+      // Act
       fireEvent.click(screen.getByRole("checkbox", { name: /counterspelling/i }))
       goNext()
       goNext()
 
+      // Assert
       const defensePool = screen.getByText(/^Defense$/).parentElement!.parentElement!
       expect(defensePool.textContent).toContain("3REA")
       expect(defensePool.textContent).toContain(`4${SkillKey.counterspelling}`)
-      // Reaction 3 + Counterspelling 4
       expect(getDefenseTotal()).toBe("7")
 
+      // Act
       goNext()
 
+      // Assert
       expect(screen.queryByText(/defense roll to resist damage/i)).toBeNull()
       const resistPool = screen.getByText(/^Resist Damage$/).parentElement!.parentElement!
       expect(resistPool.textContent).toContain("BOD")
