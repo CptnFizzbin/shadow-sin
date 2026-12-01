@@ -308,7 +308,7 @@ such as its own Matrix Attributes or Node Type. Matrix is on by default; a few t
 Spells, Qualities and **Magical** gear, start without a presence, and the Player can switch it on in
 the Entity's settings. Whatever the presence leaves out comes from the Entity: its name, source and
 Rating, and its own attributes, which take priority over the presence's. Each Matrix Attribute
-falls back to the Entity's Rating, then to 1. The Entity's GameEffects are never copied onto its
+falls back to the node's Rating (the presence's own, else the Entity's), then to 1. The Entity's GameEffects are never copied onto its
 Matrix Entity.
 _Avoid_: matrix flag, matrix stats
 
