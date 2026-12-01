@@ -81,7 +81,7 @@ replaces Slice 4 (#533) and the separate stored Matrix Entity from
   and, where it has them, its own attributes. These are never repeated in `matrix`.
 - **In the Entity's `matrix` field:** only what makes its Matrix node differ from the Entity: a
   Node Type, Matrix Attribute values that shouldn't come from the Rating, GameEffects that belong
-  to the node alone, and `inherit`.
+  to the node alone, a wireless state that overrides the Entity's wireless switch, and `inherit`.
 - **On a MatrixNode (Known Node):** the whole node. It has no parent to fill from and never has a
   `matrix` field of its own.
 - **Code:** each piece goes in the `src/` section that

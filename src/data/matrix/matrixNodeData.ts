@@ -20,7 +20,7 @@ export interface MatrixNodeData extends EntityData, EntityWithAttrs {
   nodeType: NodeType
   /** When `true`, the node has no stats of its own: it uses the nearest ancestor's node instead. */
   inherit?: boolean
-  /** Whether the node is reachable wirelessly. Unset means the node doesn't say. */
+  /** Whether the node is reachable wirelessly. Unset is treated as reachable. */
   wireless?: boolean
   /** A node can't present a node of its own. */
   matrix?: never
