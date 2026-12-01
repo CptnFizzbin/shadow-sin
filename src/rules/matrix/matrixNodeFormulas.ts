@@ -1,6 +1,7 @@
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import type { EntityData } from "#data/entities/entityData.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
+import type { ItemData } from "#data/items/itemData.ts"
 import type { ItemCatalog } from "#data/items/itemUtils.ts"
 import type { EntityMatrixData, EntityMatrixPresence, MatrixNodeData, MatrixWireless } from "#data/matrix/matrixNodeData.ts"
 import { getDefaultMatrixPresence } from "#data/matrix/matrixPresenceDefaults.ts"
@@ -27,6 +28,9 @@ export type GetParentEntity = (entity: EntityData) => EntityData | undefined
 const inheritsNode = Symbol("inheritsNode")
 
 const getNodeId = (entity: EntityData): string => `${entity.id}:matrix`
+
+const isAttachedEntity = (entity: EntityData): boolean =>
+  "items" in entity && (entity as ItemData).items.parentId !== null
 
 const isMatrixNodeEntity = (entity: EntityData): entity is MatrixNodeData => entity.kind === EntityKind.matrixNode
 
@@ -123,8 +127,9 @@ export const MatrixNodeFormulas = {
    * The Matrix node `entity` presents. Its type's default presence fills in any part of the node
    * its own `matrix` field leaves out; a name, source or Rating neither sets comes from the Entity,
    * and effects and description never do. A Known Node is its own node. An Entity whose node
-   * inherits — an attached Item that sets no `matrix` of its own and whose type has a node by default, or any
-   * Entity whose `matrix` is `"inherit"` — gets the node of its nearest ancestor that has one, skipping ancestors
+   * inherits — an attached Item that sets no `matrix` of its own and whose type has a node by default, any
+   * Entity whose `matrix` is `"inherit"`, or one whose `matrix` is unset and whose type defaults to
+   * `"inherit"` — gets the node of its nearest ancestor that has one, skipping ancestors
    * with none.
    *
    * Each Matrix attribute comes from the first of: the Entity's own `attributes`, its
@@ -177,6 +182,9 @@ export const MatrixNodeFormulas = {
     if (matrix === false || matrix === "inherit") return undefined
     const own = typeof matrix === "object" ? matrix.wireless : undefined
     if (own !== undefined) return own
+    // An attachment with no `matrix` of its own shares its ancestor's node, so its type's preset
+    // antenna doesn't apply.
+    if (matrix === undefined && isAttachedEntity(entity)) return undefined
     const typeDefault = getDefaultMatrixPresence(entity)
     return typeof typeDefault === "object" ? typeDefault.wireless : undefined
   },

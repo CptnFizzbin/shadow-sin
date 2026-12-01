@@ -398,6 +398,28 @@ describe.concurrent("MatrixNodeFormulas.getOwnWireless", () => {
     // Assert
     expect(result).toBe(expected)
   })
+
+  it("reads a top-level Credstick's preset antenna", () => {
+    // Arrange
+    const credstick = { ...makeItem({ id: "stick", itemType: ItemType.credstick }), items: { parentId: null, childIds: [] } }
+
+    // Act
+    const result = MatrixNodeFormulas.getOwnWireless(credstick)
+
+    // Assert
+    expect(result).toBe(false)
+  })
+
+  it("ignores the preset antenna of an attached Credstick that shares its parent's node", () => {
+    // Arrange
+    const credstick = { ...makeItem({ id: "stick", itemType: ItemType.credstick }), items: { parentId: "wallet", childIds: [] } }
+
+    // Act
+    const result = MatrixNodeFormulas.getOwnWireless(credstick)
+
+    // Assert
+    expect(result).toBeUndefined()
+  })
 })
 
 describe.concurrent("MatrixNodeFormulas.isReachable", () => {

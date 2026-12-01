@@ -3,7 +3,8 @@
 **Status:** implemented
 
 **Supersedes:** in [ADR-0023](./0023-matrix-presence-on-the-entity.md), "Matrix is on by default" (one master list of
-types that default to off) and the attribute order under "Missing fields come from the Entity". The rest of ADR-0023
+types that default to off), that `true` or `{}` gives a node filled entirely from the Entity, and the attribute order
+under "Missing fields come from the Entity". The rest of ADR-0023
 still stands.
 
 ADR-0023 gave each Entity type only two defaults: a node, or none. Some gear doesn't fit either. A Firearm Accessory
