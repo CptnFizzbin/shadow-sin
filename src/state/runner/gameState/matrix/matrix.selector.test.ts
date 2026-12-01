@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest"
 
 import { EntityKind } from "#data/entities/entityKind.ts"
+import type { ItemData } from "#data/items/itemData.ts"
+import { ItemType } from "#data/items/itemType.ts"
 import { AccessLevel } from "#data/matrix/accessLevel.ts"
 import type { KnownNode } from "#data/matrix/knownNode.ts"
 import { NodeType } from "#data/matrix/nodeType.ts"
@@ -15,7 +17,7 @@ const node: KnownNode = {
   kind: EntityKind.matrixNode,
   id: "node-1",
   name: "Renraku Arcology",
-  matrix: { system: 4 },
+  attributes: { system: 4 },
   nodeType: NodeType.general,
   accessLevel: AccessLevel.public,
 }
@@ -55,5 +57,53 @@ describe("MatrixSelectors", () => {
     // Act / Assert
     expect(MatrixSelectors.selectActiveNodeId(stateFor(sheet))).toBeUndefined()
     expect(MatrixSelectors.selectActiveNode(stateFor(sheet))).toBeUndefined()
+  })
+})
+
+describe.concurrent("MatrixSelectors.selectItemNode", () => {
+  const makeItem = (id: string, parentId: string | null, overrides: Partial<ItemData> = {}): ItemData => ({
+    kind: EntityKind.item,
+    id,
+    name: `Item ${id}`,
+    itemType: ItemType.device,
+    items: { parentId, childIds: [] },
+    ...overrides,
+  })
+
+  it("resolves an attached Item to its parent's node", () => {
+    // Arrange
+    const commlink = makeItem("commlink", null, { rating: 3 })
+    const accessory = makeItem("accessory", "commlink")
+    const items = { [commlink.id]: commlink, [accessory.id]: accessory }
+
+    // Act
+    const resolved = MatrixSelectors.selectItemNode({ items }, { itemId: accessory.id })
+
+    // Assert
+    expect(resolved?.id).toBe("commlink:matrix")
+  })
+
+  it("returns the same node object while the items are unchanged", () => {
+    // Arrange
+    const commlink = makeItem("commlink", null)
+    const items = { [commlink.id]: commlink }
+
+    // Act
+    const first = MatrixSelectors.selectItemNode({ items }, { itemId: commlink.id })
+    const second = MatrixSelectors.selectItemNode({ items }, { itemId: commlink.id })
+
+    // Assert
+    expect(second).toBe(first)
+  })
+
+  it("returns null for an unknown item", () => {
+    // Arrange
+    const items = {}
+
+    // Act
+    const resolved = MatrixSelectors.selectItemNode({ items }, { itemId: "missing" })
+
+    // Assert
+    expect(resolved).toBeNull()
   })
 })

@@ -2,6 +2,7 @@ import type { AttributeCatalog } from "#data/attributes/attributeCatalog.ts"
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import { MetatypeType } from "#data/biology/metatypeData.ts"
 import type { MatrixNodeData } from "#data/matrix/matrixNodeData.ts"
+import { MatrixNodeFormulas } from "#rules/matrix/matrixNodeFormulas.ts"
 
 function getRating(attrs: {
   charisma: number
@@ -16,15 +17,11 @@ export const AiAttrFormulas = {
   /** Rating = ceil(avg(Charisma, Intuition, Logic, Willpower)). Also caps Edge's natural max. */
   getRating,
 
-  getResponse: (inputs: { activeNode: MatrixNodeData }): number => {
-    const node = inputs.activeNode
-    return node.matrix.response ?? node.rating ?? 0
-  },
+  getResponse: (inputs: { activeNode: MatrixNodeData }): number =>
+    MatrixNodeFormulas.getAttribute(inputs.activeNode, AttributeKey.response),
 
-  getSignal: (inputs: { activeNode: MatrixNodeData }): number => {
-    const node = inputs.activeNode
-    return node.matrix.signal ?? node.rating ?? 0
-  },
+  getSignal: (inputs: { activeNode: MatrixNodeData }): number =>
+    MatrixNodeFormulas.getAttribute(inputs.activeNode, AttributeKey.signal),
 
   /** System = ceil(avg(Intuition, Logic)). */
   getSystem: (inputs: { intuition: number, logic: number }): number => {

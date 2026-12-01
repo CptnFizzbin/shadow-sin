@@ -21,11 +21,7 @@ const commlink: DeviceData = {
   itemType: ItemType.device,
   deviceType: "commlink",
   deviceModel: "Renraku Sensei",
-  deviceRating: 4,
-  response: 3,
-  signal: 3,
-  system: 4,
-  firewall: 4,
+  matrix: { rating: 4, attributes: { response: 3, signal: 3, system: 4, firewall: 4 } },
 }
 
 const runningProgram: ProgramData = {
@@ -79,11 +75,7 @@ describe("DeviceDataCard", () => {
     // Arrange / Act
     renderDeviceCard({
       ...commlink,
-      deviceRating: undefined,
-      response: undefined,
-      signal: undefined,
-      system: undefined,
-      firewall: undefined,
+      matrix: undefined,
     })
 
     // Assert

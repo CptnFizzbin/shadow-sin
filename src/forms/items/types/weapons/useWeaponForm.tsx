@@ -4,6 +4,7 @@ import type { UUID } from "#common/uuid/uuidUtils.ts"
 import { NullUuid } from "#common/uuid/uuidUtils.ts"
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
+import type { ItemData } from "#data/items/itemData.ts"
 import { ItemState } from "#data/items/itemState.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import type { FirearmData, MeleeWeaponData, WeaponData, MeleeWeaponType } from "#data/items/weaponData.ts"
@@ -37,7 +38,7 @@ const defaultFormValues = {
   cost: 0,
   description: "",
   state: ItemState.available as ItemState,
-  matrixDisabled: false,
+  matrix: undefined as ItemData["matrix"],
   availability: {
     rating: 0,
     restricted: false,
@@ -95,7 +96,7 @@ function toWeaponData(values: WeaponFormState): WeaponData {
     dmg: values.dmgType === "custom" ? values.dmg : String(values.dmgValue),
     dmgType: values.dmgType,
     state: values.state,
-    ...(values.matrixDisabled && { matrixDisabled: true }),
+    ...(values.matrix !== undefined && { matrix: values.matrix }),
     ...(values.ap !== 0 && { ap: values.ap }),
     skill: values.skill as SkillKey,
     ...(values.attribute && { attribute: values.attribute as WeaponData["attribute"] }),
@@ -154,7 +155,7 @@ function weaponToFormState(weapon: WeaponData): WeaponFormState {
     cost: weapon.cost ?? 0,
     description: weapon.description ?? "",
     state: weapon.state ?? ItemState.available,
-    matrixDisabled: weapon.matrixDisabled ?? false,
+    matrix: weapon.matrix,
     availability: {
       rating: weapon.availability?.rating ?? 0,
       restricted: weapon.availability?.restricted ?? false,

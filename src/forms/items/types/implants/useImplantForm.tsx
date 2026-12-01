@@ -44,10 +44,6 @@ const defaultFormValues: ImplantData = {
   notes: "",
   state: ItemState.implanted,
   fixed: false,
-  wireless: {
-    enabled: false,
-    removed: false,
-  },
   effects: [],
 }
 

@@ -15,6 +15,7 @@ import type { ItemData } from "#data/items/itemData.ts"
 import { ItemState } from "#data/items/itemState.ts"
 import { getEffectLabel } from "#forms/gameEffects/gameEffectsSummary.tsx"
 import { getItemState } from "#rules/items/itemStateRules.ts"
+import { MatrixNodeFormulas } from "#rules/matrix/matrixNodeFormulas.ts"
 import { Icons } from "#ui/icons/icons.ts"
 import { Label } from "#ui/text/label.tsx"
 import { MarkdownText } from "#ui/text/markdownText.tsx"
@@ -69,6 +70,7 @@ export const ItemDetailsRoot: FC<ItemDetailsRootProps> = ({
 
   const effects = item.effects ?? []
   const itemState = getItemState(item)
+  const wireless = MatrixNodeFormulas.getOwnWireless(item)
 
   return (
     <Stack sx={{ padding: 2 }}>
@@ -144,23 +146,11 @@ export const ItemDetailsRoot: FC<ItemDetailsRootProps> = ({
             {itemState === ItemState.stashed && (
               <ItemDetailsSlot.Status icon={Icons.item.stashed} label="Stashed" />
             )}
-            {item.wireless && (() => {
-              const { removed, enabled } = item.wireless
-
-              if (removed) {
-                return (
-                  <ItemDetailsSlot.Status
-                    icon={Icons.item.wireless.removed}
-                    label="Wireless Removed"
-                    color="error"
-                  />
-                )
-              } else if (enabled) {
-                return <ItemDetailsSlot.Status icon={Icons.item.wireless.enabled} label="Wireless On" />
-              } else {
-                return <ItemDetailsSlot.Status icon={Icons.item.wireless.disabled} label="Wireless Off" />
-              }
-            })()}
+            {wireless === "removed" && (
+              <ItemDetailsSlot.Status icon={Icons.item.wireless.removed} label="Wireless Removed" color="error" />
+            )}
+            {wireless === true && <ItemDetailsSlot.Status icon={Icons.item.wireless.enabled} label="Wireless On" />}
+            {wireless === false && <ItemDetailsSlot.Status icon={Icons.item.wireless.disabled} label="Wireless Off" />}
             {slots.statuses}
           </Stack>
         </Stack>

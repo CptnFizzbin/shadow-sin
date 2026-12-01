@@ -3,6 +3,7 @@ import { createFieldMap, formOptions } from "@tanstack/form-core"
 import type { UUID } from "#common/uuid/uuidUtils.ts"
 import { NullUuid } from "#common/uuid/uuidUtils.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
+import type { ItemData } from "#data/items/itemData.ts"
 import { ItemState } from "#data/items/itemState.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import type { VehicleData } from "#data/items/vehicleData.ts"
@@ -40,7 +41,7 @@ const defaultFormValues = {
   items: { parentId: null, childIds: [] } as VehicleData["items"],
   effects: [] as VehicleData["effects"],
   state: ItemState.available as ItemState,
-  matrixDisabled: false,
+  matrix: undefined as ItemData["matrix"],
 
   handling: 0,
   accel: "0/0" as string,
@@ -81,7 +82,7 @@ function toVehicleData(values: VehicleFormState): VehicleData {
     items: values.items,
     effects: values.effects,
     state: values.state,
-    ...(values.matrixDisabled && { matrixDisabled: true }),
+    ...(values.matrix !== undefined && { matrix: values.matrix }),
     handling: values.handling,
     accel: values.accel as VehicleData["accel"],
     pilot: values.pilot,
@@ -120,7 +121,7 @@ function vehicleToFormState(vehicle: VehicleData): VehicleFormState {
     items: vehicle.items,
     effects: vehicle.effects ?? [],
     state: vehicle.state ?? ItemState.available,
-    matrixDisabled: vehicle.matrixDisabled ?? false,
+    matrix: vehicle.matrix,
     handling: vehicle.handling,
     accel: vehicle.accel,
     pilot: vehicle.pilot,

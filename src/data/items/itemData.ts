@@ -30,18 +30,6 @@ export interface ItemData extends EntityData, EntityWithItems {
   /** Where the Item is right now; its type decides which states are allowed. Absent means Available. */
   state?: ItemState
   fixed?: boolean
-
-  wireless?: {
-    enabled?: boolean
-    removed?: boolean
-  }
-
-  /**
-   * Whether this item opts out of having a Matrix presence: when `true` it isn't a node and shows
-   * no Matrix stats; when `false` it is one. Absent means its type's default — Magical gear has no
-   * Matrix presence, every other item does.
-   */
-  matrixDisabled?: boolean
 }
 
 /**

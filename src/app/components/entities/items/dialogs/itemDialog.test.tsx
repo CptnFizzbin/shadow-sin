@@ -174,7 +174,7 @@ describe("ItemDialog", () => {
     // Assert
     await waitFor(() => expect(onSave).toHaveBeenCalledOnce())
     const submitted: ItemData = onSave.mock.calls[0][0]
-    expect(submitted.matrixDisabled).toBe(true)
+    expect(submitted.matrix).toBe(false)
   })
 
   it("calls onSave with the item on save", async () => {

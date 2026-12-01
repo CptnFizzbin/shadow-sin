@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2f-73aa-b7cf-b111e4ab8c4a
 name: Thistle
 _meta_:
-  sinVersion: '2026-11-20T13:25:00Z'
+  sinVersion: '2026-11-30T22:05:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -246,14 +246,16 @@ gear:
     itemType: device
     deviceType: commlink
     state: equipped
-    deviceRating: 3
-    response: 3
-    signal: 3
-    system: 3
-    firewall: 3
     cost: 3000
     id: 189e0fa8-5d9b-4773-8c2c-08ab9b7ce631
     kind: item
+    matrix:
+      rating: 3
+      attributes:
+        response: 3
+        system: 3
+        firewall: 3
+        signal: 3
   - name: Pixie-tailored Armor Vest
     itemType: armor
     state: equipped

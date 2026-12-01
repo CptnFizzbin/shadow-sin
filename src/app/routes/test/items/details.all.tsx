@@ -34,7 +34,7 @@ const TEST_ITEM: ItemData = {
   notes: "Multi-line notes render as pre-wrap:\nsecond line.\nthird line.",
   state: ItemState.stashed,
   fixed: true,
-  wireless: { enabled: false },
+  matrix: { wireless: false },
   effects: [
     { type: GameEffectType.dicePoolMod, target: "Perception", value: 2 },
     { type: GameEffectType.recoilReduction, value: 1 },

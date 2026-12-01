@@ -19,6 +19,7 @@ import type { DiceGroup } from "#rules/dicePool/diceGroup.tsx"
 import { ratingDiceGroup } from "#rules/dicePool/diceGroup.tsx"
 import { calculateEncumbrancePenalty, isEncumberedAttribute } from "#rules/items/encumbranceUtils.ts"
 import { BASE_ESSENCE, getEssenceSpent } from "#rules/items/implantUtils.ts"
+import { MatrixNodeFormulas } from "#rules/matrix/matrixNodeFormulas.ts"
 import type { RatingBreakdown, RatingModifier } from "#rules/ratings/ratingFormulas.ts"
 import { RatingFormulas } from "#rules/ratings/ratingFormulas.ts"
 import type { Selector } from "#state/reselect/selectorUtils.ts"
@@ -66,7 +67,9 @@ export namespace AttrSelectors {
     SelectorOptions.attr,
     (entity, attrs, essenceSpent, attr): number => {
       if (isMatrixNode(entity)) {
-        return entity.matrix[attr] ?? 0
+        return MatrixNodeFormulas.isMatrixAttribute(attr)
+          ? MatrixNodeFormulas.getAttribute(entity, attr)
+          : entity.attributes[attr] ?? 0
       }
 
       if (isRunnerWithBiology(entity)) {

@@ -58,7 +58,7 @@ describe("ItemDetailsRoot", () => {
 
   it("renders the Equipped and wireless-off status", () => {
     // Arrange
-    const item: ItemData = { ...baseItem, state: ItemState.equipped, wireless: { enabled: false } }
+    const item: ItemData = { ...baseItem, state: ItemState.equipped, matrix: { wireless: false } }
 
     // Act
     renderWithRunner(<ItemDetailsRoot item={item} />, createItemMap(item))
@@ -205,7 +205,7 @@ describe("ItemDetailsRoot", () => {
 
     it("marks only the stats a device doesn't set as default", () => {
       // Arrange
-      const device: DeviceData = { ...baseItem, itemType: ItemType.device, deviceRating: 4, response: 3 }
+      const device: DeviceData = { ...baseItem, itemType: ItemType.device, matrix: { rating: 4, attributes: { response: 3 } } }
 
       // Act
       renderWithRunner(<ItemDetailsRoot item={device} />, createItemMap(device))
@@ -219,7 +219,7 @@ describe("ItemDetailsRoot", () => {
 
     it("shows no Matrix section for an item that opted out", () => {
       // Arrange
-      const weapon: ItemData = { ...baseItem, itemType: ItemType.weapon, matrixDisabled: true }
+      const weapon: ItemData = { ...baseItem, itemType: ItemType.weapon, matrix: false }
 
       // Act
       renderWithRunner(<ItemDetailsRoot item={weapon} />, createItemMap(weapon))
@@ -230,7 +230,7 @@ describe("ItemDetailsRoot", () => {
 
     it("marks the node offline while the item's wireless is off", () => {
       // Arrange
-      const weapon: ItemData = { ...baseItem, itemType: ItemType.weapon, wireless: { enabled: false } }
+      const weapon: ItemData = { ...baseItem, itemType: ItemType.weapon, matrix: { wireless: false } }
 
       // Act
       renderWithRunner(<ItemDetailsRoot item={weapon} />, createItemMap(weapon))
