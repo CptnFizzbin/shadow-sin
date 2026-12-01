@@ -295,10 +295,8 @@ _Avoid_: hardware stats, device stats
 
 **Matrix Entity**:
 The matrix side of anything that can act as a matrix node — a commlink, a drone, a **Known
-Node**, an **Agent**. It has Matrix Attributes, a **Node Type**, the Programs **Loaded** on
-it, and the Programs **Running** on it. A device's physical accessories belong to the device, not
-to its Matrix Entity. A Known Node is a Matrix Entity in its own right. A Matrix Entity never has
-a Matrix Entity of its own.
+Node**, an **Agent** — with its Matrix Attributes, **Node Type**, and the Programs **Loaded** and
+**Running** on it. A device's physical accessories belong to the device, not to its Matrix Entity.
 _Avoid_: persona (a Runner's own matrix self, not a device's)
 
 **Matrix Presence**:
@@ -307,8 +305,8 @@ itself. ADR-0023 records when an Entity has one and what it takes from the Entit
 _Avoid_: matrix stats
 
 **Inherit** (Matrix Presence):
-A Matrix Presence that shares the Matrix Entity of the nearest ancestor that has one — a smartgun
-shares its gun's Matrix Entity.
+A Matrix Presence that shares the Matrix Entity of the device it's attached to — a smartgun shares
+its gun's Matrix Entity.
 
 **Node**:
 Any Matrix Entity a Runner can connect to and run Programs on — the Runner's own devices as well as

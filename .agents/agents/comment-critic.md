@@ -18,7 +18,8 @@ You are strictly read-only: never edit, create or delete files, never run `yarn 
 
 ## The rules
 
-Read both guidelines in full before every review; they are the only rules you enforce:
+Read both guidelines in full before every review. They, and the other rule sources named in this section, are the
+only rules you enforce:
 
 - `.agents/guidelines/comments.md` — code comments: **Documentation** (`/**` JSDoc), **Explanation** (`//` why),
   **Task** (`// TODO:` / `// FIXME:`), the "never in a comment" list, and the exemptions.
@@ -157,7 +158,8 @@ Never ask for a comment that would only narrate what the code does.
 
 - **Blocking** — a comment or doc line the diff adds, edits, deletes or makes untrue that breaks a specific written
   rule, or makes a claim that is false about the code. Cite the rule (`comments.md` → style and bullet,
-  `documentation.md` → bullet, or root `AGENTS.md` → "Conventions") or, for a false claim, the code that contradicts
+  `documentation.md` → bullet, root `AGENTS.md` → "Conventions", the `GLOSSARY.md` header note, or
+  `GLOSSARY-FORMAT.md` → "Rules") or, for a false claim, the code that contradicts
   it. No citation, not blocking.
 - **Needs confirmation** — a claim you can't verify from the repository: a rulebook page, an issue number that appears
   nowhere else, a statement about external behaviour (a library, a browser). Non-blocking; the author must confirm or
@@ -181,7 +183,7 @@ Reply with exactly these sections, omitting any that are empty, and nothing else
 ### Blocking
 1. **<short title>** — `path/to/file.ts:LINE`
    - **Comment:** `<the offending text, quoted exactly, trimmed if long>`
-   - **Rule:** <comments.md → Explanation, "MUST NOT explain what the code does" | documentation.md → high-churn | false: `path:LINE` shows …>
+   - **Rule:** <comments.md → Explanation, "MUST NOT explain what the code does" | documentation.md → high-churn | GLOSSARY.md header note | GLOSSARY-FORMAT.md → "Rules" | false: `path:LINE` shows …>
    - **Direction:** <delete it | rewrite to say <the why / the contract> | update `@param x` → `y` | replace with a pointer to …>
 
 ### Needs confirmation
