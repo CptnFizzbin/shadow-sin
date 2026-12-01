@@ -1,6 +1,6 @@
 # Entity Interface Decomposition
 
-> **Status:** In Progress
+> **Status:** Ready to Implement
 >
 > **GitHub Issues / PRs:**
 > [#530](https://github.com/CptnFizzbin/shadow-sin/issues/530) (Slice 1: `kind` discriminant),
@@ -98,9 +98,9 @@ replaces Slice 4 (#533) and the separate stored Matrix Entity from
 
 | Slice | Scope | Status |
 |-------|-------|--------|
-| A | The `matrix` field and each type's default presence, working out an Entity's node, and a migration moving each Known Node's stats into `attributes`. Every reader of Matrix stats moves onto the worked-out node | In review |
-| B | A migration folding Item device stats and the `matrixDisabled` opt-out into `matrix`, and the device form rewired to match. Blocked by A | In review |
-| C | One lookup across every node — Known Nodes and Entities' worked-out nodes — so a Program can run on the Runner's own gear. Blocked by A | In review |
+| A | The `matrix` field and each type's default presence, working out an Entity's node, and a migration moving each Known Node's stats into `attributes`. Every reader of Matrix stats moves onto the worked-out node | Not started |
+| B | A migration folding Item device stats and the `matrixDisabled` opt-out into `matrix`, and the device form rewired to match. Blocked by A | Not started |
+| C | One lookup across every node — Known Nodes and Entities' worked-out nodes — so a Program can run on the Runner's own gear. Blocked by A | Not started |
 
 A device's own rating is a node-only value, separate from the Item's Rating, so Slice B moves it
 into `matrix`. Keeping it apart means an Item that also has its own Rating doesn't lose one of the

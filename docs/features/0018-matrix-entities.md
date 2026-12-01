@@ -80,7 +80,7 @@ for the structural "why".
 - [ ] **Entity store scope** — `_data_.entities` holds Items and Matrix Entities this feature;
       do spirits, sprites, qualities, spells, complex forms, and powers move in later, and under
       which feature?
-- [ ] **Device hardware stats** — Device Rating and the four Matrix stats now live in the
+- [ ] **Device hardware stats** — Device Rating and the four Matrix stats move into the
       device's `matrix` field (ADR-0023); what happens to `dataProcessing` and `programSlots`?
 - [ ] **Reconcile with the shipped Agent (#622)** — Agents now exist (`ProgramType.agent`,
       `AgentData` with its own `attributes`), and a Program attached to an Agent currently means

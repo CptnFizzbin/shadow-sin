@@ -63,7 +63,8 @@ Problems this addresses, as of the current Gear page:
   whole Attachment tree.
 - **Each Item type has a default Matrix presence** (see
   [ADR-0024](../adr/0024-item-types-set-a-default-matrix-presence.md)): some are a node, some
-  have none, some share their parent's, and some start with preset stats. The Item's edit form has a flag that disables its Matrix presence entirely.
+  have none, some share their parent's, and some start with preset stats. The Item's edit form
+  has a flag that disables its Matrix presence entirely.
   Attachments share their parent's node, and an Item with wireless off or removed is offline
   rather than node-less (shipped in #666).
 - **Sell** removes the Item and credits its sale price to the Runner's Nuyen. The sale price
