@@ -198,7 +198,7 @@ describe("Counter", () => {
     })
   })
 
-  describe("blur commits and clamps", () => {
+  describe("on blur", () => {
     it("keeps the number committed while typing, without committing it again on blur", () => {
       // Arrange
       const { input, onChange } = renderCounterField(null, 0, 10)
