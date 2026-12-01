@@ -59,7 +59,7 @@ describe("GameEffectSelectors.selectAll", () => {
     expect(effects[0]).toMatchObject({ type: GameEffectType.attrMod, target: AttributeKey.logic, value: 1 })
   })
 
-  it("collects effects from Implanted gear", () => {
+  it("collects effects from Implanted Items", () => {
     // Arrange
     const [synapticBooster] = createItem({
       name: "Synaptic Booster",
