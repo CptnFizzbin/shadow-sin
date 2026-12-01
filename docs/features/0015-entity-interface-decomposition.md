@@ -81,7 +81,8 @@ replaces Slice 4 (#533) and the separate stored Matrix Entity from
   and, where it has them, its own attributes. These are never repeated in `matrix`.
 - **In the Entity's `matrix` field:** only what makes its Matrix node differ from the Entity: a
   Node Type, Matrix Attribute values that shouldn't come from the Rating, GameEffects that belong
-  to the node alone, a wireless state that overrides the Entity's wireless switch, and `inherit`.
+  to the node alone, and the node's wireless antenna. An Entity that inherits its ancestor's node
+  stores none of these.
 - **On a MatrixNode (Known Node):** the whole node. It has no parent to fill from and never has a
   `matrix` field of its own.
 - **Code:** each piece goes in the `src/` section that
@@ -103,8 +104,8 @@ two.
 
 An attachment's Matrix presence can't be switched in the Item form. Saved through the form, an
 attachment whose type has a node by default shares its nearest ancestor's node, and one whose type
-is off by default has none. A stored `matrix` without `inherit` can still give an attachment its
-own node.
+is off by default has none. A stored `matrix` of `true` or an object can still give an attachment
+its own node.
 
 ## Constraints
 
@@ -201,11 +202,11 @@ interface EntityData {
   source?: SourceData
   effects?: GameEffectData[]
   rating?: number
-  /** Matrix presence — see "Matrix presence" above. `false`: no Matrix node. `undefined`: the
-   *  type's default. An object (even `{}`): a node of the Entity's own, recording only what differs
-   *  from the Entity. A MatrixNode never
-   *  carries this field. */
-  matrix?: false | Partial<MatrixNodeData>
+  /** Matrix presence — see "Matrix presence" above. `false`: Matrix features removed, no node.
+   *  `undefined`: the type's default. `true` (or `{}`): a node of the Entity's own, filled from the
+   *  Entity. An object: a node of its own, recording only what differs from the Entity.
+   *  `"inherit"`: the nearest ancestor's node. A MatrixNode never carries this field. */
+  matrix?: boolean | "inherit" | Partial<MatrixNodeData>
 }
 
 /** Anything with a stat block. `attributes` is always the full AttributeKey-keyed bag; entries
@@ -224,8 +225,9 @@ interface MatrixNodeData extends EntityData {
   kind: "matrixNode"
   attributes: Partial<Record<AttributeKey, number>>
   nodeType: NodeType
-  /** Share the closest ancestor's node instead of having one of its own. */
-  inherit?: boolean
+  /** `true`: reachable wirelessly; `false`: antenna switched off; `"removed"`: antenna taken out
+   *  for good. Unset counts as `true`. */
+  wireless?: boolean | "removed"
 }
 
 /** Item-to-Item Attachment position. Implemented by `ItemData` (real values) and `RunnerData`

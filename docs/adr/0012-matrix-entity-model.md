@@ -1,5 +1,8 @@
 # Matrix stats and entities reuse the existing Attribute/Item systems
 
+**Status:** superseded in part by [ADR-0020](./0020-matrix-entity-by-reference.md) and
+[ADR-0023](./0023-matrix-presence-on-the-entity.md), which list the parts that still stand
+
 Matrix Tests (`Response`/`System`/`Firewall`/`Signal` + Program rating) already mirror
 `Attribute + Skill` tests structurally, so rather than building a parallel stat/resolver system
 for `MatrixNode` and other matrix-capable Entities, we extended `AttributeKey` with the four

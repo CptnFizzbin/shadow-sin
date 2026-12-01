@@ -1,5 +1,8 @@
 # Matrix presence is a separate Matrix Entity, referenced by id
 
+**Status:** superseded in part by [ADR-0023](./0023-matrix-presence-on-the-entity.md), which lists the parts that
+still stand
+
 Any Item can be a matrix node, so we needed one place for matrix stats, loaded Programs, and
 running Programs that works the same for a commlink, a drone, and an Agent. Rather than embed
 that data on the Item (or keep ADR 0012's `matrix?: true | MatrixStats` flag), an Item's `matrix`

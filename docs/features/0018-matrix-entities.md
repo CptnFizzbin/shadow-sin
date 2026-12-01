@@ -21,6 +21,11 @@ will be built on. It supersedes the `matrix?: true | MatrixStats` presence flag 
 > separately and referenced by id, so the `_data_.entities` store and loading Programs as
 > attachment children of a stored Matrix Entity need redesigning against that. See
 > `docs/features/0015-entity-interface-decomposition.md` → "Matrix presence".
+>
+> An Agent is a Program, not a Matrix Entity: it is a Program in every respect, with no Matrix
+> presence unless the Player gives it one, and like a Runner it has Programs Loaded on it and runs
+> them. The "Agents are both a Program and a Matrix Entity" decision below no longer holds; see
+> the Agent questions under Open Questions.
 
 Settled in a design grilling session; see [ADR 0020](../adr/0020-matrix-entity-by-reference.md)
 for the structural "why".
@@ -82,8 +87,10 @@ for the structural "why".
       it is *running* on the Agent. This doc treats attachment as **Loaded** and tracks
       **Running** separately in `programs.runningIds`; the Agent slice needs a migration from
       one meaning to the other.
-- [ ] **Agent `kind`** — an Agent is a Program Item and a Matrix Entity; which `kind` does it
-      carry, and how do "find all Matrix Entities" selectors include it?
+- [ ] **Agent's Loaded Programs** — an Agent is a Program Item, not a Matrix Entity, yet has
+      Programs Loaded on it and runs them like a Runner. Where are an Agent's Loaded Programs
+      kept, and how does running them on the Agent's host Node count toward that Node's
+      **Processor Limit**?
 
 ## Constraints
 
