@@ -101,7 +101,8 @@ function moveWirelessIntoMatrix(item: MigratingItem): void {
  *   when its type has one by default and has none otherwise;
  * - `matrixDisabled: true` becomes `matrix: false`;
  * - a Device's stats become `matrix.rating` and `matrix.attributes`, leaving out 0s;
- * - `matrixDisabled: false` on Magical gear, which has no node by default, becomes `matrix: true`;
+ * - `matrixDisabled: false` on an Item whose type has no node of its own by default becomes
+ *   `matrix: true`;
  * - `wireless.removed` becomes `matrix.wireless: "removed"`, else `wireless.enabled` becomes
  *   `matrix.wireless`, on an Item with a node of its own; it is dropped on any other Item.
  */

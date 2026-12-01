@@ -30,7 +30,7 @@ export interface EntityData {
   rating?: number
   /**
    * The Entity's Matrix presence (see {@link EntityMatrixPresence}). Absent means its type's default —
-   * see `isMatrixOffByDefault`.
+   * see `getDefaultMatrixPresence`.
    */
   matrix?: EntityMatrixPresence
 }

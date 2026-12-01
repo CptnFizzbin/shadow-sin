@@ -1,6 +1,7 @@
 # An Entity's Matrix node is derived from its own `matrix` field
 
-**Status:** implemented
+**Status:** implemented; superseded in part by [ADR-0024](./0024-item-types-set-a-default-matrix-presence.md), which
+lists the parts that no longer hold
 
 **Supersedes:** the "Matrix Entity referenced by id" storage decision in
 [ADR-0020](./0020-matrix-entity-by-reference.md), and the `matrix: true` simplified-presence consequence of

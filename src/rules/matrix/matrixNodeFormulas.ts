@@ -120,14 +120,15 @@ export const MatrixNodeFormulas = {
   getNodeId,
 
   /**
-   * The Matrix node `entity` presents. A name, source or Rating its own `matrix` field leaves out
-   * comes from the Entity; effects and description never do. A Known Node is its own node. An Entity whose node
+   * The Matrix node `entity` presents. Its type's default presence fills in any part of the node
+   * its own `matrix` field leaves out; a name, source or Rating neither sets comes from the Entity,
+   * and effects and description never do. A Known Node is its own node. An Entity whose node
    * inherits — an attached Item that sets no `matrix` of its own and whose type has a node by default, or any
    * Entity whose `matrix` is `"inherit"` — gets the node of its nearest ancestor that has one, skipping ancestors
    * with none.
    *
    * Each Matrix attribute comes from the first of: the Entity's own `attributes`, its
-   * `matrix.attributes`, the node's Rating, then 1.
+   * `matrix.attributes`, its type's default attributes, the node's Rating, then 1.
    *
    * @param entity - the Entity whose node to resolve
    * @param getParent - looks up the Entity each Entity is attached to
@@ -164,14 +165,21 @@ export const MatrixNodeFormulas = {
     node.attributes[key] ?? node.rating ?? defaultMatrixAttribute,
 
   /**
-   * The wireless antenna setting `entity`'s own `matrix` field stores.
+   * The wireless antenna setting of `entity`'s own node: what its `matrix` field stores, or else
+   * what its type's default presence sets.
    *
    * @param entity - the Entity to read
-   * @returns the setting, or `undefined` when the field leaves the antenna at its default (on) or
+   * @returns the setting, or `undefined` when neither sets one (the antenna is on) or the Entity
    *   has no node of its own to set it on
    */
-  getOwnWireless: (entity: EntityData): MatrixWireless | undefined =>
-    typeof entity.matrix === "object" ? entity.matrix.wireless : undefined,
+  getOwnWireless: (entity: EntityData): MatrixWireless | undefined => {
+    const { matrix } = entity
+    if (matrix === false || matrix === "inherit") return undefined
+    const own = typeof matrix === "object" ? matrix.wireless : undefined
+    if (own !== undefined) return own
+    const typeDefault = getDefaultMatrixPresence(entity)
+    return typeof typeDefault === "object" ? typeDefault.wireless : undefined
+  },
 
   /**
    * Whether `node` can be reached wirelessly: its antenna is neither switched off nor removed.

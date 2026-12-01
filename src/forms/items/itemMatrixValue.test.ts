@@ -165,6 +165,28 @@ describe.concurrent("matrixValueForWireless", () => {
     expect(result).toEqual({ rating: 3 })
   })
 
+  it("stores a switched-on antenna for a type whose default node has it off", () => {
+    // Arrange
+    const credstick = makeItem({ itemType: ItemType.credstick })
+
+    // Act
+    const result = matrixValueForWireless(credstick, true)
+
+    // Assert
+    expect(result).toEqual({ wireless: true })
+  })
+
+  it("drops the setting when an antenna goes back to its type's off default", () => {
+    // Arrange
+    const credstick = makeItem({ itemType: ItemType.credstick, matrix: { wireless: true } })
+
+    // Act
+    const result = matrixValueForWireless(credstick, false)
+
+    // Assert
+    expect(result).toEqual({})
+  })
+
   it("gives an Item on its type's default a node that sets only the antenna", () => {
     // Arrange
     const item = makeItem()

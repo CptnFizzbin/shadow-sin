@@ -1,6 +1,6 @@
 import type { ItemData } from "#data/items/itemData.ts"
 import type { EntityMatrixData } from "#data/matrix/matrixNodeData.ts"
-import { isMatrixOffByDefault } from "#data/matrix/matrixPresenceDefaults.ts"
+import { getDefaultMatrixPresence, isMatrixOffByDefault } from "#data/matrix/matrixPresenceDefaults.ts"
 
 // A Matrix stat form field saves an untouched stat as 0, which no Matrix stat can be.
 const isSetStat = (value: number | undefined): value is number => value !== undefined && value > 0
@@ -40,7 +40,11 @@ export function matrixValueForPresence(item: ItemData, hasPresence: boolean): It
  */
 export function matrixValueForWireless(item: ItemData, wirelessOn: boolean): ItemData["matrix"] {
   const { wireless: _current, ...rest } = typeof item.matrix === "object" ? item.matrix : {}
-  return wirelessOn ? rest : { ...rest, wireless: false }
+  const typeDefault = getDefaultMatrixPresence(item)
+  const typeWireless = typeof typeDefault === "object" ? typeDefault.wireless ?? true : true
+  // Store the antenna only where it differs from the type's own setting, which fills it otherwise.
+  if (wirelessOn === (typeWireless === true)) return rest
+  return { ...rest, wireless: wirelessOn }
 }
 
 /**

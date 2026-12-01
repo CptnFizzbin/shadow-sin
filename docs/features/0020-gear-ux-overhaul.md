@@ -61,8 +61,9 @@ Problems this addresses, as of the current Gear page:
   render and act on the whole tree, not just one level.
 - **Attachments inherit their parent's state.** Stashing or equipping an Item applies to its
   whole Attachment tree.
-- **Every Item is a Matrix node by default.** An Item that sets no Matrix attributes is a
-  Rating 1 node. The Item's edit form has a flag that disables its Matrix presence entirely.
+- **Each Item type has a default Matrix presence** (see
+  [ADR-0024](../adr/0024-item-types-set-a-default-matrix-presence.md)): most are a node, some
+  have none, and some start with preset stats. The Item's edit form has a flag that disables its Matrix presence entirely.
   Attachments share their parent's node, and an Item with wireless off or removed is offline
   rather than node-less (shipped in #666).
 - **Sell** removes the Item and credits its sale price to the Runner's Nuyen. The sale price

@@ -98,7 +98,7 @@ replaces Slice 4 (#533) and the separate stored Matrix Entity from
 
 | Slice | Scope | Status |
 |-------|-------|--------|
-| A | The `matrix` field and default-off list, working out an Entity's node, and a migration moving each Known Node's stats into `attributes`. Every reader of Matrix stats moves onto the worked-out node | In review |
+| A | The `matrix` field and each type's default presence, working out an Entity's node, and a migration moving each Known Node's stats into `attributes`. Every reader of Matrix stats moves onto the worked-out node | In review |
 | B | A migration folding Item device stats and the `matrixDisabled` opt-out into `matrix`, and the device form rewired to match. Blocked by A | In review |
 | C | One lookup across every node — Known Nodes and Entities' worked-out nodes — so a Program can run on the Runner's own gear. Blocked by A | In review |
 
@@ -107,8 +107,8 @@ into `matrix`. Keeping it apart means an Item that also has its own Rating doesn
 two.
 
 An attachment's Matrix presence can't be switched in the Item form. Saved through the form, an
-attachment whose type has a node by default shares its nearest ancestor's node, and one whose type
-is off by default has none. A stored `matrix` of `true` or an object can still give an attachment
+attachment shares its nearest ancestor's node unless its type defaults to no node, in which case
+it has none. A stored `matrix` of `true` or an object can still give an attachment
 its own node.
 
 ## Constraints
