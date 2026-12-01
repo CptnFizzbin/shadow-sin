@@ -213,7 +213,7 @@ describe("DefenseCalculatorDialogContent", () => {
       goNext()
       goNext()
       const poolContainer = screen.getByText(/^Defense$/).parentElement!.parentElement!
-      expect(poolContainer.textContent).toContain(SkillKey.counterspelling)
+      expect(poolContainer.textContent).toContain(`5${SkillKey.counterspelling}`)
     })
 
     it("uses a manually entered rating for From Another", () => {
@@ -355,8 +355,12 @@ describe("DefenseCalculatorDialogContent", () => {
       expect(poolContainer.textContent).not.toContain("Armor")
     })
 
-    it("Indirect: defenseCalculator uses Reaction + Counterspelling, resist uses Body + half Impact armor", () => {
+    it("Indirect: defense uses Reaction + Counterspelling, resist uses Body + half Impact armor", () => {
       renderDialog((sheet) => {
+        sheet.attributes[AttributeKey.reaction] = 3
+        // Body high enough that the jacket's armor doesn't encumber Reaction.
+        sheet.attributes[AttributeKey.body] = 8
+        sheet.skills.activeSkills = [{ name: SkillKey.counterspelling, rating: 4 }]
         const jacket: ArmorData = {
           kind: EntityKind.item,
           items: { parentId: null, childIds: [] },
@@ -376,11 +380,15 @@ describe("DefenseCalculatorDialogContent", () => {
       // Damage Type (Physical/Mana) only matters for Direct spells.
       expect(screen.queryByRole("button", { name: /physical \(body\)/i })).toBeNull()
 
+      fireEvent.click(screen.getByRole("checkbox", { name: /counterspelling/i }))
       goNext()
       goNext()
 
       const defensePool = screen.getByText(/^Defense$/).parentElement!.parentElement!
-      expect(defensePool.textContent).toContain("REA")
+      expect(defensePool.textContent).toContain("3REA")
+      expect(defensePool.textContent).toContain(`4${SkillKey.counterspelling}`)
+      // Reaction 3 + Counterspelling 4
+      expect(getDefenseTotal()).toBe("7")
 
       goNext()
 

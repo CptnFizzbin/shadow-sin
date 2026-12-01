@@ -1,6 +1,7 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
+import { NullUuid } from "#common/uuid/uuidUtils.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
 import type { CredstickData } from "#data/items/credstickData.ts"
 import { CredstickType } from "#data/items/credstickData.ts"
@@ -34,7 +35,7 @@ describe("CredstickSection", () => {
 
   it("receiving a credstick dispatches setItem with a generated id and updates the store", async () => {
     // Arrange
-    renderWithProviders(<CredstickSection />)
+    const store = renderWithProviders(<CredstickSection />)
 
     // Act
     fireEvent.click(screen.getByRole("button", { name: /receive/i }))
@@ -44,6 +45,9 @@ describe("CredstickSection", () => {
 
     // Assert: the UI re-rendered off the updated store.
     expect(await screen.findByText("Backup Stick")).toBeDefined()
+    const received = Object.values(getItemCatalog(store.getState().runner)).find(({ name }) => name === "Backup Stick")
+    expect(received?.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)
+    expect(received?.id).not.toBe(NullUuid)
   })
 
   it("editing a credstick saves the rename through the shared item save path without moving nuyen", async () => {

@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react"
+import { screen, waitFor, within } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import type { ImplantData } from "#data/items/implantData.ts"
@@ -25,7 +25,7 @@ describe("ImplantFormDialog", () => {
     })
   })
 
-  it("hides the carry status choice, since an implant can't be unequipped", () => {
+  it("offers Implanted rather than Equipped as the implant's state", () => {
     // Arrange
     const ctrl = new DialogCtrl<ImplantData>()
     ctrl.open()
@@ -34,10 +34,12 @@ describe("ImplantFormDialog", () => {
     renderInBuilder(<ImplantFormDialog ctrl={ctrl} />)
 
     // Assert
-    expect(screen.queryByRole("group", { name: "Carry status" })).toBeNull()
+    const stateGroup = screen.getByRole("group", { name: "Item state" })
+    expect(within(stateGroup).getByRole("button", { name: "Implanted" })).toBeDefined()
+    expect(within(stateGroup).queryByRole("button", { name: "Equipped" })).toBeNull()
   })
 
-  it("puts the implant's Type directly after its Name", () => {
+  it("puts the implant's Type after its Name, ahead of its Rating and Grade", () => {
     // Arrange
     const ctrl = new DialogCtrl<ImplantData>()
     ctrl.open()

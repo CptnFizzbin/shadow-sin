@@ -38,8 +38,13 @@ describe("GearSection", () => {
       runner: runnerDataFactory({ items: { [trodes.id]: trodes } }),
     })
 
-    // Assert
-    expect(screen.getByText("Misc").closest("[aria-expanded]")?.getAttribute("aria-expanded")).toBe("true")
+    // Assert: the item sections shown here are Misc and the always-present Lifestyle.
+    const sectionHeaders = screen.getAllByRole("button", { expanded: true })
+    expect(sectionHeaders.map((header) => header.textContent)).toEqual([
+      expect.stringContaining("Misc"),
+      expect.stringContaining("Lifestyle"),
+    ])
+    expect(screen.queryAllByRole("button", { expanded: false })).toHaveLength(0)
   })
 
   it("shows a single standard Add Item button rather than one per gear type", () => {
