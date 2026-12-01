@@ -222,15 +222,18 @@ describe.concurrent("getImprovementCost — Aptitude double-cost beyond rating 6
     expect(cost).toBe(40)
   })
 
-  it("ignores boostedByAptitude on knowledge/language skills (rule applies to Active only)", () => {
-    // Arrange — knowledge skill 5 → 6: 6 * 1 = 6, unchanged by Aptitude flag
+  it.each([
+    "KnowledgeSkill",
+    "LanguageSkill",
+  ] as const)("ignores boostedByAptitude on a %s (rule applies to Active only)", (skillType) => {
+    // Arrange — 6 → 7: 7 * 1 = 7, not doubled to 14 by the Aptitude flag
     const entry: SkillIncreaseEntry = {
       id: FAKE_ID,
       type: ImprovementType.skillIncrease,
-      skillType: "KnowledgeSkill",
-      skill: "Ancient History" as SkillKey,
-      baseRating: 5,
-      newRating: 6,
+      skillType,
+      skill: "Sperethiel" as SkillKey,
+      baseRating: 6,
+      newRating: 7,
       boostedByAptitude: true,
     }
 
@@ -238,7 +241,7 @@ describe.concurrent("getImprovementCost — Aptitude double-cost beyond rating 6
     const cost = getImprovementCost(entry)
 
     // Assert
-    expect(cost).toBe(6)
+    expect(cost).toBe(7)
   })
 })
 

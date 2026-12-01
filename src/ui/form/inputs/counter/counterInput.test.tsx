@@ -199,17 +199,17 @@ describe("Counter", () => {
   })
 
   describe("blur commits and clamps", () => {
-    it("commits the typed value to the parent on blur", () => {
+    it("keeps the number committed while typing, without committing it again on blur", () => {
       // Arrange
       const { input, onChange } = renderCounterField(null, 0, 10)
-
-      // Act
       focus(input)
       change(input, "7")
+
+      // Act
       blur(input)
 
       // Assert
-      expect(onChange).toHaveBeenCalledWith(7)
+      expect(onChange).toHaveBeenCalledExactlyOnceWith(7)
     })
 
     it("clamps to min when the typed value is below min", () => {
@@ -228,16 +228,18 @@ describe("Counter", () => {
     })
 
     it("clamps to max when the typed value is above max", () => {
-      // Arrange
-      const { input, onChange } = renderCounterField(null, 0, 6)
-
-      // Act
+      // Arrange — controlled component, so the clamped value flows back in as the external value
+      const input = renderCounter(null, 0, 6)
       focus(input)
       change(input, "99")
+      // The unclamped draft stays visible while the user is still editing
+      expect(input.value).toBe("99")
+
+      // Act
       blur(input)
 
       // Assert
-      expect(onChange).toHaveBeenCalledWith(6)
+      expect(input.value).toBe("6")
     })
 
     it("calls onChange(null) when the field is empty on blur", () => {

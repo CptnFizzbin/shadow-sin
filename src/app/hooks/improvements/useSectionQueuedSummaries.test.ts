@@ -104,7 +104,12 @@ describe.concurrent("sectionForEntry", () => {
 
   it("maps complex form entries to the complex form section", () => {
     // Arrange
-    const entry: ImprovementEntry = {
+    const learnEntry: ImprovementEntry = {
+      id: FAKE_ID,
+      type: ImprovementType.learnComplexForm,
+      complexForm: { kind: EntityKind.complexForm, id: "cf-1", name: "Resonance Spike", rating: 1 },
+    }
+    const increaseEntry: ImprovementEntry = {
       id: FAKE_ID,
       type: ImprovementType.complexFormIncrease,
       complexFormId: "cf-1",
@@ -113,10 +118,12 @@ describe.concurrent("sectionForEntry", () => {
     }
 
     // Act
-    const section = sectionForEntry(entry)
+    const learnSection = sectionForEntry(learnEntry)
+    const increaseSection = sectionForEntry(increaseEntry)
 
     // Assert
-    expect(section).toBe("complexForm")
+    expect(learnSection).toBe("complexForm")
+    expect(increaseSection).toBe("complexForm")
   })
 
   it("maps quality entries to the quality section", () => {
