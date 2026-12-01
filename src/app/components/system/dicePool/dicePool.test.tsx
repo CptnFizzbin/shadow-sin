@@ -43,6 +43,10 @@ describe("DicePool", () => {
     expect(decorationOfRow("Power Focus")).toContain("line-through")
     expect(decorationOfRow("Jazz")).toContain("line-through")
     expect(decorationOfRow("Wand")).not.toContain("line-through")
+    expect(screen.getByText("Power Focus").parentElement!.textContent)
+      .toContain("Overridden by Wand (4): effects tagged \"focus\" don't stack, and only the highest applies.")
+    expect(screen.getByText("Jazz").parentElement!.textContent)
+      .toContain("Overridden by Kamikaze (1): effects tagged \"drug\" don't stack, and only the highest applies.")
   })
 
   it("explains an overridden group in a tooltip when it's tapped, without collapsing the pool", async () => {

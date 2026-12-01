@@ -14,7 +14,7 @@ describe("CardElementSubitem", () => {
     expect(screen.getByText("Smartlink")).toBeDefined()
   })
 
-  it("renders up to 2 stats alongside the name", () => {
+  it("renders each stat alongside the name", () => {
     // Arrange / Act
     render(
       <CardElementSubitem

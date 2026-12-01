@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { fireEvent, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { EntityKind } from "#data/entities/entityKind.ts"
@@ -9,7 +9,7 @@ import { WeaponType } from "#data/items/weaponData.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import { SkillKey } from "#data/skills/skillKey.ts"
 import { makeAgent } from "#testUtils/fixtures/makeAgent.ts"
-import { renderWithProviders, ThemeWrapper } from "#testUtils/renderUtils.tsx"
+import { renderWithProviders } from "#testUtils/renderUtils.tsx"
 
 import { AnyItemCard } from "./anyItemCard.tsx"
 
@@ -38,6 +38,8 @@ describe("AnyItemCard", () => {
   })
 
   it("falls back to ItemCard for item types without a typed card", () => {
+    // Arrange
+    const onRemove = vi.fn()
     const item: ItemData = {
       kind: EntityKind.item,
       items: { parentId: null, childIds: [] },
@@ -45,10 +47,18 @@ describe("AnyItemCard", () => {
       name: "Cyberdeck Firmware",
       itemType: ItemType.software,
     }
+    renderWithProviders(<AnyItemCard item={item} onRemove={onRemove} />, {
+      runner: runnerDataFactory({ items: { [item.id]: item } }),
+    })
 
-    render(<AnyItemCard item={item} />, { wrapper: ThemeWrapper })
+    // Act: typed cards ignore onRemove and handle removal themselves; only the ItemCard
+    // fallback wires it into the actions menu.
+    fireEvent.click(screen.getByRole("button", { name: "Actions menu" }))
+    fireEvent.click(screen.getByRole("menuitem", { name: "Remove" }))
 
+    // Assert
     expect(screen.getByText("Cyberdeck Firmware")).toBeDefined()
+    expect(onRemove).toHaveBeenCalledOnce()
   })
 
   it("dispatches Agents (Program items with programType agent) to AgentDataCard", () => {

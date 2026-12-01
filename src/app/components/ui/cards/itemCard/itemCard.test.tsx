@@ -147,5 +147,8 @@ describe("ItemCard", () => {
     // Assert
     const titleRow = screen.getByText("Medkit").closest("[data-card-row='header']")
     expect(titleRow?.textContent).not.toContain("1,000")
+    const cost = screen.getByText("1,000¥")
+    const bodyStat = screen.getByText("Rating: 6")
+    expect(bodyStat.compareDocumentPosition(cost) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 })

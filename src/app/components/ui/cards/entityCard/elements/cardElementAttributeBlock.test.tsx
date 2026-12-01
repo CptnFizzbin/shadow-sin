@@ -41,10 +41,10 @@ describe("CardElementAttributeBlock", () => {
     )
 
     // Assert
-    expect(screen.getByText("3")).toBeDefined()
-    expect(screen.getByText("6")).toBeDefined()
-    const text = container.textContent ?? ""
-    expect(text.indexOf("STR")).toBeLessThan(text.indexOf("MAG"))
+    const rows = Array.from((container.firstChild as HTMLElement).children)
+    expect(rows).toHaveLength(2)
+    expect(rows[0].textContent).toBe("BOD3AGI4REA5STR2")
+    expect(rows[1].textContent).toBe("MAG6")
   })
 
   it("omits zero-valued attributes within a group", () => {
