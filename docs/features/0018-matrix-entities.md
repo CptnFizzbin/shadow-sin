@@ -5,7 +5,7 @@
 > **GitHub Issues / PRs:**
 > <!-- Added once this is sliced. -->
 
-Gives every matrix-capable thing — a commlink, a drone, a smartgun, a Known Node, an Agent — one
+Gives every matrix-capable thing — a commlink, a drone, a smartgun, a Known Node — one
 shared **Matrix Entity** shape, so Programs can be *loaded* onto a device (stored on it) and
 *running* on a node (active on it), and so Agents can carry and run their own Programs. This is
 the model the Matrix tab's "Run Program" / "Run Agent" / "Move Agent" / "Terminate" controls

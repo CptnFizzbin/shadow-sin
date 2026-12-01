@@ -45,8 +45,8 @@ export function matrixValueForWireless(item: ItemData, wirelessOn: boolean): Ite
 
 /**
  * Cleans up the `matrix` value an Item form submits: leaves out unset (0) stats, drops a node
- * that sets nothing the Item's type doesn't already default to, and leaves an attachment to
- * inherit its parent's node.
+ * that sets nothing the Item's type doesn't already default to, and drops an attachment's node
+ * object so it falls back to its type's default. A `matrix` that isn't an object is kept as is.
  *
  * @param item - the Item as submitted
  * @returns the value to store in its `matrix` field

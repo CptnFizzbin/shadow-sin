@@ -31,9 +31,9 @@ The type decides, so there is no per-Item opt-in:
 | program (including Agents), software | Loaded / Stashed |
 | vehicle, credstick, sin, license, firearmAccessory | Available / Stashed |
 
-- **Loaded is the on-screen label for Available** on programs and software, not a separate state. Programs and
-  Agents are always Matrix things, so a Program the Runner has on hand is the Program **Loaded** on its Matrix Entity
-  (see Domain Notes). A Stashed Program is on a chip at the safehouse.
+- **Loaded is the on-screen label for Available** on programs and software, not a separate state. A Program the
+  Runner has on hand, Agents included, is the Program **Loaded** on a Matrix Entity or an Agent (see Domain Notes).
+  A Stashed Program is on a chip at the safehouse.
 - **Equipped and Implanted are the active states.** Available and Stashed are not active.
 
 ### Game Effects

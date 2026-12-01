@@ -301,8 +301,7 @@ _Avoid_: persona (a Runner's own matrix self, not a device's)
 
 **Matrix Presence**:
 Whether an Entity shows up on the Matrix, and how its **Matrix Entity** differs from the Entity
-itself. An Entity's Matrix features can be removed, left at its type's default, switched on, or set
-to **Inherit**. ADR-0023 records when an Entity has one and what it takes from the Entity.
+itself. ADR-0023 records when an Entity has one and what it takes from the Entity.
 _Avoid_: matrix stats
 
 **Inherit** (Matrix Presence):
@@ -380,12 +379,8 @@ A property of a Program: a copy-protected Program can be moved to another device
 
 **Agent**:
 An autonomous Program — a matrix construct that acts on its own, not just software a persona uses —
-distinguished from other Programs by its category, alongside categories like Attack or Browse. It is
-a Program in every other respect too, so it has no **Matrix Presence** unless the Player gives it
-one. Like a Runner, it has Programs Loaded on it and runs them; they go with it when it moves to
-another Node, as does its script. It has its own System and Firewall ratings and a Matrix damage
-track; its Rating is the skill side of any test it rolls, and its Response and Signal always come
-from the Node it's running on. Needs a **StatusSheet**.
+distinguished from other Programs only by its category, alongside categories like Attack or Browse.
+Needs a **StatusSheet**.
 _Avoid_: bot
 
 **Matrix Test**:
@@ -656,9 +651,12 @@ run.
 - A **Runner** lives in exactly one **Storage Source**; copying it elsewhere makes a new Runner.
 - An **Item** can have **Attachments**, which can have their own, to any depth.
 - An **Item** can have a **Matrix Entity**, which makes it a **Node**. A **Program** is **Loaded** on
-  exactly one Matrix Entity and can be **Running** on any number of Nodes.
-- An **Agent** is a **Program**, Loaded and Running somewhere like any other. Programs can also be
-  Loaded on an Agent, which runs them the way a Runner does.
+  at most one Matrix Entity or **Agent** and can be **Running** on any number of Nodes.
+- An **Agent** is a **Program**, Loaded and Running somewhere like any other, with no **Matrix
+  Presence** unless the Player gives it one. Programs can also be Loaded on an Agent, which runs
+  them the way a Runner does and takes them and its script along when it moves to another Node.
+- An **Agent** has its own System, Firewall and Matrix damage track; its Rating is the skill side of
+  any test it rolls, and its Response and Signal come from the Node it's running on.
 - **GameEffects** come from Items, Qualities, Spells, Complex Forms, and Adept Powers — never from
   Spirits, Sprites, or Agents — and each one's **Scope** is worked out from where its source sits
   among the Runner's Items.

@@ -117,7 +117,7 @@ enum AttributeKey {
 
 interface EntityData {
   // ...existing fields
-  matrix?: false | Partial<MatrixNodeData> // Matrix presence — see ADR-0023
+  matrix?: boolean | "inherit" | Partial<MatrixNodeData> // Matrix presence — see ADR-0023
 }
 
 enum NodeType { general = "general", nexus = "nexus" }
@@ -127,7 +127,7 @@ interface MatrixNodeData extends EntityData {
   name: string
   attributes: Partial<Record<AttributeKey, number>> // a Known Node's stats are always its own
   nodeType: NodeType
-  inherit?: boolean
+  wireless?: boolean | "removed" // the node's antenna; unset counts as true
 }
 
 enum AccessLevel { none = "none", public = "public", user = "user", security = "security", admin = "admin" }

@@ -145,9 +145,9 @@ constraint mid-slice:
 ### ADRs (`docs/adr/`)
 
 **Purpose:** Record irreversible architectural decisions — specifically *that* a decision was made and *why*. ADRs are
-permanent; they are never deleted or edited after the fact. The one exception is the header: when a later ADR
-supersedes an earlier one, in whole or in part, the earlier ADR's `**Status:**` line is updated to point at it. Its
-body stays as written.
+permanent; they are never deleted or edited after the fact. The one exception is the `**Status:**` line in the header:
+it changes when the decision is implemented, and when a later ADR supersedes it in whole or in part, it points at that
+ADR. The body stays as written.
 
 **When to write one** — all three must be true:
 

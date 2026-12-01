@@ -4,8 +4,8 @@
 
 **Supersedes:** the "Matrix Entity referenced by id" storage decision in
 [ADR-0020](./0020-matrix-entity-by-reference.md), and the `matrix: true` simplified-presence consequence of
-[ADR-0012](./0012-matrix-entity-model.md), whose idea of a node worked out live from the Entity's Rating `matrix: true`
-keeps. ADR-0012's `AttributeKey` unification, its "Response/Signal resolve from the
+[ADR-0012](./0012-matrix-entity-model.md). `matrix: true` still means a node worked out live from the Entity, as it did
+there. ADR-0012's `AttributeKey` unification, its "Response/Signal resolve from the
 host" rule, and these parts of ADR-0020 still stand: each copy of an Agent is a separate Item, an Agent's Loaded and
 Running Programs and script go with it when it moves, and Known Nodes stay in `gameState.matrix`. ADR-0020's view of an
 Agent as both a Program and a Matrix Entity does not: an Agent is a Program, like any other.
