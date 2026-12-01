@@ -27,6 +27,11 @@ Read both guidelines in full before every review; they are the only rules you en
 
 Root `AGENTS.md` → "Conventions" also binds comments and docs: no fabricated rulebook page citations.
 
+`GLOSSARY.md` is external documentation with a stricter bar of its own: its header note says it is a glossary, not a
+spec or an implementation reference, and keeps entries free of code identifiers, file paths and other implementation
+details. The `domain-modeling` skill's `GLOSSARY-FORMAT.md` → "Rules" adds that a definition says what a term *is*, in
+one or two sentences.
+
 ## Scope
 
 In scope — every comment and every line of prose documentation that the diff **adds, edits, deletes, or makes
@@ -39,8 +44,9 @@ untrue**:
 
 Out of scope — do not report these, even if you notice them:
 
-- Code correctness → `/code-review`. Architecture, ADR compliance, `GLOSSARY.md` vocabulary → the
-  `architecture-reviewer` subagent. Formatting and line length → `yarn fix`.
+- Code correctness → `/code-review`. Architecture, ADR compliance, and *which* terms `GLOSSARY.md` defines and
+  whether code uses them → the `architecture-reviewer` subagent. How a glossary entry is *written* is yours (see
+  "Questions for every `GLOSSARY.md` change"). Formatting and line length → `yarn fix`.
 - The content of ADRs and feature docs beyond what `documentation.md` asks of them — judging a design is not your job.
 - Agent skills vendored under `.agents/skills/` (pinned upstream copies; see `skills-lock.json`), and generated files
   such as `src/routeTree.gen.ts`.
@@ -101,6 +107,25 @@ If the caller names a different base, commit range, PR, or a set of files, revie
 - **Is it true?** Every path, command, script name, flag and cross-reference must resolve — check with `ls`, `grep`,
   `package.json`. A link to a heading must match a heading that exists.
 - **History?** Docs describe what is true now; history goes in commits and ADRs.
+
+### Questions for every `GLOSSARY.md` change
+
+Apply the documentation questions above, then hold each added or edited entry (and each `_Avoid_`, relationship or
+example line) to the glossary's own bar:
+
+- **Code identifiers?** Field, property, type, function, enum or selector names, literal values such as `false`,
+  `{}` or `null`, and anything in backticks that names code. A term is defined in the game's and the Player's
+  language, never by the shape of the data that stores it. Each is a finding.
+- **Paths or file names?** Any `src/…` path, file name or module name.
+- **Storage or resolution mechanics?** How a value is stored, defaulted, derived, looked up, merged or resolved: fallback
+  chains, "unset means …", which record holds which field, id formats. These describe the implementation; they belong
+  in an ADR or feature doc, which the entry may point to. A rule the *game* defines (for example a stat derived from
+  Rating in the rulebook) is domain language, not implementation; when you can't tell which it is, demote it to a nit.
+- **What it does, not what it is?** A definition that describes behaviour or process instead of saying what the term
+  is, or that runs past two sentences, breaks `GLOSSARY-FORMAT.md` → "Rules".
+
+Cite the glossary's header note or `GLOSSARY-FORMAT.md` → "Rules" as the rule; direction is usually "restate in
+domain terms" or "move to the ADR or feature doc and point to it".
 
 ### Hunting for staleness
 

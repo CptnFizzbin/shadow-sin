@@ -294,28 +294,21 @@ attributes, and Response and Signal come from its current **Active Node**.
 _Avoid_: hardware stats, device stats
 
 **Matrix Entity**:
-The matrix side of anything that can act as a matrix node — a commlink, a drone, a smartgun, a
-**Known Node**, an **Agent**. It has Matrix Attributes, a **Node Type**, the Programs **Loaded** on
+The matrix side of anything that can act as a matrix node — a commlink, a drone, a **Known
+Node**, an **Agent**. It has Matrix Attributes, a **Node Type**, the Programs **Loaded** on
 it, and the Programs **Running** on it. A device's physical accessories belong to the device, not
-to its Matrix Entity. A Known Node is a Matrix Entity in its own right; anything else's Matrix
-Entity is worked out from that thing and its **Matrix Presence**, and is never stored whole.
+to its Matrix Entity. A Known Node is a Matrix Entity in its own right. A Matrix Entity never has
+a Matrix Entity of its own.
 _Avoid_: persona (a Runner's own matrix self, not a device's)
 
 **Matrix Presence**:
-Whether an Entity has a **Matrix Entity**, and how its Matrix Entity differs from the Entity
-itself. An Entity can have no presence, use its type's default, or record only what differs —
-such as its own Matrix Attributes or Node Type. Matrix is on by default; a few types, such as
-Spells, Qualities and **Magical** gear, start without a presence; a top-level Item's presence can be
-switched on in its settings. Whatever the presence leaves out comes from the Entity: its name, source and
-Rating, and its own attributes, which take priority over the presence's. Each Matrix Attribute
-falls back to the node's Rating (the presence's own, else the Entity's), then to 1. The Entity's GameEffects are never copied onto its
-Matrix Entity.
-_Avoid_: matrix flag, matrix stats
+Whether an Entity shows up on the Matrix, and how its **Matrix Entity** differs from the Entity
+itself. ADR-0023 records when an Entity has one and what it takes from the Entity.
+_Avoid_: matrix stats
 
 **Inherit** (Matrix Presence):
-A Matrix Presence that shares the Matrix Entity of the nearest ancestor that has one, ignoring any
-stats of its own. An Attachment whose type has a Matrix Entity by default inherits by default — a smartgun shares its gun's Matrix Entity.
-With no such ancestor, the Entity has no Matrix Entity.
+A Matrix Presence that shares the Matrix Entity of the nearest ancestor that has one — a smartgun
+shares its gun's Matrix Entity.
 
 **Node**:
 Any Matrix Entity a Runner can connect to and run Programs on — the Runner's own devices as well as
@@ -656,9 +649,8 @@ run.
   their Runners.
 - A **Runner** lives in exactly one **Storage Source**; copying it elsewhere makes a new Runner.
 - An **Item** can have **Attachments**, which can have their own, to any depth.
-- An **Item** can have a **Matrix Entity**, which makes it a **Node**. A **Matrix Entity** never has a
-  Matrix Entity of its own. A **Program** is **Loaded**
-  on exactly one Matrix Entity and can be **Running** on any number of Nodes.
+- An **Item** can have a **Matrix Entity**, which makes it a **Node**. A **Program** is **Loaded** on
+  exactly one Matrix Entity and can be **Running** on any number of Nodes.
 - An **Agent** is both a **Program** and a **Matrix Entity**, so Programs can be Loaded and Running
   on an Agent, which is itself Loaded and Running somewhere else.
 - **GameEffects** come from Items, Qualities, Spells, Complex Forms, and Adept Powers — never from
