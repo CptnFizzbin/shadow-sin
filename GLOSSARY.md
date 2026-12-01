@@ -301,7 +301,7 @@ _Avoid_: persona (a Runner's own matrix self, not a device's)
 
 **Matrix Presence**:
 Whether an Entity shows up on the Matrix, and how its **Matrix Entity** differs from the Entity
-itself. ADR-0023 records when an Entity has one and what it takes from the Entity.
+itself. ADR-0023 and ADR-0024 record when an Entity has one and what it takes from the Entity.
 _Avoid_: matrix stats
 
 **Inherit** (Matrix Presence):
