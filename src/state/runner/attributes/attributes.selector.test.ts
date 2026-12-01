@@ -108,9 +108,16 @@ describe("AttrSelectors.selectBase", () => {
 })
 
 describe("AttrSelectors.selectValue", () => {
-  it("matches selectBase (no derived modifiers applied yet)", () => {
+  it("returns the raw value, leaving out attrMod GameEffects", () => {
     // Arrange
+    const [implant] = createItem({
+      name: "Cerebral Booster",
+      itemType: ItemType.implant,
+      state: ItemState.implanted,
+      effects: [{ type: GameEffectType.attrMod, target: AttributeKey.logic, value: 2 }],
+    })
     const runner = runnerDataFactory({
+      items: createItemMap([implant]),
       afterBuild: (s) => {
         s.attributes[AttributeKey.logic] = 3
       },
@@ -422,9 +429,11 @@ describe("AttrSelectors.selectRawValue — Essence spent on implants", () => {
     const runner = magicianWithImplants([{ state: ItemState.implanted, essenceCost: 2 }])
 
     // Act
+    const essenceBase = AttrSelectors.selectBase(stateFor(runner), { key: AttributeKey.essence })
     const magicBase = AttrSelectors.selectBase(stateFor(runner), { key: AttributeKey.magic })
 
     // Assert
+    expect(essenceBase).toBe(6)
     expect(magicBase).toBe(5)
   })
 })

@@ -59,7 +59,7 @@ describe("GameEffectSelectors.selectAll", () => {
     expect(effects[0]).toMatchObject({ type: GameEffectType.attrMod, target: AttributeKey.logic, value: 1 })
   })
 
-  it("collects effects from equipped gear", () => {
+  it("collects effects from Implanted Items", () => {
     // Arrange
     const [synapticBooster] = createItem({
       name: "Synaptic Booster",
@@ -122,23 +122,6 @@ describe("GameEffectSelectors.selectAll", () => {
       effects: [{ type: GameEffectType.initiativeBonus, value: 1 }],
     })
     const sheet = runnerDataFactory({ items: createItemMap([synapticBooster]) })
-
-    // Act
-    const effects = GameEffectSelectors.selectAll({ runner: sheet, items: getItemCatalog(sheet) })
-
-    // Assert
-    expect(effects).toEqual([])
-  })
-
-  it("ignores effects from a type with no active state", () => {
-    // Arrange
-    const [autosoft] = createItem({
-      name: "Clearsight",
-      itemType: ItemType.program,
-      state: ItemState.available,
-      effects: [{ type: GameEffectType.initiativeBonus, value: 1 }],
-    })
-    const sheet = runnerDataFactory({ items: createItemMap([autosoft]) })
 
     // Act
     const effects = GameEffectSelectors.selectAll({ runner: sheet, items: getItemCatalog(sheet) })

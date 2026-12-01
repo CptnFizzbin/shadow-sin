@@ -173,7 +173,12 @@ describe.concurrent("RunnerManager.listRunners", () => {
   it("returns saved runner metadata from the index", async () => {
     // Arrange
     const { manager } = makeTestRunnerManager()
-    const runner = { ...runnerDataFactory(), id: crypto.randomUUID() }
+    const runner = {
+      ...runnerDataFactory({ afterBuild: (data) => {
+        data.profile.alias = "Ghost"
+      } }),
+      id: crypto.randomUUID(),
+    }
 
     // Act
     await manager.saveRunner(runner)
@@ -182,7 +187,7 @@ describe.concurrent("RunnerManager.listRunners", () => {
     // Assert
     expect(list).toHaveLength(1)
     expect(list[0].id).toBe(runner.id)
-    expect(list[0].name).toBe(runner.profile.alias)
+    expect(list[0].name).toBe("Ghost")
   })
 })
 
