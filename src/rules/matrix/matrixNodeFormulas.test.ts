@@ -110,7 +110,15 @@ describe.concurrent("MatrixNodeFormulas.resolveNode", () => {
     expect(node).toBeNull()
   })
 
-  it.for([ItemType.program, ItemType.license, ItemType.sin])("resolves a %s Item with no matrix to no node", (itemType) => {
+  it.for([
+    ItemType.program,
+    ItemType.license,
+    ItemType.sin,
+    ItemType.armor,
+    ItemType.software,
+    ItemType.consumable,
+    ItemType.firearmAccessory,
+  ])("resolves a %s Item with no matrix to no node", (itemType) => {
     // Arrange
     const item = makeItem({ id: "item", itemType })
 
@@ -119,6 +127,41 @@ describe.concurrent("MatrixNodeFormulas.resolveNode", () => {
 
     // Assert
     expect(node).toBeNull()
+  })
+
+  it("gives a Credstick its type's default node", () => {
+    // Arrange
+    const credstick = makeItem({ id: "stick", itemType: ItemType.credstick })
+
+    // Act
+    const node = MatrixNodeFormulas.resolveNode(credstick, noParent)
+
+    // Assert
+    expect(node).toMatchObject({ wireless: false })
+    expect(node?.attributes).toMatchObject({ [AttributeKey.system]: 1, [AttributeKey.firewall]: 6 })
+  })
+
+  it("lays a Credstick's own matrix over its type's default node", () => {
+    // Arrange
+    const credstick = makeItem({ id: "stick", itemType: ItemType.credstick, matrix: { attributes: { [AttributeKey.system]: 3 } } })
+
+    // Act
+    const node = MatrixNodeFormulas.resolveNode(credstick, noParent)
+
+    // Assert
+    expect(node?.attributes).toMatchObject({ [AttributeKey.system]: 3, [AttributeKey.firewall]: 6 })
+  })
+
+  it("gives an attached Firearm Accessory its parent's node", () => {
+    // Arrange
+    const gun = makeItem({ id: "gun", itemType: ItemType.weapon })
+    const smartlink = makeItem({ id: "smartlink", itemType: ItemType.firearmAccessory, parentId: "gun" })
+
+    // Act
+    const node = MatrixNodeFormulas.resolveNode(smartlink, parentLookup(gun, smartlink))
+
+    // Assert
+    expect(node?.id).toBe("gun:matrix")
   })
 
   it("gives an off-by-default Item type a node once its matrix is set", () => {

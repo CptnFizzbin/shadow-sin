@@ -4,8 +4,18 @@ import type { CharacterMigration } from "#data/migrations/characterMigration.ts"
 
 const legacyMatrixAttributeKeys = ["response", "system", "firewall", "signal"] as const
 
-// Item types with no Matrix node unless their `matrix` field turns one on, as of this migration.
-const matrixOffByDefaultItemTypes: ReadonlySet<string> = new Set(["magical", "program", "license", "sin"])
+// Item types with no Matrix node of their own unless their `matrix` field turns one on, as of
+// this migration.
+const matrixOffByDefaultItemTypes: ReadonlySet<string> = new Set([
+  "magical",
+  "program",
+  "license",
+  "sin",
+  "armor",
+  "software",
+  "consumable",
+  "firearmAccessory",
+])
 
 interface MigratingItemMatrix {
   rating?: number
@@ -58,7 +68,7 @@ function moveMatrixFlags(item: MigratingItem): void {
     item.matrix = false
   } else if (deviceStats) {
     item.matrix = deviceStats
-  } else if (matrixDisabled === false && item.itemType === "magical") {
+  } else if (matrixDisabled === false && matrixOffByDefaultItemTypes.has(item.itemType ?? "")) {
     item.matrix = true
   }
 }

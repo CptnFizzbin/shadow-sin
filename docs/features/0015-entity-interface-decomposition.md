@@ -83,11 +83,15 @@ replaces Slice 4 (#533) and the separate stored Matrix Entity from
   Node Type, Matrix Attribute values that shouldn't come from the Rating, GameEffects that belong
   to the node alone, and the node's wireless antenna. An Entity that inherits its ancestor's node
   stores none of these.
+- **On the Entity's type:** the presence an Entity of that type has while its own `matrix` is
+  unset. A type can default to no node, to sharing its ancestor's node, or to a node with some
+  parts already set (a Credstick's low System and high Firewall, wireless off). An Entity's own
+  `matrix` sits on top of its type's preset parts rather than replacing them.
 - **On a MatrixNode (Known Node):** the whole node. It has no parent to fill from and never has a
   `matrix` field of its own.
 - **Code:** each piece goes in the `src/` section that
   [`0022-src-sections.md`](./0022-src-sections.md) → "Placement rules" picks for it. The shape and
-  the default-off list are stored-data shape, working out a node is a rule, and looking one up
+  each type's default presence are stored-data shape, working out a node is a rule, and looking one up
   for an Entity in the Runner store is state.
 
 ### Slices

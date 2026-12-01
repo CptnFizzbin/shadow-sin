@@ -2,8 +2,8 @@ import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import type { EntityData } from "#data/entities/entityData.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
 import type { ItemCatalog } from "#data/items/itemUtils.ts"
-import type { EntityMatrixData, MatrixNodeData, MatrixWireless } from "#data/matrix/matrixNodeData.ts"
-import { isMatrixOffByDefault } from "#data/matrix/matrixPresenceDefaults.ts"
+import type { EntityMatrixData, EntityMatrixPresence, MatrixNodeData, MatrixWireless } from "#data/matrix/matrixNodeData.ts"
+import { getDefaultMatrixPresence } from "#data/matrix/matrixPresenceDefaults.ts"
 import { NodeType } from "#data/matrix/nodeType.ts"
 
 /** The four attributes every Matrix node has, whatever Entity presents it. */
@@ -37,13 +37,23 @@ const isMatrixNodeEntity = (entity: EntityData): entity is MatrixNodeData => ent
 function resolveOwnNode(entity: EntityData, isAttached: boolean): MatrixNodeData | null | typeof inheritsNode {
   if (isMatrixNodeEntity(entity)) return entity
 
-  const presence = entity.matrix
+  const typeDefault = getDefaultMatrixPresence(entity)
+  const presence = entity.matrix ?? typeDefault
   if (presence === false) return null
   if (presence === "inherit") return inheritsNode
-  if (presence === undefined && isMatrixOffByDefault(entity)) return null
-  if (presence === undefined && isAttached) return inheritsNode
+  if (entity.matrix === undefined && isAttached) return inheritsNode
 
-  return buildNode(entity, presence === undefined || presence === true ? {} : presence)
+  return buildNode(entity, withTypeDefault(typeDefault, presence === true ? {} : presence))
+}
+
+/** Lays the parts of a node `typeDefault` sets underneath the ones the Entity sets itself. */
+function withTypeDefault(typeDefault: EntityMatrixPresence, presence: EntityMatrixData): EntityMatrixData {
+  if (typeof typeDefault !== "object") return presence
+  return {
+    ...typeDefault,
+    ...presence,
+    attributes: { ...typeDefault.attributes, ...presence.attributes },
+  }
 }
 
 function buildNode(entity: EntityData, presence: EntityMatrixData): MatrixNodeData {
