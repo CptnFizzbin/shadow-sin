@@ -56,7 +56,7 @@ export function getDefaultMatrixPresence(entity: EntityData): EntityMatrixPresen
 
 /**
  * Whether `entity`'s type gives it no node of its own when its `matrix` field is left unset: the
- * type defaults to no node, or to sharing an ancestor's. An attached Item inherits regardless.
+ * type defaults to no node, or to sharing an ancestor's.
  *
  * @param entity - the Entity to check
  * @returns `true` when `entity`'s type defaults to no node of its own

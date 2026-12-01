@@ -38,7 +38,8 @@ export interface MatrixNodeData extends EntityData, EntityWithAttrs {
 export type EntityMatrixData = Partial<Omit<MatrixNodeData, "kind" | "id" | "matrix">>
 
 /**
- * An Entity's `matrix` field. Unset means its type's default.
+ * An Entity's `matrix` field. Unset means its type's default — see `getDefaultMatrixPresence`, which
+ * also covers attached Items.
  * - `false`: the Entity has no Matrix node.
  * - `true`: the Entity has a node of its own: the parts its type presets, the rest from the Entity; the same as `{}`.
  * - `"inherit"`: the Entity uses the node of its nearest ancestor that has one.

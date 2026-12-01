@@ -208,7 +208,6 @@ export namespace ItemSelectors {
     )
   }
 
-  /** An Item's Matrix presence. */
   export namespace Matrix {
     /**
      * The Matrix node of the Item at `itemId`: its own stats where set, a fallback otherwise.
