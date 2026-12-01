@@ -41,10 +41,14 @@ describe("CardElementStat", () => {
     ["rating", "MuiChip-colorPrimary"],
     ["warning", "MuiChip-colorWarning"],
     ["forbidden", "MuiChip-colorError"],
-  ] as const)("applies %s styling for type=%s", (type, expectedClass) => {
+  ] as const)("applies %s styling via the %s class", (type, expectedClass) => {
+    // Arrange
     render(<CardElementStat label="X" value="1" type={type} />, { wrapper: ThemeWrapper })
 
+    // Act
     const chip = screen.getByText("X: 1").closest(".MuiChip-root")
+
+    // Assert
     expect(chip?.classList.contains(expectedClass)).toBe(true)
   })
 
