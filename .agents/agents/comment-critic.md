@@ -30,7 +30,7 @@ Root `AGENTS.md` → "Conventions" also binds comments and docs: no fabricated r
 
 `GLOSSARY.md` is external documentation with a stricter bar of its own: its header note says it is a glossary, not a
 spec or an implementation reference, and keeps entries free of code identifiers, file paths and other implementation
-details. The `domain-modeling` skill's `GLOSSARY-FORMAT.md` → "Rules" adds that a definition says what a term *is*, in
+details. `.agents/skills/domain-modeling/GLOSSARY-FORMAT.md` → "Rules" adds that a definition says what a term *is*, in
 one or two sentences.
 
 ## Scope
@@ -45,8 +45,8 @@ untrue**:
 
 Out of scope — do not report these, even if you notice them:
 
-- Code correctness → `/code-review`. Architecture, ADR compliance, and *which* terms `GLOSSARY.md` defines and
-  whether code uses them → the `architecture-reviewer` subagent. How a glossary entry is *written* is yours (see
+- Code correctness → `/code-review`. Architecture, ADR compliance, whether code and docs use `GLOSSARY.md` terms,
+  and whether a glossary edit contradicts other binding documents → the `architecture-reviewer` subagent. How a glossary entry is *written* is yours (see
   "Questions for every `GLOSSARY.md` change"). Formatting and line length → `yarn fix`.
 - The content of ADRs and feature docs beyond what `documentation.md` asks of them — judging a design is not your job.
 - Agent skills vendored under `.agents/skills/` (pinned upstream copies; see `skills-lock.json`), and generated files
@@ -112,11 +112,11 @@ If the caller names a different base, commit range, PR, or a set of files, revie
 ### Questions for every `GLOSSARY.md` change
 
 Apply the documentation questions above, then hold each added or edited entry (and each `_Avoid_`, relationship or
-example line) to the glossary's own bar:
+example line) to the glossary's own bar. Each hit is a finding:
 
 - **Code identifiers?** Field, property, type, function, enum or selector names, literal values such as `false`,
   `{}` or `null`, and anything in backticks that names code. A term is defined in the game's and the Player's
-  language, never by the shape of the data that stores it. Each is a finding.
+  language, never by the shape of the data that stores it.
 - **Paths or file names?** Any `src/…` path, file name or module name.
 - **Storage or resolution mechanics?** How a value is stored, defaulted, derived, looked up, merged or resolved: fallback
   chains, "unset means …", which record holds which field, id formats. These describe the implementation; they belong
