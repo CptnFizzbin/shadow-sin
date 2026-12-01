@@ -439,6 +439,7 @@ describe("DiceRoller", () => {
           { value: 6, isRolling: false },
         ],
       }))
+      const rollD6Spy = vi.spyOn(diceRoller, "rollD6").mockReturnValue(1)
 
       // Act — settled() resolves immediately because all dice are already settled
       const settledPromise = diceRoller.rerollOnes()
@@ -447,6 +448,7 @@ describe("DiceRoller", () => {
 
       // Assert — values are unchanged
       const diceStates = diceRoller.store.getState().dice
+      expect(rollD6Spy).not.toHaveBeenCalled()
       expect(diceStates[0].value).toBe(5)
       expect(diceStates[1].value).toBe(6)
     })
@@ -645,6 +647,7 @@ describe("DiceRollerSelectors", () => {
       const state = { dice: [1, 1, 1, 5, 4].map((value) => ({ value, isRolling: false })) }
 
       // Act / Assert
+      expect(selectIsGlitch(state)).toBe(true)
       expect(selectIsCriticalGlitch(state)).toBe(false)
     })
 

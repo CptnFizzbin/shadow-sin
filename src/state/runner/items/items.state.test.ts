@@ -151,7 +151,7 @@ describe.concurrent("gearReducer", () => {
     expect(next[parent.id].items.childIds).toEqual([])
   })
 
-  it("remove without removeChildren orphans children instead of deleting them", () => {
+  it("remove without removeChildren keeps the children instead of deleting them", () => {
     // Arrange
     const child = makeItem({ name: "Gas-Vent 3 System" })
     const parent = makeItem({ name: "Smartgun", items: { parentId: null, childIds: [child.id] } })

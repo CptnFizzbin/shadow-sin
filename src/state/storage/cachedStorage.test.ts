@@ -196,12 +196,17 @@ describe("CachedStorageAdaptor", () => {
 
     it("is a no-op when there are no pending writes", () => {
       // Arrange
-      const { storage: backingStore, getRaw } = makeTestAsyncStorage()
+      const { storage: backingStore } = makeTestAsyncStorage()
       const root = new CachedStorageAdaptor(backingStore, { debounceMs: FIVE_SECONDS, ttlMs: 60_000 })
+      const setItemSpy = vi.spyOn(backingStore, "setItem")
+      const removeItemSpy = vi.spyOn(backingStore, "removeItem")
 
-      // Act — flush with nothing pending
-      expect(() => root.flush()).not.toThrow()
-      expect(getRaw("anything")).toBeNull()
+      // Act
+      root.flush()
+
+      // Assert
+      expect(setItemSpy).not.toHaveBeenCalled()
+      expect(removeItemSpy).not.toHaveBeenCalled()
     })
   })
 })
