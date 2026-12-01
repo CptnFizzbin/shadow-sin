@@ -31,9 +31,9 @@ The type decides, so there is no per-Item opt-in:
 | program (including Agents), software | Loaded / Stashed |
 | vehicle, credstick, sin, license, firearmAccessory | Available / Stashed |
 
-- **Loaded is the on-screen label for Available** on programs and software, not a separate state. Programs and
-  Agents are always Matrix things, so a Program the Runner has on hand is the Program **Loaded** on its Matrix Entity
-  (see Domain Notes). A Stashed Program is on a chip at the safehouse.
+- **Loaded is the on-screen label for Available** on programs and software, not a separate state. A Program the
+  Runner has on hand, Agents included, is the Program **Loaded** on a Matrix Entity or an Agent (see Domain Notes).
+  A Stashed Program is on a chip at the safehouse.
 - **Equipped and Implanted are the active states.** Available and Stashed are not active.
 
 ### Game Effects
@@ -144,7 +144,7 @@ New or changed `GLOSSARY.md` terms (now in `GLOSSARY.md`):
   meant "not Stashed".
 - **On Hand** (new): not Stashed, meaning Available, Equipped, or Implanted. This is what Available used to mean.
 - **Loaded** (Program, extended): also the on-screen label for a Program's or Software's Available state. A Program
-  on hand is Loaded on its Matrix Entity; a Stashed Program is Loaded nowhere.
+  on hand is Loaded on a Matrix Entity or an Agent; a Stashed Program is Loaded nowhere.
 - **Equipped** / **Stashed**: unchanged in meaning. Drop the note that un-stashing restores the previous state.
 
 ## Rough Interface Sketches

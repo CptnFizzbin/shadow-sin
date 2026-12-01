@@ -1,18 +1,18 @@
 # Entity Interface Decomposition
 
-> **Status:** Ready to Implement
+> **Status:** In Progress
 >
 > **GitHub Issues / PRs:**
 > [#530](https://github.com/CptnFizzbin/shadow-sin/issues/530) (Slice 1: `kind` discriminant),
 > [#531](https://github.com/CptnFizzbin/shadow-sin/issues/531) (Slice 2: Vehicle → `attributes`),
 > [#532](https://github.com/CptnFizzbin/shadow-sin/issues/532) (Slice 3: `damage` universalization),
-> [#533](https://github.com/CptnFizzbin/shadow-sin/issues/533) (Slice 4: `MatrixNodeData.matrix`
-> rename + presence flag), [#534](https://github.com/CptnFizzbin/shadow-sin/issues/534) (Slice 5:
+> [#533](https://github.com/CptnFizzbin/shadow-sin/issues/533) (Slice 4, replaced by the Matrix
+> presence slices A–C below), [#534](https://github.com/CptnFizzbin/shadow-sin/issues/534) (Slice 5:
 > `EntityWithItems` + `_data_` split), [#535](https://github.com/CptnFizzbin/shadow-sin/issues/535)
 > (Slice 6: Rating sentinel → `isReal`/`isNative`)
 
 Decompose the flat `EntityData` interface into composable capability interfaces
-(`EntityWithAttrs`, `EntityWithDamage`, `WithMatrixPresence`, `EntityWithItems`) so that selectors
+(`EntityWithAttrs`, `EntityWithDamage`, `EntityWithItems`) so that selectors
 (`AttrSelector`, `DamageSelector`, ...) can be written once against a capability interface and
 reused across Runner and every Entity kind, instead of each domain re-implementing its own
 attribute/damage access. Closes the open "Shared abstraction?" question in
@@ -35,10 +35,10 @@ into):
       discriminants under `kind`. See #530.
 - [x] **`attributes` fallback when `rating` is also absent** — confirmed: resolves to `0`, matching
       `selectAttrBase`'s existing `?? 0` convention. See #530.
-- [x] **Backfill vs. forward-only** — resolved: `WithMatrixPresence`'s `matrix: true` default is
-      backfilled retroactively via migration onto existing persisted Entities (currently:
-      MatrixNode, the only shipped kind carrying Matrix stats today), not left forward-only. See
-      #533.
+- [x] **Backfill vs. forward-only** — resolved: Matrix presence is backfilled by migration onto
+      every persisted Entity that already has a Matrix side (Known Nodes and Items), not left
+      forward-only. See "Matrix presence" below and
+      [ADR-0023](../adr/0023-matrix-presence-on-the-entity.md).
 - [x] **Program "loaded"/"running" states** — resolved as deferred, not designed here; stays out of
       scope for this feature and remains tracked as future work against
       `docs/features/0014-matrix-interactions.md`'s `ActiveProgram` model. See Out of Scope below.
@@ -60,13 +60,56 @@ available) but are illustrative — actual numbers depend on what else lands fir
 | 1 | `kind` discriminant | **One** migration (`026_addEntityKind.ts`) covering every `RunnerData` subtree (`gear`, `spirits`, `sprites`, `gameState.matrix.knownNodes`, `qualities`, `spells`, `complexForms`, `adeptPowers`) plus `RunnerData` itself — one coherent concern, not split per-collection | #530 |
 | 2 | Vehicle → `attributes` | One migration moving `handling`/`armor`/`body`/`pilot`/`sensor` into `attributes` (`accel`/`speed` stay put) | #531 (citation requirement waived, see Open Questions) |
 | 3 | `damage` universalization | **One** migration for Vehicle only: `SpiritData`/`SpriteData` already declare `damage` as required and structurally satisfy `Partial<Record<DamageTrackKey, number>>` (type-only, no migration). `VehicleData.damage` is currently optional — `021_flattenVehicleDamage.ts` only rewrote the old nested shape, it never guaranteed the field's presence — so a vehicle that predates damage tracking can still have no `damage` at all. Making `VehicleData` implement `EntityWithDamage` requires dropping the `?` and backfilling `damage: {}` on any Vehicle missing it | #532 |
-| 4 | `MatrixNodeData.matrix` rename + presence flag | One migration: copy `matrix`'s stats value to a new `attributes` field, replace `matrix` with the new boolean (default `true`) | #533 |
+| 4 | Matrix presence | Replaced by slices A–C under "Matrix presence" below | #533 (superseded) |
 | 5 | `EntityWithItems` + `_data_` split | One migration: nest `ItemData.parentId`/`childIds` under `items` (names unchanged); add `items: { parentId: null, childIds: [] }` to `RunnerData`; move `RunnerData.gear` → `RunnerData._data_.items` | #534 |
 | 6 | Rating sentinel → `isReal`/`isNative` | **Three** migrations, one each for `SinData`, `LicenseData`, `LanguageSkillData` (same transform shape, different record types — matches the `024_normalizeArmorRating.ts` precedent), each with its own `*.test.ts` | #535 — one ticket covering all three, same feature, ships together, despite the file-level split |
 
 Slice 6 also needs a full pass over the ~20 call sites currently doing `rating === "real"` /
 `rating === "native"` (dice-pool sizing, cost calculation, display, form fields — see
 the language skill list/improvement components).
+
+## Matrix presence
+
+Settled in a design grilling session; see
+[ADR-0023](../adr/0023-matrix-presence-on-the-entity.md) for the decision and its rules. It
+replaces Slice 4 (#533) and the separate stored Matrix Entity from
+[`0018-matrix-entities.md`](./0018-matrix-entities.md).
+
+### What goes where
+
+- **On the Entity:** everything the Entity already is — its name, source, Rating, GameEffects
+  and, where it has them, its own attributes. These are never repeated in `matrix`.
+- **In the Entity's `matrix` field:** only what makes its Matrix node differ from the Entity: a
+  Node Type, Matrix Attribute values that shouldn't come from the Rating, GameEffects that belong
+  to the node alone, and the node's wireless antenna. An Entity that inherits its ancestor's node
+  stores none of these.
+- **On the Entity's type:** the presence an Entity of that type has while its own `matrix` is
+  unset. A type can default to no node, to sharing its ancestor's node, or to a node with some
+  parts already set (a Credstick's low System and high Firewall, wireless off). An Entity's own
+  `matrix` sits on top of its type's preset parts rather than replacing them.
+- **On a MatrixNode (Known Node):** the whole node. It has no parent to fill from and never has a
+  `matrix` field of its own.
+- **Code:** each piece goes in the `src/` section that
+  [`0022-src-sections.md`](./0022-src-sections.md) → "Placement rules" picks for it. The shape and
+  each type's default presence are stored-data shape, working out a node is a rule, and looking one up
+  for an Entity in the Runner store is state.
+
+### Slices
+
+| Slice | Scope | Status |
+|-------|-------|--------|
+| A | The `matrix` field and each type's default presence, working out an Entity's node, and a migration moving each Known Node's stats into `attributes`. Every reader of Matrix stats moves onto the worked-out node | In review |
+| B | A migration folding Item device stats and the `matrixDisabled` opt-out into `matrix`, and the device form rewired to match. Blocked by A | In review |
+| C | One lookup across every node — Known Nodes and Entities' worked-out nodes — so a Program can run on the Runner's own gear. Blocked by A | In review |
+
+A device's own rating is a node-only value, separate from the Item's Rating, so Slice B moves it
+into `matrix`. Keeping it apart means an Item that also has its own Rating doesn't lose one of the
+two.
+
+An attachment's Matrix presence can't be switched in the Item form. Saved through the form, an
+attachment shares its nearest ancestor's node unless its type defaults to no node, in which case
+it has none. A stored `matrix` of `true` or an object can still give an attachment
+its own node.
 
 ## Constraints
 
@@ -99,9 +142,10 @@ the language skill list/improvement components).
   escape hatch, not a single-purpose one.
 - Spirit's attributes stay derived (`calculateSpiritAttributes`), never materialized into stored
   data — matches the "derive, don't snapshot" precedent from
-  [`docs/adr/0012-matrix-entity-model.md`](../adr/0012-matrix-entity-model.md) (Entity Matrix
-  Presence avoids storing a value that could drift after Rating changes; the same reasoning
-  applies to Spirit's `force`/`spiritType`-derived attributes).
+  [`docs/adr/0023-matrix-presence-on-the-entity.md`](../adr/0023-matrix-presence-on-the-entity.md)
+  (an Entity's Matrix node is worked out from the Entity rather than stored, so it can't drift
+  after the Entity's Rating changes; the same reasoning applies to Spirit's
+  `force`/`spiritType`-derived attributes).
 - `GLOSSARY.md` is canonical — the **Entity** glossary revision (folding in Runner as a formal
   Entity; replacing the inline kind-listing with a pointer at the `kind` discriminant) is part of
   this feature's scope, not incidental drift, and lands as an explicit edit before/alongside
@@ -126,14 +170,10 @@ the language skill list/improvement components).
   Runner; several other glossary entries — e.g. **GameEffect** sources — describe Runner and
   Entity as distinct). The glossary entry stops enumerating covered kinds inline and instead
   points at the `kind` discriminant as the source of truth.
-- **Entity Matrix Presence** (`GLOSSARY.md`) — revised: `EntityData.matrix?: true | MatrixStats`
-  (the shape sketched in `docs/features/0014-matrix-interactions.md`) becomes a plain
-  `matrix: boolean`, default `true`. Presence and "derive vs. stored" fallback collapse into one
-  flag now that `attributes` is the single universal bag for every Entity kind — see Rough
-  Interface Sketches below. The `MatrixStats` type is retired; "fully specced" (Commlink,
-  MatrixNode) is now just "explicit values are already present in `attributes`."
-- **`EntityWithAttrs`**, **`EntityWithDamage`**, **`WithMatrixPresence`**, **`EntityWithItems`**,
-  **`kind`** — new terms, to be added to `GLOSSARY.md`.
+- **Matrix Presence**, **Inherit** (`GLOSSARY.md`) — new; **Matrix Entity** revised. See "Matrix
+  presence" above. The `MatrixStats` type is retired.
+- **`EntityWithAttrs`**, **`EntityWithDamage`**, **`EntityWithItems`**, **`kind`** — new terms, to
+  be added to `GLOSSARY.md`.
 - **Attachment** (`GLOSSARY.md` Relationships section) — revised: drop the note about a pending
   `attachmentIds`/`attachedToId` rename, superseded by keeping `parentId`/`childIds` as-is. Add
   that `RunnerData` also implements `EntityWithItems`, always with a degenerate empty value.
@@ -166,6 +206,11 @@ interface EntityData {
   source?: SourceData
   effects?: GameEffectData[]
   rating?: number
+  /** Matrix presence — see "Matrix presence" above. `false`: Matrix features removed, no node.
+   *  `undefined`: the type's default. `true` (or `{}`): a node of the Entity's own, filled from the
+   *  Entity. An object: a node of its own, recording only what differs from the Entity.
+   *  `"inherit"`: the nearest ancestor's node. A MatrixNode never carries this field. */
+  matrix?: boolean | "inherit" | Partial<MatrixNodeData>
 }
 
 /** Anything with a stat block. `attributes` is always the full AttributeKey-keyed bag; entries
@@ -180,12 +225,13 @@ interface EntityWithDamage {
   damage: Partial<Record<DamageTrackKey, number>>
 }
 
-/** `true` (default): the four matrix AttributeKeys in `attributes` fall back to `rating` when
- *  unset, explicit values still win — this is how a "fully specced" presence (Commlink,
- *  MatrixNode) works, by simply setting those keys directly. `false`: matrix keys hard-zero
- *  regardless of what's stored. */
-interface WithMatrixPresence {
-  matrix: boolean
+interface MatrixNodeData extends EntityData {
+  kind: "matrixNode"
+  attributes: Partial<Record<AttributeKey, number>>
+  nodeType: NodeType
+  /** `true`: reachable wirelessly; `false`: antenna switched off; `"removed"`: antenna taken out
+   *  for good. Unset counts as `true`. */
+  wireless?: boolean | "removed"
 }
 
 /** Item-to-Item Attachment position. Implemented by `ItemData` (real values) and `RunnerData`
@@ -268,8 +314,9 @@ interface LanguageSkillData {
 
 - [`docs/features/0008-entity-status-sheets.md`](./0008-entity-status-sheets.md) — this doc
   answers 0008's open "Shared abstraction?" question.
-- [`docs/features/0014-matrix-interactions.md`](./0014-matrix-interactions.md) — this doc revises
-  0014's `EntityData.matrix?: true | MatrixStats` sketch to a plain boolean; 0014's `ActiveProgram`
+- [`docs/features/0014-matrix-interactions.md`](./0014-matrix-interactions.md) — this doc replaces
+  0014's `EntityData.matrix?: true | MatrixStats` sketch with the Matrix presence shape from
+  [ADR-0023](../adr/0023-matrix-presence-on-the-entity.md); 0014's `ActiveProgram`
   many-to-many relationship is explicitly out of `EntityWithItems`'s scope and stays untouched.
 - [`docs/adr/0010-entity-card-composition.md`](../adr/0010-entity-card-composition.md) — precedent
   this doc must stay compatible with: ADR-0010 solved Entity category variance at the *component*
