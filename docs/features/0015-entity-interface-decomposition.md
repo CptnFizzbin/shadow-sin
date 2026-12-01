@@ -170,8 +170,8 @@ its own node.
   Runner; several other glossary entries — e.g. **GameEffect** sources — describe Runner and
   Entity as distinct). The glossary entry stops enumerating covered kinds inline and instead
   points at the `kind` discriminant as the source of truth.
-- **Matrix Presence**, **Inherit** (`GLOSSARY.md`) — new; **Matrix Entity** revised. See "Matrix
-  presence" above. The `MatrixStats` type is retired.
+- **Matrix Presence**, **Inherit**, **Wireless** (`GLOSSARY.md`) — new; **Matrix Entity**
+  revised. See "Matrix presence" above.
 - **`EntityWithAttrs`**, **`EntityWithDamage`**, **`EntityWithItems`**, **`kind`** — new terms, to
   be added to `GLOSSARY.md`.
 - **Attachment** (`GLOSSARY.md` Relationships section) — revised: drop the note about a pending
@@ -208,7 +208,8 @@ interface EntityData {
   rating?: number
   /** Matrix presence — see "Matrix presence" above. `false`: Matrix features removed, no node.
    *  `undefined`: the type's default. `true` (or `{}`): a node of the Entity's own, filled from the
-   *  Entity. An object: a node of its own, recording only what differs from the Entity.
+   *  Entity and its type's preset parts. An object: a node of its own, recording only what differs
+   *  from the Entity and its type's presets.
    *  `"inherit"`: the nearest ancestor's node. A MatrixNode never carries this field. */
   matrix?: boolean | "inherit" | Partial<MatrixNodeData>
 }
