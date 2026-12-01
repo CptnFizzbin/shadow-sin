@@ -20,6 +20,8 @@ export interface MatrixNodeData extends EntityData, EntityWithAttrs {
   nodeType: NodeType
   /** When `true`, the node has no stats of its own: it uses the nearest ancestor's node instead. */
   inherit?: boolean
+  /** Whether the node is reachable wirelessly. Unset means the node doesn't say. */
+  wireless?: boolean
   /** A node can't present a node of its own. */
   matrix?: never
 }
@@ -40,6 +42,7 @@ export const MatrixNodeDataSchema = z.object({
   attributes: matrixAttributesSchema,
   nodeType: z.nativeEnum(NodeType),
   inherit: z.boolean().optional(),
+  wireless: z.boolean().optional(),
   rating: z.number().optional(),
   description: z.string().optional(),
   source: SourceDataSchema.optional(),

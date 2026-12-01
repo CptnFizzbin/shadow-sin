@@ -1,6 +1,7 @@
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import type { EntityData } from "#data/entities/entityData.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
+import type { ItemData } from "#data/items/itemData.ts"
 import type { ItemCatalog } from "#data/items/itemUtils.ts"
 import type { EntityMatrixData, MatrixNodeData } from "#data/matrix/matrixNodeData.ts"
 import { isMatrixOffByDefault } from "#data/matrix/matrixPresenceDefaults.ts"
@@ -46,6 +47,14 @@ function resolveOwnNode(entity: EntityData, isAttached: boolean): MatrixNodeData
   return buildNode(entity, presence ?? {})
 }
 
+/** An Item's wireless switch as a plain on/off, or `undefined` for an Entity with no switch. */
+function entityWireless(entity: EntityData): boolean | undefined {
+  if (!("wireless" in entity)) return undefined
+  const wireless = (entity as ItemData).wireless
+  if (wireless === undefined) return undefined
+  return !wireless.removed && (wireless.enabled ?? false)
+}
+
 function buildNode(entity: EntityData, presence: EntityMatrixData): MatrixNodeData {
   const rating = presence.rating ?? entity.rating
   const parentAttributes = "attributes" in entity
@@ -66,6 +75,7 @@ function buildNode(entity: EntityData, presence: EntityMatrixData): MatrixNodeDa
     effects: presence.effects,
     rating,
     nodeType: presence.nodeType ?? NodeType.general,
+    wireless: presence.wireless ?? entityWireless(entity),
     attributes,
   }
 }

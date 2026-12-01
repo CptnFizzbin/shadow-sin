@@ -16,13 +16,8 @@ export interface ItemMatrixStats {
   values: Record<ItemMatrixStatKey, number>
   /** The stats the Item doesn't set itself, which show a fallback value instead. */
   defaulted: ItemMatrixStatKey[]
-  /** `false` while the Item's wireless is off or removed. */
+  /** `false` while the node's wireless is off, which by default follows the Item's wireless switch. */
   online: boolean
-}
-
-function isOnline(item: ItemData): boolean {
-  if (!item.wireless) return true
-  return !item.wireless.removed && (item.wireless.enabled ?? false)
 }
 
 /**
@@ -48,5 +43,5 @@ export function getItemMatrixStats(item: ItemData, node: MatrixNodeData | null):
     ? node.rating === undefined
     : ownAttributes?.[AttributeKey[key]] === undefined)
 
-  return { values, defaulted, online: isOnline(item) }
+  return { values, defaulted, online: node.wireless ?? true }
 }

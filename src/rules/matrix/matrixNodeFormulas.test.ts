@@ -11,7 +11,12 @@ import { NodeType } from "#data/matrix/nodeType.ts"
 import type { GetParentEntity } from "./matrixNodeFormulas.ts"
 import { MatrixNodeFormulas } from "./matrixNodeFormulas.ts"
 
-type TestEntity = EntityData & { itemType?: ItemType, parentId?: string, attributes?: Partial<Record<AttributeKey, number>> }
+type TestEntity = EntityData & {
+  itemType?: ItemType
+  parentId?: string
+  attributes?: Partial<Record<AttributeKey, number>>
+  wireless?: ItemData["wireless"]
+}
 
 const makeItem = (overrides: Partial<TestEntity> & { id: string }): TestEntity => ({
   kind: EntityKind.item,
@@ -106,6 +111,17 @@ describe.concurrent("MatrixNodeFormulas.resolveNode", () => {
     expect(node).toBeNull()
   })
 
+  it.for([ItemType.program, ItemType.license, ItemType.sin])("resolves a %s Item with no matrix to no node", (itemType) => {
+    // Arrange
+    const item = makeItem({ id: "item", itemType })
+
+    // Act
+    const node = MatrixNodeFormulas.resolveNode(item, noParent)
+
+    // Assert
+    expect(node).toBeNull()
+  })
+
   it("gives an off-by-default Item type a node once its matrix is set", () => {
     // Arrange
     const focus = makeItem({ id: "focus", itemType: ItemType.magical, matrix: {} })
@@ -137,6 +153,44 @@ describe.concurrent("MatrixNodeFormulas.resolveNode", () => {
 
     // Assert
     expect(node).toMatchObject({ name: "PAN", rating: 5, nodeType: NodeType.nexus })
+  })
+
+  describe.concurrent("wireless", () => {
+    it("follows the Item's wireless switch", () => {
+      // Arrange
+      const switchedOn = makeItem({ id: "on", wireless: { enabled: true } })
+      const removed = makeItem({ id: "removed", wireless: { enabled: true, removed: true } })
+
+      // Act
+      const onNode = MatrixNodeFormulas.resolveNode(switchedOn, noParent)
+      const removedNode = MatrixNodeFormulas.resolveNode(removed, noParent)
+
+      // Assert
+      expect(onNode?.wireless).toBe(true)
+      expect(removedNode?.wireless).toBe(false)
+    })
+
+    it("prefers the matrix field's own wireless over the Item's switch", () => {
+      // Arrange
+      const item = makeItem({ id: "item", wireless: { enabled: true }, matrix: { wireless: false } })
+
+      // Act
+      const node = MatrixNodeFormulas.resolveNode(item, noParent)
+
+      // Assert
+      expect(node?.wireless).toBe(false)
+    })
+
+    it("leaves wireless unset for an Entity with no wireless switch", () => {
+      // Arrange
+      const item = makeItem({ id: "item" })
+
+      // Act
+      const node = MatrixNodeFormulas.resolveNode(item, noParent)
+
+      // Assert
+      expect(node?.wireless).toBeUndefined()
+    })
   })
 
   it("takes effects only from the matrix field, never from the Entity", () => {

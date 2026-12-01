@@ -22,7 +22,7 @@ so the node can't drift from the Entity that owns it.
   Magical gear. The Player can still switch any of them on in the Entity's settings.
 - **An attached Item whose type has a node by default defaults to inheriting.** A node with `inherit: true` ignores its own stats and uses the node of
   its closest ancestor that has one. If no ancestor has a node, the Entity has none.
-- **Missing fields come from the Entity.** Its name, source and rating fill whatever the `matrix` field leaves out.
+- **Missing fields come from the Entity.** Its name, source and rating fill whatever the `matrix` field leaves out. A node's `wireless` follows the Entity's wireless switch unless the `matrix` field sets it.
   Each Matrix Attribute is taken from the first of these that has a value: the Entity's own attributes, the `matrix`
   field's attributes, the node's rating (the `matrix` field's, else the Entity's), and finally 1.
 - **Game Effects are not copied.** A node carries only the effects in its own `matrix` field. The Entity's effects

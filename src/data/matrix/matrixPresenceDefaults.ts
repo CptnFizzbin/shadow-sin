@@ -17,6 +17,11 @@ const matrixOffByDefaultKinds: ReadonlySet<EntityKind> = new Set([
 /** Item types with no Matrix presence unless their `matrix` field turns one on. */
 const matrixOffByDefaultItemTypes: ReadonlySet<ItemType> = new Set([
   ItemType.magical,
+  // Programs (Agents included), Licenses and SINs run on or are checked against another node;
+  // they never present one themselves.
+  ItemType.program,
+  ItemType.license,
+  ItemType.sin,
 ])
 
 /**
