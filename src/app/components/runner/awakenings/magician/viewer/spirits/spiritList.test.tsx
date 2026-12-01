@@ -73,9 +73,7 @@ describe("SpiritList", () => {
     const [physicalWoundCell] = screen.getAllByRole("button", { name: "-1" })
     fireEvent.click(physicalWoundCell)
 
-    // Assert: state updated...
-    await waitFor(() => expect(store.getState().runner.spirits[0].damage.physical).toBe(3))
-    // ...and the UI re-rendered off that same state.
-    expect(store.getState().runner.spirits[0].damage.stun).toBe(0)
+    // Assert: Physical updated, Stun left untouched
+    await waitFor(() => expect(store.getState().runner.spirits[0].damage).toEqual({ physical: 3, stun: 0 }))
   })
 })
