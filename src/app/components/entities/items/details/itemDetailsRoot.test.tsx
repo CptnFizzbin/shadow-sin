@@ -113,6 +113,7 @@ describe("ItemDetailsRoot", () => {
     // Assert
     expect(screen.getByRole("button", { name: "Unequip" })).toBeDefined()
     expect(screen.getByRole("button", { name: "Stash" })).toBeDefined()
+    expect(screen.getByRole("button", { name: "Edit" })).toBeDefined()
   })
 
   it("moves the item to the chosen state", () => {

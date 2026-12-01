@@ -38,7 +38,7 @@ describe("WeaponItemDetails", () => {
     expect(screen.getByText(GearSection.Armor)).toBeDefined()
   })
 
-  it("shows every stat its card does, including recoil, mounts and ammo", () => {
+  it("shows the firearm's recoil, mounts and ammo stats with their values", () => {
     // Arrange
     const firearm: FirearmData = {
       ...weapon,
@@ -54,9 +54,7 @@ describe("WeaponItemDetails", () => {
     renderWithRunner(<WeaponItemDetails weapon={firearm} />, { [firearm.id]: firearm })
 
     // Assert
-    for (const label of ["RC", "Mounts", "Ammo"]) {
-      expect(screen.getByText(label)).toBeDefined()
-    }
-    expect(screen.getByText("12/15 (clip)")).toBeDefined()
+    const stats = ["RC", "Mounts", "Ammo"].map((label) => screen.getByText(label).nextSibling?.textContent)
+    expect(stats).toEqual(["1", "Top", "12/15 (clip)"])
   })
 })
