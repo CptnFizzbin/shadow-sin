@@ -16,20 +16,21 @@ so the node can't drift from the Entity that owns it.
 ## Decision
 
 - **`false`** means no Matrix node. **An object** means the Entity has a node. It holds only the fields that differ
-  from what the Entity already says. **`undefined`** means the Entity's type default, and `{}` means the same thing.
+  from what the Entity already says. **`undefined`** means the Entity's type default. `{}` gives the Entity a node of its own filled
+  entirely from the Entity, which is how a type that defaults to off is switched on.
 - **Matrix is on by default.** One master list names the types that default to off, such as Spells, Qualities and
   Magical gear. The Player can still switch any of them on in the Entity's settings.
 - **An attached Item defaults to inheriting.** A node with `inherit: true` ignores its own stats and uses the node of
   its closest ancestor that has one. If no ancestor has a node, the Entity has none.
 - **Missing fields come from the Entity.** Its name, source and rating fill whatever the `matrix` field leaves out.
   Each Matrix Attribute is taken from the first of these that has a value: the Entity's own attributes, the `matrix`
-  field's attributes, the Entity's rating, and finally 1.
+  field's attributes, the node's rating (the `matrix` field's, else the Entity's), and finally 1.
 - **Game Effects are not copied.** A node carries only the effects in its own `matrix` field. The Entity's effects
   already apply through the Entity, so copying them would count them twice.
-- **Every node has an id.** A node not bound to an Item, such as a Known Node, keeps its own uuid. An Item's node has
-  the id `<item id>:matrix`, which is derived and never stored.
+- **Every node has an id.** A Known Node keeps its own uuid. Any other Entity's node, such as an Item's, has the id
+  `<entity id>:matrix`, which is derived and never stored.
 - **A MatrixNode can't have a node of its own.**
-- **No node is `null`.** Asking for an Entity's node returns the full `MatrixNodeData`, or `null` when there is none.
+- **Absence is `null`.** Asking for an Entity's node returns the full `MatrixNodeData`, or `null` when there is none.
 
 ## Considered Options
 

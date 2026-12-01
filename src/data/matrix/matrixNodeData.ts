@@ -10,8 +10,8 @@ import { SourceDataSchema } from "#data/source/sourceData.ts"
 import { NodeType } from "./nodeType.ts"
 
 /**
- * A Matrix presence — a corp server, a security system, or the node a piece of gear presents. A
- * Known Node stores one whole; any other Entity stores only the parts it sets in its own `matrix`
+ * A Node (Matrix Entity) — a corp server, a security system, or the node a piece of gear
+ * presents. A Known Node stores one whole; any other Entity stores only the parts it sets in its own `matrix`
  * field (see {@link EntityMatrixData}). See GLOSSARY.md's **Node** and **Known Node** glossary
  * entries.
  */

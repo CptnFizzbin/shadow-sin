@@ -55,7 +55,7 @@ export function normalizeItemMatrix(item: ItemData): ItemData["matrix"] {
   const isAttached = item.items.parentId !== null
   const setsNothing = Object.values(cleaned).every((value) => value === undefined)
   if (setsNothing) return !isAttached && isMatrixOffByDefault(item) ? {} : undefined
-  // The Matrix presence toggle is hidden for attachments: they always share their parent's node.
+  // The Matrix presence toggle is hidden for attachments: they share their nearest ancestor's node.
   if (isAttached) return { ...cleaned, inherit: cleaned.inherit ?? true }
   return cleaned
 }
