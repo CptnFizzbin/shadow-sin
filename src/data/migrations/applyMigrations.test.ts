@@ -122,17 +122,20 @@ describe.concurrent("applyMigrations", () => {
     expect(result._meta_.sinVersion).toBe(LATEST_MIGRATION_TIMESTAMP)
   })
 
-  it("is idempotent — running it twice yields the same sin version", () => {
+  it("is idempotent — running it again on its own output changes nothing", () => {
     // Arrange
-    const runner = {}
+    const runner = {
+      spells: [{ name: "Fireball" }],
+      qualities: [{ name: "Ambidextrous" }],
+      contacts: [{ name: "Mama Hu", connection: 4, loyalty: 2 }],
+    }
+    const first = applyMigrations(runner)
 
     // Act
-    const first = applyMigrations(runner)
     const second = applyMigrations(first)
 
     // Assert
-    expect(second._meta_.sinVersion).toBe(first._meta_.sinVersion)
-    expect(second._meta_.sinVersion).toBe(LATEST_MIGRATION_TIMESTAMP)
+    expect(second).toEqual(first)
   })
 
   it("does not bump sinVersion or appVersion on a load that runs no migrations", () => {

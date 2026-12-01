@@ -336,19 +336,12 @@ describe.concurrent("yamlToRunnerData / runnerDataToYaml round-trip", () => {
     expect(getItemCatalog(restored)).toEqual({})
   })
 
-  it("preserves all scalar fields through a round-trip", () => {
-    const yaml = runnerDataToYaml(razor)
-    const restored = yamlToRunnerData(yaml)
+  it("preserves every field of a fully migrated runner through a round-trip", () => {
+    // Act
+    const restored = yamlToRunnerData(runnerDataToYaml(razor))
 
-    expect(restored.id).toBe(razor.id)
-    expect(restored.karma).toEqual(razor.karma)
-    expect(restored.nuyen).toEqual(razor.nuyen)
-    expect(restored.attributes).toEqual(razor.attributes)
-    expect(restored.skills).toEqual(razor.skills)
-    expect(restored.qualities).toEqual(razor.qualities)
-    expect(restored.contacts).toEqual(razor.contacts)
-    expect(restored.spells).toEqual(razor.spells)
-    expect(restored.powers).toEqual(razor.powers)
+    // Assert
+    expect(restored).toEqual(razor)
   })
 
   it("preserves parent/child IDs exactly through a round-trip", () => {

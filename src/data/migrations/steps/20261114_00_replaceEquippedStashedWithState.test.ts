@@ -6,14 +6,22 @@ describe.concurrent("replaceEquippedStashedWithState", () => {
   it("stashes a stashed item, whatever its equipped flag", () => {
     // Arrange
     const character = {
-      _data_: { items: { pistol: { itemType: "weapon", equipped: false, stashed: true, _state: { equipOnUnstash: true } } } },
+      _data_: {
+        items: {
+          pistol: { itemType: "weapon", equipped: false, stashed: true, _state: { equipOnUnstash: true } },
+          jacket: { itemType: "armor", equipped: true, stashed: true },
+        },
+      },
     }
 
     // Act
     const result = migration.up(character)
 
     // Assert
-    expect(result._data_?.items?.pistol).toEqual({ itemType: "weapon", state: "stashed" })
+    expect(result._data_?.items).toEqual({
+      pistol: { itemType: "weapon", state: "stashed" },
+      jacket: { itemType: "armor", state: "stashed" },
+    })
   })
 
   it("equips an equipped weapon, armor, device, or other item", () => {

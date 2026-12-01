@@ -162,14 +162,19 @@ describe.concurrent("calculateSpiritInitiative", () => {
     expect(astralIp).toBe(3)
   })
 
-  it("astral base is F×2 for all spirit types, ignoring type-specific intuition modifiers", () => {
-    const force = 6
-    const { astralBase: earthAstral } = calculateSpiritInitiative(force, SpiritType.earth)
-    const { astralBase: manAstral } = calculateSpiritInitiative(force, SpiritType.man)
+  it.each(Object.values(SpiritType).filter((type) => type !== SpiritType.watcher))(
+    "gives %s spirits an F×2 astral base, ignoring any intuition modifier",
+    (type) => {
+      // Arrange
+      const force = 6
 
-    expect(earthAstral).toBe(force * 2)
-    expect(manAstral).toBe(force * 2)
-  })
+      // Act
+      const { astralBase } = calculateSpiritInitiative(force, type)
+
+      // Assert
+      expect(astralBase).toBe(force * 2)
+    },
+  )
 })
 
 // ─── calculateSpiritConditionMonitor ─────────────────────────────────────────
