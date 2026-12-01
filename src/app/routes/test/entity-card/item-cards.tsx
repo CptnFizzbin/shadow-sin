@@ -204,7 +204,9 @@ function withCommonFields<TItem extends ItemData>(base: TItem, toggles: CommonFi
       ? ItemState.stashed
       : (toggles.active ? getActiveItemState(base.itemType) : undefined) ?? ItemState.available,
     fixed: toggles.fixed ? base.fixed : undefined,
-    wireless: toggles.wireless ? { enabled: toggles.wirelessEnabled, removed: toggles.wirelessRemoved } : undefined,
+    matrix: toggles.wireless
+      ? { wireless: toggles.wirelessRemoved ? "removed" : toggles.wirelessEnabled }
+      : base.matrix,
   }
 }
 
@@ -239,7 +241,7 @@ const BASE_CREDSTICK: CredstickData = {
   availability: { rating: 4, restricted: true },
   state: ItemState.available,
   fixed: false,
-  wireless: { enabled: true },
+  matrix: { wireless: true },
 }
 
 const BASE_LICENSE: LicenseData = {
@@ -255,7 +257,6 @@ const BASE_LICENSE: LicenseData = {
   quantity: 1,
   state: ItemState.stashed,
   fixed: false,
-  wireless: { enabled: false },
 }
 
 const BASE_SIN: SinData = {
@@ -271,7 +272,6 @@ const BASE_SIN: SinData = {
   quantity: 1,
   state: ItemState.available,
   fixed: false,
-  wireless: { enabled: false },
 }
 
 const COVERED_LICENSE: LicenseData = {

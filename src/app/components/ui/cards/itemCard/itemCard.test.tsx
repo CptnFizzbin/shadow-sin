@@ -49,7 +49,7 @@ describe("ItemCard", () => {
   it("renders equipped and wireless-off status icons from the item", () => {
     // Arrange / Act
     render(
-      <ItemCard item={{ ...baseItem, state: ItemState.equipped, wireless: { enabled: false } }} />,
+      <ItemCard item={{ ...baseItem, state: ItemState.equipped, matrix: { wireless: false } }} />,
       { wrapper: ThemeWrapper },
     )
 
@@ -60,7 +60,7 @@ describe("ItemCard", () => {
 
   it("renders a removed-wireless status icon when wireless was removed", () => {
     // Arrange / Act
-    render(<ItemCard item={{ ...baseItem, wireless: { removed: true } }} />, { wrapper: ThemeWrapper })
+    render(<ItemCard item={{ ...baseItem, matrix: { wireless: "removed" } }} />, { wrapper: ThemeWrapper })
 
     // Assert
     expect(screen.getByLabelText("Wireless removed")).toBeDefined()

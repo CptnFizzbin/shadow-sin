@@ -5,7 +5,12 @@ import { EntityKind } from "#data/entities/entityKind.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import { ItemType } from "#data/items/itemType.ts"
 
-import { isMatrixPresenceChecked, matrixValueForPresence, normalizeItemMatrix } from "./itemMatrixValue.ts"
+import {
+  isMatrixPresenceChecked,
+  matrixValueForPresence,
+  matrixValueForWireless,
+  normalizeItemMatrix,
+} from "./itemMatrixValue.ts"
 
 const makeItem = (overrides: Partial<ItemData> = {}): ItemData => ({
   kind: EntityKind.item,
@@ -23,9 +28,11 @@ describe.concurrent("isMatrixPresenceChecked", () => {
     [ItemType.other, undefined, true],
     [ItemType.other, false, false],
     [ItemType.other, {}, true],
+    [ItemType.other, true, true],
     [ItemType.magical, undefined, false],
     [ItemType.magical, false, false],
     [ItemType.magical, {}, true],
+    [ItemType.magical, true, true],
   ] as const)("shows a %s item with matrix=%o as checked: %s", (itemType, matrix, checked) => {
     // Arrange
     const item = makeItem({ itemType, matrix })
@@ -42,7 +49,7 @@ describe.concurrent("matrixValueForPresence", () => {
   it.each([
     [ItemType.other, true, undefined],
     [ItemType.other, false, false],
-    [ItemType.magical, true, {}],
+    [ItemType.magical, true, true],
     [ItemType.magical, false, undefined],
   ] as const)("stores %s with presence %s as %o", (itemType, hasPresence, expected) => {
     // Arrange
@@ -87,10 +94,21 @@ describe.concurrent("normalizeItemMatrix", () => {
     const result = normalizeItemMatrix(item)
 
     // Assert
-    expect(result).toEqual({})
+    expect(result).toBe(true)
   })
 
-  it("has an attachment's node inherit its parent's", () => {
+  it("keeps a switched-off wireless antenna", () => {
+    // Arrange
+    const item = makeItem({ matrix: { rating: 0, wireless: false } })
+
+    // Act
+    const result = normalizeItemMatrix(item)
+
+    // Assert
+    expect(result).toEqual({ wireless: false })
+  })
+
+  it("leaves an attachment to inherit its parent's node", () => {
     // Arrange
     const item = makeItem({ items: attached, matrix: { rating: 2 } })
 
@@ -98,7 +116,18 @@ describe.concurrent("normalizeItemMatrix", () => {
     const result = normalizeItemMatrix(item)
 
     // Assert
-    expect(result).toEqual({ rating: 2, inherit: true })
+    expect(result).toBeUndefined()
+  })
+
+  it.each([true, "inherit"] as const)("leaves matrix: %o alone", (matrix) => {
+    // Arrange
+    const item = makeItem({ matrix })
+
+    // Act
+    const result = normalizeItemMatrix(item)
+
+    // Assert
+    expect(result).toBe(matrix)
   })
 
   it("leaves matrix: false alone", () => {
@@ -110,5 +139,40 @@ describe.concurrent("normalizeItemMatrix", () => {
 
     // Assert
     expect(result).toBe(false)
+  })
+})
+
+describe.concurrent("matrixValueForWireless", () => {
+  it("stores a switched-off antenna alongside the node's other parts", () => {
+    // Arrange
+    const item = makeItem({ matrix: { rating: 3 } })
+
+    // Act
+    const result = matrixValueForWireless(item, false)
+
+    // Assert
+    expect(result).toEqual({ rating: 3, wireless: false })
+  })
+
+  it("drops the setting when the antenna is switched back on", () => {
+    // Arrange
+    const item = makeItem({ matrix: { rating: 3, wireless: false } })
+
+    // Act
+    const result = matrixValueForWireless(item, true)
+
+    // Assert
+    expect(result).toEqual({ rating: 3 })
+  })
+
+  it("gives an Item on its type's default a node that sets only the antenna", () => {
+    // Arrange
+    const item = makeItem()
+
+    // Act
+    const result = matrixValueForWireless(item, false)
+
+    // Assert
+    expect(result).toEqual({ wireless: false })
   })
 })

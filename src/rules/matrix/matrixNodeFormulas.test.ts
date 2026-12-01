@@ -15,7 +15,6 @@ type TestEntity = EntityData & {
   itemType?: ItemType
   parentId?: string
   attributes?: Partial<Record<AttributeKey, number>>
-  wireless?: ItemData["wireless"]
 }
 
 const makeItem = (overrides: Partial<TestEntity> & { id: string }): TestEntity => ({
@@ -156,34 +155,20 @@ describe.concurrent("MatrixNodeFormulas.resolveNode", () => {
   })
 
   describe.concurrent("wireless", () => {
-    it("follows the Item's wireless switch", () => {
+    it.each([false, "removed"] as const)("takes wireless %o from the matrix field", (wireless) => {
       // Arrange
-      const switchedOn = makeItem({ id: "on", wireless: { enabled: true } })
-      const removed = makeItem({ id: "removed", wireless: { enabled: true, removed: true } })
-
-      // Act
-      const onNode = MatrixNodeFormulas.resolveNode(switchedOn, noParent)
-      const removedNode = MatrixNodeFormulas.resolveNode(removed, noParent)
-
-      // Assert
-      expect(onNode?.wireless).toBe(true)
-      expect(removedNode?.wireless).toBe(false)
-    })
-
-    it("prefers the matrix field's own wireless over the Item's switch", () => {
-      // Arrange
-      const item = makeItem({ id: "item", wireless: { enabled: true }, matrix: { wireless: false } })
+      const item = makeItem({ id: "item", matrix: { wireless } })
 
       // Act
       const node = MatrixNodeFormulas.resolveNode(item, noParent)
 
       // Assert
-      expect(node?.wireless).toBe(false)
+      expect(node?.wireless).toBe(wireless)
     })
 
-    it("leaves wireless unset for an Entity with no wireless switch", () => {
+    it("leaves wireless unset when the matrix field doesn't set it", () => {
       // Arrange
-      const item = makeItem({ id: "item" })
+      const item = makeItem({ id: "item", matrix: true })
 
       // Act
       const node = MatrixNodeFormulas.resolveNode(item, noParent)
@@ -284,10 +269,10 @@ describe.concurrent("MatrixNodeFormulas.resolveNode", () => {
       expect(node?.id).toBe("accessory:matrix")
     })
 
-    it("ignores the Item's own stats when inherit is set", () => {
+    it("gives an off-by-default Item set to inherit its parent's node", () => {
       // Arrange
       const commlink = makeItem({ id: "commlink", rating: 4 })
-      const child = makeItem({ id: "child", parentId: "commlink", matrix: { inherit: true, attributes: { system: 6 } } })
+      const child = makeItem({ id: "child", itemType: ItemType.program, parentId: "commlink", matrix: "inherit" })
       const getParent = parentLookup(commlink, child)
 
       // Act
@@ -303,7 +288,7 @@ describe.concurrent("MatrixNodeFormulas.resolveNode", () => {
       const commlink = makeItem({ id: "commlink" })
       const offline = makeItem({ id: "offline", parentId: "commlink", matrix: false })
       const focus = makeItem({ id: "focus", itemType: ItemType.magical, parentId: "offline" })
-      const child = makeItem({ id: "child", parentId: "focus", matrix: { inherit: true } })
+      const child = makeItem({ id: "child", parentId: "focus", matrix: "inherit" })
       const getParent = parentLookup(commlink, offline, focus, child)
 
       // Act
@@ -328,7 +313,7 @@ describe.concurrent("MatrixNodeFormulas.resolveNode", () => {
 
     it("resolves a top-level Item set to inherit to no node", () => {
       // Arrange
-      const item = makeItem({ id: "item", matrix: { inherit: true } })
+      const item = makeItem({ id: "item", matrix: "inherit" })
 
       // Act
       const node = MatrixNodeFormulas.resolveNode(item, noParent)
@@ -349,6 +334,44 @@ describe.concurrent("MatrixNodeFormulas.resolveNode", () => {
       // Assert
       expect(node).toBeNull()
     })
+  })
+})
+
+describe.concurrent("MatrixNodeFormulas.getOwnWireless", () => {
+  it.each([
+    [undefined, undefined],
+    [true, undefined],
+    ["inherit", undefined],
+    [{ rating: 2 }, undefined],
+    [{ wireless: false }, false],
+    [{ wireless: "removed" }, "removed"],
+  ] as const)("reads matrix=%o as %o", (matrix, expected) => {
+    // Arrange
+    const item = makeItem({ id: "item", matrix })
+
+    // Act
+    const result = MatrixNodeFormulas.getOwnWireless(item)
+
+    // Assert
+    expect(result).toBe(expected)
+  })
+})
+
+describe.concurrent("MatrixNodeFormulas.isReachable", () => {
+  it.each([
+    [undefined, true],
+    [true, true],
+    [false, false],
+    ["removed", false],
+  ] as const)("treats wireless %o as reachable: %s", (wireless, expected) => {
+    // Arrange
+    const node = MatrixNodeFormulas.resolveNode(makeItem({ id: "item", matrix: { wireless } }), noParent)
+
+    // Act
+    const result = node !== null && MatrixNodeFormulas.isReachable(node)
+
+    // Assert
+    expect(result).toBe(expected)
   })
 })
 

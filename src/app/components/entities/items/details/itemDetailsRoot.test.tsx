@@ -58,7 +58,7 @@ describe("ItemDetailsRoot", () => {
 
   it("renders the Equipped and wireless-off status", () => {
     // Arrange
-    const item: ItemData = { ...baseItem, state: ItemState.equipped, wireless: { enabled: false } }
+    const item: ItemData = { ...baseItem, state: ItemState.equipped, matrix: { wireless: false } }
 
     // Act
     renderWithRunner(<ItemDetailsRoot item={item} />, createItemMap(item))
@@ -229,7 +229,7 @@ describe("ItemDetailsRoot", () => {
 
     it("marks the node offline while the item's wireless is off", () => {
       // Arrange
-      const weapon: ItemData = { ...baseItem, itemType: ItemType.weapon, wireless: { enabled: false } }
+      const weapon: ItemData = { ...baseItem, itemType: ItemType.weapon, matrix: { wireless: false } }
 
       // Act
       renderWithRunner(<ItemDetailsRoot item={weapon} />, createItemMap(weapon))

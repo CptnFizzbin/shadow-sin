@@ -30,11 +30,6 @@ export interface ItemData extends EntityData, EntityWithItems {
   /** Where the Item is right now; its type decides which states are allowed. Absent means Available. */
   state?: ItemState
   fixed?: boolean
-
-  wireless?: {
-    enabled?: boolean
-    removed?: boolean
-  }
 }
 
 /**

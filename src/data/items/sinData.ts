@@ -3,7 +3,7 @@ import { z } from "zod"
 import { EntityKind } from "#data/entities/entityKind.ts"
 import type { Credential } from "#data/entities/entityTraits.ts"
 import { GameEffectDataSchema } from "#data/gameEffects/gameEffectData.ts"
-import { EntityMatrixDataSchema } from "#data/matrix/matrixNodeData.ts"
+import { EntityMatrixPresenceSchema } from "#data/matrix/matrixNodeData.ts"
 import { SourceDataSchema } from "#data/source/sourceData.ts"
 
 import type { ItemData } from "./itemData.ts"
@@ -46,11 +46,7 @@ export const SinDataSchema = z.object({
   notes: z.string().optional(),
   state: ItemStateSchema.optional(),
   fixed: z.boolean().optional(),
-  wireless: z.object({
-    enabled: z.boolean().optional(),
-    removed: z.boolean().optional(),
-  }).optional(),
-  matrix: EntityMatrixDataSchema.optional(),
+  matrix: EntityMatrixPresenceSchema.optional(),
   items: z.object({
     parentId: z.uuid().nullable(),
     childIds: z.uuid().array(),

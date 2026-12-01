@@ -68,7 +68,7 @@ export const deviceFormOpts = formOptions({
 })
 
 function deviceToFormState(device: DeviceData): DeviceFormState {
-  const matrix = device.matrix || undefined
+  const matrix = typeof device.matrix === "object" ? device.matrix : undefined
   return {
     ...device,
     deviceRating: matrix?.rating ?? 0,
@@ -80,20 +80,21 @@ function deviceToFormState(device: DeviceData): DeviceFormState {
 }
 
 /**
- * Moves the flat Matrix stat fields into the Device's `matrix` field. A Device with no Matrix
- * presence (`matrix: false`) keeps none of them.
+ * Moves the flat Matrix stat fields into the Device's `matrix` field. A Device with no Matrix node
+ * of its own (`matrix: false` or `"inherit"`) keeps none of them.
  */
 function toDeviceData(values: DeviceFormState): DeviceData {
   const { deviceRating, response, signal, system, firewall, ...device } = values
-  if (device.matrix === false) return device
+  if (device.matrix === false || device.matrix === "inherit") return device
+  const ownMatrix = typeof device.matrix === "object" ? device.matrix : {}
 
   return withNormalizedMatrix({
     ...device,
     matrix: {
-      ...device.matrix,
+      ...ownMatrix,
       rating: deviceRating,
       attributes: {
-        ...device.matrix?.attributes,
+        ...ownMatrix.attributes,
         [AttributeKey.response]: response,
         [AttributeKey.signal]: signal,
         [AttributeKey.system]: system,

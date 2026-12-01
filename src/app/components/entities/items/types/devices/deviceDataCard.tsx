@@ -19,7 +19,7 @@ export const DeviceDataCard: FC<DeviceDataCardProps> = ({ device, onOpen, onEdit
   const dispatch = useRunnerStoreDispatch()
   const programs = useRunnerSelector(ItemSelectors.selectChildrenOf, { itemId: device.id })
   const hasPrograms = Object.keys(programs).length > 0
-  const ownMatrix = device.matrix || undefined
+  const ownMatrix = typeof device.matrix === "object" ? device.matrix : undefined
 
   const deviceTypeLabel =
     device.deviceType === "commlink"

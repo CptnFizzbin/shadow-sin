@@ -422,11 +422,11 @@ describe.concurrent("ItemSelectors.Matrix.selectStats", () => {
   })
 
   it.each([
-    ["off", { enabled: false }],
-    ["removed", { enabled: true, removed: true }],
-  ])("marks the node offline while wireless is %s", (_, wireless) => {
+    ["off", false],
+    ["removed", "removed"],
+  ] as const)("marks the node offline while wireless is %s", (_, wireless) => {
     // Arrange
-    const weapon = makeItem({ wireless })
+    const weapon = makeItem({ matrix: { wireless } })
     const catalog = withGear(weapon)
 
     // Act
@@ -438,7 +438,7 @@ describe.concurrent("ItemSelectors.Matrix.selectStats", () => {
 
   it("keeps the node online while wireless is on", () => {
     // Arrange
-    const weapon = makeItem({ wireless: { enabled: true } })
+    const weapon = makeItem({ matrix: { wireless: true } })
     const catalog = withGear(weapon)
 
     // Act

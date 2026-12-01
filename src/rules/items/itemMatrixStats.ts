@@ -16,7 +16,7 @@ export interface ItemMatrixStats {
   values: Record<ItemMatrixStatKey, number>
   /** The stats the Item doesn't set itself, which show a fallback value instead. */
   defaulted: ItemMatrixStatKey[]
-  /** `false` while the node's wireless is off, which by default follows the Item's wireless switch. */
+  /** `false` while the node's wireless antenna is switched off or removed. */
   online: boolean
 }
 
@@ -31,7 +31,7 @@ export interface ItemMatrixStats {
 export function getItemMatrixStats(item: ItemData, node: MatrixNodeData | null): ItemMatrixStats | undefined {
   if (node === null || node.id !== MatrixNodeFormulas.getNodeId(item)) return undefined
 
-  const ownAttributes = item.matrix ? item.matrix.attributes : undefined
+  const ownAttributes = typeof item.matrix === "object" ? item.matrix.attributes : undefined
   const values: Record<ItemMatrixStatKey, number> = {
     rating: node.rating ?? defaultItemMatrixRating,
     response: MatrixNodeFormulas.getAttribute(node, AttributeKey.response),
@@ -43,5 +43,5 @@ export function getItemMatrixStats(item: ItemData, node: MatrixNodeData | null):
     ? node.rating === undefined
     : ownAttributes?.[AttributeKey[key]] === undefined)
 
-  return { values, defaulted, online: node.wireless ?? true }
+  return { values, defaulted, online: MatrixNodeFormulas.isReachable(node) }
 }

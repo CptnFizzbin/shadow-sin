@@ -61,7 +61,7 @@ export const DeviceItemDetails: FC<DeviceItemDetailsProps> = ({
         onRemove={removeDevice}
         onAddSubitem={handleAddSubitem}
       >
-        {device.matrix && device.matrix.rating !== undefined && (
+        {typeof device.matrix === "object" && device.matrix.rating !== undefined && (
           <ItemDetailsSlot.Stat label="Rating" value={device.matrix.rating} type="rating" />
         )}
 

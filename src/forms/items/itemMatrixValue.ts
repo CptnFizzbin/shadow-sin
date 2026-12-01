@@ -26,21 +26,34 @@ export function isMatrixPresenceChecked(item: ItemData): boolean {
  */
 export function matrixValueForPresence(item: ItemData, hasPresence: boolean): ItemData["matrix"] {
   const offByDefault = isMatrixOffByDefault(item)
-  if (hasPresence) return offByDefault ? {} : undefined
+  if (hasPresence) return offByDefault ? true : undefined
   return offByDefault ? undefined : false
 }
 
 /**
+ * The `matrix` value that switches the wireless antenna of `item`'s node on or off, keeping
+ * everything else its `matrix` field sets.
+ *
+ * @param item - the Item being edited; its node must not inherit
+ * @param wirelessOn - whether the antenna should be on
+ * @returns the value to store in its `matrix` field
+ */
+export function matrixValueForWireless(item: ItemData, wirelessOn: boolean): ItemData["matrix"] {
+  const { wireless: _current, ...rest } = typeof item.matrix === "object" ? item.matrix : {}
+  return wirelessOn ? rest : { ...rest, wireless: false }
+}
+
+/**
  * Cleans up the `matrix` value an Item form submits: leaves out unset (0) stats, drops a node
- * that sets nothing the Item's type doesn't already default to, and has an attachment's node keep
- * inheriting its parent's.
+ * that sets nothing the Item's type doesn't already default to, and leaves an attachment to
+ * inherit its parent's node.
  *
  * @param item - the Item as submitted
  * @returns the value to store in its `matrix` field
  */
 export function normalizeItemMatrix(item: ItemData): ItemData["matrix"] {
   const { matrix } = item
-  if (matrix === undefined || matrix === false) return matrix
+  if (typeof matrix !== "object") return matrix
 
   const { rating, attributes, ...rest } = matrix
   const setAttributes = Object.fromEntries(
@@ -52,10 +65,9 @@ export function normalizeItemMatrix(item: ItemData): ItemData["matrix"] {
     ...(Object.keys(setAttributes).length > 0 && { attributes: setAttributes }),
   }
 
-  const isAttached = item.items.parentId !== null
-  const setsNothing = Object.values(cleaned).every((value) => value === undefined)
-  if (setsNothing) return !isAttached && isMatrixOffByDefault(item) ? {} : undefined
   // The Matrix presence toggle is hidden for attachments: they share their nearest ancestor's node.
-  if (isAttached) return { ...cleaned, inherit: cleaned.inherit ?? true }
+  if (item.items.parentId !== null) return undefined
+  const setsNothing = Object.values(cleaned).every((value) => value === undefined)
+  if (setsNothing) return isMatrixOffByDefault(item) ? true : undefined
   return cleaned
 }

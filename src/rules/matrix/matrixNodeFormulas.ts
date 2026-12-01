@@ -1,9 +1,8 @@
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import type { EntityData } from "#data/entities/entityData.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
-import type { ItemData } from "#data/items/itemData.ts"
 import type { ItemCatalog } from "#data/items/itemUtils.ts"
-import type { EntityMatrixData, MatrixNodeData } from "#data/matrix/matrixNodeData.ts"
+import type { EntityMatrixData, MatrixNodeData, MatrixWireless } from "#data/matrix/matrixNodeData.ts"
 import { isMatrixOffByDefault } from "#data/matrix/matrixPresenceDefaults.ts"
 import { NodeType } from "#data/matrix/nodeType.ts"
 
@@ -40,19 +39,11 @@ function resolveOwnNode(entity: EntityData, isAttached: boolean): MatrixNodeData
 
   const presence = entity.matrix
   if (presence === false) return null
+  if (presence === "inherit") return inheritsNode
   if (presence === undefined && isMatrixOffByDefault(entity)) return null
   if (presence === undefined && isAttached) return inheritsNode
-  if (presence?.inherit) return inheritsNode
 
-  return buildNode(entity, presence ?? {})
-}
-
-/** An Item's wireless switch as a plain on/off, or `undefined` for an Entity with no switch. */
-function entityWireless(entity: EntityData): boolean | undefined {
-  if (!("wireless" in entity)) return undefined
-  const wireless = (entity as ItemData).wireless
-  if (wireless === undefined) return undefined
-  return !wireless.removed && (wireless.enabled ?? false)
+  return buildNode(entity, presence === undefined || presence === true ? {} : presence)
 }
 
 function buildNode(entity: EntityData, presence: EntityMatrixData): MatrixNodeData {
@@ -75,7 +66,7 @@ function buildNode(entity: EntityData, presence: EntityMatrixData): MatrixNodeDa
     effects: presence.effects,
     rating,
     nodeType: presence.nodeType ?? NodeType.general,
-    wireless: presence.wireless ?? entityWireless(entity),
+    wireless: presence.wireless,
     attributes,
   }
 }
@@ -120,10 +111,10 @@ export const MatrixNodeFormulas = {
 
   /**
    * The Matrix node `entity` presents. A name, source or Rating its own `matrix` field leaves out
-   * comes from the Entity; effects and description never do. A Known Node is its own node. An Entity whose node inherits — an attached
-   * Item that sets no `matrix` of its own and whose type has a node by default, or any Entity with
-   * `matrix.inherit` — gets the node of its nearest ancestor that has one, skipping ancestors with
-   * none.
+   * comes from the Entity; effects and description never do. A Known Node is its own node. An Entity whose node
+   * inherits — an attached Item that sets no `matrix` of its own and whose type has a node by default, or any
+   * Entity whose `matrix` is `"inherit"` — gets the node of its nearest ancestor that has one, skipping ancestors
+   * with none.
    *
    * Each Matrix attribute comes from the first of: the Entity's own `attributes`, its
    * `matrix.attributes`, the node's Rating, then 1.
@@ -161,6 +152,24 @@ export const MatrixNodeFormulas = {
    */
   getAttribute: (node: MatrixNodeData, key: MatrixAttributeKey): number =>
     node.attributes[key] ?? node.rating ?? defaultMatrixAttribute,
+
+  /**
+   * The wireless antenna setting `entity`'s own `matrix` field stores.
+   *
+   * @param entity - the Entity to read
+   * @returns the setting, or `undefined` when the field leaves the antenna at its default (on) or
+   *   has no node of its own to set it on
+   */
+  getOwnWireless: (entity: EntityData): MatrixWireless | undefined =>
+    typeof entity.matrix === "object" ? entity.matrix.wireless : undefined,
+
+  /**
+   * Whether `node` can be reached wirelessly: its antenna is neither switched off nor removed.
+   *
+   * @param node - a resolved node
+   * @returns `true` unless the node's `wireless` is `false` or `"removed"`
+   */
+  isReachable: (node: MatrixNodeData): boolean => node.wireless === undefined || node.wireless === true,
 
   isMatrixAttribute: (key: AttributeKey): key is MatrixAttributeKey =>
     (matrixAttributeKeys as readonly AttributeKey[]).includes(key),

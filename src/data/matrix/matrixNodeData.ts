@@ -10,6 +10,12 @@ import { SourceDataSchema } from "#data/source/sourceData.ts"
 import { NodeType } from "./nodeType.ts"
 
 /**
+ * A node's wireless antenna: `true` when the node is reachable wirelessly, `false` while the antenna
+ * is switched off, and `"removed"` once it has been taken out for good.
+ */
+export type MatrixWireless = boolean | "removed"
+
+/**
  * A Node (Matrix Entity) — a corp server, a security system, or the node a piece of gear
  * presents. A Known Node stores one whole; any other Entity stores only the parts it sets in its own `matrix`
  * field (see {@link EntityMatrixData}). See GLOSSARY.md's **Node** and **Known Node** glossary
@@ -18,10 +24,8 @@ import { NodeType } from "./nodeType.ts"
 export interface MatrixNodeData extends EntityData, EntityWithAttrs {
   kind: EntityKind.matrixNode
   nodeType: NodeType
-  /** When `true`, the node has no stats of its own: it uses the nearest ancestor's node instead. */
-  inherit?: boolean
-  /** Whether the node is reachable wirelessly. Unset is treated as reachable. */
-  wireless?: boolean
+  /** The node's wireless antenna. Unset is treated as `true`. */
+  wireless?: MatrixWireless
   /** A node can't present a node of its own. */
   matrix?: never
 }
@@ -33,6 +37,15 @@ export interface MatrixNodeData extends EntityData, EntityWithAttrs {
  */
 export type EntityMatrixData = Partial<Omit<MatrixNodeData, "kind" | "id" | "matrix">>
 
+/**
+ * An Entity's `matrix` field. Unset means its type's default.
+ * - `false`: the Entity has no Matrix node.
+ * - `true`: the Entity has a node filled entirely from the Entity; the same as `{}`.
+ * - `"inherit"`: the Entity uses the node of its nearest ancestor that has one.
+ * - an object: the Entity has a node, and the object sets the parts that differ from the Entity.
+ */
+export type EntityMatrixPresence = boolean | "inherit" | EntityMatrixData
+
 const matrixAttributesSchema = z.partialRecord(z.nativeEnum(AttributeKey), z.number())
 
 export const MatrixNodeDataSchema = z.object({
@@ -41,19 +54,19 @@ export const MatrixNodeDataSchema = z.object({
   name: z.string().min(1, "Name is required"),
   attributes: matrixAttributesSchema,
   nodeType: z.nativeEnum(NodeType),
-  inherit: z.boolean().optional(),
-  wireless: z.boolean().optional(),
+  wireless: z.union([z.boolean(), z.literal("removed")]).optional(),
   rating: z.number().optional(),
   description: z.string().optional(),
   source: SourceDataSchema.optional(),
   effects: z.array(GameEffectDataSchema).optional(),
 }) satisfies z.ZodType<MatrixNodeData>
 
-/** Validates an Entity's `matrix` field: `false`, or the parts of a node it sets itself. */
-export const EntityMatrixDataSchema = z.union([
-  z.literal(false),
+/** Validates an Entity's `matrix` field (see {@link EntityMatrixPresence}). */
+export const EntityMatrixPresenceSchema = z.union([
+  z.boolean(),
+  z.literal("inherit"),
   MatrixNodeDataSchema.omit({ kind: true, id: true }).partial(),
-]) satisfies z.ZodType<false | EntityMatrixData>
+]) satisfies z.ZodType<EntityMatrixPresence>
 
 export function isMatrixNode(obj: object): obj is MatrixNodeData {
   return MatrixNodeDataSchema.safeParse(obj).success
