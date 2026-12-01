@@ -20,7 +20,7 @@ so the node can't drift from the Entity that owns it.
   entirely from the Entity, which is how a type that defaults to off is switched on.
 - **Matrix is on by default.** One master list names the types that default to off, such as Spells, Qualities and
   Magical gear. The Player can still switch any of them on in the Entity's settings.
-- **An attached Item defaults to inheriting.** A node with `inherit: true` ignores its own stats and uses the node of
+- **An attached Item whose type has a node by default defaults to inheriting.** A node with `inherit: true` ignores its own stats and uses the node of
   its closest ancestor that has one. If no ancestor has a node, the Entity has none.
 - **Missing fields come from the Entity.** Its name, source and rating fill whatever the `matrix` field leaves out.
   Each Matrix Attribute is taken from the first of these that has a value: the Entity's own attributes, the `matrix`

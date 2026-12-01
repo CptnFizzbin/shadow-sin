@@ -25,8 +25,9 @@ export interface MatrixNodeData extends EntityData, EntityWithAttrs {
 }
 
 /**
- * The parts of a {@link MatrixNodeData} an Entity sets on its own `matrix` field. Anything left out
- * is filled from the Entity itself when the node is resolved.
+ * The parts of a {@link MatrixNodeData} an Entity sets on its own `matrix` field. When the node is
+ * resolved, a missing name, source or Rating comes from the Entity; effects and description never
+ * do, and Node Type defaults to general.
  */
 export type EntityMatrixData = Partial<Omit<MatrixNodeData, "kind" | "id" | "matrix">>
 

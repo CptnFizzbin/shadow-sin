@@ -109,8 +109,8 @@ export const MatrixNodeFormulas = {
   getNodeId,
 
   /**
-   * The Matrix node `entity` presents, filled in from the Entity itself wherever its own `matrix`
-   * field leaves a gap. A Known Node is its own node. An Entity whose node inherits — an attached
+   * The Matrix node `entity` presents. A name, source or Rating its own `matrix` field leaves out
+   * comes from the Entity; effects and description never do. A Known Node is its own node. An Entity whose node inherits — an attached
    * Item that sets no `matrix` of its own and whose type has a node by default, or any Entity with
    * `matrix.inherit` — gets the node of its nearest ancestor that has one, skipping ancestors with
    * none.

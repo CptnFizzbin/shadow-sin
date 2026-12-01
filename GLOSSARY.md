@@ -305,8 +305,8 @@ _Avoid_: persona (a Runner's own matrix self, not a device's)
 Whether an Entity has a **Matrix Entity**, and how its Matrix Entity differs from the Entity
 itself. An Entity can have no presence, use its type's default, or record only what differs —
 such as its own Matrix Attributes or Node Type. Matrix is on by default; a few types, such as
-Spells, Qualities and **Magical** gear, start without a presence, and the Player can switch it on in
-the Entity's settings. Whatever the presence leaves out comes from the Entity: its name, source and
+Spells, Qualities and **Magical** gear, start without a presence; a top-level Item's presence can be
+switched on in its settings. Whatever the presence leaves out comes from the Entity: its name, source and
 Rating, and its own attributes, which take priority over the presence's. Each Matrix Attribute
 falls back to the node's Rating (the presence's own, else the Entity's), then to 1. The Entity's GameEffects are never copied onto its
 Matrix Entity.
@@ -314,7 +314,7 @@ _Avoid_: matrix flag, matrix stats
 
 **Inherit** (Matrix Presence):
 A Matrix Presence that shares the Matrix Entity of the nearest ancestor that has one, ignoring any
-stats of its own. An Attachment inherits by default — a smartgun shares its gun's Matrix Entity.
+stats of its own. An Attachment whose type has a Matrix Entity by default inherits by default — a smartgun shares its gun's Matrix Entity.
 With no such ancestor, the Entity has no Matrix Entity.
 
 **Node**:

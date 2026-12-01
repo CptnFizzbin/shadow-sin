@@ -101,9 +101,10 @@ A device's own rating is a node-only value, separate from the Item's Rating, so 
 into `matrix`. Keeping it apart means an Item that also has its own Rating doesn't lose one of the
 two.
 
-An attachment's Matrix presence can't be switched in the Item form: an attachment always shares
-its nearest ancestor's node there, matching how attached gear behaves at the table. A stored
-`matrix` without `inherit` can still give an attachment its own node.
+An attachment's Matrix presence can't be switched in the Item form. Saved through the form, an
+attachment whose type has a node by default shares its nearest ancestor's node, and one whose type
+is off by default has none. A stored `matrix` without `inherit` can still give an attachment its
+own node.
 
 ## Constraints
 

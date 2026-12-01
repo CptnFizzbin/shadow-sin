@@ -44,8 +44,9 @@ function takeDeviceStats(item: MigratingItem): MigratingItemMatrix | undefined {
 /**
  * Replace each Item's `matrixDisabled` flag and a Device's own `deviceRating`, `response`,
  * `system`, `firewall` and `signal` with the Item's `matrix` field:
- * - an attachment keeps sharing its parent's node, so its flag is dropped and any Device stats it
- *   had are kept under `matrix` with `inherit: true`;
+ * - an attachment's flag is dropped, so it inherits its nearest ancestor's node when its type
+ *   has one by default and has none otherwise; any Device stats it had are kept under `matrix`
+ *   with `inherit: true`;
  * - `matrixDisabled: true` becomes `matrix: false`;
  * - a Device's stats become `matrix.rating` and `matrix.attributes`, leaving out 0s;
  * - `matrixDisabled: false` on Magical gear, which has no node by default, becomes `matrix: {}`.
