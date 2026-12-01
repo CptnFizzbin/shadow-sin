@@ -103,7 +103,7 @@ describe("ManageKarmaDialog", () => {
   describe("with the karma.sell.enabled House Rule on", () => {
     const sellingOn: FeatureFlagsData = { [houseRules["karma.sell.enabled"].ref]: true }
 
-    it("sells at a karma.sell.nuyenPerKarma rate overridden by the House Rule", async () => {
+    it("sells at a non-default karma.sell.nuyenPerKarma rate", async () => {
       // Arrange
       const { store } = renderDialog({
         karma: 10,
