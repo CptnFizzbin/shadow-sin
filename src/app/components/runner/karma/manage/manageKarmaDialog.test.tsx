@@ -103,7 +103,7 @@ describe("ManageKarmaDialog", () => {
   describe("with the karma.sell.enabled House Rule on", () => {
     const sellingOn: FeatureFlagsData = { [houseRules["karma.sell.enabled"].ref]: true }
 
-    it("sells at the karma.sell.nuyenPerKarma rate", async () => {
+    it("sells at a non-default karma.sell.nuyenPerKarma rate", async () => {
       // Arrange
       const { store } = renderDialog({
         karma: 10,
@@ -118,9 +118,10 @@ describe("ManageKarmaDialog", () => {
 
       // Assert
       await waitFor(() => expect(store.getState().runner.nuyen.current).toBe(2000))
+      expect(store.getState().runner.karma.current).toBe(8)
     })
 
-    it("sells karma for nuyen at the karma.sell.nuyenPerKarma rate", async () => {
+    it("sells karma for nuyen at the default karma.sell.nuyenPerKarma rate without lowering total earned", async () => {
       // Arrange
       const { store } = renderDialog({ karma: 10, total: 20, nuyen: 100, featureFlags: sellingOn })
       fireEvent.click(screen.getByRole("button", { name: /sell karma/i }))

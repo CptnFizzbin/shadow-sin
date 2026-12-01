@@ -53,7 +53,7 @@ describe("ActiveSkillsList", () => {
 
   it("removing an active skill dispatches removeActiveSkill and updates the store", async () => {
     // Arrange
-    renderInBuilder(<ActiveSkillsList />, {
+    const store = renderInBuilder(<ActiveSkillsList />, {
       runner: runnerDataFactory({
         afterBuild: (runner) => {
           runner.skills = {
@@ -69,15 +69,18 @@ describe("ActiveSkillsList", () => {
     const removeButton = screen.getAllByRole("button").find((button) => button.textContent === "")
     fireEvent.click(removeButton!)
 
-    // Assert: the UI re-rendered off the updated store — the skill and its
-    // "Active Skills" section header are both gone, replaced by the empty state.
-    await waitFor(() => expect(screen.queryByText(SkillKey.pistols)).toBeNull())
+    // Assert: state updated...
+    await waitFor(() => expect(store.getState().runner.skills.activeSkills).toHaveLength(0))
+    // ...and the UI re-rendered off that same state — the skill and its "Active Skills" section
+    // header are both gone, replaced by the empty state.
+    expect(screen.queryByText(SkillKey.pistols)).toBeNull()
+    expect(screen.queryByText("Active Skills")).toBeNull()
     expect(screen.getByText("No active skills added")).toBeTruthy()
   })
 
   it("editing and saving an active skill's specialization dispatches setActiveSkill and updates the store", async () => {
     // Arrange
-    renderInBuilder(<ActiveSkillsList />, {
+    const store = renderInBuilder(<ActiveSkillsList />, {
       runner: runnerDataFactory({
         afterBuild: (runner) => {
           runner.skills = {
@@ -98,7 +101,11 @@ describe("ActiveSkillsList", () => {
     fireEvent.click(await screen.findByRole("option", { name: "Revolvers" }))
     fireEvent.click(within(dialog).getByRole("button", { name: /save/i }))
 
-    // Assert: the UI re-rendered off the updated store.
+    // Assert: state updated...
+    await waitFor(() => expect(store.getState().runner.skills.activeSkills).toEqual([
+      expect.objectContaining({ name: SkillKey.pistols, rating: 3, specialization: "Revolvers" }),
+    ]))
+    // ...and the UI re-rendered off that same state.
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
     expect(screen.getByText("Revolvers")).toBeTruthy()
   })
