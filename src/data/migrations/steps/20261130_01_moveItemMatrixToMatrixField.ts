@@ -62,7 +62,8 @@ function moveMatrixFlags(item: MigratingItem): void {
   delete item.matrixDisabled
   const deviceStats = item.itemType === "device" ? takeDeviceStats(item) : undefined
 
-  // An attachment inherits its nearest ancestor's node by default, so its own stats are dropped.
+  // An attachment inherits its nearest ancestor's node (or has none) by default, so its own stats and
+  // `matrixDisabled` are dropped.
   if (isAttached) return
   if (matrixDisabled === true) {
     item.matrix = false

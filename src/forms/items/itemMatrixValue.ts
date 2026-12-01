@@ -48,9 +48,9 @@ export function matrixValueForWireless(item: ItemData, wirelessOn: boolean): Ite
 }
 
 /**
- * Cleans up the `matrix` value an Item form submits: leaves out unset (0) stats, drops a node
- * that sets nothing the Item's type doesn't already default to, and drops an attachment's node
- * object so it falls back to its type's default. A `matrix` that isn't an object is kept as is.
+ * Cleans up the `matrix` value an Item form submits: leaves out unset (0) stats, turns a node that
+ * sets nothing into unset (or `true` on a type with no node by default), and drops an attachment's
+ * node object so it falls back to its type's default. A `matrix` that isn't an object is kept as is.
  *
  * @param item - the Item as submitted
  * @returns the value to store in its `matrix` field
@@ -69,7 +69,7 @@ export function normalizeItemMatrix(item: ItemData): ItemData["matrix"] {
     ...(Object.keys(setAttributes).length > 0 && { attributes: setAttributes }),
   }
 
-  // The Matrix presence toggle is hidden for attachments: they share their nearest ancestor's node.
+  // The Matrix presence toggle is hidden for attachments: they share their nearest ancestor's node, or have none.
   if (item.items.parentId !== null) return undefined
   const setsNothing = Object.values(cleaned).every((value) => value === undefined)
   if (setsNothing) return isMatrixOffByDefault(item) ? true : undefined

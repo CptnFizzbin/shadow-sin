@@ -37,6 +37,10 @@ const isMatrixNodeEntity = (entity: EntityData): entity is MatrixNodeData => ent
 /**
  * The node `entity` presents itself, ignoring its ancestors: a {@link MatrixNodeData}, `null` when
  * it has none, or {@link inheritsNode} when it takes its nearest ancestor's node.
+ *
+ * @param entity - the Entity whose own node to resolve
+ * @param isAttached - whether `entity` is attached to a parent, which makes an unset `matrix` inherit
+ * @returns the node, `null`, or {@link inheritsNode}
  */
 function resolveOwnNode(entity: EntityData, isAttached: boolean): MatrixNodeData | null | typeof inheritsNode {
   if (isMatrixNodeEntity(entity)) return entity

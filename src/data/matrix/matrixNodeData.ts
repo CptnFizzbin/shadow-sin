@@ -40,7 +40,7 @@ export type EntityMatrixData = Partial<Omit<MatrixNodeData, "kind" | "id" | "mat
 /**
  * An Entity's `matrix` field. Unset means its type's default.
  * - `false`: the Entity has no Matrix node.
- * - `true`: the Entity has a node filled entirely from the Entity; the same as `{}`.
+ * - `true`: the Entity has a node of its own: the parts its type presets, the rest from the Entity; the same as `{}`.
  * - `"inherit"`: the Entity uses the node of its nearest ancestor that has one.
  * - an object: the Entity has a node, and the object sets the parts that differ from the Entity.
  */
