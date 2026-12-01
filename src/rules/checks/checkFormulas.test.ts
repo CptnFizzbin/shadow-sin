@@ -23,18 +23,18 @@ describe("CheckFormulas.getDuration", () => {
     },
     {
       description: "keeps seconds unchanged without simplification",
-      inputs: { interval: { seconds: 15 }, attempts: 2 },
-      expected: { seconds: 30 },
+      inputs: { interval: { seconds: 45 }, attempts: 2 },
+      expected: { seconds: 90 },
     },
     {
       description: "keeps minutes unchanged without simplification",
-      inputs: { interval: { minutes: 5 }, attempts: 2 },
-      expected: { minutes: 10 },
+      inputs: { interval: { minutes: 40 }, attempts: 2 },
+      expected: { minutes: 80 },
     },
     {
       description: "keeps hours unchanged without simplification",
-      inputs: { interval: { hours: 3 }, attempts: 2 },
-      expected: { hours: 6 },
+      inputs: { interval: { hours: 15 }, attempts: 2 },
+      expected: { hours: 30 },
     },
     {
       description: "keeps days unchanged without simplification",

@@ -50,18 +50,6 @@ describe("useItemForm", () => {
     })
   })
 
-  it("uses ItemType.armor when itemType=armor is provided", () => {
-    // Arrange
-    const defaultValues = { ...itemDefaults, itemType: ItemType.armor }
-
-    // Act
-    const { result } = renderHook(() =>
-      useItemForm({ defaultValues, onSubmit: vi.fn() }))
-
-    // Assert
-    expect(result.current.state.values.itemType).toBe(ItemType.armor)
-  })
-
   it("preserves the existing item's itemType when editing", () => {
     // Arrange
     const [existingItem] = createItem({

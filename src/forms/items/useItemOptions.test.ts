@@ -24,7 +24,7 @@ const newItem: ItemData = {
 
 describe.concurrent("initializeOptions", () => {
   describe("new item (isEditMode = false)", () => {
-    it("returns all toggleable options disabled by default", () => {
+    it("disables every toggleable option but shows cost and availability by default", () => {
       // Arrange & Act
       const options = initializeOptions(newItem, false)
 
@@ -54,7 +54,7 @@ describe.concurrent("initializeOptions", () => {
     })
   })
 
-  describe("force-enabled options (forced=true)", () => {
+  describe("options switched on through defaults (enabled=true)", () => {
     it("enables hasRating when enabled=true", () => {
       // Arrange & Act
       const options = initializeOptions(newItem, false, { hasRating: { enabled: true } })
@@ -190,7 +190,7 @@ describe.concurrent("initializeOptions", () => {
       expect(options.isSubItem).toBe(true)
     })
 
-    it("does NOT enable isSubItem in edit mode when parentId is undefined", () => {
+    it("does NOT enable isSubItem in edit mode when the item has no parent", () => {
       // Arrange
       const item: ItemData = { ...baseItem }
 

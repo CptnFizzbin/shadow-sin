@@ -60,7 +60,7 @@ describe.concurrent("createDialogAwareScrollRestoration", () => {
     expect(result).toBe(true)
   })
 
-  it("returns to the original page when one dialog's guard replaces another's", () => {
+  it("leaves scroll alone when history returns to the original page after one dialog's guard replaced another's", () => {
     // Arrange
     const shouldRestoreScroll = createDialogAwareScrollRestoration()
     shouldRestoreScroll(makeLocation("page-a"))
