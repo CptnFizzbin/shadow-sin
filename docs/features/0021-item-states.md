@@ -144,7 +144,7 @@ New or changed `GLOSSARY.md` terms (now in `GLOSSARY.md`):
   meant "not Stashed".
 - **On Hand** (new): not Stashed, meaning Available, Equipped, or Implanted. This is what Available used to mean.
 - **Loaded** (Program, extended): also the on-screen label for a Program's or Software's Available state. A Program
-  on hand is Loaded on its Matrix Entity; a Stashed Program is Loaded nowhere.
+  on hand is Loaded on a Matrix Entity or an Agent; a Stashed Program is Loaded nowhere.
 - **Equipped** / **Stashed**: unchanged in meaning. Drop the note that un-stashing restores the previous state.
 
 ## Rough Interface Sketches
