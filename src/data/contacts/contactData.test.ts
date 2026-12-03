@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import { ContactDataSchema } from "./contactData.ts"
 import { ContactSkillType } from "./contactSkillData.ts"
+import { FavourDirection } from "./favourData.ts"
 
 const baseContact = {
   id: "00000000-0000-4000-8000-000000000001",
@@ -46,5 +47,16 @@ describe.concurrent("ContactDataSchema", () => {
       { id: expect.any(String), name: "Street Gangs", type: ContactSkillType.knowledge, specialization: "Halloweeners" },
     ])
     expect(contact).not.toHaveProperty("knowledgeSkills")
+  })
+
+  it("imports a favour without a rating at rating 1", () => {
+    // Arrange
+    const input = { ...baseContact, favours: [{ description: "Safehouse", direction: FavourDirection.runnerOwes }] }
+
+    // Act
+    const contact = ContactDataSchema.parse(input)
+
+    // Assert
+    expect(contact.favours).toEqual([{ description: "Safehouse", direction: FavourDirection.runnerOwes, rating: 1 }])
   })
 })

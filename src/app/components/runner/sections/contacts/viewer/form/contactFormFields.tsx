@@ -9,9 +9,10 @@ import TextField from "@mui/material/TextField"
 import { RiAddLine, RiDeleteBin6Line } from "@remixicon/react"
 import { z } from "zod"
 
-import { FavourDirection } from "#data/contacts/favourData.ts"
+import { FAVOUR_RATING_MAX, FAVOUR_RATING_MIN, FavourDirection } from "#data/contacts/favourData.ts"
 import { contactFormOpts } from "#forms/contacts/useContactForm.tsx"
 import { withFieldGroup } from "#forms/tanstackForm/useAppForm.ts"
+import { CounterInput } from "#ui/form/inputs/counter/counterInput.tsx"
 import { Label } from "#ui/text/label.tsx"
 
 import { ContactSkillsEditor } from "./contactSkillsEditor.tsx"
@@ -92,13 +93,22 @@ export const ContactFormFields = withFieldGroup({
                 <Label label="Favours" variant="outlined" />
 
                 {favours.map((favour, index) => (
-                  <Stack key={index} direction="row" sx={{ alignItems: "flex-start" }}>
+                  <Stack key={index} direction="row" sx={{ alignItems: "flex-start", flexWrap: "wrap" }}>
                     <TextField
                       label="Description"
                       size="small"
-                      fullWidth
                       value={favour.description}
                       onChange={(e) => field.replaceValue(index, { ...favour, description: e.target.value })}
+                      sx={{ flex: "1 1 240px" }}
+                    />
+                    <CounterInput
+                      label="Rating"
+                      size="small"
+                      min={FAVOUR_RATING_MIN}
+                      max={FAVOUR_RATING_MAX}
+                      value={favour.rating}
+                      onChange={(rating) => field.replaceValue(index, { ...favour, rating: rating ?? FAVOUR_RATING_MIN })}
+                      sx={{ width: 120 }}
                     />
                     <FormControl size="small" sx={{ minWidth: 140 }}>
                       <InputLabel>Direction</InputLabel>
@@ -131,7 +141,11 @@ export const ContactFormFields = withFieldGroup({
                   color="secondary"
                   size="small"
                   startIcon={<RiAddLine />}
-                  onClick={() => field.pushValue({ description: "", direction: FavourDirection.contactOwes })}
+                  onClick={() => field.pushValue({
+                    description: "",
+                    direction: FavourDirection.contactOwes,
+                    rating: FAVOUR_RATING_MIN,
+                  })}
                 >
                   Add Favour
                 </Button>
