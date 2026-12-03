@@ -10,6 +10,10 @@ store's shape, how it's created, and its selector/dispatch hooks are defined in 
 - Components and hooks dispatch Runner writes with `useRunnerStoreDispatch`
   (`src/state/runner/runnerStore.dispatch.ts`) — the one Runner dispatch hook. Don't add a parallel
   `useDispatch.withTypes` hook for the Runner store (#711).
+- A cascade (removing or fixing state that a change left dangling) belongs in the slice reducer that owns both
+  sides when one does. When no single slice can see both sides, it runs as a post-pass in the Runner's root reducer,
+  after the domain reducers: a pure function of the state before and after the action that returns the new state
+  untouched when there is nothing to fix.
 - Store instances are stable — never re-create one on every render.
 - When adding a slice, follow the layout of an existing sibling domain folder rather than inventing a new shape.
 - Small ad hoc UI stores (dice, Karma-spend staging, ...) are not part of the Runner store (`src/state/runner/`):

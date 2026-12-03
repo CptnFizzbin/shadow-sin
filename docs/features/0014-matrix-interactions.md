@@ -58,10 +58,11 @@ wired up yet — still open for a follow-up slice.
   any Entity's matrix-stats bag both become `Partial<Record<AttributeKey, number>>`;
   `selectAttrBase`/`selectAttrValue` return `0` for an absent or inapplicable key. See
   `docs/adr/0012-matrix-entity-model.md`.
-- `EntityData.matrix?: true | MatrixStats` needs threading through every Entity kind that can
-  have a matrix presence. `true` derives all four stats from the Entity's own **Rating**;
-  `MatrixStats` (`Partial<MatrixAttrs>`) overrides specific keys, falling back to Rating for the
-  rest.
+- An Entity's Matrix presence follows
+  [ADR-0023](../adr/0023-matrix-presence-on-the-entity.md): an optional `matrix` field records
+  only what the Entity's Matrix node changes, and the full node is worked out from the Entity.
+  See `docs/features/0015-entity-interface-decomposition.md` → "Matrix presence" for what goes
+  where and the slices.
 - `MatrixNode` is a new top-level Entity kind (not an `Item`) — needs its own `MatrixNodeData`
   type, wherever Entity kinds are enumerated/switched over.
 - `Program` (existing `ItemType.program`) gains `Agent` as a subtype (`Entity → Item → Program →
@@ -95,8 +96,8 @@ wired up yet — still open for a follow-up slice.
 
 ## Domain Notes
 
-New/changed `GLOSSARY.md` terms (full definitions there): **MatrixAttrs**, **Entity Matrix
-Presence**, **MatrixNode**, **Node Type**, **Processor Limit**, **Subscription Limit**, **Access
+New/changed `GLOSSARY.md` terms (full definitions there): **MatrixAttrs**, **Matrix Presence**,
+**MatrixNode**, **Node Type**, **Processor Limit**, **Subscription Limit**, **Access
 Level**, **Matrix Game State**, **Known Node**, **ActiveProgram**, **Clear Matrix Session**,
 **Agent** (revised — now an `Item`/`Program` subtype, not a standalone Entity).
 
@@ -114,11 +115,9 @@ enum AttributeKey {
   system = "system",
 }
 
-type MatrixStats = Partial<Record<AttributeKey, number>> // conceptually restricted to the 4 matrix keys
-
 interface EntityData {
   // ...existing fields
-  matrix?: true | MatrixStats
+  matrix?: boolean | "inherit" | Partial<MatrixNodeData> // Matrix presence — see ADR-0023
 }
 
 enum NodeType { general = "general", nexus = "nexus" }
@@ -126,8 +125,9 @@ enum NodeType { general = "general", nexus = "nexus" }
 interface MatrixNodeData extends EntityData {
   id: string
   name: string
-  matrix: MatrixStats // MatrixNode is always fully specced; no separate top-level `rating`
+  attributes: Partial<Record<AttributeKey, number>> // a Known Node's stats are always its own
   nodeType: NodeType
+  wireless?: boolean | "removed" // the node's antenna; unset counts as true
 }
 
 enum AccessLevel { none = "none", public = "public", user = "user", security = "security", admin = "admin" }
@@ -185,8 +185,10 @@ interface AgentData extends ProgramData, EntityWithAttrs, EntityWithDamage {
   — the `EntityWithAttrs`/`EntityWithDamage` capability traits Agent composes onto the base Item
   shape
 - [`docs/features/0018-matrix-entities.md`](./0018-matrix-entities.md) — next design round:
-  Matrix Entities, Loaded/Running Programs, and Agents; supersedes this doc's `matrix?: true |
-  MatrixStats` presence and `ActiveProgram` model for everything except Known Nodes
+  Matrix Entities, Loaded/Running Programs, and Agents; supersedes this doc's `ActiveProgram`
+  model for everything except Known Nodes
+- [`docs/adr/0023-matrix-presence-on-the-entity.md`](../adr/0023-matrix-presence-on-the-entity.md)
+  — the Matrix presence shape sketched above
 - [`docs/adr/0012-matrix-entity-model.md`](../adr/0012-matrix-entity-model.md) — the attribute
   unification and Agent-as-Item decisions this feature is built on
 

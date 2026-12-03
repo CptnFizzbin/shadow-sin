@@ -294,12 +294,24 @@ attributes, and Response and Signal come from its current **Active Node**.
 _Avoid_: hardware stats, device stats
 
 **Matrix Entity**:
-The matrix side of anything that can act as a matrix node — a commlink, a drone, a smartgun, a
-**Known Node**, an **Agent**. It has Matrix Attributes, a **Node Type**, the Programs **Loaded** on
-it, and the Programs **Running** on it. A device's physical accessories belong to the device, not
-to its Matrix Entity. Most gear has one by default; **Magical** gear, such as a Focus, doesn't unless
-the Player opts it in.
+The matrix side of anything that can act as a matrix node — a commlink, a drone, a **Known
+Node** — with its Matrix Attributes, **Node Type**, **Wireless** antenna, and the Programs **Loaded**
+and **Running** on it. A device's physical accessories belong to the device, not to its Matrix Entity.
 _Avoid_: persona (a Runner's own matrix self, not a device's)
+
+**Matrix Presence**:
+Whether an Entity shows up on the Matrix, and how its **Matrix Entity** differs from the Entity
+itself. ADR-0023 and ADR-0024 record when an Entity has one and what it takes from the Entity.
+_Avoid_: matrix stats
+
+**Inherit** (Matrix Presence):
+A Matrix Presence that shares the Matrix Entity of the nearest device it's attached to that has one,
+**Wireless** antenna included — a smartgun shares its gun's Matrix Entity.
+
+**Wireless** (Matrix Entity):
+A Matrix Entity's antenna: on, when it can be reached wirelessly; off, when switched off and able to
+be switched back on; or removed, when taken out for good.
+_Avoid_: wireless switch (the antenna belongs to the Matrix Entity, not the Item)
 
 **Node**:
 Any Matrix Entity a Runner can connect to and run Programs on — the Runner's own devices as well as
@@ -343,11 +355,12 @@ Attributes are its hardware ratings.
 
 **Program**:
 Software that runs on a Node. In a Matrix Test a Program plays the part a Skill plays in a physical
-test (e.g. Response + Analyze). Each copy of a Program is **Loaded** on at most one Matrix Entity.
+test (e.g. Response + Analyze). Each copy of a Program is **Loaded** on at most one Matrix Entity or
+**Agent**.
 _Avoid_: app, software (software is the broader category; Program is the kind used in tests)
 
 **Loaded** (Program):
-A Program stored on a Matrix Entity. Putting it on a second device means moving it or making a new
+A Program stored on a Matrix Entity or an **Agent**. Putting it on a second device means moving it or making a new
 copy. A Program that is **Available** is shown as Loaded; a **Stashed** one is Loaded nowhere.
 _Avoid_: installed
 
@@ -366,11 +379,8 @@ A property of a Program: a copy-protected Program can be moved to another device
 
 **Agent**:
 An autonomous Program — a matrix construct that acts on its own, not just software a persona uses —
-distinguished from other Programs by its category, alongside categories like Attack or Browse. It
-is also a **Matrix Entity**: it has its own Loaded and Running Programs, which go with it when it
-moves to another Node, and a script. It has its own System and Firewall ratings and a Matrix damage
-track; its Rating is the skill side of any test it rolls, and its Response and Signal always come
-from the Node it's running on. Needs a **StatusSheet**.
+distinguished from other Programs only by its category, alongside categories like Attack or Browse.
+Needs a **StatusSheet**.
 _Avoid_: bot
 
 **Matrix Test**:
@@ -640,10 +650,13 @@ run.
   their Runners.
 - A **Runner** lives in exactly one **Storage Source**; copying it elsewhere makes a new Runner.
 - An **Item** can have **Attachments**, which can have their own, to any depth.
-- An **Item** can have a **Matrix Entity**, which makes it a **Node**. A **Program** is **Loaded**
-  on exactly one Matrix Entity and can be **Running** on any number of Nodes.
-- An **Agent** is both a **Program** and a **Matrix Entity**, so Programs can be Loaded and Running
-  on an Agent, which is itself Loaded and Running somewhere else.
+- An **Item** can have a **Matrix Entity**, which makes it a **Node**. A **Program** is **Loaded** on
+  at most one Matrix Entity or **Agent** and can be **Running** on any number of Nodes.
+- An **Agent** is a **Program**, Loaded and Running somewhere like any other, with no **Matrix
+  Presence** unless the Player gives it one. Programs can also be Loaded on an Agent, which runs
+  them the way a Runner does and takes them and its script along when it moves to another Node.
+- An **Agent** has its own System, Firewall and Matrix damage track; its Rating is the skill side of
+  any test it rolls, and its Response and Signal come from the Node it's running on.
 - **GameEffects** come from Items, Qualities, Spells, Complex Forms, and Adept Powers — never from
   Spirits, Sprites, or Agents — and each one's **Scope** is worked out from where its source sits
   among the Runner's Items.

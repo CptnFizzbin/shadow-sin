@@ -5,16 +5,27 @@
 > **GitHub Issues / PRs:**
 > <!-- Added once this is sliced. -->
 
-Gives every matrix-capable thing — a commlink, a drone, a smartgun, a Known Node, an Agent — one
+Gives every matrix-capable thing — a commlink, a drone, a smartgun, a Known Node — one
 shared **Matrix Entity** shape, so Programs can be *loaded* onto a device (stored on it) and
 *running* on a node (active on it), and so Agents can carry and run their own Programs. This is
 the model the Matrix tab's "Run Program" / "Run Agent" / "Move Agent" / "Terminate" controls
-will be built on. It supersedes the `matrix?: true | MatrixStats` presence flag and the flat
+will be built on. It supersedes the flat
 `ActiveProgram { sourceId, nodeId }` list from
 [`0014-matrix-interactions.md`](./0014-matrix-interactions.md) for everything except Known Nodes
 (see Constraints).
 
 ## Decisions so far
+
+> [ADR-0023](../adr/0023-matrix-presence-on-the-entity.md) supersedes the storage decisions below:
+> an Item's Matrix Entity is worked out from the Item's own `matrix` field rather than stored
+> separately and referenced by id, so the `_data_.entities` store and loading Programs as
+> attachment children of a stored Matrix Entity need redesigning against that. See
+> `docs/features/0015-entity-interface-decomposition.md` → "Matrix presence".
+>
+> An Agent is a Program, not a Matrix Entity: it is a Program in every respect, with no Matrix
+> presence unless the Player gives it one, and like a Runner it has Programs Loaded on it and runs
+> them. The "Agents are both a Program and a Matrix Entity" decision below no longer holds; see
+> the Agent questions under Open Questions.
 
 Settled in a design grilling session; see [ADR 0020](../adr/0020-matrix-entity-by-reference.md)
 for the structural "why".
@@ -69,16 +80,17 @@ for the structural "why".
 - [ ] **Entity store scope** — `_data_.entities` holds Items and Matrix Entities this feature;
       do spirits, sprites, qualities, spells, complex forms, and powers move in later, and under
       which feature?
-- [ ] **Device hardware stats** — `DeviceData.response/signal/system/firewall` move into its
-      Matrix Entity's `attributes`; what happens to `deviceRating`, `dataProcessing`, and
-      `programSlots`?
+- [ ] **Device hardware stats** — Device Rating and the four Matrix stats move into the
+      device's `matrix` field (ADR-0023); what happens to `dataProcessing` and `programSlots`?
 - [ ] **Reconcile with the shipped Agent (#622)** — Agents now exist (`ProgramType.agent`,
       `AgentData` with its own `attributes`), and a Program attached to an Agent currently means
       it is *running* on the Agent. This doc treats attachment as **Loaded** and tracks
       **Running** separately in `programs.runningIds`; the Agent slice needs a migration from
       one meaning to the other.
-- [ ] **Agent `kind`** — an Agent is a Program Item and a Matrix Entity; which `kind` does it
-      carry, and how do "find all Matrix Entities" selectors include it?
+- [ ] **Agent's Loaded Programs** — an Agent is a Program Item, not a Matrix Entity, yet has
+      Programs Loaded on it and runs them like a Runner. Where are an Agent's Loaded Programs
+      kept, and how does running them on the Agent's host Node count toward that Node's
+      **Processor Limit**?
 
 ## Constraints
 
@@ -96,7 +108,7 @@ for the structural "why".
 
 New/changed `GLOSSARY.md` terms: **Matrix Entity**, **Node** (now any Matrix Entity, including the
 Runner's own devices), **Active Node**, **Loaded**, **Running**, **Terminate**, **Copy
-Protection**, **Agent** (revised), **Program** (revised). **Entity Matrix Presence**,
+Protection**, **Agent** (revised), **Program** (revised). **Entity Matrix Presence** (replaced by **Matrix Presence**),
 **ActiveProgram**, and **Matrix Game State** are no longer glossary entries.
 
 ## Rough Interface Sketches

@@ -20,7 +20,7 @@ An overhaul of how Players see and act on their Items during play; adding and ed
 left for a later feature. The Gear page is the Runner's complete inventory; the other runner tabs (Offense, Defense,
 Vehicles, Drones, Licenses, Matrix) are prefiltered views of the Items the Runner has on hand.
 Every Item gets one consistent set of actions wherever its card appears, Items nest to any depth,
-and every Item is a Matrix node unless the Player turns that off.
+and each Item's Matrix presence follows its type's default unless the Player changes it.
 
 Problems this addresses, as of the current Gear page:
 
@@ -61,10 +61,12 @@ Problems this addresses, as of the current Gear page:
   render and act on the whole tree, not just one level.
 - **Attachments inherit their parent's state.** Stashing or equipping an Item applies to its
   whole Attachment tree.
-- **Every Item is a Matrix node by default.** An Item that sets no Matrix attributes is a
-  Rating 1 node. The Item's edit form has a flag that disables its Matrix presence entirely.
-  Attachments share their parent's node, and an Item with wireless off or removed is offline
-  rather than node-less (shipped in #666).
+- **Each Item type has a default Matrix presence** (see
+  [ADR-0024](../adr/0024-item-types-set-a-default-matrix-presence.md)): some are a node, some
+  have none, some share their parent's, and some start with preset stats. The edit form of an
+  Item that isn't an Attachment has a flag that disables its Matrix presence entirely.
+- **Attachments share their parent's node, and a device whose antenna is off or removed is
+  offline rather than node-less** (shipped in #666).
 - **Sell** removes the Item and credits its sale price to the Runner's Nuyen. The sale price
   defaults to 50% of the cost and the Player can change it before confirming. Selling records no
   transaction history.
