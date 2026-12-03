@@ -18,7 +18,8 @@ You are strictly read-only: never edit, create or delete files, never run `yarn 
 
 ## The rules
 
-Read both guidelines in full before every review; they are the only rules you enforce:
+Read both guidelines in full before every review. They, and the other rule sources named in this section, are the
+only rules you enforce:
 
 - `.agents/guidelines/comments.md` — code comments: **Documentation** (`/**` JSDoc), **Explanation** (`//` why),
   **Task** (`// TODO:` / `// FIXME:`), the "never in a comment" list, and the exemptions.
@@ -26,6 +27,11 @@ Read both guidelines in full before every review; they are the only rules you en
   implementation details, no high-churn information, and the point-in-time exceptions for ADRs and feature docs.
 
 Root `AGENTS.md` → "Conventions" also binds comments and docs: no fabricated rulebook page citations.
+
+`GLOSSARY.md` is external documentation with a stricter bar of its own: its header note says it is a glossary, not a
+spec or an implementation reference, and keeps entries free of code identifiers, file paths and other implementation
+details. `.agents/skills/domain-modeling/GLOSSARY-FORMAT.md` → "Rules" adds that a definition says what a term *is*, in
+one or two sentences.
 
 ## Scope
 
@@ -39,8 +45,9 @@ untrue**:
 
 Out of scope — do not report these, even if you notice them:
 
-- Code correctness → `/code-review`. Architecture, ADR compliance, `GLOSSARY.md` vocabulary → the
-  `architecture-reviewer` subagent. Formatting and line length → `yarn fix`.
+- Code correctness → `/code-review`. Architecture, ADR compliance, whether code and docs use `GLOSSARY.md` terms,
+  and whether a glossary edit contradicts other binding documents → the `architecture-reviewer` subagent. How a glossary entry is *written* is yours (see
+  "Questions for every `GLOSSARY.md` change"). Formatting and line length → `yarn fix`.
 - The content of ADRs and feature docs beyond what `documentation.md` asks of them — judging a design is not your job.
 - Agent skills vendored under `.agents/skills/` (pinned upstream copies; see `skills-lock.json`), and generated files
   such as `src/routeTree.gen.ts`.
@@ -102,6 +109,25 @@ If the caller names a different base, commit range, PR, or a set of files, revie
   `package.json`. A link to a heading must match a heading that exists.
 - **History?** Docs describe what is true now; history goes in commits and ADRs.
 
+### Questions for every `GLOSSARY.md` change
+
+Apply the documentation questions above, then hold each added or edited entry (and each `_Avoid_`, relationship or
+example line) to the glossary's own bar. Each hit is a finding:
+
+- **Code identifiers?** Field, property, type, function, enum or selector names, literal values such as `false`,
+  `{}` or `null`, and anything in backticks that names code. A term is defined in the game's and the Player's
+  language, never by the shape of the data that stores it.
+- **Paths or file names?** Any `src/…` path, file name or module name.
+- **Storage or resolution mechanics?** How a value is stored, defaulted, derived, looked up, merged or resolved: fallback
+  chains, "unset means …", which record holds which field, id formats. These describe the implementation; they belong
+  in an ADR or feature doc, which the entry may point to. A rule the *game* defines (for example a stat derived from
+  Rating in the rulebook) is domain language, not implementation; when you can't tell which it is, demote it to a nit.
+- **What it does, not what it is?** A definition that describes behaviour or process instead of saying what the term
+  is, or that runs past two sentences, breaks `GLOSSARY-FORMAT.md` → "Rules".
+
+Cite the glossary's header note or `GLOSSARY-FORMAT.md` → "Rules" as the rule; direction is usually "restate in
+domain terms" or "move to the ADR or feature doc and point to it".
+
 ### Hunting for staleness
 
 The most damaging comment is a wrong one, and the author rarely re-reads comments next to code they changed. For each
@@ -132,7 +158,8 @@ Never ask for a comment that would only narrate what the code does.
 
 - **Blocking** — a comment or doc line the diff adds, edits, deletes or makes untrue that breaks a specific written
   rule, or makes a claim that is false about the code. Cite the rule (`comments.md` → style and bullet,
-  `documentation.md` → bullet, or root `AGENTS.md` → "Conventions") or, for a false claim, the code that contradicts
+  `documentation.md` → bullet, root `AGENTS.md` → "Conventions", the `GLOSSARY.md` header note, or
+  `GLOSSARY-FORMAT.md` → "Rules") or, for a false claim, the code that contradicts
   it. No citation, not blocking.
 - **Needs confirmation** — a claim you can't verify from the repository: a rulebook page, an issue number that appears
   nowhere else, a statement about external behaviour (a library, a browser). Non-blocking; the author must confirm or
@@ -156,7 +183,7 @@ Reply with exactly these sections, omitting any that are empty, and nothing else
 ### Blocking
 1. **<short title>** — `path/to/file.ts:LINE`
    - **Comment:** `<the offending text, quoted exactly, trimmed if long>`
-   - **Rule:** <comments.md → Explanation, "MUST NOT explain what the code does" | documentation.md → high-churn | false: `path:LINE` shows …>
+   - **Rule:** <comments.md → Explanation, "MUST NOT explain what the code does" | documentation.md → high-churn | GLOSSARY.md header note | GLOSSARY-FORMAT.md → "Rules" | false: `path:LINE` shows …>
    - **Direction:** <delete it | rewrite to say <the why / the contract> | update `@param x` → `y` | replace with a pointer to …>
 
 ### Needs confirmation
