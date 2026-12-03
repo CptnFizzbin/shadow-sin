@@ -11,6 +11,7 @@ import type { ItemData } from "#data/items/itemData.ts"
 import { ItemState } from "#data/items/itemState.ts"
 import { isFocusData } from "#data/items/magicalData.ts"
 import { getItemState } from "#rules/items/itemStateRules.ts"
+import { MatrixNodeFormulas } from "#rules/matrix/matrixNodeFormulas.ts"
 
 import { ItemCardElements } from "./itemCardElements.tsx"
 import { ItemCardSlotManager } from "./itemCardSlotManager.ts"
@@ -44,6 +45,7 @@ const ItemCardRoot: FC<ItemCardProps> = ({ item, costEffectiveValue, onEdit, onR
   const selectionToggle = useItemSelectionToggle(item.id)
   const itemState = getItemState(item)
   const hasAvailability = !!item.availability && item.availability.rating !== 0
+  const wireless = MatrixNodeFormulas.getOwnWireless(item)
 
   const footerParts = [
     hasAvailability && <ItemCardElements.Availability value={item.availability} />,
@@ -90,11 +92,9 @@ const ItemCardRoot: FC<ItemCardProps> = ({ item, costEffectiveValue, onEdit, onR
         {itemState === ItemState.stashed && <ItemCardElements.StatusIcon status="stashed" />}
         {isFocusData(item) && item.bonded && <ItemCardElements.StatusIcon status="bonded" />}
         {item.fixed && <ItemCardElements.StatusIcon status="fixed" />}
-        {item.wireless && (
-          item.wireless.removed
-            ? <ItemCardElements.StatusIcon status="wireless-removed" />
-            : <ItemCardElements.StatusIcon status={item.wireless.enabled ? "wireless-enabled" : "wireless-disabled"} />
-        )}
+        {wireless === "removed" && <ItemCardElements.StatusIcon status="wireless-removed" />}
+        {wireless === true && <ItemCardElements.StatusIcon status="wireless-enabled" />}
+        {wireless === false && <ItemCardElements.StatusIcon status="wireless-disabled" />}
       </EntityCard.Layout.TopRight>
 
       <EntityCard.Layout.FooterRight sx={{ justifyContent: "center", alignItems: "center" }}>

@@ -13,6 +13,7 @@ import { getItemMatrixStats } from "#rules/items/itemMatrixStats.ts"
 import { isItemActive, isItemEquipped, isItemImplanted, isItemOnHand, isItemStashed } from "#rules/items/itemStateRules.ts"
 import type { Selector as StandardSelector } from "#state/reselect/selectorUtils.ts"
 import { createMemoizedSelector, createSelector } from "#state/reselect/selectorUtils.ts"
+import { MatrixSelectors } from "#state/runner/gameState/matrix/matrix.selector.ts"
 import { SelectorOptions } from "#state/runner/selectorOptions.ts"
 import { ViewerStateSelectors } from "#state/runner/viewerSelector.ts"
 
@@ -207,15 +208,15 @@ export namespace ItemSelectors {
     )
   }
 
-  /** An Item's Matrix presence. Every caller reads it from here, whatever stores the node. */
   export namespace Matrix {
     /**
-     * The Matrix node of the Item at `itemId`: its own stats where set, the default otherwise.
-     * `undefined` when the Item doesn't exist, opted out, or shares its parent's node.
+     * The Matrix node of the Item at `itemId`: its own stats where set, a fallback otherwise.
+     * `undefined` when the Item doesn't exist, has no node, or shares an ancestor's node.
      */
     export const selectStats = createMemoizedSelector(
       ItemSelectors.selectById,
-      (item) => (item ? getItemMatrixStats(item) : undefined),
+      MatrixSelectors.selectItemNode,
+      (item, node) => (item ? getItemMatrixStats(item, node) : undefined),
     ) satisfies ItemSelector<ItemMatrixStats | undefined, { itemId: UUID }>
   }
 

@@ -41,7 +41,7 @@ describe("useWeaponForm", () => {
       skill: SkillKey.blades,
       dmg: "3",
       items: { parentId: null, childIds: [] },
-      matrixDisabled: true,
+      matrix: false,
     }
     const onSubmit = vi.fn()
     const { result } = renderHook(() => useWeaponForm({ weapon, onSubmit }))
@@ -51,7 +51,7 @@ describe("useWeaponForm", () => {
 
     // Assert
     expect(onSubmit).toHaveBeenCalledExactlyOnceWith(
-      expect.objectContaining({ matrixDisabled: true }),
+      expect.objectContaining({ matrix: false }),
       expect.anything(),
     )
   })

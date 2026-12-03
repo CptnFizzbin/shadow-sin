@@ -1,7 +1,12 @@
+import type { UUID } from "#common/uuid/uuidUtils.ts"
+import type { ItemCatalog } from "#data/items/itemUtils.ts"
 import type { KnownNode } from "#data/matrix/knownNode.ts"
+import type { MatrixNodeData } from "#data/matrix/matrixNodeData.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
+import { MatrixNodeFormulas } from "#rules/matrix/matrixNodeFormulas.ts"
 import type { Selector } from "#state/reselect/selectorUtils.ts"
 import { createMemoizedSelector } from "#state/reselect/selectorUtils.ts"
+import { SelectorOptions } from "#state/runner/selectorOptions.ts"
 import { ViewerStateSelectors } from "#state/runner/viewerSelector.ts"
 
 export namespace MatrixSelectors {
@@ -25,4 +30,19 @@ export namespace MatrixSelectors {
     ViewerStateSelectors.selectRunner,
     (runner) => runner.gameState.matrix.activePrograms,
   )
+
+  /**
+   * The Matrix node the Item at `itemId` presents, or `null` when it has none — see
+   * `MatrixNodeFormulas.resolveNode`.
+   */
+  export const selectItemNode: Selector<{ items: ItemCatalog }, MatrixNodeData | null, { itemId: UUID }> =
+    createMemoizedSelector(
+      ViewerStateSelectors.selectItems,
+      SelectorOptions.itemId,
+      (items, itemId) => {
+        const item = items[itemId]
+        if (item === undefined) return null
+        return MatrixNodeFormulas.resolveNode(item, MatrixNodeFormulas.getParentInCatalog(items))
+      },
+    )
 }

@@ -9,11 +9,13 @@ import type { FC } from "react"
 import { useId, useState } from "react"
 
 import { MatrixNodeFields } from "#app/components/system/matrix/form/matrixNodeFields.tsx"
+import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import type { ProgramData } from "#data/items/programData.ts"
 import { AccessLevel, AccessLevelLabels } from "#data/matrix/accessLevel.ts"
 import type { KnownNode } from "#data/matrix/knownNode.ts"
 import { KnownNodeSchema } from "#data/matrix/knownNode.ts"
 import { useKnownNodeForm } from "#forms/matrix/useKnownNodeForm.ts"
+import { MatrixNodeFormulas } from "#rules/matrix/matrixNodeFormulas.ts"
 import { MatrixSelectors } from "#state/runner/gameState/matrix/matrix.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
@@ -29,10 +31,10 @@ const NEW_NODE = "new"
 const INSUFFICIENT_ACCESS_LEVELS: ReadonlySet<AccessLevel> = new Set([AccessLevel.none, AccessLevel.public])
 
 const describeNode = (node: KnownNode) => [
-  `Sys ${node.matrix.system ?? 0}`,
-  `FWL ${node.matrix.firewall ?? 0}`,
-  `Rsp ${node.matrix.response ?? 0}`,
-  `Sig ${node.matrix.signal ?? 0}`,
+  `Sys ${MatrixNodeFormulas.getAttribute(node, AttributeKey.system)}`,
+  `FWL ${MatrixNodeFormulas.getAttribute(node, AttributeKey.firewall)}`,
+  `Rsp ${MatrixNodeFormulas.getAttribute(node, AttributeKey.response)}`,
+  `Sig ${MatrixNodeFormulas.getAttribute(node, AttributeKey.signal)}`,
   AccessLevelLabels[node.accessLevel],
 ].join(" · ")
 

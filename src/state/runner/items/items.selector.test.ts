@@ -350,11 +350,7 @@ describe.concurrent("ItemSelectors.Matrix.selectStats", () => {
     const device: DeviceData = {
       ...makeItem({ itemType: ItemType.device }),
       itemType: ItemType.device,
-      deviceRating: 4,
-      response: 3,
-      system: 5,
-      firewall: 2,
-      signal: 6,
+      matrix: { rating: 4, attributes: { response: 3, system: 5, firewall: 2, signal: 6 } },
     }
     const catalog = withGear(device)
 
@@ -369,7 +365,7 @@ describe.concurrent("ItemSelectors.Matrix.selectStats", () => {
     })
   })
 
-  it("falls back to 1 for every stat an Item doesn't set", () => {
+  it("falls back to the Item's own Rating for every Matrix attribute it doesn't set", () => {
     // Arrange
     const weapon = makeItem({ rating: 6 })
     const catalog = withGear(weapon)
@@ -379,33 +375,28 @@ describe.concurrent("ItemSelectors.Matrix.selectStats", () => {
 
     // Assert
     expect(stats).toEqual({
-      values: { rating: 1, response: 1, system: 1, firewall: 1, signal: 1 },
-      defaulted: ["rating", "response", "system", "firewall", "signal"],
+      values: { rating: 6, response: 6, system: 6, firewall: 6, signal: 6 },
+      defaulted: ["response", "system", "firewall", "signal"],
       online: true,
     })
   })
 
-  it("falls back to 1 only for a Device's unset or zero stats", () => {
+  it("falls back to 1 for every stat when nothing sets a Rating", () => {
     // Arrange
-    const device: DeviceData = {
-      ...makeItem({ itemType: ItemType.device }),
-      itemType: ItemType.device,
-      deviceRating: 3,
-      response: 0,
-    }
-    const catalog = withGear(device)
+    const weapon = makeItem()
+    const catalog = withGear(weapon)
 
     // Act
-    const stats = ItemSelectors.Matrix.selectStats(stateFor(catalog), { itemId: device.id })
+    const stats = ItemSelectors.Matrix.selectStats(stateFor(catalog), { itemId: weapon.id })
 
     // Assert
-    expect(stats?.values).toEqual({ rating: 3, response: 1, system: 1, firewall: 1, signal: 1 })
-    expect(stats?.defaulted).toEqual(["response", "system", "firewall", "signal"])
+    expect(stats?.values).toEqual({ rating: 1, response: 1, system: 1, firewall: 1, signal: 1 })
+    expect(stats?.defaulted).toEqual(["rating", "response", "system", "firewall", "signal"])
   })
 
   it("returns nothing for an Item that opted out of the Matrix", () => {
     // Arrange
-    const weapon = makeItem({ matrixDisabled: true })
+    const weapon = makeItem({ matrix: false })
     const catalog = withGear(weapon)
 
     // Act
@@ -431,11 +422,11 @@ describe.concurrent("ItemSelectors.Matrix.selectStats", () => {
   })
 
   it.each([
-    ["off", { enabled: false }],
-    ["removed", { enabled: true, removed: true }],
-  ])("marks the node offline while wireless is %s", (_, wireless) => {
+    ["off", false],
+    ["removed", "removed"],
+  ] as const)("marks the node offline while wireless is %s", (_, wireless) => {
     // Arrange
-    const weapon = makeItem({ wireless })
+    const weapon = makeItem({ matrix: { wireless } })
     const catalog = withGear(weapon)
 
     // Act
@@ -447,7 +438,7 @@ describe.concurrent("ItemSelectors.Matrix.selectStats", () => {
 
   it("keeps the node online while wireless is on", () => {
     // Arrange
-    const weapon = makeItem({ wireless: { enabled: true } })
+    const weapon = makeItem({ matrix: { wireless: true } })
     const catalog = withGear(weapon)
 
     // Act

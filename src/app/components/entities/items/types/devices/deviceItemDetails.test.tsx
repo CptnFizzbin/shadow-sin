@@ -53,7 +53,7 @@ const arcologyNode: KnownNode = {
   kind: EntityKind.matrixNode,
   id: "node-1",
   name: "Renraku Arcology",
-  matrix: { system: 4, firewall: 5, response: 3, signal: 6 },
+  attributes: { system: 4, firewall: 5, response: 3, signal: 6 },
   nodeType: NodeType.general,
   accessLevel: AccessLevel.user,
 }
@@ -104,7 +104,7 @@ describe("DeviceItemDetails", () => {
 
   it("shows the device's own Matrix stats with its Programs inside the Matrix section", () => {
     // Arrange / Act
-    renderDevice([], [], { deviceRating: 4, response: 3, system: 5, firewall: 2, signal: 6 })
+    renderDevice([], [], { matrix: { rating: 4, attributes: { response: 3, system: 5, firewall: 2, signal: 6 } } })
 
     // Assert
     const matrixSection = screen.getByRole("region", { name: "Matrix" })
