@@ -17,15 +17,18 @@ export interface DeviceRunningProgramsListProps {
   onOpenProgram?: (item: ItemData) => void
 }
 
-/** Every Known Node a device's loaded Programs and Agents are **Running** on, each with a Terminate action. */
+/**
+ * Every node — a Known Node or a node one of the Runner's Items presents — a device's loaded Programs and
+ * Agents are **Running** on, each with a Terminate action.
+ */
 export const DeviceRunningProgramsList: FC<DeviceRunningProgramsListProps> = ({ programs, onOpenProgram }) => {
   const dispatch = useRunnerStoreDispatch()
   const activePrograms = useRunnerSelector(MatrixSelectors.selectActivePrograms)
-  const knownNodes = useRunnerSelector(MatrixSelectors.selectKnownNodes)
+  const nodes = useRunnerSelector(MatrixSelectors.selectAllNodes)
 
   const runningPrograms = activePrograms.flatMap((activeProgram) => {
     const program = programs.find(({ id }) => id === activeProgram.sourceId)
-    const node = knownNodes.find(({ id }) => id === activeProgram.nodeId)
+    const node = nodes.find(({ id }) => id === activeProgram.nodeId)
     return program && node ? [{ activeProgram, program, node }] : []
   })
 

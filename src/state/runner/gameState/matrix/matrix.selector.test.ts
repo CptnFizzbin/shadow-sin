@@ -107,3 +107,92 @@ describe.concurrent("MatrixSelectors.selectItemNode", () => {
     expect(resolved).toBeNull()
   })
 })
+
+const makeDevice = (id: string, parentId: string | null, overrides: Partial<ItemData> = {}): ItemData => ({
+  kind: EntityKind.item,
+  id,
+  name: `Item ${id}`,
+  itemType: ItemType.device,
+  items: { parentId, childIds: [] },
+  ...overrides,
+})
+
+const nodesState = (knownNodes: KnownNode[], items: ItemData[]) => ({
+  runner: runnerDataFactory({ afterBuild: (data) => {
+    data.gameState.matrix = { knownNodes, activePrograms: [] }
+  } }),
+  items: Object.fromEntries(items.map((item) => [item.id, item])),
+})
+
+describe.concurrent("MatrixSelectors.selectAllNodes", () => {
+  it("lists the Known Nodes, then each node the Runner's Items present", () => {
+    // Arrange
+    const state = nodesState([node], [makeDevice("commlink", null)])
+
+    // Act
+    const nodes = MatrixSelectors.selectAllNodes(state)
+
+    // Assert
+    expect(nodes.map(({ id }) => id)).toEqual(["node-1", "commlink:matrix"])
+  })
+
+  it("lists an inherited node once, under the ancestor presenting it", () => {
+    // Arrange
+    const state = nodesState([], [makeDevice("commlink", null), makeDevice("accessory", "commlink")])
+
+    // Act
+    const nodes = MatrixSelectors.selectAllNodes(state)
+
+    // Assert
+    expect(nodes.map(({ id }) => id)).toEqual(["commlink:matrix"])
+  })
+
+  it("leaves out Items with no node", () => {
+    // Arrange
+    const state = nodesState([], [
+      makeDevice("offline", null, { matrix: false }),
+      makeDevice("focus", null, { itemType: ItemType.magical }),
+    ])
+
+    // Act
+    const nodes = MatrixSelectors.selectAllNodes(state)
+
+    // Assert
+    expect(nodes).toEqual([])
+  })
+})
+
+describe.concurrent("MatrixSelectors.selectNodeById", () => {
+  it("finds a Known Node by its own id", () => {
+    // Arrange
+    const state = nodesState([node], [makeDevice("commlink", null)])
+
+    // Act
+    const found = MatrixSelectors.selectNodeById(state, { nodeId: "node-1" })
+
+    // Assert
+    expect(found).toEqual(node)
+  })
+
+  it("finds a node an Item presents by its derived id", () => {
+    // Arrange
+    const state = nodesState([node], [makeDevice("commlink", null, { name: "Commlink" })])
+
+    // Act
+    const found = MatrixSelectors.selectNodeById(state, { nodeId: "commlink:matrix" })
+
+    // Assert
+    expect(found?.name).toBe("Commlink")
+  })
+
+  it("returns undefined for an id no node has", () => {
+    // Arrange
+    const state = nodesState([node], [])
+
+    // Act
+    const found = MatrixSelectors.selectNodeById(state, { nodeId: "missing" })
+
+    // Assert
+    expect(found).toBeUndefined()
+  })
+})

@@ -1,0 +1,24 @@
+import type { RunnerData } from "#data/runner/runnerData.ts"
+import { MatrixNodeFormulas } from "#rules/matrix/matrixNodeFormulas.ts"
+
+/**
+ * Terminates every Program Running on a node that no longer exists after the Runner's Items changed.
+ *
+ * @param previous - the Runner before the action
+ * @param next - the Runner after the action
+ * @returns a copy of `next` without Programs Running on a missing node, or `next` itself when its
+ * Items are unchanged or nothing is Running on a missing node
+ */
+export const pruneDanglingActivePrograms = (previous: RunnerData, next: RunnerData): RunnerData => {
+  const matrix = next.gameState.matrix
+  if (next._data_.items === previous._data_.items || matrix.activePrograms.length === 0) return next
+
+  const nodeIds = new Set([
+    ...matrix.knownNodes.map((node) => node.id),
+    ...MatrixNodeFormulas.resolveItemNodes(next._data_.items).map((node) => node.id),
+  ])
+  const activePrograms = matrix.activePrograms.filter((program) => nodeIds.has(program.nodeId))
+  if (activePrograms.length === matrix.activePrograms.length) return next
+
+  return { ...next, gameState: { ...next.gameState, matrix: { ...matrix, activePrograms } } }
+}

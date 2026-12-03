@@ -14,6 +14,7 @@ import type { ProgramData } from "#data/items/programData.ts"
 import { AccessLevel, AccessLevelLabels } from "#data/matrix/accessLevel.ts"
 import type { KnownNode } from "#data/matrix/knownNode.ts"
 import { KnownNodeSchema } from "#data/matrix/knownNode.ts"
+import type { MatrixNodeData } from "#data/matrix/matrixNodeData.ts"
 import { useKnownNodeForm } from "#forms/matrix/useKnownNodeForm.ts"
 import { MatrixNodeFormulas } from "#rules/matrix/matrixNodeFormulas.ts"
 import { MatrixSelectors } from "#state/runner/gameState/matrix/matrix.selector.ts"
@@ -30,13 +31,20 @@ const NEW_NODE = "new"
 /** Access Levels below User, on which a Program can't run (advisory only — see `docs/features/0014-matrix-interactions.md`). */
 const INSUFFICIENT_ACCESS_LEVELS: ReadonlySet<AccessLevel> = new Set([AccessLevel.none, AccessLevel.public])
 
-const describeNode = (node: KnownNode) => [
-  `Sys ${MatrixNodeFormulas.getAttribute(node, AttributeKey.system)}`,
-  `FWL ${MatrixNodeFormulas.getAttribute(node, AttributeKey.firewall)}`,
-  `Rsp ${MatrixNodeFormulas.getAttribute(node, AttributeKey.response)}`,
-  `Sig ${MatrixNodeFormulas.getAttribute(node, AttributeKey.signal)}`,
-  AccessLevelLabels[node.accessLevel],
-].join(" · ")
+// A node one of the Runner's own Items presents carries no Access Level: the Runner owns it.
+const getAccessLevel = (node: MatrixNodeData | KnownNode): AccessLevel | undefined =>
+  "accessLevel" in node ? node.accessLevel : undefined
+
+const describeNode = (node: MatrixNodeData) => {
+  const accessLevel = getAccessLevel(node)
+  return [
+    `Sys ${MatrixNodeFormulas.getAttribute(node, AttributeKey.system)}`,
+    `FWL ${MatrixNodeFormulas.getAttribute(node, AttributeKey.firewall)}`,
+    `Rsp ${MatrixNodeFormulas.getAttribute(node, AttributeKey.response)}`,
+    `Sig ${MatrixNodeFormulas.getAttribute(node, AttributeKey.signal)}`,
+    accessLevel === undefined ? "Own gear" : AccessLevelLabels[accessLevel],
+  ].join(" · ")
+}
 
 interface RunProgramDialogProps extends ControlledDialogProps<void> {
   program: ProgramData
@@ -45,16 +53,17 @@ interface RunProgramDialogProps extends ControlledDialogProps<void> {
 const RunProgramDialog: FC<RunProgramDialogProps> = ({ ctrl, program }) => {
   const dispatch = useRunnerStoreDispatch()
   const formId = useId()
-  const knownNodes = useRunnerSelector(MatrixSelectors.selectKnownNodes)
+  const nodes = useRunnerSelector(MatrixSelectors.selectAllNodes)
   const activePrograms = useRunnerSelector(MatrixSelectors.selectActivePrograms)
 
   const runningNodeIds = new Set(
     activePrograms.filter((activeProgram) => activeProgram.sourceId === program.id).map(({ nodeId }) => nodeId),
   )
   const [selectedNodeId, setSelectedNodeId] = useState<string>(
-    () => knownNodes.find((node) => !runningNodeIds.has(node.id))?.id ?? NEW_NODE,
+    () => nodes.find((node) => !runningNodeIds.has(node.id))?.id ?? NEW_NODE,
   )
-  const selectedNode = knownNodes.find((node) => node.id === selectedNodeId)
+  const selectedNode = useRunnerSelector(MatrixSelectors.selectNodeById, { nodeId: selectedNodeId })
+  const selectedAccessLevel = selectedNode && getAccessLevel(selectedNode)
 
   const runOn = (nodeId: string) => {
     dispatch(Actions.gameState.matrix.startActiveProgram({ sourceId: program.id, nodeId }))
@@ -92,7 +101,7 @@ const RunProgramDialog: FC<RunProgramDialogProps> = ({ ctrl, program }) => {
               value={selectedNodeId}
               onChange={(_, value) => setSelectedNodeId(value)}
             >
-              {knownNodes.map((node) => {
+              {nodes.map((node) => {
                 const isRunning = runningNodeIds.has(node.id)
 
                 return (
@@ -116,7 +125,7 @@ const RunProgramDialog: FC<RunProgramDialogProps> = ({ ctrl, program }) => {
               <FormControlLabel value={NEW_NODE} control={<Radio />} label="New Node" />
             </RadioGroup>
 
-            {selectedNode && INSUFFICIENT_ACCESS_LEVELS.has(selectedNode.accessLevel) && (
+            {selectedAccessLevel !== undefined && INSUFFICIENT_ACCESS_LEVELS.has(selectedAccessLevel) && (
               <Alert severity="warning">
                 Running a Program on a Known Node needs at least User access.
               </Alert>
@@ -143,7 +152,10 @@ interface UseRunProgramDialogProps {
   program: ProgramData
 }
 
-/** Opens a dialog to start `program` Running on a chosen Known Node, or on a new one added from the dialog. */
+/**
+ * Opens a dialog to start `program` Running on a chosen node — a Known Node or a node one of the
+ * Runner's Items presents — or on a new Known Node added from the dialog.
+ */
 export const useRunProgramDialog = () => useDialog<void, UseRunProgramDialogProps>(
   (ctrl, props) => <RunProgramDialog ctrl={ctrl} {...props} />,
 )

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import type { EntityData } from "#data/entities/entityData.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
+import type { ItemData } from "#data/items/itemData.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import type { MatrixNodeData } from "#data/matrix/matrixNodeData.ts"
 import { NodeType } from "#data/matrix/nodeType.ts"
@@ -436,6 +437,33 @@ describe.concurrent("MatrixNodeFormulas.isReachable", () => {
 
     // Assert
     expect(result).toBe(expected)
+  })
+})
+
+describe.concurrent("MatrixNodeFormulas.resolveItemNodes", () => {
+  const makeCatalogItem = (id: string, parentId: string | null, overrides: Partial<ItemData> = {}): ItemData => ({
+    kind: EntityKind.item,
+    id,
+    name: `Item ${id}`,
+    itemType: ItemType.device,
+    items: { parentId, childIds: [] },
+    ...overrides,
+  })
+
+  it("lists each node an Item presents itself, skipping Items that inherit or have none", () => {
+    // Arrange
+    const items = Object.fromEntries([
+      makeCatalogItem("commlink", null),
+      makeCatalogItem("accessory", "commlink"),
+      makeCatalogItem("linked", "commlink", { matrix: {} }),
+      makeCatalogItem("offline", null, { matrix: false }),
+    ].map((item) => [item.id, item]))
+
+    // Act
+    const nodes = MatrixNodeFormulas.resolveItemNodes(items)
+
+    // Assert
+    expect(nodes.map(({ id }) => id)).toEqual(["commlink:matrix", "linked:matrix"])
   })
 })
 

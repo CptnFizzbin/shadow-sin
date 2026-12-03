@@ -45,4 +45,29 @@ export namespace MatrixSelectors {
         return MatrixNodeFormulas.resolveNode(item, MatrixNodeFormulas.getParentInCatalog(items))
       },
     )
+
+  /** Every node the Runner's Items present, each listed once — see `MatrixNodeFormulas.resolveItemNodes`. */
+  export const selectItemNodes: Selector<{ items: ItemCatalog }, MatrixNodeData[]> = createMemoizedSelector(
+    ViewerStateSelectors.selectItems,
+    MatrixNodeFormulas.resolveItemNodes,
+  )
+
+  /** Every node a Program can run on: the Known Nodes, then the nodes the Runner's own Items present. */
+  export const selectAllNodes: Selector<{ runner: RunnerData, items: ItemCatalog }, MatrixNodeData[]> =
+    createMemoizedSelector(
+      selectKnownNodes,
+      selectItemNodes,
+      (knownNodes, itemNodes) => [...knownNodes, ...itemNodes],
+    )
+
+  /** The node with id `nodeId` among {@link selectAllNodes}, or `undefined` when there's none. */
+  export const selectNodeById: Selector<
+    { runner: RunnerData, items: ItemCatalog },
+    MatrixNodeData | undefined,
+    { nodeId: string }
+  > = createMemoizedSelector(
+    selectAllNodes,
+    SelectorOptions.nodeId,
+    (nodes, nodeId) => nodes.find((node) => node.id === nodeId),
+  )
 }
