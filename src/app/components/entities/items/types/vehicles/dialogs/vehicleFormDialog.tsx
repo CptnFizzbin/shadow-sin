@@ -44,8 +44,8 @@ export const VehicleFormDialog: FC<VehicleFormDialogProps> = ({ ctrl, vehicle, v
       ctrl={ctrl}
       wizard={wizard}
       options={{
-        hasRating: { enabled: true },
-        isSubItem: parentId ? { forced: true } : undefined,
+        hasRating: true,
+        isSubItem: Boolean(parentId),
       }}
       slots={{
         // Suppressed in wizard mode — the workflow's own "Select Subtype" step

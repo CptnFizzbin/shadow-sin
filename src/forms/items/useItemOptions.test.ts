@@ -54,83 +54,61 @@ describe.concurrent("initializeOptions", () => {
     })
   })
 
-  describe("options switched on through defaults (enabled=true)", () => {
-    it("enables hasRating when enabled=true", () => {
+  describe("options switched on through defaults", () => {
+    it("enables hasRating when defaulted on", () => {
       // Arrange & Act
-      const options = initializeOptions(newItem, false, { hasRating: { enabled: true } })
+      const options = initializeOptions(newItem, false, { hasRating: true })
 
       // Assert
       expect(options.hasRating).toBe(true)
     })
 
-    it("enables multiple when enabled=true", () => {
+    it("enables multiple when defaulted on", () => {
       // Arrange & Act
-      const options = initializeOptions(newItem, false, { multiple: { enabled: true } })
+      const options = initializeOptions(newItem, false, { multiple: true })
 
       // Assert
       expect(options.multiple).toBe(true)
     })
 
-    it("enables isSubItem when enabled=true", () => {
+    it("enables isSubItem when defaulted on", () => {
       // Arrange & Act
-      const options = initializeOptions(newItem, false, { isSubItem: { enabled: true } })
+      const options = initializeOptions(newItem, false, { isSubItem: true })
 
       // Assert
       expect(options.isSubItem).toBe(true)
     })
 
-    it("enables hasEffects when enabled=true", () => {
+    it("enables hasEffects when defaulted on", () => {
       // Arrange & Act
-      const options = initializeOptions(newItem, false, { hasEffects: { enabled: true } })
+      const options = initializeOptions(newItem, false, { hasEffects: true })
 
       // Assert
       expect(options.hasEffects).toBe(true)
     })
   })
 
-  describe("force-disabled options (forced=true, enabled=false)", () => {
-    it("keeps hasRating disabled in edit mode when force-disabled", () => {
+  describe("options defaulted off", () => {
+    it("still enables an option defaulted off when editing an item that has its value", () => {
       // Arrange
-      const item: ItemData = { ...baseItem, rating: 3 }
+      const item: ItemData = { ...baseItem, rating: 3, quantity: 5, cost: 100 }
 
       // Act
-      const options = initializeOptions(item, true, { hasRating: { forced: true, enabled: false } })
+      const options = initializeOptions(item, true, { hasRating: false, multiple: false, showCost: false })
 
       // Assert
-      expect(options.hasRating).toBe(false)
+      expect(options.hasRating).toBe(true)
+      expect(options.multiple).toBe(true)
+      expect(options.showCost).toBe(true)
     })
 
-    it("keeps multiple disabled in edit mode when force-disabled", () => {
-      // Arrange
-      const item: ItemData = { ...baseItem, quantity: 5 }
-
-      // Act
-      const options = initializeOptions(item, true, { multiple: { forced: true, enabled: false } })
+    it("keeps an option defaulted off disabled for a new item", () => {
+      // Arrange & Act
+      const options = initializeOptions(newItem, false, { showCost: false, showAvailability: false })
 
       // Assert
-      expect(options.multiple).toBe(false)
-    })
-
-    it("keeps isSubItem disabled in edit mode when force-disabled", () => {
-      // Arrange
-      const item: ItemData = { ...baseItem, items: { ...baseItem.items, parentId: crypto.randomUUID() } }
-
-      // Act
-      const options = initializeOptions(item, true, { isSubItem: { forced: true, enabled: false } })
-
-      // Assert
-      expect(options.isSubItem).toBe(false)
-    })
-
-    it("keeps hasEffects disabled in edit mode when force-disabled", () => {
-      // Arrange
-      const item: ItemData = { ...baseItem, effects: [] }
-
-      // Act
-      const options = initializeOptions(item, true, { hasEffects: { forced: true, enabled: false } })
-
-      // Assert
-      expect(options.hasEffects).toBe(false)
+      expect(options.showCost).toBe(false)
+      expect(options.showAvailability).toBe(false)
     })
   })
 
@@ -261,24 +239,20 @@ describe.concurrent("initializeOptions", () => {
       expect(options.showCost).toBe(true)
     })
 
-    it("is false when force-disabled", () => {
+    it("is false when defaulted off", () => {
       // Arrange & Act
-      const options = initializeOptions(newItem, false, { showCost: { forced: true, enabled: false } })
+      const options = initializeOptions(newItem, false, { showCost: false })
 
       // Assert
       expect(options.showCost).toBe(false)
     })
 
-    it("stays true unless forced and enabled=false are set together", () => {
+    it("is true when editing an item with a cost even when defaulted off", () => {
       // Arrange & Act
-      const forcedOnly = initializeOptions(newItem, false, { showCost: { forced: true } })
-      const disabledOnly = initializeOptions(newItem, false, { showCost: { enabled: false } })
-      const forcedOff = initializeOptions(newItem, false, { showCost: { forced: true, enabled: false } })
+      const options = initializeOptions({ ...baseItem, cost: 250 }, true, { showCost: false })
 
       // Assert
-      expect(forcedOnly.showCost).toBe(true)
-      expect(disabledOnly.showCost).toBe(true)
-      expect(forcedOff.showCost).toBe(false)
+      expect(options.showCost).toBe(true)
     })
   })
 
@@ -299,24 +273,23 @@ describe.concurrent("initializeOptions", () => {
       expect(options.showAvailability).toBe(true)
     })
 
-    it("is false when force-disabled", () => {
+    it("is false when defaulted off", () => {
       // Arrange & Act
-      const options = initializeOptions(newItem, false, { showAvailability: { forced: true, enabled: false } })
+      const options = initializeOptions(newItem, false, { showAvailability: false })
 
       // Assert
       expect(options.showAvailability).toBe(false)
     })
 
-    it("stays true unless forced and enabled=false are set together", () => {
-      // Arrange & Act
-      const forcedOnly = initializeOptions(newItem, false, { showAvailability: { forced: true } })
-      const disabledOnly = initializeOptions(newItem, false, { showAvailability: { enabled: false } })
-      const forcedOff = initializeOptions(newItem, false, { showAvailability: { forced: true, enabled: false } })
+    it("is true when editing an item with an availability rating even when defaulted off", () => {
+      // Arrange
+      const item: ItemData = { ...baseItem, availability: { rating: 4 } }
+
+      // Act
+      const options = initializeOptions(item, true, { showAvailability: false })
 
       // Assert
-      expect(forcedOnly.showAvailability).toBe(true)
-      expect(disabledOnly.showAvailability).toBe(true)
-      expect(forcedOff.showAvailability).toBe(false)
+      expect(options.showAvailability).toBe(true)
     })
   })
 })

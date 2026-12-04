@@ -219,7 +219,7 @@ describe("ItemDialog", () => {
         title="Add Rated Item"
         onSave={vi.fn()}
 
-        options={{ hasRating: { enabled: true } }}
+        options={{ hasRating: true }}
       />,
     )
 
@@ -235,7 +235,7 @@ describe("ItemDialog", () => {
         title="Add Bulk Item"
         onSave={vi.fn()}
 
-        options={{ multiple: { enabled: true } }}
+        options={{ multiple: true }}
       />,
     )
 
@@ -251,7 +251,7 @@ describe("ItemDialog", () => {
         title="Add Sub-Item"
         onSave={vi.fn()}
 
-        options={{ isSubItem: { enabled: true } }}
+        options={{ isSubItem: true }}
       />,
     )
 
@@ -476,7 +476,7 @@ describe("ItemDialog", () => {
   describe("wizard mode", () => {
     it("shows only the Name field and a Next button on the first step", () => {
       renderInBuilder(
-        <ItemDialogWrapper title="Add Gadget" onSave={vi.fn()} wizard options={{ hasEffects: { enabled: true } }} />,
+        <ItemDialogWrapper title="Add Gadget" onSave={vi.fn()} wizard options={{ hasEffects: true }} />,
       )
 
       const dialogs = screen.getAllByRole("dialog")

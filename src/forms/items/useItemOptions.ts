@@ -5,11 +5,6 @@ import type { ItemData } from "#data/items/itemData.ts"
 
 import type { ItemForm } from "./useItemForm.tsx"
 
-export interface ItemDialogOptionConfig {
-  forced?: boolean
-  enabled?: boolean
-}
-
 export type ItemOptionKey =
   | "hasRating"
   | "multiple"
@@ -19,60 +14,45 @@ export type ItemOptionKey =
   | "showCost"
   | "showAvailability"
 
-export interface ItemOptionsDefaults {
-  hasRating?: ItemDialogOptionConfig
-  multiple?: ItemDialogOptionConfig
-  isSubItem?: ItemDialogOptionConfig
-  hasEffects?: ItemDialogOptionConfig
-  showCost?: ItemDialogOptionConfig
-  showAvailability?: ItemDialogOptionConfig
-}
-
-function resolveEnabled(config: ItemDialogOptionConfig | undefined): boolean {
-  if (config?.forced === true && config?.enabled === false) return false
-  if (config?.forced === true) return true
-  return config?.enabled ?? false
-}
-
-function isForceDisabled(config: ItemDialogOptionConfig | undefined): boolean {
-  return config?.forced === true && config?.enabled === false
-}
+/**
+ * An item type's starting value for each option it wants switched on or off by default. The
+ * default only sets where an option starts; the user can still toggle it in the Item Options dialog
+ * wherever the dialog shows it.
+ */
+export type ItemOptionsDefaults = Partial<Record<Exclude<ItemOptionKey, "fixed">, boolean>>
 
 /**
  * Computes the initial set of enabled options for an ItemDialog.
  *
- * Options can be force-enabled or force-disabled via defaults. When editing an
- * existing item, options are also auto-enabled for fields that already carry a
- * meaningful value, so previously-set data is always visible when the dialog
- * reopens.
+ * Each option except `fixed` starts at the item type's default (`defaults`), falling back to on for
+ * cost and availability and off for the rest; `fixed` always comes from the item. When editing an
+ * existing item, an option is also switched on when its field already carries a meaningful value,
+ * so previously-set data is always visible when the dialog reopens.
+ *
+ * @param initialValues - the item the dialog opens with
+ * @param isEditMode - whether the item already exists
+ * @param defaults - the item type's default for each option
+ * @returns whether each option starts enabled
  */
 export function initializeOptions(
   initialValues: ItemData,
   isEditMode: boolean,
-  defaults?: ItemOptionsDefaults,
+  defaults: ItemOptionsDefaults = {},
 ): Record<ItemOptionKey, boolean> {
+  const hasValue = (value: boolean) => isEditMode && value
   return {
     // rating: 0 is not a meaningful value so is treated the same as undefined.
-    hasRating:
-      resolveEnabled(defaults?.hasRating)
-      || (!isForceDisabled(defaults?.hasRating)
-        && isEditMode
-        && initialValues.rating !== undefined
-        && initialValues.rating !== 0),
+    hasRating: (defaults.hasRating ?? false) || hasValue((initialValues.rating ?? 0) !== 0),
     // quantity defaults to 1 for every item; only enable "multiple" when the stored
     // quantity is explicitly greater than 1, indicating the user intentionally set it.
-    multiple:
-      resolveEnabled(defaults?.multiple)
-      || (!isForceDisabled(defaults?.multiple) && isEditMode && (initialValues.quantity ?? 0) > 1),
-    isSubItem:
-      resolveEnabled(defaults?.isSubItem)
-      || (!isForceDisabled(defaults?.isSubItem) && isEditMode && initialValues.items.parentId !== null),
+    multiple: (defaults.multiple ?? false) || hasValue((initialValues.quantity ?? 0) > 1),
+    isSubItem: (defaults.isSubItem ?? false) || hasValue(initialValues.items.parentId !== null),
     fixed: initialValues.fixed ?? false,
-    hasEffects:
-      resolveEnabled(defaults?.hasEffects)
-      || (!isForceDisabled(defaults?.hasEffects) && isEditMode && initialValues.effects !== undefined),
-    showCost: resolveEnabled(defaults?.showCost) || !isForceDisabled(defaults?.showCost),
-    showAvailability: resolveEnabled(defaults?.showAvailability) || !isForceDisabled(defaults?.showAvailability),
+    hasEffects: (defaults.hasEffects ?? false) || hasValue(initialValues.effects !== undefined),
+    // Cost and availability both default to 0, so only a non-zero value counts as set.
+    showCost: (defaults.showCost ?? true) || hasValue((initialValues.cost ?? 0) !== 0),
+    showAvailability:
+      (defaults.showAvailability ?? true) || hasValue((initialValues.availability?.rating ?? 0) !== 0),
   }
 }
 
@@ -109,7 +89,8 @@ function clearStaleOptionField(
       break
     }
     default:
-      // No form field to clear for fixed
+      // fixed has no field of its own; cost and availability always hold a value (their defaults
+      // are 0), so there's nothing stale to drop.
       break
   }
 }
@@ -121,8 +102,13 @@ function clearStaleOptionField(
  * meaningful value, so existing items always show their populated fields when
  * the dialog reopens.
  *
- * When an option is toggled off, the related form field is cleared to `undefined`
- * if its current value is falsey — avoiding stale data in the saved item.
+ * When the rating, multiple, sub-item or effects option is toggled off, its form field is cleared
+ * if its current value is falsey — avoiding stale data in the saved item. Cost and availability
+ * keep their values.
+ *
+ * @param form - the item form the dialog edits
+ * @param defaults - the item type's default for each option
+ * @returns the current options, and a handler that toggles one
  */
 export function useItemOptions(
   form: ItemForm,

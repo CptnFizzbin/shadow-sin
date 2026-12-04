@@ -40,9 +40,9 @@ export const SinFormDialog: FC<SinFormDialogProps> = ({ ctrl, sin, onDelete, wiz
         rating: () => <SinRatingField form={form} />,
       }}
       options={{
-        hasRating: { forced: true, enabled: false },
-        showCost: { forced: true, enabled: false },
-        showAvailability: { forced: true, enabled: false },
+        hasRating: true,
+        showCost: false,
+        showAvailability: false,
       }}
     />
   )

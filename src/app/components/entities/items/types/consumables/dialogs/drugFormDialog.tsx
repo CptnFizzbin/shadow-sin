@@ -32,10 +32,10 @@ export const DrugFormDialog: FC<DrugFormDialogProps> = ({ ctrl, drug, wizard, pa
       ctrl={ctrl}
       wizard={wizard}
       options={{
-        hasEffects: { forced: true },
-        // Each Consume uses up one dose, so the dose count is always shown.
-        multiple: { forced: true },
-        isSubItem: parentId ? { forced: true } : undefined,
+        hasEffects: true,
+        // Each Consume uses up one dose, so the dose count starts shown.
+        multiple: true,
+        isSubItem: Boolean(parentId),
       }}
       slots={{
         itemFields: () => (

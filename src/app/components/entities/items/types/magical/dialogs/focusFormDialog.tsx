@@ -38,9 +38,7 @@ export const FocusFormDialog: FC<FocusFormDialogProps> = ({ ctrl, focus, wizard,
       ctrl={ctrl}
       wizard={wizard}
       options={{
-        // A Focus's Game Effects come from its type, Force, and link, never from hand-entered ones.
-        hasEffects: { forced: true, enabled: false },
-        isSubItem: parentId ? { forced: true } : undefined,
+        isSubItem: Boolean(parentId),
       }}
       slots={{
         itemFields: () => (

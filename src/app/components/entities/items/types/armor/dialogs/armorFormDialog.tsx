@@ -32,9 +32,8 @@ export const ArmorFormDialog: FC<ArmorFormDialogProps> = ({ ctrl, armor, wizard,
       ctrl={ctrl}
       wizard={wizard}
       options={{
-        hasEffects: { forced: true },
-        multiple: { forced: true, enabled: false },
-        isSubItem: parentId ? { forced: true } : undefined,
+        hasEffects: true,
+        isSubItem: Boolean(parentId),
       }}
       slots={{
         itemFields: () => (

@@ -35,8 +35,8 @@ export const ProgramFormDialog: FC<ProgramFormDialogProps> = ({ ctrl, program, p
       parentItemFilter={(item) => item.itemType === ItemType.device || isAgentData(item)}
       parentItemLabel="Device / Agent"
       options={{
-        hasRating: { forced: true },
-        isSubItem: { forced: true },
+        hasRating: true,
+        isSubItem: true,
       }}
       slots={{
         itemFields: () => (

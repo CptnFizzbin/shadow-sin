@@ -35,6 +35,23 @@ const ItemDialogWrapper: FC<{
 }
 
 describe("ItemOptionsDialog", () => {
+  it("lets every option be toggled, even ones a type defaults off", () => {
+    // Arrange
+    renderInBuilder(<ItemDialogWrapper title="Add Thing" options={{ showCost: false, showAvailability: false }} />)
+
+    // Act
+    fireEvent.click(screen.getByLabelText("Item options"))
+    const optionsDialog = screen.getAllByRole("dialog").at(-1)!
+    fireEvent.click(within(optionsDialog).getByLabelText(/has cost/i))
+
+    // Assert
+    for (const label of [/has rating/i, /can have multiple/i, /has availability/i, /is attachment/i, /is fixed/i]) {
+      expect(within(optionsDialog).getByLabelText(label)).toBeTruthy()
+    }
+    expect((within(optionsDialog).getByLabelText(/has cost/i) as HTMLInputElement).checked).toBe(true)
+    expect((within(optionsDialog).getByLabelText(/has availability/i) as HTMLInputElement).checked).toBe(false)
+  })
+
   it("can unfix (uninegrate) an item after confirming, restoring the parent select", async () => {
     // Arrange
     renderInBuilder(<ItemDialogWrapper title="Add Thing" />)

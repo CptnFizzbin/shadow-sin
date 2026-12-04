@@ -50,10 +50,10 @@ export const LicenseFormDialog: FC<LicenseFormDialogProps> = ({
       parentItemLabel="SIN"
       parentItemRequired
       options={{
-        hasRating: { forced: true },
-        isSubItem: { forced: true },
-        showCost: { forced: true, enabled: false },
-        showAvailability: { forced: true, enabled: false },
+        hasRating: true,
+        isSubItem: true,
+        showCost: false,
+        showAvailability: false,
       }}
       slots={{
         itemFields: () => license ? <LicenseCoveredItemsSection license={license} /> : undefined,

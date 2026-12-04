@@ -34,9 +34,8 @@ export const WeaponFormDialog: FC<WeaponFormDialogProps> = ({ ctrl, weapon, weap
       ctrl={ctrl}
       wizard={wizard}
       options={{
-        hasRating: { enabled: true },
-        multiple: { forced: true, enabled: false },
-        isSubItem: parentId ? { forced: true } : undefined,
+        hasRating: true,
+        isSubItem: Boolean(parentId),
       }}
       slots={{
         itemFields: () => (

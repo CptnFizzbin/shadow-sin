@@ -18,15 +18,24 @@ interface ItemOptionsDialogProps extends ControlledDialogProps<void> {
   /** The item form, for options stored on the item itself (e.g. its Matrix presence). */
   form: ItemForm
   initialOptions: Record<ItemOptionKey, boolean>
-  forced: Record<string, boolean>
+  /** Whether the item's type can apply Game Effects at all; the effects toggle is hidden when not. */
+  canHaveEffects: boolean
   onChange: (key: ItemOptionKey, value: boolean) => void
 }
+
+const toggleOptions: { key: Exclude<ItemOptionKey, "fixed" | "hasEffects">, label: string }[] = [
+  { key: "hasRating", label: "Has rating" },
+  { key: "multiple", label: "Can have multiple" },
+  { key: "showCost", label: "Has cost" },
+  { key: "showAvailability", label: "Has availability" },
+  { key: "isSubItem", label: "Is attachment / sub-item" },
+]
 
 const ItemOptionsDialog: FC<ItemOptionsDialogProps> = ({
   ctrl,
   form,
   initialOptions,
-  forced,
+  canHaveEffects,
   onChange,
 }) => {
   const [pendingUnfix, setPendingUnfix] = useState(false)
@@ -65,64 +74,37 @@ const ItemOptionsDialog: FC<ItemOptionsDialogProps> = ({
         <Dialog.Content>
           <Stack>
 
-            {!forced["hasRating"] && (
+            {toggleOptions.map(({ key, label }) => (
               <FormControlLabel
-                label="Has rating"
+                key={key}
+                label={label}
                 control={(
                   <Checkbox
-                    checked={options["hasRating"] ?? false}
-                    onChange={(e) => set("hasRating", e.target.checked)}
+                    checked={options[key]}
+                    onChange={(e) => set(key, e.target.checked)}
                   />
                 )}
               />
-            )}
+            ))}
 
-            {!forced["multiple"] && (
-              <FormControlLabel
-                label="Can have multiple"
-                control={(
-                  <Checkbox
-                    checked={options["multiple"] ?? false}
-                    onChange={(e) => set("multiple", e.target.checked)}
-                  />
-                )}
-              />
-            )}
+            <FormControlLabel
+              label="Is fixed / integrated item"
+              sx={{ pl: 4 }}
+              disabled={!options["isSubItem"]}
+              control={(
+                <Checkbox
+                  checked={options["fixed"]}
+                  onChange={(e) => handleFixedChange(e.target.checked)}
+                />
+              )}
+            />
 
-            {/* Show isSubItem row only when it is user-toggleable. */}
-            {!forced["isSubItem"] && (
-              <FormControlLabel
-                label="Is attachment / sub-item"
-                control={(
-                  <Checkbox
-                    checked={options["isSubItem"] ?? false}
-                    onChange={(e) => set("isSubItem", e.target.checked)}
-                  />
-                )}
-              />
-            )}
-
-            {/* Show fixed row when isSubItem is user-toggleable or forced-on (options["isSubItem"] is true). */}
-            {(!forced["isSubItem"] || options["isSubItem"]) && (
-              <FormControlLabel
-                label="Is fixed / integrated item"
-                sx={{ pl: 4 }}
-                disabled={!options["isSubItem"]}
-                control={(
-                  <Checkbox
-                    checked={options["fixed"] ?? false}
-                    onChange={(e) => handleFixedChange(e.target.checked)}
-                  />
-                )}
-              />
-            )}
-
-            {!forced["hasEffects"] && (
+            {canHaveEffects && (
               <FormControlLabel
                 label="Applies game effects"
                 control={(
                   <Checkbox
-                    checked={options["hasEffects"] ?? false}
+                    checked={options["hasEffects"]}
                     onChange={(e) => set("hasEffects", e.target.checked)}
                   />
                 )}
