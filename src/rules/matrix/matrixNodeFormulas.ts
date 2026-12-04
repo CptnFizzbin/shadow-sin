@@ -174,6 +174,32 @@ export const MatrixNodeFormulas = {
     node.attributes[key] ?? node.rating ?? defaultMatrixAttribute,
 
   /**
+   * How many Programs `node` can run before it slows down: its System rating for a General node,
+   * three times that for a Nexus.
+   *
+   * @param node - a resolved node
+   * @returns the Processor Limit
+   */
+  getProcessorLimit: (node: MatrixNodeData): number => {
+    const system = MatrixNodeFormulas.getAttribute(node, AttributeKey.system)
+    return node.nodeType === NodeType.nexus ? system * 3 : system
+  },
+
+  /**
+   * The Response `node` has while running `runningProgramCount` Programs: its base Response, less 1
+   * for every full multiple of its Processor Limit reached. Never below 0.
+   *
+   * @param node - a resolved node
+   * @param runningProgramCount - how many Programs are Running on `node`
+   * @returns the penalized Response
+   */
+  getEffectiveResponse: (node: MatrixNodeData, runningProgramCount: number): number => {
+    const processorLimit = MatrixNodeFormulas.getProcessorLimit(node)
+    const penalty = processorLimit > 0 ? Math.floor(runningProgramCount / processorLimit) : 0
+    return Math.max(0, MatrixNodeFormulas.getAttribute(node, AttributeKey.response) - penalty)
+  },
+
+  /**
    * The wireless antenna setting of `entity`'s own node: what its `matrix` field stores, or else
    * what its type's default presence sets.
    *

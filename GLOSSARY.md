@@ -292,10 +292,15 @@ _Avoid_: spell holder
 
 **Matrix Attributes**:
 Response, System, Firewall, and Signal — the stats that stand in for Attributes in a **Matrix
-Test**. They are ordinary attributes; a subject with no matrix side has 0 in each. An AI Runner is
-the one Runner with matrix attributes of its own: System and Firewall come from its Mental
-attributes, and Response and Signal come from its current **Active Node**.
+Test**; a subject with no matrix side, such as a Runner with no **Active Commlink**, has 0 in each.
+An AI Runner's System and Firewall come from its Mental attributes, and its Response and Signal
+from its current **Active Node**.
 _Avoid_: hardware stats, device stats
+
+**Active Commlink**:
+The Device a Runner other than an AI runs their persona from, whose Matrix Attributes are the
+Runner's own.
+_Avoid_: primary commlink, main device
 
 **Matrix Entity**:
 The matrix side of anything that can act as a matrix node — a commlink, a drone, a **Known
@@ -341,8 +346,7 @@ The Node the Runner is working in right now — one of their own devices or a Kn
 _Avoid_: current node
 
 **Subscription Limit**:
-How many Known Nodes a Runner can hold at once: the System of the commlink they're running their
-persona from.
+How many Known Nodes a Runner can hold at once: the System of their **Active Commlink**.
 
 **Access Level** (None | Public | User | Security | Admin):
 How much access the Runner has on a Known Node. Public needs no hacking at all; None means no

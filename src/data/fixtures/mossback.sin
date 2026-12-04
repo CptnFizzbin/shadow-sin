@@ -62,6 +62,7 @@ gameState:
   matrix:
     knownNodes: []
     activePrograms: []
+    activeCommlinkId: b709ea1d-ea6d-4fc2-b79d-85512e822529
 skills:
   activeSkills:
     - name: Summoning

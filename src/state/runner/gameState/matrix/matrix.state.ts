@@ -4,8 +4,11 @@ import type { MatrixGameState } from "#data/matrix/matrixGameState.ts"
 
 import {
   addKnownNode,
+  clearActiveCommlink,
   clearActiveNode,
+  clearMatrixSession,
   removeKnownNode,
+  setActiveCommlink,
   setActiveNode,
   startActiveProgram,
   stopActiveProgram,
@@ -33,10 +36,21 @@ export const matrixReducer = createReducer(initialState, (builder) => {
       state.activePrograms = state.activePrograms.filter((program) => program.nodeId !== nodeId)
       if (state.activeNodeId === nodeId) delete state.activeNodeId
     })
+    .addCase(setActiveCommlink, (state, action) => {
+      state.activeCommlinkId = action.payload
+    })
+    .addCase(clearActiveCommlink, (state) => {
+      delete state.activeCommlinkId
+    })
     .addCase(setActiveNode, (state, action) => {
       state.activeNodeId = action.payload
     })
     .addCase(clearActiveNode, (state) => {
+      delete state.activeNodeId
+    })
+    .addCase(clearMatrixSession, (state) => {
+      state.knownNodes = []
+      state.activePrograms = []
       delete state.activeNodeId
     })
     .addCase(startActiveProgram, (state, action) => {

@@ -66,6 +66,7 @@ gameState:
   matrix:
     knownNodes: []
     activePrograms: []
+    activeCommlinkId: e98ebe0b-4895-4654-949d-4ed011b4b9cb
 skills:
   activeSkills:
     - name: Automatics

@@ -57,6 +57,7 @@ gameState:
   matrix:
     knownNodes: []
     activePrograms: []
+    activeCommlinkId: 2e106b7a-3e8c-4865-afce-66aa6856d409
 skills:
   activeSkills:
     - name: Pilot Ground Craft

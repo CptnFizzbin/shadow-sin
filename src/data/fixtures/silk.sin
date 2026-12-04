@@ -63,6 +63,7 @@ gameState:
   matrix:
     knownNodes: []
     activePrograms: []
+    activeCommlinkId: acbc7693-1bbc-44cc-b3ad-967c34dd4f5c
 skills:
   activeSkills:
     - name: Pistols

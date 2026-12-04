@@ -56,6 +56,7 @@ gameState:
   matrix:
     knownNodes: []
     activePrograms: []
+    activeCommlinkId: b063fd1e-004a-43d7-a246-205bcc4d0cfb
 skills:
   activeSkills:
     - name: Unarmed Combat

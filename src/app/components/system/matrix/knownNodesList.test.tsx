@@ -52,6 +52,24 @@ describe("KnownNodesList", () => {
     expect(screen.getByText("Renraku Arcology")).toBeDefined()
   })
 
+  it("shows the Processor Limit and the penalized Response of a node over its limit", () => {
+    // Arrange
+    const activePrograms = [
+      { sourceId: "a", nodeId: arcologyNode.id },
+      { sourceId: "b", nodeId: arcologyNode.id },
+      { sourceId: "c", nodeId: arcologyNode.id },
+      { sourceId: "d", nodeId: arcologyNode.id },
+      { sourceId: "e", nodeId: "other-node" },
+    ]
+
+    // Act
+    renderWithMatrixState({ knownNodes: [arcologyNode], activePrograms })
+
+    // Assert
+    expect(screen.getByText("Processor Limit: 4/4")).toBeDefined()
+    expect(screen.getByText("Rsp: 2")).toBeDefined()
+  })
+
   it("shows an empty state when there are no known nodes", () => {
     // Arrange / Act
     renderWithMatrixState({ knownNodes: [], activePrograms: [] })
@@ -153,5 +171,41 @@ describe("KnownNodesList", () => {
     // Assert
     await waitFor(() => expect(store.getState().runner.gameState.matrix.knownNodes[0].name).toBe("Renraku Tsurugi"))
     expect(store.getState().runner.gameState.matrix.knownNodes[0].id).toBe("node-1")
+  })
+
+  it("clearing the session, once confirmed, wipes nodes, active programs and the active node", async () => {
+    // Arrange
+    const store = renderWithMatrixState({
+      knownNodes: [arcologyNode],
+      activeNodeId: "node-1",
+      activePrograms: [{ sourceId: "program-1", nodeId: "node-1" }],
+    })
+
+    // Act
+    fireEvent.click(screen.getByRole("button", { name: "Clear Matrix Session" }))
+    fireEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Clear Session" }))
+
+    // Assert
+    await waitFor(() => expect(store.getState().runner.gameState.matrix.knownNodes).toHaveLength(0))
+    expect(store.getState().runner.gameState.matrix.activePrograms).toHaveLength(0)
+    expect(store.getState().runner.gameState.matrix.activeNodeId).toBeUndefined()
+  })
+
+  it("cancelling the clear leaves the session untouched", async () => {
+    // Arrange
+    const matrixState: MatrixGameState = {
+      knownNodes: [arcologyNode],
+      activeNodeId: "node-1",
+      activePrograms: [{ sourceId: "program-1", nodeId: "node-1" }],
+    }
+    const store = renderWithMatrixState(matrixState)
+
+    // Act
+    fireEvent.click(screen.getByRole("button", { name: "Clear Matrix Session" }))
+    fireEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Cancel" }))
+
+    // Assert
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
+    expect(store.getState().runner.gameState.matrix).toEqual(matrixState)
   })
 })

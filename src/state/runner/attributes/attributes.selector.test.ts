@@ -8,6 +8,7 @@ import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import type { ArmorData } from "#data/items/armorData.ts"
 import type { ImplantData } from "#data/items/implantData.ts"
 import { ImplantType } from "#data/items/implantData.ts"
+import type { ItemData } from "#data/items/itemData.ts"
 import { createItem, createItemMap } from "#data/items/itemData.ts"
 import { ItemState } from "#data/items/itemState.ts"
 import { ItemType } from "#data/items/itemType.ts"
@@ -392,6 +393,58 @@ describe("AttrSelectors.selectValue — AI metatype", () => {
   })
 })
 
+describe.concurrent("AttrSelectors.selectRawValue — Active Commlink", () => {
+  const runnerWithCommlink = (options: { isAi?: boolean, inSlot?: boolean } = {}) => {
+    const [commlink] = createItem<ItemData>({
+      name: "Hermes Ikon",
+      itemType: ItemType.device,
+      matrix: { attributes: { [AttributeKey.response]: 4, [AttributeKey.system]: 3 } },
+    })
+    return runnerDataFactory({
+      items: createItemMap(commlink),
+      afterBuild: (s) => {
+        if (options.isAi) s.biology.metatype = MetatypeType.AI
+        if (options.inSlot ?? true) s.gameState.matrix.activeCommlinkId = commlink.id
+      },
+    })
+  }
+
+  it("takes a Runner's Matrix attributes from their Active Commlink", () => {
+    // Arrange
+    const runner = runnerWithCommlink()
+
+    // Act
+    const response = AttrSelectors.selectRawValue(stateFor(runner), { attr: AttributeKey.response })
+    const system = AttrSelectors.selectRawValue(stateFor(runner), { attr: AttributeKey.system })
+
+    // Assert
+    expect(response).toBe(4)
+    expect(system).toBe(3)
+  })
+
+  it("gives a Runner with an empty slot Matrix attributes of 0", () => {
+    // Arrange
+    const runner = runnerWithCommlink({ inSlot: false })
+
+    // Act
+    const response = AttrSelectors.selectRawValue(stateFor(runner), { attr: AttributeKey.response })
+
+    // Assert
+    expect(response).toBe(0)
+  })
+
+  it("ignores the slot for an AI, whose Response comes from its Active Node", () => {
+    // Arrange
+    const runner = runnerWithCommlink({ isAi: true })
+
+    // Act
+    const response = AttrSelectors.selectRawValue(stateFor(runner), { attr: AttributeKey.response })
+
+    // Assert
+    expect(response).toBe(0)
+  })
+})
+
 describe("AttrSelectors.selectRawValue — Essence spent on implants", () => {
   const magicianWithImplants = (implants: Pick<ImplantData, "state" | "essenceCost">[]) => runnerDataFactory({
     items: createItemMap(implants.flatMap((implant) => createItem<ImplantData>({
@@ -620,7 +673,7 @@ describe("AttrSelectors.selectAllRatings", () => {
 
 describe("AttrSelectors.selectRatingBreakdown with Encumbrance", () => {
   const ratingStateFor = (runner: RunnerData) => ({ runner, entity: runner, items: getItemCatalog(runner) })
-  const heavyArmorRunner = () => {
+  const heavyArmorRunner = ({ encumbranceEnabled = true } = {}) => {
     const [armor] = createItem<ArmorData>({
       name: "Heavy Armor",
       itemType: ItemType.armor,
@@ -634,9 +687,21 @@ describe("AttrSelectors.selectRatingBreakdown with Encumbrance", () => {
         s.attributes[AttributeKey.body] = 3
         s.attributes[AttributeKey.agility] = 5
         s.attributes[AttributeKey.strength] = 4
+        s._data_.featureFlags["optionalRules.items.armor.encumbrance"] = encumbranceEnabled
       },
     })
   }
+
+  it("applies no Encumbrance penalty while the Optional Rule is disabled", () => {
+    // Arrange
+    const runner = heavyArmorRunner({ encumbranceEnabled: false })
+
+    // Act
+    const breakdown = AttrSelectors.selectRatingBreakdown(ratingStateFor(runner), { attr: AttributeKey.agility })
+
+    // Assert
+    expect(breakdown).toEqual({ rawValue: 5, modifiers: [], rating: 5 })
+  })
 
   it("applies the Encumbrance penalty to Agility", () => {
     // Arrange
@@ -733,6 +798,7 @@ describe("AttrSelectors.DiceGroups.selectAttr with Encumbrance", () => {
       afterBuild: (s) => {
         s.attributes[AttributeKey.body] = 3
         s.attributes[AttributeKey.reaction] = 4
+        s._data_.featureFlags["optionalRules.items.armor.encumbrance"] = true
       },
     })
 

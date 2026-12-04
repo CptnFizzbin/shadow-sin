@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import migration from "./20261204_01_moveVehicleStatsToAttributes.ts"
+import migration from "./20261204_02_moveVehicleStatsToAttributes.ts"
 
 describe.concurrent("moveVehicleStatsToAttributes", () => {
   it("moves all five stats into attributes and leaves accel and speed", () => {

@@ -73,6 +73,7 @@ gameState:
   matrix:
     knownNodes: []
     activePrograms: []
+    activeCommlinkId: 189e0fa8-5d9b-4773-8c2c-08ab9b7ce631
 skills:
   activeSkills:
     - name: Spellcasting

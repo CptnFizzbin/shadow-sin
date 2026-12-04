@@ -3,7 +3,7 @@
 > **Status:** In Progress
 >
 > **GitHub Issues / PRs:**
-> #438, #439, #440
+> #438, #439, #440, #445
 
 Player-facing helper tools for managing Matrix presence during a run: an active `MatrixNode`,
 a roster of Known Nodes, running Programs/Agents, and a Matrix Actions cheatsheet — on the
@@ -19,7 +19,7 @@ This doc's scope is bigger than any one PR. The **Known Node roster slice** — 
 current single flat `RunnerData.matrix` node with a `gameState.matrix.knownNodes[]` roster, an
 Active Node designation, and per-node `ActiveProgram` tracking for owned `Program` items — is the
 first slice, and the one the "Matrix tab layout" open question above now answers. It deliberately
-excludes: `Agent` (doesn't exist in the codebase yet), the cheatsheet, Processor Limit/Subscription
+excludes: `Agent` (doesn't exist in the codebase yet), the cheatsheet, Subscription
 Limit enforcement, and Access Level gating on starting an `ActiveProgram` (tracked but advisory
 only this slice). Those stay open/deferred to later slices of this same doc.
 
@@ -84,8 +84,8 @@ wired up yet — still open for a follow-up slice.
 - Access Level and hacking thresholds are Player-set/display-only this pass — no Extended Test
   wiring, no dice pool computation. Starting an `ActiveProgram` on a node with insufficient Access
   Level is *not* blocked this slice (advisory only); Node Type is stored on every `MatrixNode`
-  from this slice on but doesn't affect Response yet (Processor Limit enforcement is a later
-  slice); the Subscription Limit is not enforced this slice (the roster is uncapped).
+  from this slice on and sets the Processor Limit; the Response penalty from running Programs is
+  displayed on the Known Node but never blocks starting a Program; the Subscription Limit is not enforced this slice (the roster is uncapped).
 - `(sourceId, nodeId)` is a unique pair on `activePrograms` — starting a Program on a Node it's
   already running on is a no-op/toggle-off, not a second entry. A given Program can still run on
   several different Nodes simultaneously.
@@ -170,9 +170,7 @@ interface AgentData extends ProgramData, EntityWithAttrs, EntityWithDamage {
 - Full matrix combat (IC, trace, black ice) — same exclusion as `docs/features/0005-matrix-programs.md`
 - Device modes (Active/Passive/Hidden) — deferred to a later pass
 - Technomancer Complex Forms' relationship to `ActiveProgram` (open question above)
-- Processor Limit enforcement (the Response penalty math) and Subscription Limit enforcement (the
-  roster-size cap) — `nodeType` is stored so a later slice doesn't need a backfill migration, but
-  neither limit is computed or blocked against yet
+- Subscription Limit enforcement (the roster-size cap) — not computed or blocked against yet
 - Gating `ActiveProgram` creation on the Node's Access Level — tracked and displayed, not enforced
 
 ## Related Features

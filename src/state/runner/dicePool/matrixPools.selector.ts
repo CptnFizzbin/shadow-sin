@@ -22,8 +22,8 @@ const selectProgramRatingBreakdown = createMemoizedSelector(
   ItemSelectors.Programs.selectById,
   injectOption(AttrSelectors.selectRating, { attr: AttributeKey.system }),
   (program, system): RatingBreakdown | undefined => program
-    // An entity without a System (e.g. a Runner using a commlink they don't run as a Matrix
-    // entity) has a System rating of 0, which would wrongly zero every Program.
+    // An entity without a System (e.g. a Runner with no Active Commlink) has a System rating of 0,
+    // which would wrongly zero every Program.
     ? RatingFormulas.getProgramRating({ rawValue: program.rating, systemLimit: system > 0 ? system : undefined })
     : undefined,
 )
