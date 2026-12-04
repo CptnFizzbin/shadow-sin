@@ -18,13 +18,9 @@ const bike: VehicleData = {
   itemType: ItemType.vehicle,
   vehicleCategory: VehicleCategory.vehicle,
   vehicleType: "Bike",
-  handling: 5,
+  attributes: { handling: 5, pilot: 1, body: 4, armor: 6, sensors: 2 },
   accel: "1/2",
-  pilot: 1,
   speed: 5,
-  body: 4,
-  armor: 6,
-  sensor: 2,
 }
 
 const drone: VehicleData = {
@@ -35,13 +31,9 @@ const drone: VehicleData = {
   itemType: ItemType.vehicle,
   vehicleCategory: VehicleCategory.drone,
   vehicleType: "Micro",
-  handling: 4,
+  attributes: { handling: 4, pilot: 3, body: 0, armor: 0, sensors: 3 },
   accel: "5/10",
-  pilot: 3,
   speed: 10,
-  body: 0,
-  armor: 0,
-  sensor: 3,
 }
 
 describe("VehiclesList", () => {

@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2f-73aa-b7cf-a96a165371e2
 name: Gearbox
 _meta_:
-  sinVersion: '2026-12-04T12:55:00Z'
+  sinVersion: '2026-12-04T13:00:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -203,16 +203,17 @@ gear:
     name: Beetle
     model: MCT Fly-Spy
     vehicleType: micro-drone
-    handling: 1
     accel: 5/15
     speed: 50
-    pilot: 3
-    body: 1
-    armor: 0
-    sensor: 3
     cost: 2000
     id: cc02dd66-e2de-444f-8aab-e59ae406f002
     kind: item
+    attributes:
+      handling: 1
+      armor: 0
+      body: 1
+      pilot: 3
+      sensors: 3
   - itemType: vehicle
     vehicleCategory: drone
     damage:
@@ -220,19 +221,20 @@ gear:
     name: Rex
     model: GM-Nissan Doberman
     vehicleType: medium drone
-    handling: 0
     accel: 5/25
     speed: 75
-    pilot: 3
-    body: 3
-    armor: 6
-    sensor: 3
     cost: 5000
     availability:
       rating: 8
       restricted: true
     id: 25d1cef5-ad66-4061-8d4f-e315dca73efd
     kind: item
+    attributes:
+      handling: 0
+      armor: 6
+      body: 3
+      pilot: 3
+      sensors: 3
     children:
       - name: Targeting (Machine Guns) Autosoft
         itemType: software
@@ -269,19 +271,20 @@ gear:
     name: Lynx
     model: Steel Lynx Combat Drone
     vehicleType: large drone
-    handling: 0
     accel: 10/25
     speed: 100
-    pilot: 3
-    body: 3
-    armor: 9
-    sensor: 3
     cost: 25000
     availability:
       rating: 10
       forbidden: true
     id: 20be682b-ecbf-46c8-ba3f-850b5561b35b
     kind: item
+    attributes:
+      handling: 0
+      armor: 9
+      body: 3
+      pilot: 3
+      sensors: 3
   - itemType: vehicle
     vehicleCategory: drone
     damage:
@@ -289,34 +292,36 @@ gear:
     name: Skylark
     model: Lockheed Optic-X
     vehicleType: small drone
-    handling: 1
     accel: 15/40
     speed: 200
-    pilot: 3
-    body: 2
-    armor: 2
-    sensor: 3
     cost: 15000
     id: 3f2905a9-d902-4fd7-931b-131a005eeaf3
     kind: item
+    attributes:
+      handling: 1
+      armor: 2
+      body: 2
+      pilot: 3
+      sensors: 3
   - name: The Brick
     itemType: vehicle
     vehicleCategory: vehicle
     model: GMC Bulldog Step-Van
     vehicleType: van
-    handling: 0
     accel: 10/25
     speed: 100
-    pilot: 3
-    body: 16
-    armor: 6
-    sensor: 2
     seats: 6
     damage:
       physical: 0
     cost: 35000
     id: 1ae61b8b-d3a5-44a1-b247-5fa71ed3c724
     kind: item
+    attributes:
+      handling: 0
+      armor: 6
+      body: 16
+      pilot: 3
+      sensors: 2
   - name: Ruth Abernathy
     itemType: sin
     isReal: false

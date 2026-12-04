@@ -21,13 +21,9 @@ const car: VehicleData = {
   itemType: ItemType.vehicle,
   vehicleCategory: VehicleCategory.vehicle,
   vehicleType: "Car",
-  handling: 4,
+  attributes: { handling: 4, pilot: 1, body: 4, armor: 6, sensors: 3 },
   accel: "2/4",
-  pilot: 1,
   speed: 4,
-  body: 4,
-  armor: 6,
-  sensor: 3,
 }
 
 const mod: ItemData = {
