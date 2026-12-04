@@ -23,10 +23,11 @@ export const useAttributesBuildPoints = (): AttributesBuildPoints => {
   const activeAttributeCosts = Object.values(attrs)
     .filter((attrData) => !attrData.computed)
     .map((attrData) => {
+      // BP buys the base rating; Essence lost to implants lowers Magic afterwards without a refund.
       let spent = 0
-      spent += (attrData.value - attrData.min) * BuilderConfig.attributes.bpCost.base
+      spent += (attrData.base - attrData.min) * BuilderConfig.attributes.bpCost.base
 
-      const isMaxedOut = attrData.max >= 1 && attrData.value >= attrData.max
+      const isMaxedOut = attrData.max >= 1 && attrData.base >= attrData.max
       if (isMaxedOut) {
         spent += BuilderConfig.attributes.bpCost.maxOut - BuilderConfig.attributes.bpCost.base
       }

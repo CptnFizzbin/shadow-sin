@@ -323,6 +323,29 @@ describe.concurrent("AttrSelectors.selectHasMaxxed", () => {
     expect(hasMaxxedAttribute).toBe(true)
   })
 
+  it("counts Magic bought to its maximum despite Essence spent on an Implanted implant", () => {
+    // Arrange
+    const runner = runnerDataFactory({
+      items: createItemMap(createItem<ImplantData>({
+        name: "Datajack",
+        itemType: ItemType.implant,
+        implantType: ImplantType.cyberware,
+        state: ItemState.implanted,
+        essenceCost: 0.1,
+      })),
+      afterBuild: (sheet) => {
+        sheet.biology.awakening = AwakeningType.Magician
+        sheet.attributes[AttributeKey.magic] = 6
+      },
+    })
+
+    // Act
+    const hasMaxxedAttribute = AttrSelectors.selectHasMaxxed(stateFor(runner))
+
+    // Assert
+    expect(hasMaxxedAttribute).toBe(true)
+  })
+
   it("does not count an AI's computed Matrix attributes at their maximum", () => {
     // Arrange
     const runner = aiRunnerFor(
