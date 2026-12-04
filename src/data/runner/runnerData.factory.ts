@@ -34,7 +34,7 @@ export function runnerDataFactory(options?: {
       personality: "",
     },
 
-    lifestyle: standardLifestyle(LifestyleType.Middle),
+    lifestyle: standardLifestyle(LifestyleType.Squatter),
 
     biology: {
       metatype: MetatypeType.Human,
