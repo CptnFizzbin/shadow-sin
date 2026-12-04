@@ -41,7 +41,7 @@ const branchNode = (branchId: string, leafIds: string[]): PoolIdNode => ({
 /**
  * The Pool Id tree for a Runner: the fixed branch shape, with Active Skill leaves from the
  * canonical skill list and Knowledge and Language leaves from the Runner's own entries. Every
- * generated branch also has an `_all_` wildcard leaf.
+ * generated branch also has a wildcard leaf (see `allPoolId`).
  *
  * @param runnerSkills - the Runner's free-text skills, which become leaves keyed by their `id`
  * @returns the root nodes of the tree
