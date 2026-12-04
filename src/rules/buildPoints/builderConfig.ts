@@ -51,6 +51,11 @@ export const BuilderConfig = {
     spells: {
       bpCost: 3,
     },
+    foci: {
+      bpCost: {
+        bondingPerForce: 1,
+      },
+    },
   },
 
   technomancer: {

@@ -63,12 +63,12 @@ export const BuildPointsSummary: FC = () => {
           <Stack>
             <Table size="small">
               <TableBody>
-                {summary.lineItems.map(({ sectionId, spent, allowance }) => {
-                  const section = builderSections[sectionId]
+                {summary.lineItems.map(({ sectionId, label, spent, allowance }) => {
+                  const lineLabel = label ?? builderSections[sectionId].label
                   const isOver = spent > (allowance ?? Infinity)
 
                   return (
-                    <TableRow key={sectionId}>
+                    <TableRow key={lineLabel}>
                       <TableCell colSpan={2} sx={{ padding: 0 }}>
                         <ButtonBase
                           onClick={() => handleSectionClick(sectionId)}
@@ -87,7 +87,7 @@ export const BuildPointsSummary: FC = () => {
 
                             color={isOver ? "error" : "text.primary"}
                           >
-                            {section.label}
+                            {lineLabel}
                           </Typography>
                           {spent !== 0 && (
                             <BuildPoints value={spent} error={isOver} />

@@ -10,6 +10,7 @@ import { useAdeptPowersBuildPoints } from "./useAdeptPowersBuildPoints.ts"
 import { useAttributesBuildPoints } from "./useAttributesBuildPoints.ts"
 import { useComplexFormsBuildPoints } from "./useComplexFormsBuildPoints.ts"
 import { useContactsBuildPoints } from "./useContactsBuildPoints.ts"
+import { useFociBuildPoints } from "./useFociBuildPoints.ts"
 import { useGearBuildPoints } from "./useGearBuildPoints.ts"
 import { useKnowledgeSkillsBuildPoints } from "./useKnowledgeSkillsBuildPoints.ts"
 import { useQualitiesBuildPoints } from "./useQualitiesBuildPoints.ts"
@@ -29,6 +30,7 @@ export const useBuilderBuildPointsApi = () => {
     useComplexFormsBuildPoints(),
     useSpritesBuildPoints(),
     useGearBuildPoints(),
+    useFociBuildPoints(),
     useContactsBuildPoints(),
   ]
 

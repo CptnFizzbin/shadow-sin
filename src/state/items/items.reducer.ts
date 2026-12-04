@@ -74,6 +74,10 @@ export const itemsRootReducer = createReducer<ItemCatalog>({}, ({ addCase }) => 
     ItemStateUtils.bondFocusById(state, action.payload.id)
   })
 
+  addCase(ItemActions.bondFocusWithBuildPoints, (state, action) => {
+    ItemStateUtils.bondFocusById(state, action.payload.id)
+  })
+
   addCase(ItemActions.unbondFocus, (state, action) => {
     ItemStateUtils.unbondFocusById(state, action.payload.id)
   })
