@@ -144,6 +144,7 @@ describe.concurrent("CombatPoolSelectors defense tests", () => {
       afterBuild: (s) => {
         s.attributes[AttributeKey.body] = 3
         s.attributes[AttributeKey.reaction] = 4
+        s._data_.featureFlags["optionalRules.items.armor.encumbrance"] = true
       },
     })
 
