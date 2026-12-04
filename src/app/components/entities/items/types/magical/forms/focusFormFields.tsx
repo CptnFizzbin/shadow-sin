@@ -9,10 +9,10 @@ import { withFieldGroup } from "#forms/tanstackForm/useAppForm.ts"
 import { getFocusBondingCost } from "#rules/magic/focusRules.ts"
 import { Label } from "#ui/text/label.tsx"
 
-const focusTypeGroupOrder = ["General", "Spells", "Spirits", "Advanced"] as const
+const focusTypeGroupOrder = ["Spells", "Spirits", "Empowering", "Advanced"] as const
 const focusTypeGroup: Record<FocusType, (typeof focusTypeGroupOrder)[number]> = {
-  [FocusType.Weapon]: "General",
-  [FocusType.Power]: "General",
+  [FocusType.Weapon]: "Empowering",
+  [FocusType.Power]: "Empowering",
   [FocusType.Spellcasting]: "Spells",
   [FocusType.Counterspelling]: "Spells",
   [FocusType.Sustaining]: "Spells",
