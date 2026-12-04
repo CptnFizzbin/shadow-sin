@@ -8,13 +8,12 @@ import { Route as DronesRoute } from "#app/routes/$runnerId/_viewer/drones.tsx"
 import { Route as FinancesRoute } from "#app/routes/$runnerId/_viewer/finances.tsx"
 import { Route as GearRoute } from "#app/routes/$runnerId/_viewer/gear.tsx"
 import { Route as LicensesRoute } from "#app/routes/$runnerId/_viewer/licenses.tsx"
+import { Route as MagicRoute } from "#app/routes/$runnerId/_viewer/magic.tsx"
 import { Route as MatrixRoute } from "#app/routes/$runnerId/_viewer/matrix.tsx"
 import { Route as NotesRoute } from "#app/routes/$runnerId/_viewer/notes.tsx"
 import { Route as OffenseRoute } from "#app/routes/$runnerId/_viewer/offense.tsx"
 import { Route as AdeptPowersRoute } from "#app/routes/$runnerId/_viewer/powers.tsx"
 import { Route as SkillsRoute } from "#app/routes/$runnerId/_viewer/skills.tsx"
-import { Route as SpellsRoute } from "#app/routes/$runnerId/_viewer/spells.tsx"
-import { Route as SpiritsRoute } from "#app/routes/$runnerId/_viewer/spirits.tsx"
 import { Route as SpritesRoute } from "#app/routes/$runnerId/_viewer/sprites.tsx"
 import { Route as VehiclesRoute } from "#app/routes/$runnerId/_viewer/vehicles.tsx"
 import { AwakeningType } from "#data/magic/awakeningType.ts"
@@ -27,9 +26,8 @@ enum SectionKey {
   matrix = "matrix",
   gear = "gear",
   skills = "skills",
-  spells = "spells",
+  magic = "magic",
   adeptPowers = "adeptPowers",
-  spirits = "spirits",
   complexForms = "complexForms",
   sprites = "sprites",
   drones = "drones",
@@ -85,10 +83,10 @@ export const runnerSections: Readonly<Record<SectionKey, SectionInfo>> = {
     label: "Skills",
     route: SkillsRoute,
   },
-  [SectionKey.spells]: {
-    id: SectionKey.spells,
-    label: "Spells",
-    route: SpellsRoute,
+  [SectionKey.magic]: {
+    id: SectionKey.magic,
+    label: "Magic",
+    route: MagicRoute,
     visibleFor: [AwakeningType.Magician, AwakeningType.MysticAdept],
   },
   [SectionKey.adeptPowers]: {
@@ -96,12 +94,6 @@ export const runnerSections: Readonly<Record<SectionKey, SectionInfo>> = {
     label: "Powers",
     route: AdeptPowersRoute,
     visibleFor: [AwakeningType.Adept, AwakeningType.MysticAdept],
-  },
-  [SectionKey.spirits]: {
-    id: SectionKey.spirits,
-    label: "Spirits",
-    route: SpiritsRoute,
-    visibleFor: [AwakeningType.Magician, AwakeningType.MysticAdept],
   },
   [SectionKey.complexForms]: {
     id: SectionKey.complexForms,

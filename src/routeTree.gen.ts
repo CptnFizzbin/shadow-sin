@@ -33,13 +33,12 @@ import { Route as RunnerIdViewerDronesRouteImport } from './app/routes/$runnerId
 import { Route as RunnerIdViewerFinancesRouteImport } from './app/routes/$runnerId/_viewer/finances'
 import { Route as RunnerIdViewerGearRouteImport } from './app/routes/$runnerId/_viewer/gear'
 import { Route as RunnerIdViewerLicensesRouteImport } from './app/routes/$runnerId/_viewer/licenses'
+import { Route as RunnerIdViewerMagicRouteImport } from './app/routes/$runnerId/_viewer/magic'
 import { Route as RunnerIdViewerMatrixRouteImport } from './app/routes/$runnerId/_viewer/matrix'
 import { Route as RunnerIdViewerNotesRouteImport } from './app/routes/$runnerId/_viewer/notes'
 import { Route as RunnerIdViewerOffenseRouteImport } from './app/routes/$runnerId/_viewer/offense'
 import { Route as RunnerIdViewerPowersRouteImport } from './app/routes/$runnerId/_viewer/powers'
 import { Route as RunnerIdViewerSkillsRouteImport } from './app/routes/$runnerId/_viewer/skills'
-import { Route as RunnerIdViewerSpellsRouteImport } from './app/routes/$runnerId/_viewer/spells'
-import { Route as RunnerIdViewerSpiritsRouteImport } from './app/routes/$runnerId/_viewer/spirits'
 import { Route as RunnerIdViewerSpritesRouteImport } from './app/routes/$runnerId/_viewer/sprites'
 import { Route as RunnerIdViewerVehiclesRouteImport } from './app/routes/$runnerId/_viewer/vehicles'
 import { Route as TestEntityCardBaseEntityCardRouteImport } from './app/routes/test/entity-card/base-entity-card'
@@ -168,6 +167,11 @@ const RunnerIdViewerLicensesRoute = RunnerIdViewerLicensesRouteImport.update({
   path: '/licenses',
   getParentRoute: () => RunnerIdViewerRoute,
 } as any)
+const RunnerIdViewerMagicRoute = RunnerIdViewerMagicRouteImport.update({
+  id: '/magic',
+  path: '/magic',
+  getParentRoute: () => RunnerIdViewerRoute,
+} as any)
 const RunnerIdViewerMatrixRoute = RunnerIdViewerMatrixRouteImport.update({
   id: '/matrix',
   path: '/matrix',
@@ -191,16 +195,6 @@ const RunnerIdViewerPowersRoute = RunnerIdViewerPowersRouteImport.update({
 const RunnerIdViewerSkillsRoute = RunnerIdViewerSkillsRouteImport.update({
   id: '/skills',
   path: '/skills',
-  getParentRoute: () => RunnerIdViewerRoute,
-} as any)
-const RunnerIdViewerSpellsRoute = RunnerIdViewerSpellsRouteImport.update({
-  id: '/spells',
-  path: '/spells',
-  getParentRoute: () => RunnerIdViewerRoute,
-} as any)
-const RunnerIdViewerSpiritsRoute = RunnerIdViewerSpiritsRouteImport.update({
-  id: '/spirits',
-  path: '/spirits',
   getParentRoute: () => RunnerIdViewerRoute,
 } as any)
 const RunnerIdViewerSpritesRoute = RunnerIdViewerSpritesRouteImport.update({
@@ -263,13 +257,12 @@ export interface FileRoutesByFullPath {
   '/$runnerId/finances': typeof RunnerIdViewerFinancesRoute
   '/$runnerId/gear': typeof RunnerIdViewerGearRoute
   '/$runnerId/licenses': typeof RunnerIdViewerLicensesRoute
+  '/$runnerId/magic': typeof RunnerIdViewerMagicRoute
   '/$runnerId/matrix': typeof RunnerIdViewerMatrixRoute
   '/$runnerId/notes': typeof RunnerIdViewerNotesRoute
   '/$runnerId/offense': typeof RunnerIdViewerOffenseRoute
   '/$runnerId/powers': typeof RunnerIdViewerPowersRoute
   '/$runnerId/skills': typeof RunnerIdViewerSkillsRoute
-  '/$runnerId/spells': typeof RunnerIdViewerSpellsRoute
-  '/$runnerId/spirits': typeof RunnerIdViewerSpiritsRoute
   '/$runnerId/sprites': typeof RunnerIdViewerSpritesRoute
   '/$runnerId/vehicles': typeof RunnerIdViewerVehiclesRoute
   '/test/entity-card/base-entity-card': typeof TestEntityCardBaseEntityCardRoute
@@ -301,13 +294,12 @@ export interface FileRoutesByTo {
   '/$runnerId/finances': typeof RunnerIdViewerFinancesRoute
   '/$runnerId/gear': typeof RunnerIdViewerGearRoute
   '/$runnerId/licenses': typeof RunnerIdViewerLicensesRoute
+  '/$runnerId/magic': typeof RunnerIdViewerMagicRoute
   '/$runnerId/matrix': typeof RunnerIdViewerMatrixRoute
   '/$runnerId/notes': typeof RunnerIdViewerNotesRoute
   '/$runnerId/offense': typeof RunnerIdViewerOffenseRoute
   '/$runnerId/powers': typeof RunnerIdViewerPowersRoute
   '/$runnerId/skills': typeof RunnerIdViewerSkillsRoute
-  '/$runnerId/spells': typeof RunnerIdViewerSpellsRoute
-  '/$runnerId/spirits': typeof RunnerIdViewerSpiritsRoute
   '/$runnerId/sprites': typeof RunnerIdViewerSpritesRoute
   '/$runnerId/vehicles': typeof RunnerIdViewerVehiclesRoute
   '/test/entity-card/base-entity-card': typeof TestEntityCardBaseEntityCardRoute
@@ -341,13 +333,12 @@ export interface FileRoutesById {
   '/$runnerId/_viewer/finances': typeof RunnerIdViewerFinancesRoute
   '/$runnerId/_viewer/gear': typeof RunnerIdViewerGearRoute
   '/$runnerId/_viewer/licenses': typeof RunnerIdViewerLicensesRoute
+  '/$runnerId/_viewer/magic': typeof RunnerIdViewerMagicRoute
   '/$runnerId/_viewer/matrix': typeof RunnerIdViewerMatrixRoute
   '/$runnerId/_viewer/notes': typeof RunnerIdViewerNotesRoute
   '/$runnerId/_viewer/offense': typeof RunnerIdViewerOffenseRoute
   '/$runnerId/_viewer/powers': typeof RunnerIdViewerPowersRoute
   '/$runnerId/_viewer/skills': typeof RunnerIdViewerSkillsRoute
-  '/$runnerId/_viewer/spells': typeof RunnerIdViewerSpellsRoute
-  '/$runnerId/_viewer/spirits': typeof RunnerIdViewerSpiritsRoute
   '/$runnerId/_viewer/sprites': typeof RunnerIdViewerSpritesRoute
   '/$runnerId/_viewer/vehicles': typeof RunnerIdViewerVehiclesRoute
   '/test/entity-card/base-entity-card': typeof TestEntityCardBaseEntityCardRoute
@@ -381,13 +372,12 @@ export interface FileRouteTypes {
     | '/$runnerId/finances'
     | '/$runnerId/gear'
     | '/$runnerId/licenses'
+    | '/$runnerId/magic'
     | '/$runnerId/matrix'
     | '/$runnerId/notes'
     | '/$runnerId/offense'
     | '/$runnerId/powers'
     | '/$runnerId/skills'
-    | '/$runnerId/spells'
-    | '/$runnerId/spirits'
     | '/$runnerId/sprites'
     | '/$runnerId/vehicles'
     | '/test/entity-card/base-entity-card'
@@ -419,13 +409,12 @@ export interface FileRouteTypes {
     | '/$runnerId/finances'
     | '/$runnerId/gear'
     | '/$runnerId/licenses'
+    | '/$runnerId/magic'
     | '/$runnerId/matrix'
     | '/$runnerId/notes'
     | '/$runnerId/offense'
     | '/$runnerId/powers'
     | '/$runnerId/skills'
-    | '/$runnerId/spells'
-    | '/$runnerId/spirits'
     | '/$runnerId/sprites'
     | '/$runnerId/vehicles'
     | '/test/entity-card/base-entity-card'
@@ -458,13 +447,12 @@ export interface FileRouteTypes {
     | '/$runnerId/_viewer/finances'
     | '/$runnerId/_viewer/gear'
     | '/$runnerId/_viewer/licenses'
+    | '/$runnerId/_viewer/magic'
     | '/$runnerId/_viewer/matrix'
     | '/$runnerId/_viewer/notes'
     | '/$runnerId/_viewer/offense'
     | '/$runnerId/_viewer/powers'
     | '/$runnerId/_viewer/skills'
-    | '/$runnerId/_viewer/spells'
-    | '/$runnerId/_viewer/spirits'
     | '/$runnerId/_viewer/sprites'
     | '/$runnerId/_viewer/vehicles'
     | '/test/entity-card/base-entity-card'
@@ -664,6 +652,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RunnerIdViewerLicensesRouteImport
       parentRoute: typeof RunnerIdViewerRoute
     }
+    '/$runnerId/_viewer/magic': {
+      id: '/$runnerId/_viewer/magic'
+      path: '/magic'
+      fullPath: '/$runnerId/magic'
+      preLoaderRoute: typeof RunnerIdViewerMagicRouteImport
+      parentRoute: typeof RunnerIdViewerRoute
+    }
     '/$runnerId/_viewer/matrix': {
       id: '/$runnerId/_viewer/matrix'
       path: '/matrix'
@@ -697,20 +692,6 @@ declare module '@tanstack/react-router' {
       path: '/skills'
       fullPath: '/$runnerId/skills'
       preLoaderRoute: typeof RunnerIdViewerSkillsRouteImport
-      parentRoute: typeof RunnerIdViewerRoute
-    }
-    '/$runnerId/_viewer/spells': {
-      id: '/$runnerId/_viewer/spells'
-      path: '/spells'
-      fullPath: '/$runnerId/spells'
-      preLoaderRoute: typeof RunnerIdViewerSpellsRouteImport
-      parentRoute: typeof RunnerIdViewerRoute
-    }
-    '/$runnerId/_viewer/spirits': {
-      id: '/$runnerId/_viewer/spirits'
-      path: '/spirits'
-      fullPath: '/$runnerId/spirits'
-      preLoaderRoute: typeof RunnerIdViewerSpiritsRouteImport
       parentRoute: typeof RunnerIdViewerRoute
     }
     '/$runnerId/_viewer/sprites': {
@@ -787,13 +768,12 @@ interface RunnerIdViewerRouteChildren {
   RunnerIdViewerFinancesRoute: typeof RunnerIdViewerFinancesRoute
   RunnerIdViewerGearRoute: typeof RunnerIdViewerGearRoute
   RunnerIdViewerLicensesRoute: typeof RunnerIdViewerLicensesRoute
+  RunnerIdViewerMagicRoute: typeof RunnerIdViewerMagicRoute
   RunnerIdViewerMatrixRoute: typeof RunnerIdViewerMatrixRoute
   RunnerIdViewerNotesRoute: typeof RunnerIdViewerNotesRoute
   RunnerIdViewerOffenseRoute: typeof RunnerIdViewerOffenseRoute
   RunnerIdViewerPowersRoute: typeof RunnerIdViewerPowersRoute
   RunnerIdViewerSkillsRoute: typeof RunnerIdViewerSkillsRoute
-  RunnerIdViewerSpellsRoute: typeof RunnerIdViewerSpellsRoute
-  RunnerIdViewerSpiritsRoute: typeof RunnerIdViewerSpiritsRoute
   RunnerIdViewerSpritesRoute: typeof RunnerIdViewerSpritesRoute
   RunnerIdViewerVehiclesRoute: typeof RunnerIdViewerVehiclesRoute
   RunnerIdViewerIndexRoute: typeof RunnerIdViewerIndexRoute
@@ -809,13 +789,12 @@ const RunnerIdViewerRouteChildren: RunnerIdViewerRouteChildren = {
   RunnerIdViewerFinancesRoute: RunnerIdViewerFinancesRoute,
   RunnerIdViewerGearRoute: RunnerIdViewerGearRoute,
   RunnerIdViewerLicensesRoute: RunnerIdViewerLicensesRoute,
+  RunnerIdViewerMagicRoute: RunnerIdViewerMagicRoute,
   RunnerIdViewerMatrixRoute: RunnerIdViewerMatrixRoute,
   RunnerIdViewerNotesRoute: RunnerIdViewerNotesRoute,
   RunnerIdViewerOffenseRoute: RunnerIdViewerOffenseRoute,
   RunnerIdViewerPowersRoute: RunnerIdViewerPowersRoute,
   RunnerIdViewerSkillsRoute: RunnerIdViewerSkillsRoute,
-  RunnerIdViewerSpellsRoute: RunnerIdViewerSpellsRoute,
-  RunnerIdViewerSpiritsRoute: RunnerIdViewerSpiritsRoute,
   RunnerIdViewerSpritesRoute: RunnerIdViewerSpritesRoute,
   RunnerIdViewerVehiclesRoute: RunnerIdViewerVehiclesRoute,
   RunnerIdViewerIndexRoute: RunnerIdViewerIndexRoute,
