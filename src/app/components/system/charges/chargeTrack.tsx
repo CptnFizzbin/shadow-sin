@@ -18,9 +18,9 @@ export interface ChargeTrackProps {
 }
 
 /**
- * An Item's Charges: one box per charge, filled while it's left, so tapping the last filled box
- * spends a charge and tapping an empty one refills up to it. A track too long for boxes shows its
- * remaining count with spend and restore buttons instead.
+ * An Item's Charges: one box per charge, filled for each charge remaining. Tapping a box sets the
+ * remaining count to it, and tapping the last filled box spends it. A track too long for boxes
+ * shows its remaining count with spend and restore buttons instead.
  */
 export const ChargeTrack: FC<ChargeTrackProps> = ({ charges, onChange }) => {
   const label = charges.label || "Charges"

@@ -18,7 +18,7 @@ export interface ItemData extends EntityData, EntityWithItems {
 
   cost?: number
   quantity?: number
-  /** Limited uses the Item has before it needs refilling. Absent means it has no Charges. */
+  /** Limited uses the Item has before it needs refilling. */
   charges?: ItemCharges
   availability?: AvailabilityInfo
 

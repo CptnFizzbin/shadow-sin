@@ -15,7 +15,7 @@ const newCharges: ItemCharges = { max: 1, used: 0 }
  * Turns an Item's Charges on or off and sets their maximum and label. Lowering the maximum below
  * the charges already used leaves the track fully spent.
  */
-export const GearChargesFieldGroup = withFieldGroup({
+export const ItemChargesFieldGroup = withFieldGroup({
   ...itemFormOpts,
   render: ({ group }) => {
     return (

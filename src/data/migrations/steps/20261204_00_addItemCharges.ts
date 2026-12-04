@@ -16,9 +16,10 @@ interface MigratingItem {
 const isWholeNumber = (value: unknown): value is number => typeof value === "number" && Number.isInteger(value)
 
 /**
- * Introduces an Item's optional `charges` track. Items without one need nothing, so this only
- * repairs a `charges` value from a hand-edited or imported file: one without a positive whole
- * `max` is dropped, and `used` is clamped between 0 and `max`.
+ * Introduces an Item's optional `charges` track. Items without one need nothing, so this repairs
+ * a `charges` value from a hand-edited or imported file: one without a positive whole `max` is
+ * dropped, a `used` that isn't a whole number becomes 0 and is then clamped between 0 and `max`,
+ * and a `label` that isn't text is dropped.
  */
 const migration: CharacterMigration<{ _data_?: { items?: Record<string, MigratingItem> } }> = {
   timestamp: "2026-12-04T02:20:00Z",

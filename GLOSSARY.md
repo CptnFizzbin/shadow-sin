@@ -442,7 +442,7 @@ action is **Consume**, or **End Effect** while it is **Active**.
 _Avoid_: disposable, expendable
 
 **Charges**:
-A limited number of uses an Item holds before it needs refilling, such as a vehicle's nitrous boosts
+A limited count an Item can spend from before it needs refilling, such as a vehicle's nitrous boosts
 or the doses in a vial of acid.
 _Avoid_: ammo (only a firearm's rounds), uses, quantity (how many of the Item the Runner owns)
 

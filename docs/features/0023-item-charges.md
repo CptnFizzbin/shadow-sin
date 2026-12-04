@@ -3,7 +3,8 @@
 > **Status:** In Progress
 >
 > **GitHub Issues / PRs:**
-> <!-- No Issue yet: the design was agreed with the maintainer directly. -->
+> <!-- No Issue: the design was agreed with the maintainer directly. -->
+> - #782 — first implementation
 
 An Item can carry **Charges**: a small track of how many uses it has before it needs refilling. A
 Player sets the maximum (and optionally what one charge is called, such as "Boosts" or "Doses") in
@@ -23,9 +24,10 @@ play.
   remaining/maximum counter with spend and refill buttons.
 - **What are they called on screen?** A Player can give the track a label ("Boosts", "Doses").
   Without one it reads "Charges".
-- **Does firearm ammo become Charges?** No. Ammo keeps its own shape and stays firearm-only, as
-  `docs/features/archive/0013-entity-card-migration.md` decided. A firearm can still have Charges
-  for something else. Folding ammo into Charges would need its own ADR.
+- **Does firearm ammo become Charges?** No. Ammo keeps its own shape and stays firearm-only, and
+  `docs/features/archive/0013-entity-card-migration.md` explains why it isn't a shared track. A
+  firearm can still have Charges for something else. Folding ammo into Charges would need its own
+  ADR.
 - **What is stored?** The maximum and the number of charges used. Storing used rather than
   remaining matches the damage track, so a fresh track with any maximum starts full.
 
