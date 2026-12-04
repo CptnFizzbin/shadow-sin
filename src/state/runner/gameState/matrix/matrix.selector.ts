@@ -1,11 +1,14 @@
 import type { UUID } from "#common/uuid/uuidUtils.ts"
+import type { ItemData } from "#data/items/itemData.ts"
 import type { ItemCatalog } from "#data/items/itemUtils.ts"
 import type { KnownNode } from "#data/matrix/knownNode.ts"
 import type { MatrixNodeData } from "#data/matrix/matrixNodeData.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
+import { ActiveCommlinkFormulas } from "#rules/matrix/activeCommlinkFormulas.ts"
 import { MatrixNodeFormulas } from "#rules/matrix/matrixNodeFormulas.ts"
 import type { Selector } from "#state/reselect/selectorUtils.ts"
 import { createMemoizedSelector } from "#state/reselect/selectorUtils.ts"
+import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
 import { SelectorOptions } from "#state/runner/selectorOptions.ts"
 import { ViewerStateSelectors } from "#state/runner/viewerSelector.ts"
 
@@ -13,6 +16,34 @@ export namespace MatrixSelectors {
   export const selectKnownNodes = createMemoizedSelector(
     ViewerStateSelectors.selectRunner,
     (runner) => runner.gameState.matrix.knownNodes,
+  )
+
+  /** Whether the Runner has an Active Commlink slot — see `ActiveCommlinkFormulas.hasActiveCommlinkSlot`. */
+  export const selectHasActiveCommlinkSlot = createMemoizedSelector(
+    BiologySelectors.selectMetatype,
+    ActiveCommlinkFormulas.hasActiveCommlinkSlot,
+  )
+
+  export const selectActiveCommlinkId = createMemoizedSelector(
+    ViewerStateSelectors.selectRunner,
+    (runner) => runner.gameState.matrix.activeCommlinkId,
+  )
+
+  /**
+   * The node of the Item in the Runner's Active Commlink slot, or `null` when there's none — see
+   * `ActiveCommlinkFormulas.resolveNode`.
+   */
+  export const selectActiveCommlinkNode: Selector<{ runner: RunnerData, items: ItemCatalog }, MatrixNodeData | null> =
+    createMemoizedSelector(
+      ViewerStateSelectors.selectItems,
+      selectActiveCommlinkId,
+      ActiveCommlinkFormulas.resolveNode,
+    )
+
+  /** The Items that can fill the Runner's Active Commlink slot. */
+  export const selectActiveCommlinkCandidates: Selector<{ items: ItemCatalog }, ItemData[]> = createMemoizedSelector(
+    ViewerStateSelectors.selectItems,
+    ActiveCommlinkFormulas.getCandidates,
   )
 
   export const selectActiveNodeId = createMemoizedSelector(

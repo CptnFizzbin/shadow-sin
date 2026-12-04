@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2f-73aa-b7cf-a96a165371e2
 name: Gearbox
 _meta_:
-  sinVersion: '2026-12-04T02:20:00Z'
+  sinVersion: '2026-12-04T12:55:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -57,6 +57,7 @@ gameState:
   matrix:
     knownNodes: []
     activePrograms: []
+    activeCommlinkId: 2e106b7a-3e8c-4865-afce-66aa6856d409
 skills:
   activeSkills:
     - name: Pilot Ground Craft

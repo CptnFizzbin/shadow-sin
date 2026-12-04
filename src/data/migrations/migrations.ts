@@ -53,6 +53,7 @@ import v20261130_00_renameMatrixNodeStatsToAttributes from "./steps/20261130_00_
 import v20261130_01_moveItemMatrixToMatrixField from "./steps/20261130_01_moveItemMatrixToMatrixField.ts"
 import v20261203_00_addFavourRating from "./steps/20261203_00_addFavourRating.ts"
 import v20261204_00_addItemCharges from "./steps/20261204_00_addItemCharges.ts"
+import v20261204_01_addActiveCommlink from "./steps/20261204_01_addActiveCommlink.ts"
 
 export const migrations: AnyCharacterMigration[] = [
   v20250101_00_normalizeOldFormatCharacter,
@@ -109,6 +110,7 @@ export const migrations: AnyCharacterMigration[] = [
   v20261130_01_moveItemMatrixToMatrixField,
   v20261203_00_addFavourRating,
   v20261204_00_addItemCharges,
+  v20261204_01_addActiveCommlink,
 ]
 
 migrations.forEach((migration, index) => {

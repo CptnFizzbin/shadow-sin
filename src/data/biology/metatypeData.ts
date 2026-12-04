@@ -41,10 +41,8 @@ export interface MetatypeData {
   movement: MovementData | MovementData[]
 }
 
-// Metatypes don't have Matrix stats of their own (those belong to MatrixNodes/Commlinks, not
-// Runners) — firewall/response/signal/system stay at a fixed 0/0 range for every metatype. AI is
-// the one deliberate exception: its Matrix attributes and Rating are computed live elsewhere,
-// never bounded here — that's why they're absent from AI's own `attributes` table below.
+// Matrix attributes are left out: no Runner buys them. An AI derives its own, and any other Runner
+// takes theirs from their Active Commlink.
 const baseAttributes = createAttrInfoCatalog({
   body: { min: 1, max: 6, augMax: 9 },
   agility: { min: 1, max: 6, augMax: 9 },
