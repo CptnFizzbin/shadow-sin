@@ -28,7 +28,6 @@ const magicianWithImplant = (magic: number) => runnerDataFactory({
 })
 
 describe("Attribute BP", () => {
-  // Magic is charged on the rating bought; Essence lost to implants doesn't refund BP.
   it.each([
     { magic: 1, expectedBp: 0 },
     { magic: 4, expectedBp: 30 },

@@ -23,7 +23,7 @@ export const useAttributesBuildPoints = (): AttributesBuildPoints => {
   const activeAttributeCosts = Object.values(attrs)
     .filter((attrData) => !attrData.computed)
     .map((attrData) => {
-      // BP buys the base rating; Essence lost to implants lowers Magic afterwards without a refund.
+      // BP buys the Raw Value; Essence lost to implants lowers Magic's Rating without a refund.
       let spent = 0
       spent += (attrData.base - attrData.min) * BuilderConfig.attributes.bpCost.base
 
