@@ -74,8 +74,15 @@ export const bondFocus = createAction("gear/bondFocus", (focus: Pick<FocusData, 
 })
 
 /**
- * Breaks a Focus's bond. The Karma spent Bonding it is lost, and an Equipped Focus becomes
- * Available, since an unbonded Focus can't be Equipped.
+ * Bonds a Focus to the Runner during creation, paid for in BP rather than Karma: no karma ledger
+ * entry is written, and the Builder's BP total charges for every Bonded Focus. Ignored unless the
+ * Item is an unbonded Focus.
+ */
+export const bondFocusWithBuildPoints = createAction<{ id: UUID }>("gear/bondFocusWithBuildPoints")
+
+/**
+ * Breaks a Focus's bond. An Equipped Focus becomes Available, since an unbonded Focus can't be
+ * Equipped. Karma spent Bonding it is not refunded.
  */
 export const unbondFocus = createAction<{ id: UUID }>("gear/unbondFocus")
 
@@ -155,6 +162,7 @@ export const ItemActions = {
   consumeItem,
   setChargesUsed,
   bondFocus,
+  bondFocusWithBuildPoints,
   unbondFocus,
   sellItem,
   setDamage,

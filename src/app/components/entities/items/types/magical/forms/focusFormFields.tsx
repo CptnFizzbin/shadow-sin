@@ -1,13 +1,12 @@
-import Typography from "@mui/material/Typography"
-
 import { FocusLink, focusLinkByType, FocusType } from "#data/magic/focusData.ts"
 import { SpellCategory } from "#data/magic/spellData.ts"
 import { SpiritType, SpiritTypeLabels } from "#data/magic/spiritData.ts"
 import { focusFormOpts } from "#forms/items/types/magical/useFocusForm.tsx"
 import type { SelectOption } from "#forms/tanstackForm/fields/selectField.tsx"
 import { withFieldGroup } from "#forms/tanstackForm/useAppForm.ts"
-import { getFocusBondingCost } from "#rules/magic/focusRules.ts"
 import { Label } from "#ui/text/label.tsx"
+
+import { FocusBondingHint } from "./focusBondingHint.tsx"
 
 const focusTypeOptions: SelectOption[] = Object.values(FocusType).map((value) => ({ label: value, value }))
 const spellCategoryOptions: SelectOption[] = Object.values(SpellCategory).map((value) => ({ label: value, value }))
@@ -78,11 +77,7 @@ export const FocusFormFields = withFieldGroup({
                 </group.AppField>
               )}
 
-              <Typography variant="body2" sx={{ color: "text.secondary" }}>
-                {isBonded
-                  ? "Bonded. Unbond the focus to change its type, Force, or link."
-                  : `Bonding costs ${getFocusBondingCost(focus)} Karma.`}
-              </Typography>
+              <FocusBondingHint focus={focus} />
             </>
           )
         }}

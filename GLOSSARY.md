@@ -259,8 +259,10 @@ which only holds a spell.
 _Avoid_: fetish, magical tool
 
 **Bond** / **Bonding**:
-A one-time Karma cost — the focus's Force times a multiplier set by its type — that permanently
-links a Focus to a Runner, and a prerequisite for activating it. The Karma is lost for good if the focus is later lost, destroyed, or unbonded.
+A one-time cost that permanently links a Focus to a Runner, and a prerequisite for activating it.
+In a BP Build, bonding during creation costs BP equal to the focus's Force (SR4A p.87); after
+creation it costs Karma — the Force times a multiplier set by its type — which is lost for good if
+the focus is later lost, destroyed, or unbonded.
 _Avoid_: activate, attune (a bonded focus can still be inactive)
 
 **Activate** / **Activation**:

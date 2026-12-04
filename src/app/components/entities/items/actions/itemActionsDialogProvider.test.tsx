@@ -7,9 +7,12 @@ import { EntityKind } from "#data/entities/entityKind.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import { ItemState } from "#data/items/itemState.ts"
 import { ItemType } from "#data/items/itemType.ts"
+import type { FocusData } from "#data/items/magicalData.ts"
+import { MagicalType } from "#data/items/magicalData.ts"
+import { FocusType } from "#data/magic/focusData.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import { getItemCatalog } from "#data/runner/runnerTraits.ts"
-import { renderWithProviders } from "#testUtils/renderUtils.tsx"
+import { renderInBuilder, renderWithProviders } from "#testUtils/renderUtils.tsx"
 
 import { ItemActionsDialogProvider } from "./itemActionsDialogProvider.tsx"
 
@@ -90,5 +93,38 @@ describe("ItemActionsDialogProvider", () => {
 
     // Assert
     await waitFor(() => expect(getItemCatalog(store.getState().runner)[medkit.id]).toBeUndefined())
+  })
+})
+
+const powerFocus: FocusData = {
+  kind: EntityKind.item,
+  id: "00000000-0000-0000-0000-000000000002" as UUID,
+  name: "Power Focus",
+  itemType: ItemType.magical,
+  magicalType: MagicalType.focus,
+  focusType: FocusType.Power,
+  force: 3,
+  items: { parentId: null, childIds: [] },
+}
+
+describe("ItemActionsDialogProvider in the Builder", () => {
+  it("Bond charges the Focus's Force in BP instead of spending Karma", async () => {
+    // Arrange
+    const store = renderInBuilder(
+      <ItemActionsDialogProvider>
+        <AnyItemCard item={powerFocus} />
+      </ItemActionsDialogProvider>,
+      { runner: runnerDataFactory({ items: { [powerFocus.id]: powerFocus } }) },
+    )
+    const karmaBefore = store.getState().runner.karma
+
+    // Act
+    fireEvent.click(screen.getByRole("button", { name: "Actions menu" }))
+    fireEvent.click(await screen.findByRole("button", { name: "Bond" }))
+    fireEvent.click(await screen.findByRole("button", { name: "Bond for 3 BP" }))
+
+    // Assert
+    await waitFor(() => expect((getItemCatalog(store.getState().runner)[powerFocus.id] as FocusData).bonded).toBe(true))
+    expect(store.getState().runner.karma).toEqual(karmaBefore)
   })
 })

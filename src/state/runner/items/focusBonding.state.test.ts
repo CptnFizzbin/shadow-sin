@@ -10,7 +10,7 @@ import { MagicalType } from "#data/items/magicalData.ts"
 import { FocusType } from "#data/magic/focusData.ts"
 import { karmaReducer } from "#state/runner/karma/karma.state.ts"
 
-import { bondFocus, setItem, setState, unbondFocus } from "./items.actions.ts"
+import { bondFocus, bondFocusWithBuildPoints, setItem, setState, unbondFocus } from "./items.actions.ts"
 import { gearReducer } from "./items.state.ts"
 
 const makeFocus = (overrides: Partial<FocusData> = {}): FocusData => ({
@@ -70,6 +70,30 @@ describe.concurrent("bondFocus", () => {
 
     // Assert
     expect(next[weapon.id]).toEqual(weapon)
+  })
+})
+
+describe.concurrent("bondFocusWithBuildPoints", () => {
+  it("marks the Focus Bonded", () => {
+    // Arrange
+    const focus = makeFocus()
+
+    // Act
+    const next = gearReducer({ [focus.id]: focus }, bondFocusWithBuildPoints({ id: focus.id }))
+
+    // Assert
+    expect(next[focus.id]).toMatchObject({ bonded: true })
+  })
+
+  it("leaves Karma and the karma ledger untouched", () => {
+    // Arrange
+    const karma = makeKarma(0)
+
+    // Act
+    const next = karmaReducer(karma, bondFocusWithBuildPoints({ id: makeFocus().id }))
+
+    // Assert
+    expect(next).toEqual(karma)
   })
 })
 

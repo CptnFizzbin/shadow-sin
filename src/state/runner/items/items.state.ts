@@ -22,6 +22,7 @@ import {
   addItem,
   applyBulkStateAction,
   bondFocus,
+  bondFocusWithBuildPoints,
   consumeItem,
   patchItem,
   removeItem,
@@ -251,6 +252,9 @@ export const gearReducer = createReducer(initialState, (builder) => {
       consumeItemById(state, action.payload.id)
     })
     .addCase(bondFocus, (state, action) => {
+      bondFocusById(state, action.payload.id)
+    })
+    .addCase(bondFocusWithBuildPoints, (state, action) => {
       bondFocusById(state, action.payload.id)
     })
     .addCase(unbondFocus, (state, action) => {

@@ -5,9 +5,9 @@ import { useItemActionsDialogContext } from "#app/components/entities/items/acti
 import { ItemDetailsRoot } from "#app/components/entities/items/details/itemDetailsRoot.tsx"
 import { ItemDetailsSlot } from "#app/components/entities/items/details/itemDetailsSlot.tsx"
 import { useFocusBonding } from "#app/hooks/items/types/magical/useFocusBonding.tsx"
+import { useFocusBondingCostLabel } from "#app/hooks/items/types/magical/useFocusBondingCostLabel.ts"
 import { NullUuid } from "#common/uuid/uuidUtils.ts"
 import type { FocusData } from "#data/items/magicalData.ts"
-import { getFocusBondingCost } from "#rules/magic/focusRules.ts"
 import { isNewItem } from "#state/runner/items/items.actions.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
@@ -29,6 +29,7 @@ export const FocusItemDetails: FC<FocusItemDetailsProps> = ({ focus, onRemoved }
   const dispatch = useRunnerStoreDispatch()
   const focusFormDialog = useFocusFormDialog()
   const focusBonding = useFocusBonding()
+  const bondingCostLabel = useFocusBondingCostLabel()
   const itemActionsDialog = useItemActionsDialogContext()
   const parent = useRunnerSelector(ItemSelectors.selectById, { itemId: focus.items.parentId ?? NullUuid })
 
@@ -43,21 +44,21 @@ export const FocusItemDetails: FC<FocusItemDetailsProps> = ({ focus, onRemoved }
   }
 
   const linkLabel = getFocusLinkLabel(focus, parent?.name)
-  const bondingCost = getFocusBondingCost(focus)
+  const bondingCost = bondingCostLabel(focus)
 
   return (
     <>
       <ItemDetailsRoot item={focus} type={`${focus.focusType} Focus`} onEdit={handleEdit} onRemove={removeFocus}>
         <ItemDetailsSlot.Stat label="Force" value={focus.force} />
         {linkLabel ? <ItemDetailsSlot.Stat label="Linked To" value={linkLabel} /> : null}
-        <ItemDetailsSlot.Stat label="Bonding Cost" value={`${bondingCost} Karma`} />
+        <ItemDetailsSlot.Stat label="Bonding Cost" value={bondingCost} />
 
         {focus.bonded && <ItemDetailsSlot.Status icon={Icons.item.bond} label="Bonded" color="primary" />}
 
         {/* Without the actions dialog, the page already lists every action — Bond included. */}
         {itemActionsDialog && !focus.bonded && (
           <ItemDetailsSlot.QuickAction
-            label={`Bond (${bondingCost} Karma)`}
+            label={`Bond (${bondingCost})`}
             icon={<Icons.item.bond size={16} />}
             onClick={() => focusBonding.bond(focus)}
           />
