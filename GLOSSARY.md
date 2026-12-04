@@ -241,6 +241,10 @@ The Stun damage a caster takes after casting, resisted with a Drain resistance t
 A magical discipline that sets a Magician's Drain resistance attribute and the spirits available
 to them.
 
+**Possession-based Tradition**:
+A Tradition whose spirits cannot materialize and instead possess a vessel (a living, dead or
+inanimate body) to act in the physical world.
+
 **Adept Power**:
 A physical or mystical ability for Adepts and Mystic Adepts, bought with Power Points that come
 from Magic.

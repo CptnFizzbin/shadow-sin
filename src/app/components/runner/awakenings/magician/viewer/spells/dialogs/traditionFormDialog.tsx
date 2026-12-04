@@ -57,6 +57,12 @@ const TraditionFormDialog: FC<TraditionFormDialogProps> = ({
               )}
             </form.AppField>
 
+            <form.AppField name="possessionBased">
+              {(field) => (
+                <field.SwitchField label="Possession-based (spirits possess vessels instead of materializing)" />
+              )}
+            </form.AppField>
+
             <Paper>
               <Stack sx={{ padding: 1 }}>
                 <Label label="Spirit Types" variant="outlined" />

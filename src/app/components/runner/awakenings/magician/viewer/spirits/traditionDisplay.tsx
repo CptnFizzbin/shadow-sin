@@ -53,6 +53,14 @@ export const TraditionDisplay: FC = () => {
               {AttributeLabels[tradition.drainAttribute]}
             </Typography>
           </Box>
+          <Box>
+            <Typography variant="overline" color="text.secondary">
+              Spirits
+            </Typography>
+            <Typography>
+              {tradition.possessionBased ? "Possession" : "Materialization"}
+            </Typography>
+          </Box>
         </Stack>
 
         <Box>

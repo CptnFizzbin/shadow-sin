@@ -6,4 +6,10 @@ export namespace TraditionSelectors {
     ViewerStateSelectors.selectRunner,
     (runner) => runner.tradition,
   )
+
+  /** Whether the Runner's tradition is possession-based; false when there is no tradition or the flag is unset. */
+  export const selectPossessionBased = createMemoizedSelector(
+    select,
+    (tradition) => tradition?.possessionBased ?? false,
+  )
 }

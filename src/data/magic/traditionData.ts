@@ -24,6 +24,8 @@ export interface TraditionData {
   spiritTypes: TraditionSpiritTypes
   drainAttribute: AttributeKey
   concept?: string
+  /** Whether the tradition's spirits possess a vessel instead of materializing; absent means they materialize. */
+  possessionBased?: boolean
 }
 
 export const TraditionDataSchema = z.object({
@@ -37,6 +39,7 @@ export const TraditionDataSchema = z.object({
   }),
   drainAttribute: z.enum(AttributeKey),
   concept: z.string().optional(),
+  possessionBased: z.boolean().optional(),
 }) satisfies z.ZodType<TraditionData>
 
 export const drainAttributeSelectOptions = [...PhysicalAttributes, ...MentalAttributes].map(
