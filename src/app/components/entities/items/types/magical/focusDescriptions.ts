@@ -1,5 +1,5 @@
 import type { FocusData } from "#data/items/magicalData.ts"
-import { FocusType } from "#data/magic/focusData.ts"
+import { FocusLink, focusLinkByType, FocusType } from "#data/magic/focusData.ts"
 import { SpiritTypePluralLabels } from "#data/magic/spiritData.ts"
 
 /**
@@ -8,18 +8,14 @@ import { SpiritTypePluralLabels } from "#data/magic/spiritData.ts"
  * or needs none.
  */
 export function getFocusLinkLabel(focus: FocusData, weaponName?: string): string | undefined {
-  switch (focus.focusType) {
-    case FocusType.Spellcasting:
-    case FocusType.Counterspelling:
-    case FocusType.Sustaining:
+  switch (focusLinkByType[focus.focusType]) {
+    case FocusLink.spellCategory:
       return focus.spellCategory ? `${focus.spellCategory} spells` : undefined
-    case FocusType.Summoning:
-    case FocusType.Banishing:
-    case FocusType.Binding:
+    case FocusLink.spiritType:
       return focus.spiritType ? SpiritTypePluralLabels[focus.spiritType] : undefined
-    case FocusType.Weapon:
+    case FocusLink.weapon:
       return weaponName
-    case FocusType.Power:
+    case FocusLink.none:
       return undefined
   }
 }
@@ -49,5 +45,15 @@ export function getFocusBonusDescription(focus: FocusData, weaponName?: string):
       return link ? `${dice} to attacks with ${link}` : "Attach it to a weapon"
     case FocusType.Power:
       return `${dice} to Magic tests`
+    case FocusType.Anchoring:
+      return link ? `Anchors one of your ${link}` : "Choose a spell category"
+    case FocusType.Centering:
+      return `+${focus.force} initiate grade when Centering against Drain`
+    case FocusType.Masking:
+      return `+${focus.force} initiate grade against attempts to pierce your Masking`
+    case FocusType.Shielding:
+      return `+${focus.force} initiate grade when Shielding with Counterspelling`
+    case FocusType.SymbolicLink:
+      return `${dice} to establish a symbolic link to its ritual target`
   }
 }

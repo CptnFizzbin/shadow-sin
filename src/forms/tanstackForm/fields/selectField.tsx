@@ -29,6 +29,8 @@ interface SelectFieldProps extends FormControlProps {
   /** The field stores `null` (rather than `""`) for "nothing selected" — used for optional
    *  foreign-key-style fields (e.g. an item's parent). */
   nullable?: boolean
+  /** Group headers in the order to show them. Groups it leaves out follow, alphabetically. */
+  groupOrder?: readonly string[]
   slotProps?: {
     select?: Partial<Omit<SelectProps, "value" | "onBlur" | "onChange">>
     menuItem?: Partial<MenuItemProps>
@@ -42,6 +44,7 @@ export const SelectField: FC<SelectFieldProps> = ({
   options,
   label,
   nullable = false,
+  groupOrder = [],
   slotProps,
   ...props
 }) => {
@@ -62,6 +65,7 @@ export const SelectField: FC<SelectFieldProps> = ({
   // header — after the last group they would read as members of it.
   const groupKeys = sort(Object.keys(optionsByGroup)).by([
     { asc: (key) => key !== noGroupSymbol },
+    { asc: (key) => (groupOrder.includes(key) ? groupOrder.indexOf(key) : Infinity) },
     { asc: (key) => key },
   ])
 

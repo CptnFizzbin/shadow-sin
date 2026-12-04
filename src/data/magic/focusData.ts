@@ -8,6 +8,11 @@ export enum FocusType {
   Binding = "Binding",
   Weapon = "Weapon",
   Power = "Power",
+  Anchoring = "Anchoring",
+  Centering = "Centering",
+  Masking = "Masking",
+  Shielding = "Shielding",
+  SymbolicLink = "Symbolic Link",
 }
 
 /**
@@ -30,6 +35,11 @@ export const focusLinkByType: Record<FocusType, FocusLink> = {
   [FocusType.Binding]: FocusLink.spiritType,
   [FocusType.Weapon]: FocusLink.weapon,
   [FocusType.Power]: FocusLink.none,
+  [FocusType.Anchoring]: FocusLink.spellCategory,
+  [FocusType.Centering]: FocusLink.none,
+  [FocusType.Masking]: FocusLink.none,
+  [FocusType.Shielding]: FocusLink.none,
+  [FocusType.SymbolicLink]: FocusLink.none,
 }
 
 /**
@@ -48,4 +58,9 @@ export const focusBondingKarmaMultiplier: Record<FocusType, number> = {
   [FocusType.Binding]: 3,
   [FocusType.Weapon]: 3,
   [FocusType.Power]: 8,
+  [FocusType.Anchoring]: 6,
+  [FocusType.Centering]: 6,
+  [FocusType.Masking]: 6,
+  [FocusType.Shielding]: 6,
+  [FocusType.SymbolicLink]: 1,
 }

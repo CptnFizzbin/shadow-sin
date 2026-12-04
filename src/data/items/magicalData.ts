@@ -28,9 +28,9 @@ export interface FocusData extends MagicalData {
   magicalType: MagicalType.focus
   focusType: FocusType
   force: number
-  /** The spell category a Spellcasting, Counterspelling, or Sustaining Focus is tied to. */
+  /** The spell category the Focus is tied to, when its type links to one. */
   spellCategory?: SpellCategory
-  /** The spirit type a Summoning, Banishing, or Binding Focus is tied to. */
+  /** The spirit type the Focus is tied to, when its type links to one. */
   spiritType?: SpiritType
   /** Whether this Focus is Bonded to the Runner. */
   bonded?: boolean
