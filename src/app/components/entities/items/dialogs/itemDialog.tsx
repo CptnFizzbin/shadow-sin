@@ -23,7 +23,7 @@ import { GearDescriptionFieldGroup } from "#forms/items/gearDescriptionFieldGrou
 import { GearStateFieldGroup } from "#forms/items/gearStateFieldGroup.tsx"
 import type { AnyItemForm, ItemForm } from "#forms/items/useItemForm.tsx"
 import { itemFieldMap } from "#forms/items/useItemForm.tsx"
-import type { ItemOptionsDefaults } from "#forms/items/useItemOptions.ts"
+import type { ItemOptionsDefaults, TypeOptionKey } from "#forms/items/useItemOptions.ts"
 import { useItemOptions } from "#forms/items/useItemOptions.ts"
 import { SourceFieldGroup } from "#forms/sources/sourceFieldGroup.tsx"
 import { getActiveItemState, getItemState, isUnbondedFocus } from "#rules/items/itemStateRules.ts"
@@ -72,7 +72,10 @@ export interface ItemDialogProps {
   parentItemFilter?: (item: ItemData) => boolean
   /** Override the "Attached To" section label and the parent select field label. */
   parentItemLabel?: string
-  /** Blocks submitting until a parent item is chosen in the "Attached To" dropdown. */
+  /**
+   * Blocks submitting until a parent item is chosen in the "Attached To" dropdown. Also makes the
+   * "Is attachment / sub-item" option required (see `requiredOptions`).
+   */
   parentItemRequired?: boolean
   /** Maximum value for the hasRating CounterField. Defaults to 12. */
   ratingMax?: number
@@ -93,6 +96,8 @@ export interface ItemDialogProps {
   }
   /** The item type's starting value for each Item Option. */
   options?: ItemOptionsDefaults
+  /** Item Options the type requires: they are always on, and their toggle can't be switched off. */
+  requiredOptions?: TypeOptionKey[]
 }
 
 /**
@@ -122,6 +127,7 @@ const ItemDialogBody: FC<ItemDialogProps> = ({
   ratingMax,
   slots,
   options: optionsProp,
+  requiredOptions: requiredOptionsProp = [],
   onRandomizeName,
 }) => {
   // Cast once from AnyItemForm to ItemForm for use with the typed field group
@@ -142,7 +148,10 @@ const ItemDialogBody: FC<ItemDialogProps> = ({
   // so a type with none can't usefully carry them.
   const canHaveEffects = getActiveItemState(itemType) !== undefined
 
-  const [localOptions, handleOptionsChange] = useItemOptions(form, optionsProp)
+  const requiredOptions = new Set<TypeOptionKey>(requiredOptionsProp)
+  if (parentItemRequired) requiredOptions.add("isSubItem")
+
+  const [localOptions, handleOptionsChange] = useItemOptions(form, optionsProp, requiredOptions)
   const showEffects = canHaveEffects && localOptions["hasEffects"]
 
   const itemOptionsDialog = useItemOptionsDialog()
@@ -268,6 +277,7 @@ const ItemDialogBody: FC<ItemDialogProps> = ({
                       form,
                       initialOptions: localOptions,
                       canHaveEffects,
+                      requiredOptions,
                       onChange: handleOptionsChange,
                     })}
                     aria-label="Item options"
@@ -375,6 +385,7 @@ const ItemDialogBody: FC<ItemDialogProps> = ({
                       <>
                         {wizard && canHaveEffects && (
                           <FormControlLabel
+                            disabled={requiredOptions.has("hasEffects")}
                             control={(
                               <Switch
                                 checked={localOptions["hasEffects"]}

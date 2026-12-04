@@ -1,3 +1,4 @@
+import { act, renderHook } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { NullUuid } from "#common/uuid/uuidUtils.ts"
@@ -5,7 +6,8 @@ import { EntityKind } from "#data/entities/entityKind.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import { ItemType } from "#data/items/itemType.ts"
 
-import { initializeOptions } from "./useItemOptions.ts"
+import { itemDefaults, useItemForm } from "./useItemForm.tsx"
+import { initializeOptions, useItemOptions } from "./useItemOptions.ts"
 
 const existingItemId = crypto.randomUUID()
 
@@ -291,5 +293,24 @@ describe.concurrent("initializeOptions", () => {
       // Assert
       expect(options.showAvailability).toBe(true)
     })
+  })
+})
+
+describe("useItemOptions", () => {
+  it("starts a required option on and ignores switching it off", () => {
+    // Arrange
+    const defaultValues: ItemData = { ...itemDefaults, itemType: ItemType.other }
+    const { result } = renderHook(() => {
+      const form = useItemForm({ defaultValues, onSubmit: () => {} })
+      return useItemOptions(form, { isSubItem: false }, new Set(["isSubItem"]))
+    })
+    const startedOn = result.current[0].isSubItem
+
+    // Act
+    act(() => result.current[1]("isSubItem", false))
+
+    // Assert
+    expect(startedOn).toBe(true)
+    expect(result.current[0].isSubItem).toBe(true)
   })
 })

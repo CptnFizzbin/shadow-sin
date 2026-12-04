@@ -17,9 +17,12 @@ export type ItemOptionKey =
 /**
  * An item type's starting value for each option it wants switched on or off by default. The
  * default only sets where an option starts; the user can still toggle it in the Item Options dialog
- * wherever the dialog shows it.
+ * wherever the dialog shows it, unless the option is also required (see `useItemOptions`).
  */
-export type ItemOptionsDefaults = Partial<Record<Exclude<ItemOptionKey, "fixed">, boolean>>
+export type ItemOptionsDefaults = Partial<Record<TypeOptionKey, boolean>>
+
+/** An option an item type can set: every option except `fixed`, which always comes from the item. */
+export type TypeOptionKey = Exclude<ItemOptionKey, "fixed">
 
 /**
  * Computes the initial set of enabled options for an ItemDialog.
@@ -106,20 +109,26 @@ function clearStaleOptionField(
  * if its current value is falsey — avoiding stale data in the saved item. Cost and availability
  * keep their values.
  *
+ * A required option is always on: it starts on regardless of its default, and switching it off is ignored.
+ *
  * @param form - the item form the dialog edits
  * @param defaults - the item type's default for each option
+ * @param required - the options the item type requires
  * @returns the current options, and a handler that toggles one
  */
 export function useItemOptions(
   form: ItemForm,
-  defaults?: ItemOptionsDefaults,
+  defaults: ItemOptionsDefaults = {},
+  required: ReadonlySet<TypeOptionKey> = new Set(),
 ): [Record<ItemOptionKey, boolean>, (key: ItemOptionKey, value: boolean) => void] {
   const [options, setOptions] = useState<Record<ItemOptionKey, boolean>>(() => {
     const isEditMode = form.state.values.id !== NullUuid
-    return initializeOptions(form.state.values, isEditMode, defaults)
+    const requiredDefaults = Object.fromEntries([...required].map((key) => [key, true]))
+    return initializeOptions(form.state.values, isEditMode, { ...defaults, ...requiredDefaults })
   })
 
   const handleOptionChange = (key: ItemOptionKey, value: boolean) => {
+    if (!value && key !== "fixed" && required.has(key)) return
     if (!value) {
       clearStaleOptionField(form, key)
     }

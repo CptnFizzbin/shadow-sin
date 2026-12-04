@@ -8,7 +8,7 @@ import { useState } from "react"
 import { GearMatrixFieldGroup } from "#forms/items/gearMatrixFieldGroup.tsx"
 import type { ItemForm } from "#forms/items/useItemForm.tsx"
 import { itemFieldMap } from "#forms/items/useItemForm.tsx"
-import type { ItemOptionKey } from "#forms/items/useItemOptions.ts"
+import type { ItemOptionKey, TypeOptionKey } from "#forms/items/useItemOptions.ts"
 import { useConfirmDialog } from "#ui/dialog/confirmDialog.tsx"
 import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
@@ -20,6 +20,8 @@ interface ItemOptionsDialogProps extends ControlledDialogProps<void> {
   initialOptions: Record<ItemOptionKey, boolean>
   /** Whether the item's type can apply Game Effects at all; the effects toggle is hidden when not. */
   canHaveEffects: boolean
+  /** Options that can't be switched off; their toggles are disabled. Pass them as on in `initialOptions`. */
+  requiredOptions: ReadonlySet<TypeOptionKey>
   onChange: (key: ItemOptionKey, value: boolean) => void
 }
 
@@ -36,6 +38,7 @@ const ItemOptionsDialog: FC<ItemOptionsDialogProps> = ({
   form,
   initialOptions,
   canHaveEffects,
+  requiredOptions,
   onChange,
 }) => {
   const [pendingUnfix, setPendingUnfix] = useState(false)
@@ -78,6 +81,7 @@ const ItemOptionsDialog: FC<ItemOptionsDialogProps> = ({
               <FormControlLabel
                 key={key}
                 label={label}
+                disabled={requiredOptions.has(key)}
                 control={(
                   <Checkbox
                     checked={options[key]}
@@ -102,6 +106,7 @@ const ItemOptionsDialog: FC<ItemOptionsDialogProps> = ({
             {canHaveEffects && (
               <FormControlLabel
                 label="Applies game effects"
+                disabled={requiredOptions.has("hasEffects")}
                 control={(
                   <Checkbox
                     checked={options["hasEffects"]}

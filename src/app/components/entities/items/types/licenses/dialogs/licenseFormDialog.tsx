@@ -51,7 +51,6 @@ export const LicenseFormDialog: FC<LicenseFormDialogProps> = ({
       parentItemRequired
       options={{
         hasRating: true,
-        isSubItem: true,
         showCost: false,
         showAvailability: false,
       }}

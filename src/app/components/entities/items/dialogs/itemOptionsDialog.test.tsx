@@ -52,6 +52,35 @@ describe("ItemOptionsDialog", () => {
     expect((within(optionsDialog).getByLabelText(/has availability/i) as HTMLInputElement).checked).toBe(false)
   })
 
+  it("shows a required option checked and locks its toggle", () => {
+    // Arrange
+    renderInBuilder(<ItemDialogWrapper title="Add Thing" requiredOptions={["hasRating"]} />)
+
+    // Act
+    fireEvent.click(screen.getByLabelText("Item options"))
+    const optionsDialog = screen.getAllByRole("dialog").at(-1)!
+
+    // Assert
+    const ratingToggle = within(optionsDialog).getByLabelText(/has rating/i) as HTMLInputElement
+    expect(ratingToggle.checked).toBe(true)
+    expect(ratingToggle.disabled).toBe(true)
+    expect((within(optionsDialog).getByLabelText(/can have multiple/i) as HTMLInputElement).disabled).toBe(false)
+  })
+
+  it("requires the sub-item option when a parent item is required", () => {
+    // Arrange
+    renderInBuilder(<ItemDialogWrapper title="Add Thing" parentItemRequired />)
+
+    // Act
+    fireEvent.click(screen.getByLabelText("Item options"))
+    const optionsDialog = screen.getAllByRole("dialog").at(-1)!
+
+    // Assert
+    const subItemToggle = within(optionsDialog).getByLabelText(/is attachment/i) as HTMLInputElement
+    expect(subItemToggle.checked).toBe(true)
+    expect(subItemToggle.disabled).toBe(true)
+  })
+
   it("can unfix (uninegrate) an item after confirming, restoring the parent select", async () => {
     // Arrange
     renderInBuilder(<ItemDialogWrapper title="Add Thing" />)
