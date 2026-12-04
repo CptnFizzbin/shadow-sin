@@ -76,3 +76,32 @@ describe.concurrent("runnerRootReducer Running Program cascade", () => {
     expect(next.gameState.matrix).toBe(runner.gameState.matrix)
   })
 })
+
+describe.concurrent("runnerRootReducer Active Commlink cascade", () => {
+  const runnerWithSlot = (items: ItemData[], activeCommlinkId: string): RunnerData => {
+    const runner = runnerWith(items)
+    return { ...runner, gameState: { matrix: { ...runner.gameState.matrix, activeCommlinkId } } }
+  }
+
+  it("empties the slot when its Item is removed", () => {
+    // Arrange
+    const runner = runnerWithSlot([makeDevice("commlink")], "commlink")
+
+    // Act
+    const next = runnerRootReducer(runner, removeItem({ id: "commlink" }))
+
+    // Assert
+    expect(next.gameState.matrix).not.toHaveProperty("activeCommlinkId")
+  })
+
+  it("keeps the slot when another Item is removed", () => {
+    // Arrange
+    const runner = runnerWithSlot([makeDevice("commlink"), makeDevice("spare")], "commlink")
+
+    // Act
+    const next = runnerRootReducer(runner, removeItem({ id: "spare" }))
+
+    // Assert
+    expect(next.gameState.matrix.activeCommlinkId).toBe("commlink")
+  })
+})

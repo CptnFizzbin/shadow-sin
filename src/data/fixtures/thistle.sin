@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2f-73aa-b7cf-b111e4ab8c4a
 name: Thistle
 _meta_:
-  sinVersion: '2026-12-04T02:20:00Z'
+  sinVersion: '2026-12-04T12:55:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -73,6 +73,7 @@ gameState:
   matrix:
     knownNodes: []
     activePrograms: []
+    activeCommlinkId: 189e0fa8-5d9b-4773-8c2c-08ab9b7ce631
 skills:
   activeSkills:
     - name: Spellcasting

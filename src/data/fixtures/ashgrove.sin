@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2e-75c6-8fac-ff53fc65a494
 name: Ashgrove
 _meta_:
-  sinVersion: '2026-12-04T02:20:00Z'
+  sinVersion: '2026-12-04T12:55:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -57,6 +57,7 @@ gameState:
   matrix:
     knownNodes: []
     activePrograms: []
+    activeCommlinkId: 8b0f6c62-801c-4e93-af22-21190a29e9dc
 skills:
   activeSkills:
     - name: Spellcasting

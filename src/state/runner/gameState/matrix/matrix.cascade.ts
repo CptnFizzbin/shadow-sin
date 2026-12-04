@@ -22,3 +22,19 @@ export const pruneDanglingActivePrograms = (previous: RunnerData, next: RunnerDa
 
   return { ...next, gameState: { ...next.gameState, matrix: { ...matrix, activePrograms } } }
 }
+
+/**
+ * Empties the Runner's Active Commlink slot once the Item in it has been removed.
+ *
+ * @param previous - the Runner before the action
+ * @param next - the Runner after the action
+ * @returns a copy of `next` with the slot emptied, or `next` itself when nothing needs emptying
+ */
+export const pruneDanglingActiveCommlink = (previous: RunnerData, next: RunnerData): RunnerData => {
+  const matrix = next.gameState.matrix
+  if (next._data_.items === previous._data_.items || matrix.activeCommlinkId === undefined) return next
+  if (matrix.activeCommlinkId in next._data_.items) return next
+
+  const { activeCommlinkId: _removed, ...rest } = matrix
+  return { ...next, gameState: { ...next.gameState, matrix: rest } }
+}

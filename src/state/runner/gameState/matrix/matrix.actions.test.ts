@@ -7,8 +7,10 @@ import { NodeType } from "#data/matrix/nodeType.ts"
 
 import {
   addKnownNode,
+  clearActiveCommlink,
   clearActiveNode,
   removeKnownNode,
+  setActiveCommlink,
   setActiveNode,
   startActiveProgram,
   stopActiveProgram,
@@ -109,6 +111,21 @@ describe.concurrent("removeKnownNode", () => {
 
     // Assert
     expect(next.activePrograms).toHaveLength(0)
+  })
+})
+
+describe.concurrent("setActiveCommlink / clearActiveCommlink", () => {
+  it("fills and empties the Active Commlink slot", () => {
+    // Arrange
+    const state = matrixReducer(undefined, { type: "@@INIT" })
+
+    // Act
+    const filled = matrixReducer(state, setActiveCommlink("commlink-1"))
+    const emptied = matrixReducer(filled, clearActiveCommlink())
+
+    // Assert
+    expect(filled.activeCommlinkId).toBe("commlink-1")
+    expect(emptied).not.toHaveProperty("activeCommlinkId")
   })
 })
 

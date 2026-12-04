@@ -15,7 +15,7 @@ import { damageReducer } from "./damage/damage.state.ts"
 import { edgeReducer } from "./edge/edge.state.ts"
 import { extendedTestsReducer } from "./extendedTests/extendedTests.state.ts"
 import { featureFlagsReducer } from "./featureFlags/featureFlags.state.ts"
-import { pruneDanglingActivePrograms } from "./gameState/matrix/matrix.cascade.ts"
+import { pruneDanglingActiveCommlink, pruneDanglingActivePrograms } from "./gameState/matrix/matrix.cascade.ts"
 import { matrixReducer } from "./gameState/matrix/matrix.state.ts"
 import { initiativeReducer } from "./initiative/initiative.state.ts"
 import { gearReducer } from "./items/items.state.ts"
@@ -137,8 +137,9 @@ export const runnerRootReducer: Reducer<RunnerData> = (state = runnerDataFactory
   if (BuilderActions.reset.match(action)) return runnerDataFactory()
   if (RunnerActions.load.match(action)) return action.payload
 
-  // A node an Item presents isn't stored anywhere the matrix reducer can see, so Programs Running
-  // on it are Terminated here, once the Item change has been applied.
-  const next = pruneDanglingActivePrograms(state, domainReducer(state, action))
+  // The matrix reducer can't see the Runner's Items, so Programs Running on a node an Item no longer
+  // presents, and an Active Commlink that was removed, are cleared here once the Item change applies.
+  const reduced = domainReducer(state, action)
+  const next = pruneDanglingActiveCommlink(state, pruneDanglingActivePrograms(state, reduced))
   return { ...next, name: nameReducer(next.profile) }
 }

@@ -8,6 +8,7 @@ import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import type { ArmorData } from "#data/items/armorData.ts"
 import type { ImplantData } from "#data/items/implantData.ts"
 import { ImplantType } from "#data/items/implantData.ts"
+import type { ItemData } from "#data/items/itemData.ts"
 import { createItem, createItemMap } from "#data/items/itemData.ts"
 import { ItemState } from "#data/items/itemState.ts"
 import { ItemType } from "#data/items/itemType.ts"
@@ -389,6 +390,58 @@ describe("AttrSelectors.selectValue — AI metatype", () => {
     // Act / Assert
     expect(AttrSelectors.selectValue(stateFor(runner), { key: AttributeKey.response })).toBe(0)
     expect(AttrSelectors.selectValue(stateFor(runner), { key: AttributeKey.signal })).toBe(0)
+  })
+})
+
+describe.concurrent("AttrSelectors.selectRawValue — Active Commlink", () => {
+  const runnerWithCommlink = (options: { isAi?: boolean, inSlot?: boolean } = {}) => {
+    const [commlink] = createItem<ItemData>({
+      name: "Hermes Ikon",
+      itemType: ItemType.device,
+      matrix: { attributes: { [AttributeKey.response]: 4, [AttributeKey.system]: 3 } },
+    })
+    return runnerDataFactory({
+      items: createItemMap(commlink),
+      afterBuild: (s) => {
+        if (options.isAi) s.biology.metatype = MetatypeType.AI
+        if (options.inSlot ?? true) s.gameState.matrix.activeCommlinkId = commlink.id
+      },
+    })
+  }
+
+  it("takes a Runner's Matrix attributes from their Active Commlink", () => {
+    // Arrange
+    const runner = runnerWithCommlink()
+
+    // Act
+    const response = AttrSelectors.selectRawValue(stateFor(runner), { attr: AttributeKey.response })
+    const system = AttrSelectors.selectRawValue(stateFor(runner), { attr: AttributeKey.system })
+
+    // Assert
+    expect(response).toBe(4)
+    expect(system).toBe(3)
+  })
+
+  it("gives a Runner with an empty slot Matrix attributes of 0", () => {
+    // Arrange
+    const runner = runnerWithCommlink({ inSlot: false })
+
+    // Act
+    const response = AttrSelectors.selectRawValue(stateFor(runner), { attr: AttributeKey.response })
+
+    // Assert
+    expect(response).toBe(0)
+  })
+
+  it("ignores the slot for an AI, whose Response comes from its Active Node", () => {
+    // Arrange
+    const runner = runnerWithCommlink({ isAi: true })
+
+    // Act
+    const response = AttrSelectors.selectRawValue(stateFor(runner), { attr: AttributeKey.response })
+
+    // Assert
+    expect(response).toBe(0)
   })
 })
 

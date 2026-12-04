@@ -19,11 +19,16 @@ const hackerState = ({ programRating, system }: { programRating: number, system?
     rating: programRating,
     programType: ProgramType.exploit,
   }) as [ItemData]
+  const [commlink] = createItem<ItemData>({
+    name: "Commlink",
+    itemType: ItemType.device,
+    matrix: { attributes: { [AttributeKey.system]: system } },
+  })
   const runner = runnerDataFactory({
-    items: createItemMap([exploit]),
+    items: createItemMap([exploit, commlink]),
     afterBuild: (s) => {
       s.skills.activeSkills = [{ name: SkillKey.hacking, rating: 4 }]
-      if (system !== undefined) s.attributes[AttributeKey.system] = system
+      if (system !== undefined) s.gameState.matrix.activeCommlinkId = commlink.id
     },
   })
   return { state: { runner, entity: runner, items: getItemCatalog(runner) }, programId: exploit.id }

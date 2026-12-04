@@ -19,6 +19,7 @@ import type { DiceGroup } from "#rules/dicePool/diceGroup.tsx"
 import { ratingDiceGroup } from "#rules/dicePool/diceGroup.tsx"
 import { calculateEncumbrancePenalty, isEncumberedAttribute } from "#rules/items/encumbranceUtils.ts"
 import { BASE_ESSENCE, getEssenceSpent } from "#rules/items/implantUtils.ts"
+import { ActiveCommlinkFormulas } from "#rules/matrix/activeCommlinkFormulas.ts"
 import { MatrixNodeFormulas } from "#rules/matrix/matrixNodeFormulas.ts"
 import type { RatingBreakdown, RatingModifier } from "#rules/ratings/ratingFormulas.ts"
 import { RatingFormulas } from "#rules/ratings/ratingFormulas.ts"
@@ -56,16 +57,18 @@ export namespace AttrSelectors {
 
   /**
    * The value for `attr` before any modifiers apply, or `0` if unset or inapplicable. For most
-   * entities this is the stored value; a Matrix node reads its matrix attributes, and an AI Runner
-   * derives its Matrix attributes. A Runner's Essence and Magic are each reduced by the Essence
-   * spent on Implanted implants (see {@link selectEssenceSpent}).
+   * entities this is the stored value; a Matrix node reads its matrix attributes, an AI Runner
+   * derives its Matrix attributes, and any other Runner takes them from their Active Commlink. A
+   * Runner's Essence and Magic are each reduced by the Essence spent on Implanted implants (see
+   * {@link selectEssenceSpent}).
    */
   export const selectRawValue = createMemoizedSelector(
     ViewerStateSelectors.selectEntity.withTrait(isEntityWithAttrs),
     selectAllRaw,
     selectEssenceSpent,
+    ViewerStateSelectors.selectItems,
     SelectorOptions.attr,
-    (entity, attrs, essenceSpent, attr): number => {
+    (entity, attrs, essenceSpent, items, attr): number => {
       if (isMatrixNode(entity)) {
         return MatrixNodeFormulas.isMatrixAttribute(attr)
           ? MatrixNodeFormulas.getAttribute(entity, attr)
@@ -73,8 +76,12 @@ export namespace AttrSelectors {
       }
 
       if (isRunnerWithBiology(entity)) {
-        const isAiMetatype = entity.biology.metatype === MetatypeType.AI
-        if (!isAiMetatype) {
+        if (ActiveCommlinkFormulas.hasActiveCommlinkSlot(entity.biology.metatype)) {
+          if (MatrixNodeFormulas.isMatrixAttribute(attr)) {
+            const commlinkId = (entity as RunnerData).gameState.matrix.activeCommlinkId
+            const commlink = ActiveCommlinkFormulas.resolveNode(items, commlinkId)
+            return commlink ? MatrixNodeFormulas.getAttribute(commlink, attr) : 0
+          }
           switch (attr) {
             case AttributeKey.essence:
               return Math.max(0, BASE_ESSENCE - essenceSpent)
