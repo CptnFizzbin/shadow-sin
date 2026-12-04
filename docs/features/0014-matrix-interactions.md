@@ -19,7 +19,7 @@ This doc's scope is bigger than any one PR. The **Known Node roster slice** — 
 current single flat `RunnerData.matrix` node with a `gameState.matrix.knownNodes[]` roster, an
 Active Node designation, and per-node `ActiveProgram` tracking for owned `Program` items — is the
 first slice, and the one the "Matrix tab layout" open question above now answers. It deliberately
-excludes: `Agent` (doesn't exist in the codebase yet), the cheatsheet, Processor Limit/Subscription
+excludes: `Agent` (doesn't exist in the codebase yet), the cheatsheet, Subscription
 Limit enforcement, and Access Level gating on starting an `ActiveProgram` (tracked but advisory
 only this slice). Those stay open/deferred to later slices of this same doc.
 

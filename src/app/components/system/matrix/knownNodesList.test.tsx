@@ -52,6 +52,24 @@ describe("KnownNodesList", () => {
     expect(screen.getByText("Renraku Arcology")).toBeDefined()
   })
 
+  it("shows the Processor Limit and the penalized Response of a node over its limit", () => {
+    // Arrange / Act
+    renderWithMatrixState({
+      knownNodes: [arcologyNode],
+      activePrograms: [
+        { sourceId: "a", nodeId: arcologyNode.id },
+        { sourceId: "b", nodeId: arcologyNode.id },
+        { sourceId: "c", nodeId: arcologyNode.id },
+        { sourceId: "d", nodeId: arcologyNode.id },
+        { sourceId: "e", nodeId: "other-node" },
+      ],
+    })
+
+    // Assert
+    expect(screen.getByText("Processor Limit: 4/4")).toBeDefined()
+    expect(screen.getByText("Rsp: 2")).toBeDefined()
+  })
+
   it("shows an empty state when there are no known nodes", () => {
     // Arrange / Act
     renderWithMatrixState({ knownNodes: [], activePrograms: [] })
