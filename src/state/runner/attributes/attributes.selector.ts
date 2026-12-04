@@ -8,6 +8,8 @@ import { AttributeKey, AttributeLabels } from "#data/attributes/attributeKey.ts"
 import { MetatypeType } from "#data/biology/metatypeData.ts"
 import type { EntityBase, EntityWithAttrs } from "#data/entities/entityTraits.ts"
 import { isEntityWithAttrs } from "#data/entities/entityTraits.ts"
+import { resolveFlagValue } from "#data/featureFlags/featureFlagsData.ts"
+import { optionalRules } from "#data/featureFlags/optionalRules.ts"
 import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import type { ItemCatalog } from "#data/items/itemUtils.ts"
 import { isMatrixNode } from "#data/matrix/matrixNodeData.ts"
@@ -25,6 +27,7 @@ import { RatingFormulas } from "#rules/ratings/ratingFormulas.ts"
 import type { Selector } from "#state/reselect/selectorUtils.ts"
 import { createMemoizedSelector, injectOption } from "#state/reselect/selectorUtils.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
+import { FeatureFlagSelectors } from "#state/runner/featureFlags/featureFlags.selector.ts"
 import { SourcedGameEffectSelectors } from "#state/runner/gameEffects/gameEffects.selector.ts"
 import { MatrixSelectors } from "#state/runner/gameState/matrix/matrix.selector.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
@@ -139,10 +142,12 @@ export namespace AttrSelectors {
     ViewerStateSelectors.selectEntity,
     ItemSelectors.Armor.selectBulk,
     injectOption(selectRawValue, { attr: AttributeKey.body }),
+    FeatureFlagSelectors.selectAll,
     SelectorOptions.attr,
-    (entity, bulk, body, attr): RatingModifier[] => {
+    (entity, bulk, body, featureFlags, attr): RatingModifier[] => {
+      const isEncumbranceEnabled = resolveFlagValue(featureFlags, optionalRules["items.armor.encumbrance"])
       // Worn armor belongs to the Runner, so it only encumbers the Runner's own attributes.
-      if (!isRunnerWithBiology(entity) || !isEncumberedAttribute(attr)) return []
+      if (!isEncumbranceEnabled || !isRunnerWithBiology(entity) || !isEncumberedAttribute(attr)) return []
       const penalty = calculateEncumbrancePenalty(bulk.ballistic, bulk.impact, body)
       return penalty === 0 ? [] : [{ name: "Encumbrance", value: -penalty }]
     },

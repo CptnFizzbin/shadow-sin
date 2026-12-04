@@ -620,7 +620,7 @@ describe("AttrSelectors.selectAllRatings", () => {
 
 describe("AttrSelectors.selectRatingBreakdown with Encumbrance", () => {
   const ratingStateFor = (runner: RunnerData) => ({ runner, entity: runner, items: getItemCatalog(runner) })
-  const heavyArmorRunner = () => {
+  const heavyArmorRunner = ({ encumbranceEnabled = true } = {}) => {
     const [armor] = createItem<ArmorData>({
       name: "Heavy Armor",
       itemType: ItemType.armor,
@@ -634,9 +634,21 @@ describe("AttrSelectors.selectRatingBreakdown with Encumbrance", () => {
         s.attributes[AttributeKey.body] = 3
         s.attributes[AttributeKey.agility] = 5
         s.attributes[AttributeKey.strength] = 4
+        s._data_.featureFlags["optionalRules.items.armor.encumbrance"] = encumbranceEnabled
       },
     })
   }
+
+  it("applies no Encumbrance penalty while the Optional Rule is disabled", () => {
+    // Arrange
+    const runner = heavyArmorRunner({ encumbranceEnabled: false })
+
+    // Act
+    const breakdown = AttrSelectors.selectRatingBreakdown(ratingStateFor(runner), { attr: AttributeKey.agility })
+
+    // Assert
+    expect(breakdown).toEqual({ rawValue: 5, modifiers: [], rating: 5 })
+  })
 
   it("applies the Encumbrance penalty to Agility", () => {
     // Arrange
@@ -733,6 +745,7 @@ describe("AttrSelectors.DiceGroups.selectAttr with Encumbrance", () => {
       afterBuild: (s) => {
         s.attributes[AttributeKey.body] = 3
         s.attributes[AttributeKey.reaction] = 4
+        s._data_.featureFlags["optionalRules.items.armor.encumbrance"] = true
       },
     })
 
