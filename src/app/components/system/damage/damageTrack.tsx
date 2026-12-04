@@ -110,12 +110,14 @@ export function getWoundModifierLabel(value: number, woundInterval: number): Rea
 }
 
 interface DamageTrackCellProps {
-  children: ReactNode
-  onClick: () => void
-  filled?: boolean
-  isOverflow?: boolean
+  "children": ReactNode
+  "onClick": () => void
+  "filled"?: boolean
+  "isOverflow"?: boolean
+  /** Accessible name for a cell whose content doesn't describe it (e.g. a blank charge box). */
+  "aria-label"?: string
   /** Merged on top of the cell's own sizing — e.g. InlineDamageTrack's fixed width/height for flex-wrap layout. */
-  sx?: SxProps<Theme>
+  "sx"?: SxProps<Theme>
 }
 
 export function DamageTrackCell({
@@ -123,10 +125,12 @@ export function DamageTrackCell({
   onClick,
   filled = false,
   isOverflow = false,
+  "aria-label": ariaLabel,
   sx,
 }: DamageTrackCellProps) {
   return (
     <Button
+      aria-label={ariaLabel}
       variant={filled ? "contained" : "outlined"}
       color={isOverflow ? "error" : "primary"}
       onClick={(e) => {

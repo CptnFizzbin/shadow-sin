@@ -18,6 +18,7 @@ import type { ItemData } from "#data/items/itemData.ts"
 import { GameEffectsFieldGroup } from "#forms/gameEffects/gameEffectsFieldGroup.tsx"
 import { AvailabilityFieldGroup } from "#forms/items/availabilityFieldGroup.tsx"
 import { GearAttachmentFieldGroup } from "#forms/items/gearAttachmentFieldGroup.tsx"
+import { GearChargesFieldGroup } from "#forms/items/gearChargesFieldGroup.tsx"
 import { GearCostFieldGroup } from "#forms/items/gearCostFieldGroup.tsx"
 import { GearDescriptionFieldGroup } from "#forms/items/gearDescriptionFieldGroup.tsx"
 import { GearStateFieldGroup } from "#forms/items/gearStateFieldGroup.tsx"
@@ -363,6 +364,9 @@ const ItemDialogBody: FC<ItemDialogProps> = ({
 
                         <Label label="Description" />
                         <GearDescriptionFieldGroup form={form} fields={itemFieldMap} />
+
+                        <Label label="Charges" />
+                        <GearChargesFieldGroup form={form} fields={itemFieldMap} />
 
                         {(localOptions["showCost"] || localOptions["showAvailability"]) && (
                           <>

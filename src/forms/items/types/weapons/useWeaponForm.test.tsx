@@ -55,4 +55,30 @@ describe("useWeaponForm", () => {
       expect.anything(),
     )
   })
+
+  it("keeps a weapon's Charges through an edit", async () => {
+    // Arrange
+    const weapon: WeaponData = {
+      kind: EntityKind.item,
+      id: crypto.randomUUID(),
+      itemType: ItemType.weapon,
+      name: "Acid Vial",
+      weaponType: WeaponType.melee,
+      skill: SkillKey.thrownWeapons,
+      dmg: "4",
+      items: { parentId: null, childIds: [] },
+      charges: { max: 3, used: 1, label: "Doses" },
+    }
+    const onSubmit = vi.fn()
+    const { result } = renderHook(() => useWeaponForm({ weapon, onSubmit }))
+
+    // Act
+    await act(() => result.current.handleSubmit())
+
+    // Assert
+    expect(onSubmit).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ charges: { max: 3, used: 1, label: "Doses" } }),
+      expect.anything(),
+    )
+  })
 })

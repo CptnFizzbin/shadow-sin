@@ -82,6 +82,10 @@ export const itemsRootReducer = createReducer<ItemCatalog>({}, ({ addCase }) => 
     ItemStateUtils.setDamageById(state, action.payload.itemId, action.payload.track, action.payload.value)
   })
 
+  addCase(ItemActions.setChargesUsed, (state, action) => {
+    ItemStateUtils.setChargesUsedById(state, action.payload.itemId, action.payload.used)
+  })
+
   addCase(RunnerActions.load, (_state, { payload }) => {
     return getItemCatalog(payload)
   })

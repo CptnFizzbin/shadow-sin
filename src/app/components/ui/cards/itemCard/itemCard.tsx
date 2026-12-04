@@ -3,6 +3,7 @@ import type { FC } from "react"
 import { Fragment } from "react"
 
 import { useItemActionsDialogContext } from "#app/components/entities/items/actions/itemActionsDialogContext.ts"
+import { ItemChargeTrack } from "#app/components/entities/items/charges/itemChargeTrack.tsx"
 import { ItemStateMenuActions } from "#app/components/entities/items/state/itemStateMenuActions.tsx"
 import type { EntityCardProps } from "#app/components/ui/cards/entityCard/entityCard.tsx"
 import { EntityCard } from "#app/components/ui/cards/entityCard/entityCard.tsx"
@@ -29,7 +30,7 @@ export interface ItemCardProps extends Omit<EntityCardProps, "entity"> {
 
 /**
  * `ItemCard`'s own renderable frame — sits on top of `EntityCard`, auto-rendering every
- * `ItemData` field `EntityCard` doesn't already cover (availability, cost, quantity,
+ * `ItemData` field `EntityCard` doesn't already cover (availability, cost, quantity, Charges,
  * equipped/implanted/active/stashed/fixed/wireless status) by placing them into `EntityCard`'s own `Layout`
  * regions internally. A category-tier or typed card that needs another row uses
  * `ItemCard.Layout.*` (re-exported from `EntityCard`, see below) and passes it as `children`.
@@ -82,6 +83,12 @@ const ItemCardRoot: FC<ItemCardProps> = ({ item, costEffectiveValue, onEdit, onR
       {slots.stats.length >= 1 && (
         <EntityCard.Layout.BodyRow sx={{ flexWrap: "wrap" }}>
           {slots.stats}
+        </EntityCard.Layout.BodyRow>
+      )}
+
+      {item.charges && (
+        <EntityCard.Layout.BodyRow>
+          <ItemChargeTrack item={item} />
         </EntityCard.Layout.BodyRow>
       )}
 
