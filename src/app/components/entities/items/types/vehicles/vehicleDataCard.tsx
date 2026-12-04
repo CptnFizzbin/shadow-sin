@@ -21,7 +21,7 @@ export const VehicleDataCard: FC<VehicleDataCardProps> = ({ vehicle, onOpen, onE
   const removeVehicle = () => dispatch(Actions.item.removeItem({ id: vehicle.id, removeChildren: true }))
   // Same 8 + Ceil(Body / 2) formula as a character's own physical track (damageSlice.selectors.ts)
   // and Spirit's condition monitor (calculateSpiritConditionMonitor).
-  const damageMax = 8 + Math.ceil(vehicle.body / 2)
+  const damageMax = 8 + Math.ceil((vehicle.attributes.body ?? 0) / 2)
 
   const handleDamageChange = (physical: number) => {
     const updated: VehicleData = { ...vehicle, damage: { physical } }
@@ -32,11 +32,11 @@ export const VehicleDataCard: FC<VehicleDataCardProps> = ({ vehicle, onOpen, onE
     <ItemCard item={vehicle} onOpen={onOpen} onEdit={onEdit} onRemove={removeVehicle}>
       <ItemCard.SubType label={vehicle.vehicleType} />
 
-      <ItemCard.Stat label="Handling" value={vehicle.handling} type="rating" />
+      <ItemCard.Stat label="Handling" value={vehicle.attributes.handling ?? 0} type="rating" />
       <ItemCard.Stat label="Accel" value={vehicle.accel} type="rating" />
       <ItemCard.Stat label="Speed" value={vehicle.speed} type="rating" />
-      <ItemCard.Stat label="Armor" value={vehicle.armor} type="damage" />
-      <ItemCard.Stat label="Body" value={vehicle.body} type="damage" />
+      <ItemCard.Stat label="Armor" value={vehicle.attributes.armor ?? 0} type="damage" />
+      <ItemCard.Stat label="Body" value={vehicle.attributes.body ?? 0} type="damage" />
 
       <ItemCard.Layout.BodyRow>
         <ItemCard.DamageTrack

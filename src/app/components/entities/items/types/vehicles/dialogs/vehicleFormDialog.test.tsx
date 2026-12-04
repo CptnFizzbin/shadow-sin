@@ -30,7 +30,7 @@ describe("VehicleFormDialog", () => {
     const savedItem = await ctrl.result()
     await waitFor(() => {
       expect(savedItem?.name).toBe("Barge")
-      expect(savedItem?.handling).toBe(-2)
+      expect(savedItem?.attributes.handling).toBe(-2)
     })
   })
 })

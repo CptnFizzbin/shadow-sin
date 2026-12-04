@@ -19,13 +19,9 @@ const makeVehicle = (id: VehicleData["id"], vehicleCategory: VehicleCategory): V
   itemType: ItemType.vehicle,
   vehicleCategory,
   vehicleType: "Micro",
-  handling: 4,
+  attributes: { handling: 4, pilot: 3, body: 0, armor: 0, sensors: 3 },
   accel: "5/10",
-  pilot: 3,
   speed: 10,
-  body: 0,
-  armor: 0,
-  sensor: 3,
 })
 
 describe("useRunnerTabs", () => {

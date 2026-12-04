@@ -1,5 +1,6 @@
 import type { DamageTrackKey } from "#data/entities/damageTrackKey.ts"
 import type { EntityDamage } from "#data/entities/entityData.ts"
+import type { EntityWithAttrs } from "#data/entities/traits/entityWithAttrs.ts"
 
 import type { ItemData } from "./itemData.ts"
 import { ItemType } from "./itemType.ts"
@@ -9,19 +10,15 @@ export enum VehicleCategory {
   drone = "drone",
 }
 
-export interface VehicleData extends ItemData {
+export interface VehicleData extends ItemData, EntityWithAttrs {
   itemType: ItemType.vehicle
   vehicleCategory: VehicleCategory
   vehicleType: string
   model?: string
 
-  handling: number
+  /** Handling, Armor, Body, Pilot and Sensors; `accel` and `speed` are not Attributes and stay plain fields. */
   accel: `${number}/${number}`
-  pilot: number
   speed: number
-  body: number
-  armor: number
-  sensor: number
 
   seats?: number
 

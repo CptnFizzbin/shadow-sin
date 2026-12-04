@@ -25,7 +25,7 @@ export const VehicleItemDetails: FC<VehicleItemDetailsProps> = ({ vehicle, onRem
   const vehicleFormDialog = useVehicleFormDialog()
   const addItemDialog = useAddItemDialogContext()
   const mods = useRunnerSelector(ItemSelectors.selectChildrenOf, { itemId: vehicle.id })
-  const damageMax = 8 + Math.ceil(vehicle.body / 2)
+  const damageMax = 8 + Math.ceil((vehicle.attributes.body ?? 0) / 2)
 
   const removeVehicle = () => {
     dispatch(Actions.item.removeItem({ id: vehicle.id, removeChildren: true }))
@@ -53,12 +53,12 @@ export const VehicleItemDetails: FC<VehicleItemDetailsProps> = ({ vehicle, onRem
         onRemove={removeVehicle}
         onAddSubitem={handleAddMod}
       >
-        <ItemDetailsSlot.Stat label="Handling" value={vehicle.handling} type="rating" />
+        <ItemDetailsSlot.Stat label="Handling" value={vehicle.attributes.handling ?? 0} type="rating" />
         <ItemDetailsSlot.Stat label="Accel" value={vehicle.accel} type="rating" />
         <ItemDetailsSlot.Stat label="Speed" value={vehicle.speed} type="rating" />
-        <ItemDetailsSlot.Stat label="Sensor" value={vehicle.sensor} type="rating" />
-        <ItemDetailsSlot.Stat label="Armor" value={vehicle.armor} type="rating" />
-        <ItemDetailsSlot.Stat label="Body" value={vehicle.body} type="rating" />
+        <ItemDetailsSlot.Stat label="Sensor" value={vehicle.attributes.sensors ?? 0} type="rating" />
+        <ItemDetailsSlot.Stat label="Armor" value={vehicle.attributes.armor ?? 0} type="rating" />
+        <ItemDetailsSlot.Stat label="Body" value={vehicle.attributes.body ?? 0} type="rating" />
 
         <ItemDetailsSlot.DamageTrack
           label="Physical"
