@@ -15,3 +15,6 @@ export const clearActiveNode = createAction("gameState/matrix/clearActiveNode")
 
 export const startActiveProgram = createAction<ActiveProgram>("gameState/matrix/startActiveProgram")
 export const stopActiveProgram = createAction<ActiveProgram>("gameState/matrix/stopActiveProgram")
+
+/** Forgets every Known Node and stops every Active Program, for the start of a new run. */
+export const clearMatrixSession = createAction("gameState/matrix/clearMatrixSession")

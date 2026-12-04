@@ -1,3 +1,4 @@
+import Button from "@mui/material/Button"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
 import type { FC } from "react"
@@ -30,9 +31,24 @@ export const KnownNodesList: FC = () => {
     }
   }
 
+  const handleClearSession = async () => {
+    if (await confirmDialog.confirm({
+      title: "Clear Matrix session?",
+      body: "This forgets every Known Node and stops every running Program. Are you sure you want to start a fresh Matrix session?",
+      confirmLabel: "Clear Session",
+    })) {
+      dispatch(Actions.gameState.matrix.clearMatrixSession())
+    }
+  }
+
   return (
     <Stack>
-      <Typography>Known Nodes</Typography>
+      <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>
+        <Typography>Known Nodes</Typography>
+        <Button size="small" variant="outlined" color="warning" onClick={handleClearSession}>
+          Clear Matrix Session
+        </Button>
+      </Stack>
 
       {knownNodes.length === 0 && (
         <Typography color="text.secondary" sx={{ pl: 1 }}>
