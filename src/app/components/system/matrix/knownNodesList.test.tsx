@@ -154,4 +154,40 @@ describe("KnownNodesList", () => {
     await waitFor(() => expect(store.getState().runner.gameState.matrix.knownNodes[0].name).toBe("Renraku Tsurugi"))
     expect(store.getState().runner.gameState.matrix.knownNodes[0].id).toBe("node-1")
   })
+
+  it("clearing the session, once confirmed, wipes nodes, active programs and the active node", async () => {
+    // Arrange
+    const store = renderWithMatrixState({
+      knownNodes: [arcologyNode],
+      activeNodeId: "node-1",
+      activePrograms: [{ sourceId: "program-1", nodeId: "node-1" }],
+    })
+
+    // Act
+    fireEvent.click(screen.getByRole("button", { name: "Clear Matrix Session" }))
+    fireEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Clear Session" }))
+
+    // Assert
+    await waitFor(() => expect(store.getState().runner.gameState.matrix.knownNodes).toHaveLength(0))
+    expect(store.getState().runner.gameState.matrix.activePrograms).toHaveLength(0)
+    expect(store.getState().runner.gameState.matrix.activeNodeId).toBeUndefined()
+  })
+
+  it("cancelling the clear leaves the session untouched", async () => {
+    // Arrange
+    const matrixState: MatrixGameState = {
+      knownNodes: [arcologyNode],
+      activeNodeId: "node-1",
+      activePrograms: [{ sourceId: "program-1", nodeId: "node-1" }],
+    }
+    const store = renderWithMatrixState(matrixState)
+
+    // Act
+    fireEvent.click(screen.getByRole("button", { name: "Clear Matrix Session" }))
+    fireEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Cancel" }))
+
+    // Assert
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
+    expect(store.getState().runner.gameState.matrix).toEqual(matrixState)
+  })
 })

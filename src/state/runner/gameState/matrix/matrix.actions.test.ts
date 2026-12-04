@@ -8,6 +8,7 @@ import { NodeType } from "#data/matrix/nodeType.ts"
 import {
   addKnownNode,
   clearActiveNode,
+  clearMatrixSession,
   removeKnownNode,
   setActiveNode,
   startActiveProgram,
@@ -151,5 +152,23 @@ describe.concurrent("startActiveProgram / stopActiveProgram", () => {
 
     // Assert
     expect(next.activePrograms).toHaveLength(0)
+  })
+})
+
+describe.concurrent("clearMatrixSession", () => {
+  it("wipes known nodes, active programs and the active node", () => {
+    // Arrange
+    let state = matrixReducer(undefined, addKnownNode(makeNode()))
+    const [{ id }] = state.knownNodes
+    state = matrixReducer(state, setActiveNode(id))
+    state = matrixReducer(state, startActiveProgram({ sourceId: "program-1", nodeId: id }))
+
+    // Act
+    const next = matrixReducer(state, clearMatrixSession())
+
+    // Assert
+    expect(next.knownNodes).toEqual([])
+    expect(next.activePrograms).toEqual([])
+    expect(next.activeNodeId).toBeUndefined()
   })
 })

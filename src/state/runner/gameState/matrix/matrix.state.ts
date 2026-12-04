@@ -5,6 +5,7 @@ import type { MatrixGameState } from "#data/matrix/matrixGameState.ts"
 import {
   addKnownNode,
   clearActiveNode,
+  clearMatrixSession,
   removeKnownNode,
   setActiveNode,
   startActiveProgram,
@@ -37,6 +38,11 @@ export const matrixReducer = createReducer(initialState, (builder) => {
       state.activeNodeId = action.payload
     })
     .addCase(clearActiveNode, (state) => {
+      delete state.activeNodeId
+    })
+    .addCase(clearMatrixSession, (state) => {
+      state.knownNodes = []
+      state.activePrograms = []
       delete state.activeNodeId
     })
     .addCase(startActiveProgram, (state, action) => {
