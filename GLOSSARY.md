@@ -251,11 +251,9 @@ A Technomancer's equivalent of a spell — a matrix effect compiled from Resonan
 **Focus**:
 A **Magical** Item a Runner can own, **Bond**, and **Activate**. Owning a focus does nothing by
 itself; it must be bonded before it can be activated, and only activated foci add effects or
-sustain spells. Each type is tied to something when made: Spellcasting, Counterspelling, and
-Sustaining foci to a spell category; Summoning, Banishing, and Binding foci to a spirit type; a
-Weapon focus to the weapon it is attached to; a Power focus to nothing. Each adds its Force in dice
-to the matching tests — a Power focus to every test that rolls Magic — except a Sustaining focus,
-which only holds a spell.
+sustain spells. Its type decides what it is tied to when made (a spell category, a spirit type, the
+weapon it is attached to, or nothing) and what it adds its Force to: dice on the matching tests for
+most types, or another benefit, such as initiate grade when using a metamagic.
 _Avoid_: fetish, magical tool
 
 **Bond** / **Bonding**:

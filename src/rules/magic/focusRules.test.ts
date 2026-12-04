@@ -43,6 +43,11 @@ describe.concurrent("getFocusBondingCost", () => {
     [FocusType.Binding, 9],
     [FocusType.Weapon, 9],
     [FocusType.Power, 24],
+    [FocusType.Anchoring, 18],
+    [FocusType.Centering, 18],
+    [FocusType.Masking, 18],
+    [FocusType.Shielding, 18],
+    [FocusType.SymbolicLink, 3],
   ])("charges a Force 3 %s Focus %i Karma", (focusType, expectedCost) => {
     // Arrange
     const focus = makeFocus({ focusType, force: 3 })
@@ -135,6 +140,11 @@ describe.concurrent("getFocusGameEffects", () => {
 
   it.each([
     ["a Sustaining Focus", makeFocus({ focusType: FocusType.Sustaining, spellCategory: SpellCategory.Health })],
+    ["an Anchoring Focus", makeFocus({ focusType: FocusType.Anchoring, spellCategory: SpellCategory.Health })],
+    ["a Centering Focus", makeFocus({ focusType: FocusType.Centering })],
+    ["a Masking Focus", makeFocus({ focusType: FocusType.Masking })],
+    ["a Shielding Focus", makeFocus({ focusType: FocusType.Shielding })],
+    ["a Symbolic Link Focus", makeFocus({ focusType: FocusType.SymbolicLink })],
     ["a Spellcasting Focus with no spell category", makeFocus({ focusType: FocusType.Spellcasting })],
     ["a Summoning Focus with no spirit type", makeFocus({ focusType: FocusType.Summoning })],
     ["a Weapon Focus attached to nothing", makeFocus({ focusType: FocusType.Weapon })],

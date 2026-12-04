@@ -26,10 +26,13 @@ const poolMod = (target: DicePoolId, value: number, subTarget?: string): DicePoo
 })
 
 /**
- * The Game Effects `focus` grants while it applies: +Force dice to the tests its type covers,
- * narrowed to its linked spell category, spirit type, or (for a Weapon Focus) the weapon it is
- * attached to. They share the focus stacking tag, so only the highest focus bonus on a test
- * applies. A Focus missing the link its type needs, and a Sustaining Focus, grant none.
+ * The Game Effects `focus` grants while it applies.
+ *
+ * @param focus - the Focus whose bonus to turn into Game Effects
+ * @returns +Force dice to the tests its type covers, narrowed to its linked spell category, spirit
+ *   type, or (for a Weapon Focus) the weapon it is attached to, tagged so that only the highest
+ *   focus bonus on a test applies. Empty when the Focus has no Force, lacks the link its type
+ *   needs, or its type's bonus has no dice pool on the sheet.
  */
 export function getFocusGameEffects(focus: FocusData): DicePoolModEffect[] {
   const { force, spellCategory, spiritType } = focus
@@ -41,6 +44,11 @@ export function getFocusGameEffects(focus: FocusData): DicePoolModEffect[] {
     case FocusType.Counterspelling:
       return spellCategory ? [poolMod(DicePoolId.counterspelling, force, spellCategory)] : []
     case FocusType.Sustaining:
+    case FocusType.Anchoring:
+    case FocusType.Centering:
+    case FocusType.Masking:
+    case FocusType.Shielding:
+    case FocusType.SymbolicLink:
       return []
     case FocusType.Summoning:
       return spiritType ? [poolMod(DicePoolId.summoning, force, spiritType)] : []
