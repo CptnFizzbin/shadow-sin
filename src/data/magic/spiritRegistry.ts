@@ -15,6 +15,11 @@ export interface SpiritTypeInfo {
   basePowers: string[]
   optionalPowers: string[]
   weaknesses: string[]
+  /**
+   * Whether the type can fill one of a tradition's five spirit slots. Omitted means it can; set `false` for types
+   * any magician can conjure outside their tradition, such as Watchers.
+   */
+  isTraditionSpirit?: boolean
 }
 
 export const SpiritRegistry: Record<SpiritType, SpiritTypeInfo> = {
@@ -169,6 +174,7 @@ export const SpiritRegistry: Record<SpiritType, SpiritTypeInfo> = {
     basePowers: ["Astral Form", "Search"],
     optionalPowers: [],
     weaknesses: [],
+    isTraditionSpirit: false,
   },
   [SpiritType.water]: {
     type: SpiritType.water,
@@ -186,3 +192,12 @@ export const SpiritRegistry: Record<SpiritType, SpiritTypeInfo> = {
     weaknesses: ["Allergy (Fire, Severe)"],
   },
 }
+
+/**
+ * Whether a spirit type can fill one of a tradition's five spirit slots.
+ *
+ * @param spiritType - the spirit type to check
+ * @returns `false` only for types the registry opts out, such as Watchers
+ */
+export const isTraditionSpirit = (spiritType: SpiritType): boolean =>
+  SpiritRegistry[spiritType].isTraditionSpirit ?? true
