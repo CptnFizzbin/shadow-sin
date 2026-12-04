@@ -9,7 +9,27 @@ import { withFieldGroup } from "#forms/tanstackForm/useAppForm.ts"
 import { getFocusBondingCost } from "#rules/magic/focusRules.ts"
 import { Label } from "#ui/text/label.tsx"
 
-const focusTypeOptions: SelectOption[] = Object.values(FocusType).map((value) => ({ label: value, value }))
+const focusTypeGroupOrder = ["General", "Spells", "Spirits", "Advanced"] as const
+const focusTypeGroup: Record<FocusType, (typeof focusTypeGroupOrder)[number]> = {
+  [FocusType.Weapon]: "General",
+  [FocusType.Power]: "General",
+  [FocusType.Spellcasting]: "Spells",
+  [FocusType.Counterspelling]: "Spells",
+  [FocusType.Sustaining]: "Spells",
+  [FocusType.Anchoring]: "Spells",
+  [FocusType.Summoning]: "Spirits",
+  [FocusType.Banishing]: "Spirits",
+  [FocusType.Binding]: "Spirits",
+  [FocusType.Centering]: "Advanced",
+  [FocusType.Masking]: "Advanced",
+  [FocusType.Shielding]: "Advanced",
+  [FocusType.SymbolicLink]: "Advanced",
+}
+const focusTypeOptions: SelectOption[] = Object.values(FocusType).map((value) => ({
+  group: focusTypeGroup[value],
+  label: value,
+  value,
+}))
 const spellCategoryOptions: SelectOption[] = Object.values(SpellCategory).map((value) => ({ label: value, value }))
 const spiritTypeOptions: SelectOption[] = Object.values(SpiritType).map((value) => ({
   label: SpiritTypeLabels[value],
@@ -42,6 +62,7 @@ export const FocusFormFields = withFieldGroup({
                     fullWidth
                     disabled={isBonded}
                     options={focusTypeOptions}
+                    groupOrder={focusTypeGroupOrder}
                   />
                 )}
               </group.AppField>

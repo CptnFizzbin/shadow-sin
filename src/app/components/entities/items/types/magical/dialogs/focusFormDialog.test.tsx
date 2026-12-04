@@ -60,4 +60,37 @@ describe("FocusFormDialog", () => {
     // Assert
     expect(within(dialog).getByText("Bonding costs 4 Karma.")).toBeDefined()
   })
+
+  it("groups the Focus types under General, Spells, Spirits and Advanced, in that order", () => {
+    // Arrange
+    const ctrl = new DialogCtrl<FocusData>()
+    ctrl.open()
+    renderInBuilder(<FocusFormDialog ctrl={ctrl} />)
+    const dialog = screen.getByRole("dialog", { name: "Add Focus" })
+
+    // Act
+    fireEvent.mouseDown(within(dialog).getAllByRole("combobox")[0])
+
+    // Assert
+    const menuText = [...screen.getByRole("listbox").children].map((entry) => entry.textContent)
+    expect(menuText).toEqual([
+      "General",
+      FocusType.Weapon,
+      FocusType.Power,
+      "Spells",
+      FocusType.Spellcasting,
+      FocusType.Counterspelling,
+      FocusType.Sustaining,
+      FocusType.Anchoring,
+      "Spirits",
+      FocusType.Summoning,
+      FocusType.Banishing,
+      FocusType.Binding,
+      "Advanced",
+      FocusType.Centering,
+      FocusType.Masking,
+      FocusType.Shielding,
+      FocusType.SymbolicLink,
+    ])
+  })
 })
