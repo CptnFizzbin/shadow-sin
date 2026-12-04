@@ -16,7 +16,6 @@ export interface VehicleData extends ItemData, EntityWithAttrs {
   vehicleType: string
   model?: string
 
-  /** Handling, Armor, Body, Pilot and Sensors; `accel` and `speed` are not Attributes and stay plain fields. */
   accel: `${number}/${number}`
   speed: number
 

@@ -2,8 +2,7 @@ import { z } from "zod"
 
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
 
-/** An Entity with attribute ratings. Implemented by `RunnerData`; consumed by `AttrSelectors`
- *  (`attributesSlice.selectors.ts`). */
+/** An Entity with attribute ratings, such as `RunnerData` and `VehicleData`. */
 export interface EntityWithAttrs {
   attributes: Partial<Record<AttributeKey, number>>
 }
