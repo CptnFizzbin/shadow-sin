@@ -4,6 +4,8 @@ import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import { DamageTrackKey } from "#data/entities/damageTrackKey.ts"
 import { SkillKey } from "#data/skills/skillKey.ts"
 
+import type { EffectScope } from "./effectScope.ts"
+import { EffectScopeSchema } from "./effectScope.ts"
 import { GameEffectType } from "./gameEffectType.ts"
 
 /**
@@ -13,6 +15,11 @@ export interface GameEffectData {
   type: GameEffectType | string
   target?: string
   subTarget?: string
+  /**
+   * Which Item instance(s) the effect reaches. Omitted, it reaches the granting Item itself for an
+   * Item source, and the whole Runner for any other source (which has no place in the Item tree).
+   */
+  scope?: EffectScope
   value: number
   /**
    * Stacking tags, e.g. `["focus"]`. Effects that share a tag don't stack: when several would
@@ -122,6 +129,7 @@ export type EffectByType = {
 const InitiativeBonusSchema = z.object({
   type: z.literal(GameEffectType.initiativeBonus),
   target: z.string().optional(),
+  scope: EffectScopeSchema.optional(),
   value: z.number(),
   tags: z.array(z.string()).optional(),
 })
@@ -129,6 +137,7 @@ const InitiativeBonusSchema = z.object({
 const RecoilReductionSchema = z.object({
   type: z.literal(GameEffectType.recoilReduction),
   target: z.string().optional(),
+  scope: EffectScopeSchema.optional(),
   value: z.number(),
   tags: z.array(z.string()).optional(),
 })
@@ -137,6 +146,7 @@ const DicePoolModSchema = z.object({
   type: z.literal(GameEffectType.dicePoolMod),
   target: z.string(),
   subTarget: z.string().optional(),
+  scope: EffectScopeSchema.optional(),
   value: z.number(),
   tags: z.array(z.string()).optional(),
 })
@@ -144,6 +154,7 @@ const DicePoolModSchema = z.object({
 const AttrModSchema = z.object({
   type: z.literal(GameEffectType.attrMod),
   target: z.enum(AttributeKey),
+  scope: EffectScopeSchema.optional(),
   value: z.number(),
   tags: z.array(z.string()).optional(),
 })
@@ -151,6 +162,7 @@ const AttrModSchema = z.object({
 const SkillModSchema = z.object({
   type: z.literal(GameEffectType.skillMod),
   target: z.enum(SkillKey),
+  scope: EffectScopeSchema.optional(),
   value: z.number(),
   tags: z.array(z.string()).optional(),
 })
@@ -159,18 +171,21 @@ const SkillSpecializationModSchema = z.object({
   type: z.literal(GameEffectType.skillSpecializationMod),
   target: z.enum(SkillKey),
   subTarget: z.string(),
+  scope: EffectScopeSchema.optional(),
   value: z.number(),
   tags: z.array(z.string()).optional(),
 })
 
 const ExtraInitiativePassesSchema = z.object({
   type: z.literal(GameEffectType.extraInitiativePasses),
+  scope: EffectScopeSchema.optional(),
   value: z.number(),
   tags: z.array(z.string()).optional(),
 })
 
 const ExtraInitiativeDiceSchema = z.object({
   type: z.literal(GameEffectType.extraInitiativeDice),
+  scope: EffectScopeSchema.optional(),
   value: z.number(),
   tags: z.array(z.string()).optional(),
 })
@@ -178,6 +193,7 @@ const ExtraInitiativeDiceSchema = z.object({
 const HighPainToleranceSchema = z.object({
   type: z.literal(GameEffectType.highPainTolerance),
   target: z.union([z.enum(DamageTrackKey), z.literal("all")]),
+  scope: EffectScopeSchema.optional(),
   value: z.number(),
   tags: z.array(z.string()).optional(),
 })
@@ -185,6 +201,7 @@ const HighPainToleranceSchema = z.object({
 const LowPainToleranceSchema = z.object({
   type: z.literal(GameEffectType.lowPainTolerance),
   target: z.union([z.enum(DamageTrackKey), z.literal("all")]),
+  scope: EffectScopeSchema.optional(),
   value: z.number(),
   tags: z.array(z.string()).optional(),
 })
