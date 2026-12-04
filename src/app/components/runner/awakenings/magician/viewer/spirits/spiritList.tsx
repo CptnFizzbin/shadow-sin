@@ -10,6 +10,7 @@ import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
 import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
 import { SpiritsSelectors } from "#state/runner/spirits/spirits.selector.ts"
+import { TraditionSelectors } from "#state/runner/tradition/tradition.selector.ts"
 import { useConfirmDialog } from "#ui/dialog/confirmDialog.tsx"
 
 import { SpiritFormDialog } from "./dialogs/spiritFormDialog.tsx"
@@ -18,6 +19,7 @@ import { SpiritDataCard } from "./spiritDataCard.tsx"
 export const SpiritList: FC = () => {
   const dispatch = useRunnerStoreDispatch()
   const spirits = useRunnerSelector(SpiritsSelectors.selectAll)
+  const possessionBased = useRunnerSelector(TraditionSelectors.selectPossessionBased)
   const confirmDialog = useConfirmDialog()
 
   const [dialogOpen, setDialogOpen] = useState(false)
@@ -60,6 +62,7 @@ export const SpiritList: FC = () => {
           <SpiritDataCard
             key={spirit.id}
             spirit={spirit}
+            possessionBased={possessionBased}
             onEdit={() => handleEdit(spirit)}
             onRemove={() => handleRemove(spirit)}
             onDamageChange={(damage) => dispatch(Actions.spirits.saveSpirit(produce(spirit, (draft) => { draft.damage = damage })))}

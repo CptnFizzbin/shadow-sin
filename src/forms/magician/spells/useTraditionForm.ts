@@ -16,6 +16,7 @@ const defaultTraditionValues: TraditionData = {
   },
   drainAttribute: AttributeKey.logic,
   concept: "",
+  possessionBased: false,
 }
 
 type TraditionFormOptions = {

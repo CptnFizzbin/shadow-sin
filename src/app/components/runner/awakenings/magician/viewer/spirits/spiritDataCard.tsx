@@ -12,6 +12,8 @@ import {
 } from "#data/magic/spiritData.ts"
 import { SpiritRegistry } from "#data/magic/spiritRegistry.ts"
 import { attrValue } from "#rules/attributes/attributeFormulas.ts"
+import { spiritBasePowers } from "#rules/magic/spiritManifestation.ts"
+import { UnderConstruction } from "#ui/alerts/underConstruction.tsx"
 
 import { CritterPowerChip } from "./critterPowerChip.tsx"
 
@@ -19,12 +21,14 @@ const SPIRIT_SPECIAL_ATTRS = [AttributeKey.edge, AttributeKey.magic] as const
 
 interface SpiritDataCardProps {
   spirit: SpiritData
+  /** Whether the Runner's tradition is possession-based, which gives the spirit Possession instead of Materialization. */
+  possessionBased: boolean
   onEdit: () => void
   onRemove: () => void
   onDamageChange: (damage: SpiritData["damage"]) => void
 }
 
-export const SpiritDataCard: FC<SpiritDataCardProps> = ({ spirit, onEdit, onRemove, onDamageChange }) => {
+export const SpiritDataCard: FC<SpiritDataCardProps> = ({ spirit, possessionBased, onEdit, onRemove, onDamageChange }) => {
   const title = spirit.name || SpiritTypeLabels[spirit.spiritType]
 
   const { physicalScore, physicalIp, astralBase, astralIp } = calculateSpiritInitiative(spirit.force, spirit.spiritType)
@@ -62,7 +66,7 @@ export const SpiritDataCard: FC<SpiritDataCardProps> = ({ spirit, onEdit, onRemo
 
       <SpiritCard.Layout.BodyRow>
         <SpiritCard.PowerList>
-          {registry.basePowers.map((power) => (
+          {spiritBasePowers(spirit.spiritType, possessionBased).map((power) => (
             <CritterPowerChip key={power} name={power} force={spirit.force} attrs={attrs} />
           ))}
         </SpiritCard.PowerList>
@@ -81,6 +85,15 @@ export const SpiritDataCard: FC<SpiritDataCardProps> = ({ spirit, onEdit, onRemo
       {spirit.notes && (
         <SpiritCard.Layout.BodyRow>
           <SpiritCard.Notes value={spirit.notes} />
+        </SpiritCard.Layout.BodyRow>
+      )}
+
+      {possessionBased && (
+        <SpiritCard.Layout.BodyRow>
+          <UnderConstruction
+            title="Vessel"
+            description="Stats for the vessel this spirit possesses aren't tracked yet."
+          />
         </SpiritCard.Layout.BodyRow>
       )}
 

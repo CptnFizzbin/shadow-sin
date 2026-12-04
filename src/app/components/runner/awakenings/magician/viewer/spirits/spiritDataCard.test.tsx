@@ -39,7 +39,7 @@ describe("SpiritDataCard", () => {
   it("uses the spirit's name as its title, with its type as a SubType row", () => {
     // Arrange / Act
     render(
-      <SpiritDataCard spirit={namedFireSpirit} onEdit={noop} onRemove={noop} onDamageChange={noop} />,
+      <SpiritDataCard spirit={namedFireSpirit} possessionBased={false} onEdit={noop} onRemove={noop} onDamageChange={noop} />,
       { wrapper: ThemeWrapper },
     )
 
@@ -51,7 +51,7 @@ describe("SpiritDataCard", () => {
   it("falls back to the spirit type's label as its title when it has no name", () => {
     // Arrange / Act
     render(
-      <SpiritDataCard spirit={unnamedSpirit} onEdit={noop} onRemove={noop} onDamageChange={noop} />,
+      <SpiritDataCard spirit={unnamedSpirit} possessionBased={false} onEdit={noop} onRemove={noop} onDamageChange={noop} />,
       { wrapper: ThemeWrapper },
     )
 
@@ -63,7 +63,7 @@ describe("SpiritDataCard", () => {
     // Arrange / Act: Force 4 Fire spirit — physical Init = 4 x 2 + 3 = 11 with 2 IP, astral
     // Init = 4 x 2 = 8 with 3 IP.
     render(
-      <SpiritDataCard spirit={namedFireSpirit} onEdit={noop} onRemove={noop} onDamageChange={noop} />,
+      <SpiritDataCard spirit={namedFireSpirit} possessionBased={false} onEdit={noop} onRemove={noop} onDamageChange={noop} />,
       { wrapper: ThemeWrapper },
     )
 
@@ -75,10 +75,38 @@ describe("SpiritDataCard", () => {
     expect(screen.getByText("Astral Form")).toBeDefined()
   })
 
+  it("shows Possession instead of Materialization for a possession-based tradition", () => {
+    // Arrange / Act
+    render(
+      <SpiritDataCard spirit={namedFireSpirit} possessionBased onEdit={noop} onRemove={noop} onDamageChange={noop} />,
+      { wrapper: ThemeWrapper },
+    )
+
+    // Assert
+    expect(screen.getByText("Possession")).toBeDefined()
+    expect(screen.queryByText("Materialization")).toBeNull()
+  })
+
+  it("shows a Vessel under-construction notice only for a possession-based tradition", () => {
+    // Arrange / Act
+    const { rerender } = render(
+      <SpiritDataCard spirit={namedFireSpirit} possessionBased={false} onEdit={noop} onRemove={noop} onDamageChange={noop} />,
+      { wrapper: ThemeWrapper },
+    )
+    const vesselWithoutPossession = screen.queryByText("Vessel")
+    rerender(
+      <SpiritDataCard spirit={namedFireSpirit} possessionBased onEdit={noop} onRemove={noop} onDamageChange={noop} />,
+    )
+
+    // Assert
+    expect(vesselWithoutPossession).toBeNull()
+    expect(screen.getByText("Vessel")).toBeDefined()
+  })
+
   it("renders optional powers under their own label", () => {
     // Arrange / Act
     render(
-      <SpiritDataCard spirit={namedFireSpirit} onEdit={noop} onRemove={noop} onDamageChange={noop} />,
+      <SpiritDataCard spirit={namedFireSpirit} possessionBased={false} onEdit={noop} onRemove={noop} onDamageChange={noop} />,
       { wrapper: ThemeWrapper },
     )
 
@@ -90,7 +118,7 @@ describe("SpiritDataCard", () => {
   it("omits the Optional Powers row when there are none", () => {
     // Arrange / Act
     render(
-      <SpiritDataCard spirit={unnamedSpirit} onEdit={noop} onRemove={noop} onDamageChange={noop} />,
+      <SpiritDataCard spirit={unnamedSpirit} possessionBased={false} onEdit={noop} onRemove={noop} onDamageChange={noop} />,
       { wrapper: ThemeWrapper },
     )
 
@@ -101,7 +129,7 @@ describe("SpiritDataCard", () => {
   it("renders notes when present", () => {
     // Arrange / Act
     render(
-      <SpiritDataCard spirit={namedFireSpirit} onEdit={noop} onRemove={noop} onDamageChange={noop} />,
+      <SpiritDataCard spirit={namedFireSpirit} possessionBased={false} onEdit={noop} onRemove={noop} onDamageChange={noop} />,
       { wrapper: ThemeWrapper },
     )
 
@@ -113,7 +141,7 @@ describe("SpiritDataCard", () => {
     // Arrange / Act: Force 4 Fire spirit — body = 4 + 1 = 5, willpower = 4 + 0 = 4, so
     // Physical max = 8 + Ceil(5/2) = 11 and Stun max = 8 + Ceil(4/2) = 10.
     render(
-      <SpiritDataCard spirit={namedFireSpirit} onEdit={noop} onRemove={noop} onDamageChange={noop} />,
+      <SpiritDataCard spirit={namedFireSpirit} possessionBased={false} onEdit={noop} onRemove={noop} onDamageChange={noop} />,
       { wrapper: ThemeWrapper },
     )
 
@@ -129,6 +157,7 @@ describe("SpiritDataCard", () => {
     render(
       <SpiritDataCard
         spirit={{ ...namedFireSpirit, damage: { physical: 0, stun: 0 } }}
+        possessionBased={false}
         onEdit={noop}
         onRemove={noop}
         onDamageChange={onDamageChange}
@@ -149,7 +178,7 @@ describe("SpiritDataCard", () => {
     const onEdit = vi.fn()
     const onRemove = vi.fn()
     render(
-      <SpiritDataCard spirit={namedFireSpirit} onEdit={onEdit} onRemove={onRemove} onDamageChange={noop} />,
+      <SpiritDataCard spirit={namedFireSpirit} possessionBased={false} onEdit={onEdit} onRemove={onRemove} onDamageChange={noop} />,
       { wrapper: ThemeWrapper },
     )
 

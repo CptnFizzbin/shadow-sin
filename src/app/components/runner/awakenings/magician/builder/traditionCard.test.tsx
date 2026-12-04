@@ -75,4 +75,26 @@ describe("TraditionCard", () => {
     expect(await screen.findByText("Shamanic")).toBeDefined()
     expect(screen.queryByText("Hermetic")).toBeNull()
   })
+
+  it("flags a possession-based tradition", () => {
+    // Arrange / Act
+    renderWithTradition({ ...hermeticTradition, possessionBased: true })
+
+    // Assert
+    expect(screen.getByText("Possession")).toBeDefined()
+  })
+
+  it("toggling Possession-based in the dialog saves the flag to the store", async () => {
+    // Arrange
+    const store = renderWithTradition(hermeticTradition)
+
+    // Act
+    fireEvent.click(screen.getByText("Hermetic"))
+    const dialog = await screen.findByRole("dialog", { name: "Tradition" })
+    fireEvent.click(within(dialog).getByRole("switch", { name: /possession-based/i }))
+    fireEvent.click(within(dialog).getByRole("button", { name: /save/i }))
+
+    // Assert
+    await waitFor(() => expect(store.getState().runner.tradition?.possessionBased).toBe(true), { timeout: 3000 })
+  })
 })

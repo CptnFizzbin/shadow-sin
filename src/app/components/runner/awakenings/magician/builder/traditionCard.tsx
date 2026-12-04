@@ -38,6 +38,9 @@ export const TraditionCard: FC = () => {
           ? (
               <Stack direction="row" sx={{ alignItems: "center" }}>
                 <Typography sx={{ flexGrow: 1 }}>{tradition.name}</Typography>
+                {tradition.possessionBased && (
+                  <Typography color="text.secondary" sx={{ marginRight: 1 }}>Possession</Typography>
+                )}
                 <Typography color="text.secondary">
                   WIL + {AttributeLabels[tradition.drainAttribute]}
                 </Typography>
