@@ -63,7 +63,7 @@ export const QualitiesList: FC<QualitiesListProps> = ({ type = "all" }) => {
         </Stack>
       </EditorMode.IsBuilder>
 
-      {type === "negative" && qualitiesBuildPoints.negative < -BuilderConfig.qualities.maxNegativeBpBonus && (
+      {type === "negative" && qualitiesBuildPoints.negative > BuilderConfig.qualities.maxNegativeBpBonus && (
         <EditorMode.IsBuilder>
           <Alert severity="warning" sx={{ py: 0 }}>
             Negative qualities exceed the {BuilderConfig.qualities.maxNegativeBpBonus} BP bonus limit.
