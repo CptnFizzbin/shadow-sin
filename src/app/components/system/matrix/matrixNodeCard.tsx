@@ -17,6 +17,7 @@ const MATRIX_STAT_LABELS: { key: MatrixAttributeKey, label: string }[] = [
 
 interface MatrixNodeCardProps {
   node: KnownNode
+  runningProgramCount: number
   isActive: boolean
   onEdit: () => void
   onRemove: () => void
@@ -26,6 +27,7 @@ interface MatrixNodeCardProps {
 
 export const MatrixNodeCard: FC<MatrixNodeCardProps> = ({
   node,
+  runningProgramCount,
   isActive,
   onEdit,
   onRemove,
@@ -44,8 +46,18 @@ export const MatrixNodeCard: FC<MatrixNodeCardProps> = ({
 
     <EntityCard.Layout.BodyRow sx={{ flexWrap: "wrap" }}>
       {MATRIX_STAT_LABELS.map(({ key, label }) => (
-        <EntityCard.Stat key={key} label={label} value={MatrixNodeFormulas.getAttribute(node, key)} />
+        <EntityCard.Stat
+          key={key}
+          label={label}
+          value={key === AttributeKey.response
+            ? MatrixNodeFormulas.getEffectiveResponse(node, runningProgramCount)
+            : MatrixNodeFormulas.getAttribute(node, key)}
+        />
       ))}
+      <EntityCard.Stat
+        label="Processor Limit"
+        value={`${runningProgramCount}/${MatrixNodeFormulas.getProcessorLimit(node)}`}
+      />
     </EntityCard.Layout.BodyRow>
 
     <EntityCard.Action

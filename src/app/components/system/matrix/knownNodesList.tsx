@@ -18,6 +18,7 @@ export const KnownNodesList: FC = () => {
   const dispatch = useRunnerStoreDispatch()
   const knownNodes = useRunnerSelector(MatrixSelectors.selectKnownNodes)
   const activeNodeId = useRunnerSelector(MatrixSelectors.selectActiveNodeId)
+  const activePrograms = useRunnerSelector(MatrixSelectors.selectActivePrograms)
   const confirmDialog = useConfirmDialog()
   const knownNodeFormDialog = useKnownNodeFormDialog()
 
@@ -60,6 +61,7 @@ export const KnownNodesList: FC = () => {
         <MatrixNodeCard
           key={node.id}
           node={node}
+          runningProgramCount={activePrograms.filter((program) => program.nodeId === node.id).length}
           isActive={node.id === activeNodeId}
           onEdit={() => knownNodeFormDialog.open({ node })}
           onRemove={() => handleRemove(node)}

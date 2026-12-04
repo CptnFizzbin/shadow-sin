@@ -32,6 +32,15 @@ const parentLookup = (...entities: TestEntity[]): GetParentEntity => {
   }
 }
 
+const makeNode = (overrides: Partial<MatrixNodeData>): MatrixNodeData => ({
+  kind: EntityKind.matrixNode,
+  id: "node",
+  name: "Node",
+  nodeType: NodeType.general,
+  attributes: {},
+  ...overrides,
+})
+
 const noParent: GetParentEntity = () => undefined
 
 describe.concurrent("MatrixNodeFormulas.resolveNode", () => {
@@ -468,15 +477,6 @@ describe.concurrent("MatrixNodeFormulas.resolveItemNodes", () => {
 })
 
 describe.concurrent("MatrixNodeFormulas.getAttribute", () => {
-  const makeNode = (overrides: Partial<MatrixNodeData>): MatrixNodeData => ({
-    kind: EntityKind.matrixNode,
-    id: "node",
-    name: "Node",
-    nodeType: NodeType.general,
-    attributes: {},
-    ...overrides,
-  })
-
   it("reads the node's own value", () => {
     // Arrange
     const node = makeNode({ rating: 2, attributes: { firewall: 5 } })
@@ -508,5 +508,48 @@ describe.concurrent("MatrixNodeFormulas.getAttribute", () => {
 
     // Assert
     expect(firewall).toBe(1)
+  })
+})
+
+describe.concurrent("MatrixNodeFormulas processor limit", () => {
+  it("is the System rating for a General node", () => {
+    // Arrange
+    const node = makeNode({ nodeType: NodeType.general, attributes: { system: 4 } })
+
+    // Act
+    const limit = MatrixNodeFormulas.getProcessorLimit(node)
+
+    // Assert
+    expect(limit).toBe(4)
+  })
+
+  it("is three times the System rating for a Nexus", () => {
+    // Arrange
+    const node = makeNode({ nodeType: NodeType.nexus, attributes: { system: 4 } })
+
+    // Act
+    const limit = MatrixNodeFormulas.getProcessorLimit(node)
+
+    // Assert
+    expect(limit).toBe(12)
+  })
+
+  it.each([
+    { running: 0, expected: 5 },
+    { running: 2, expected: 5 },
+    { running: 3, expected: 4 },
+    { running: 5, expected: 4 },
+    { running: 6, expected: 3 },
+    { running: 9, expected: 2 },
+    { running: 30, expected: 0 },
+  ])("gives Response $expected with $running programs on a limit of 3", ({ running, expected }) => {
+    // Arrange
+    const node = makeNode({ attributes: { system: 3, response: 5 } })
+
+    // Act
+    const response = MatrixNodeFormulas.getEffectiveResponse(node, running)
+
+    // Assert
+    expect(response).toBe(expected)
   })
 })
