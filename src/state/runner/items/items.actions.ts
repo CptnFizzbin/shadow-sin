@@ -89,6 +89,13 @@ export const sellItem = createAction<{ id: UUID, salePrice: number, sellAttachme
 /** Sets one damage track on an item that implements `EntityWithDamage` (e.g. Agent, Vehicle) — a no-op if the item doesn't have that track. */
 export const setDamage = createAction<{ itemId: UUID, track: DamageTrackKey, value: number }>("gear/setDamage")
 
+/**
+ * Sets how many of an Item's Charges are spent, kept between 0 and the Item's maximum. Spending a
+ * charge and refilling are both this action with a new `used` count. Ignored for an Item without
+ * Charges.
+ */
+export const setChargesUsed = createAction<{ itemId: UUID, used: number }>("gear/setChargesUsed")
+
 /** Lets a caller decide whether to dispatch `addItem` or `setItem` for a save. */
 export function isNewItem(item: ItemData): boolean {
   return !item.id || item.id === NullUuid
@@ -146,6 +153,7 @@ export const ItemActions = {
   setState,
   applyBulkStateAction,
   consumeItem,
+  setChargesUsed,
   bondFocus,
   unbondFocus,
   sellItem,

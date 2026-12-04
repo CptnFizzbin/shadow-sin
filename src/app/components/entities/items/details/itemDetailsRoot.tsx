@@ -10,6 +10,7 @@ import { RiDeleteBinLine, RiEditLine, RiMore2Line } from "@remixicon/react"
 import type { FC, PropsWithChildren, ReactNode } from "react"
 
 import { useItemActionsDialogContext } from "#app/components/entities/items/actions/itemActionsDialogContext.ts"
+import { ItemChargeTrack } from "#app/components/entities/items/charges/itemChargeTrack.tsx"
 import { ItemStateQuickActions } from "#app/components/entities/items/state/itemStateQuickActions.tsx"
 import type { ItemData } from "#data/items/itemData.ts"
 import { ItemState } from "#data/items/itemState.ts"
@@ -42,7 +43,7 @@ export interface ItemDetailsRootProps extends PropsWithChildren {
 
 /**
  * Generic ItemDetails body: renders every common `ItemData` field present on
- * the item (title, type, description, notes, cost, quantity, availability,
+ * the item (title, type, description, notes, cost, quantity, Charges, availability,
  * source, effects, item state and wireless status), its Matrix section when it
  * has a Matrix presence, plus whichever
  * `ItemDetailsSlot.*` children are passed in for item-type-specific content.
@@ -181,6 +182,8 @@ export const ItemDetailsRoot: FC<ItemDetailsRootProps> = ({
           </Grid>
         </Stack>
       )}
+
+      {item.charges && <ItemChargeTrack item={item} />}
 
       {slots.damageTracks.length >= 1 && (
         <Stack direction="row" sx={{ flexWrap: "wrap", justifyContent: "center" }}>

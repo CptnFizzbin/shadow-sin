@@ -21,6 +21,7 @@ import { GearAttachmentFieldGroup } from "#forms/items/gearAttachmentFieldGroup.
 import { GearCostFieldGroup } from "#forms/items/gearCostFieldGroup.tsx"
 import { GearDescriptionFieldGroup } from "#forms/items/gearDescriptionFieldGroup.tsx"
 import { GearStateFieldGroup } from "#forms/items/gearStateFieldGroup.tsx"
+import { ItemChargesFieldGroup } from "#forms/items/itemChargesFieldGroup.tsx"
 import type { AnyItemForm, ItemForm } from "#forms/items/useItemForm.tsx"
 import { itemFieldMap } from "#forms/items/useItemForm.tsx"
 import type { ItemDialogOptionConfig } from "#forms/items/useItemOptions.ts"
@@ -363,6 +364,9 @@ const ItemDialogBody: FC<ItemDialogProps> = ({
 
                         <Label label="Description" />
                         <GearDescriptionFieldGroup form={form} fields={itemFieldMap} />
+
+                        <Label label="Charges" />
+                        <ItemChargesFieldGroup form={form} fields={itemFieldMap} />
 
                         {(localOptions["showCost"] || localOptions["showAvailability"]) && (
                           <>

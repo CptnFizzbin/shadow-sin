@@ -42,6 +42,7 @@ const defaultFormValues = {
   effects: [] as VehicleData["effects"],
   state: ItemState.available as ItemState,
   matrix: undefined as ItemData["matrix"],
+  charges: undefined as ItemData["charges"],
 
   handling: 0,
   accel: "0/0" as string,
@@ -83,6 +84,7 @@ function toVehicleData(values: VehicleFormState): VehicleData {
     effects: values.effects,
     state: values.state,
     ...(values.matrix !== undefined && { matrix: values.matrix }),
+    ...(values.charges !== undefined && { charges: values.charges }),
     handling: values.handling,
     accel: values.accel as VehicleData["accel"],
     pilot: values.pilot,
@@ -122,6 +124,7 @@ function vehicleToFormState(vehicle: VehicleData): VehicleFormState {
     effects: vehicle.effects ?? [],
     state: vehicle.state ?? ItemState.available,
     matrix: vehicle.matrix,
+    charges: vehicle.charges,
     handling: vehicle.handling,
     accel: vehicle.accel,
     pilot: vehicle.pilot,

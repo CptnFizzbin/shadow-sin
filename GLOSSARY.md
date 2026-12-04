@@ -441,6 +441,11 @@ An Item that is used up, one unit at a time, to take effect — so far only **Dr
 action is **Consume**, or **End Effect** while it is **Active**.
 _Avoid_: disposable, expendable
 
+**Charges**:
+A limited count an Item can spend from before it needs refilling, such as a vehicle's nitrous boosts
+or the doses in a vial of acid.
+_Avoid_: ammo (only a firearm's rounds), uses, quantity (how many of the Item the Runner owns)
+
 **Magical**:
 The category of Items with a magical nature — so far only **Foci**.
 _Avoid_: arcane gear, magic items
