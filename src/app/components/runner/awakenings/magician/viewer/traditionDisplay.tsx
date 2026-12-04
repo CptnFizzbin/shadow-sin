@@ -15,7 +15,7 @@ interface TraditionDisplayProps {
   showSpiritInfo: boolean
 }
 
-// Overline's default line height (~2.7) doubles the height of each label on a phone.
+// Overline's default line height (2.66) makes the stacked labels too tall on narrow screens.
 const labelSx = { display: "block", lineHeight: 1.6 } as const
 
 export const TraditionDisplay: FC<TraditionDisplayProps> = ({ showSpiritInfo }) => {
