@@ -37,10 +37,8 @@ export const ImplantFormDialog: FC<CyberwareFormDialogProps & Omit<ItemDialogPro
       title={title}
       getCost={(values) => getImplantEffectiveNuyenCost(values as ImplantData)}
       options={{
-        hasRating: { forced: true },
-        multiple: { forced: true, enabled: false },
-        isSubItem: { forced: true, enabled: false },
-        hasEffects: { forced: true },
+        hasRating: true,
+        hasEffects: true,
       }}
       slots={{
         afterName: () => <ImplantTypeFieldGroup form={form} fields={implantFieldMap} />,

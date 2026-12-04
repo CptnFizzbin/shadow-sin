@@ -34,8 +34,8 @@ export const AgentFormDialog: FC<AgentFormDialogProps> = ({ ctrl, agent, parentI
       parentItemFilter={(item) => item.itemType === ItemType.device}
       parentItemLabel="Device"
       options={{
-        hasRating: { forced: true },
-        isSubItem: { forced: true },
+        hasRating: true,
+        isSubItem: true,
       }}
       slots={{
         itemFields: () => (

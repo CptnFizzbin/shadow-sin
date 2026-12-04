@@ -33,7 +33,7 @@ export const DeviceFormDialog: FC<DeviceFormDialogProps> = ({ ctrl, device, wiza
       wizard={wizard}
       onClosed={() => form.reset()}
       options={{
-        isSubItem: parentId ? { forced: true } : undefined,
+        isSubItem: Boolean(parentId),
       }}
       slots={{
         itemFields: () => (

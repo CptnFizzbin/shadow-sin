@@ -47,9 +47,9 @@ export const ItemFormDialog: FC<ItemFormDialogProps> = ({
       ctrl={ctrl}
       wizard={wizard}
       options={{
-        hasRating: { enabled: true },
-        multiple: { enabled: true },
-        isSubItem: parentId ? { forced: true } : undefined,
+        hasRating: true,
+        multiple: true,
+        isSubItem: Boolean(parentId),
       }}
       slots={{
         itemFields: () => <GearFormLicenseSection form={form} />,

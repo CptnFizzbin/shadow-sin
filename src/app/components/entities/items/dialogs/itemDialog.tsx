@@ -24,7 +24,7 @@ import { GearStateFieldGroup } from "#forms/items/gearStateFieldGroup.tsx"
 import { ItemChargesFieldGroup } from "#forms/items/itemChargesFieldGroup.tsx"
 import type { AnyItemForm, ItemForm } from "#forms/items/useItemForm.tsx"
 import { itemFieldMap } from "#forms/items/useItemForm.tsx"
-import type { ItemDialogOptionConfig } from "#forms/items/useItemOptions.ts"
+import type { ItemOptionsDefaults, TypeOptionKey } from "#forms/items/useItemOptions.ts"
 import { useItemOptions } from "#forms/items/useItemOptions.ts"
 import { SourceFieldGroup } from "#forms/sources/sourceFieldGroup.tsx"
 import { getActiveItemState, getItemState, isUnbondedFocus } from "#rules/items/itemStateRules.ts"
@@ -73,7 +73,10 @@ export interface ItemDialogProps {
   parentItemFilter?: (item: ItemData) => boolean
   /** Override the "Attached To" section label and the parent select field label. */
   parentItemLabel?: string
-  /** Blocks submitting until a parent item is chosen in the "Attached To" dropdown. */
+  /**
+   * Blocks submitting until a parent item is chosen in the "Attached To" dropdown. Also makes the
+   * "Is attachment / sub-item" option required (see `requiredOptions`).
+   */
   parentItemRequired?: boolean
   /** Maximum value for the hasRating CounterField. Defaults to 12. */
   ratingMax?: number
@@ -85,25 +88,17 @@ export interface ItemDialogProps {
     /** Content rendered directly below the Name field, sharing its line with Rating (e.g. an implant's type). */
     afterName?: () => ReactNode
     /**
-     * Replaces the default rating CounterField, rendered right of `afterName` when given, otherwise
-     * right of the Stats / Subitems tabs.
+     * Replaces the default rating CounterField while the "Has rating" option is on, rendered right of
+     * `afterName` when given, otherwise right of the Stats / Subitems tabs.
      */
     rating?: () => ReactNode
     attachmentFields?: () => ReactNode
     itemFields?: () => ReactNode
   }
-  options?: {
-    hasRating?: ItemDialogOptionConfig
-    multiple?: ItemDialogOptionConfig
-    isSubItem?: ItemDialogOptionConfig
-    hasEffects?: ItemDialogOptionConfig
-    showCost?: ItemDialogOptionConfig
-    showAvailability?: ItemDialogOptionConfig
-  }
-}
-
-function resolveForced(config: ItemDialogOptionConfig | undefined): boolean {
-  return config?.forced === true
+  /** The item type's starting value for each Item Option. */
+  options?: ItemOptionsDefaults
+  /** Item Options the type requires: they are always on, and their toggle can't be switched off. */
+  requiredOptions?: TypeOptionKey[]
 }
 
 /**
@@ -133,6 +128,7 @@ const ItemDialogBody: FC<ItemDialogProps> = ({
   ratingMax,
   slots,
   options: optionsProp,
+  requiredOptions: requiredOptionsProp = [],
   onRandomizeName,
 }) => {
   // Cast once from AnyItemForm to ItemForm for use with the typed field group
@@ -149,24 +145,15 @@ const ItemDialogBody: FC<ItemDialogProps> = ({
   const activeStep: ItemDialogWizardStep | "all" = wizard ? wizardStep : "all"
 
   const itemType = form.state.values.itemType
-  // Effects only ever apply while an item is Equipped or Implanted, so a type with neither state
-  // can't usefully carry them.
-  const options = getActiveItemState(itemType)
-    ? optionsProp
-    : { ...optionsProp, hasEffects: { forced: true, enabled: false } }
+  // Effects only ever apply while an item is in its active state (Equipped, Implanted or Active),
+  // so a type with none can't usefully carry them.
+  const canHaveEffects = getActiveItemState(itemType) !== undefined
 
-  type OptionKey = keyof Required<NonNullable<typeof optionsProp>>
+  const requiredOptions = new Set<TypeOptionKey>(requiredOptionsProp)
+  if (parentItemRequired) requiredOptions.add("isSubItem")
 
-  const forced: Record<OptionKey, boolean> = {
-    hasRating: resolveForced(optionsProp?.hasRating),
-    multiple: resolveForced(optionsProp?.multiple),
-    isSubItem: resolveForced(optionsProp?.isSubItem),
-    hasEffects: resolveForced(options?.hasEffects),
-    showCost: resolveForced(optionsProp?.showCost),
-    showAvailability: resolveForced(optionsProp?.showAvailability),
-  }
-
-  const [localOptions, handleOptionsChange] = useItemOptions(form, options)
+  const [localOptions, handleOptionsChange] = useItemOptions(form, optionsProp, requiredOptions)
+  const showEffects = canHaveEffects && localOptions["hasEffects"]
 
   const itemOptionsDialog = useItemOptionsDialog()
   const buyQuantityDialog = useBuyQuantityDialog()
@@ -219,15 +206,15 @@ const ItemDialogBody: FC<ItemDialogProps> = ({
     .filter((gear) => (parentItemFilter ? parentItemFilter(gear) : true))
     .map((gear) => ({ label: gear.name, value: gear.id }))
 
-  const ratingField = slots?.rating
+  const ratingField = localOptions["hasRating"] && (slots?.rating
     ? slots.rating()
-    : localOptions["hasRating"] && (
-      <form.AppField name="rating">
-        {(field) => (
-          <field.CounterField label="Rating" min={1} max={ratingMax ?? 12} />
-        )}
-      </form.AppField>
-    )
+    : (
+        <form.AppField name="rating">
+          {(field) => (
+            <field.CounterField label="Rating" min={1} max={ratingMax ?? 12} />
+          )}
+        </form.AppField>
+      ))
 
   const subitemTabs = (
     <Tabs
@@ -290,7 +277,8 @@ const ItemDialogBody: FC<ItemDialogProps> = ({
                     onClick={() => itemOptionsDialog.open({
                       form,
                       initialOptions: localOptions,
-                      forced,
+                      canHaveEffects,
+                      requiredOptions,
                       onChange: handleOptionsChange,
                     })}
                     aria-label="Item options"
@@ -399,8 +387,9 @@ const ItemDialogBody: FC<ItemDialogProps> = ({
 
                     {(activeStep === "all" || activeStep === ItemDialogWizardStep.Effects) && (
                       <>
-                        {wizard && !forced.hasEffects && (
+                        {wizard && canHaveEffects && (
                           <FormControlLabel
+                            disabled={requiredOptions.has("hasEffects")}
                             control={(
                               <Switch
                                 checked={localOptions["hasEffects"]}
@@ -411,7 +400,7 @@ const ItemDialogBody: FC<ItemDialogProps> = ({
                           />
                         )}
 
-                        {localOptions["hasEffects"] && (
+                        {showEffects && (
                           <GameEffectsFieldGroup form={form} fields={{ effects: "effects" }} />
                         )}
                       </>
