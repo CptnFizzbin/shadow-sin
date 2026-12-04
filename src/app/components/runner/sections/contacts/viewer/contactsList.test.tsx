@@ -72,7 +72,7 @@ describe("ContactsList", () => {
     expect(await screen.findByText("Fixer Sam")).toBeDefined()
   })
 
-  it("adding key active and knowledge skills and a favour on the contact form persists both", async () => {
+  it("adding key active and knowledge skills and a rated favour on the contact form persists both", async () => {
     // Arrange
     const store = renderWithContacts([])
 
@@ -97,6 +97,9 @@ describe("ContactsList", () => {
     fireEvent.change(within(dialog).getByLabelText(/^description/i), {
       target: { value: "Owes for a smuggling run" },
     })
+    fireEvent.change(within(dialog).getByLabelText(/^rating/i), {
+      target: { value: "3" },
+    })
 
     fireEvent.click(within(dialog).getByRole("button", { name: /save/i }))
 
@@ -108,7 +111,7 @@ describe("ContactsList", () => {
       { id: expect.any(String), name: "Street Gangs", type: ContactSkillType.knowledge },
     ])
     expect(contact.favours).toEqual([
-      { description: "Owes for a smuggling run", direction: FavourDirection.contactOwes },
+      { description: "Owes for a smuggling run", direction: FavourDirection.contactOwes, rating: 3 },
     ])
   })
 

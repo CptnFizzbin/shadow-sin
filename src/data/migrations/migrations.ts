@@ -51,6 +51,7 @@ import v20261118_00_addSpellSustainedBy from "./steps/20261118_00_addSpellSustai
 import v20261120_00_flattenFeatureFlags from "./steps/20261120_00_flattenFeatureFlags.ts"
 import v20261130_00_renameMatrixNodeStatsToAttributes from "./steps/20261130_00_renameMatrixNodeStatsToAttributes.ts"
 import v20261130_01_moveItemMatrixToMatrixField from "./steps/20261130_01_moveItemMatrixToMatrixField.ts"
+import v20261203_00_addFavourRating from "./steps/20261203_00_addFavourRating.ts"
 import v20261204_00_addItemCharges from "./steps/20261204_00_addItemCharges.ts"
 
 export const migrations: AnyCharacterMigration[] = [
@@ -106,6 +107,7 @@ export const migrations: AnyCharacterMigration[] = [
   v20261120_00_flattenFeatureFlags,
   v20261130_00_renameMatrixNodeStatsToAttributes,
   v20261130_01_moveItemMatrixToMatrixField,
+  v20261203_00_addFavourRating,
   v20261204_00_addItemCharges,
 ]
 
