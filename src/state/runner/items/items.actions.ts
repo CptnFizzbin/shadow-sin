@@ -74,8 +74,15 @@ export const bondFocus = createAction("gear/bondFocus", (focus: Pick<FocusData, 
 })
 
 /**
- * Breaks a Focus's bond. The Karma spent Bonding it is lost, and an Equipped Focus becomes
- * Available, since an unbonded Focus can't be Equipped.
+ * Bonds a Focus to the Runner during creation, paid for in BP rather than Karma: no karma ledger
+ * entry is written, and the Builder's BP total charges for every Bonded Focus. Ignored unless the
+ * Item is an unbonded Focus.
+ */
+export const bondFocusWithBuildPoints = createAction<{ id: UUID }>("gear/bondFocusWithBuildPoints")
+
+/**
+ * Breaks a Focus's bond. An Equipped Focus becomes Available, since an unbonded Focus can't be
+ * Equipped. Karma spent Bonding it is not refunded.
  */
 export const unbondFocus = createAction<{ id: UUID }>("gear/unbondFocus")
 
@@ -88,6 +95,13 @@ export const sellItem = createAction<{ id: UUID, salePrice: number, sellAttachme
 
 /** Sets one damage track on an item that implements `EntityWithDamage` (e.g. Agent, Vehicle) — a no-op if the item doesn't have that track. */
 export const setDamage = createAction<{ itemId: UUID, track: DamageTrackKey, value: number }>("gear/setDamage")
+
+/**
+ * Sets how many of an Item's Charges are spent, kept between 0 and the Item's maximum. Spending a
+ * charge and refilling are both this action with a new `used` count. Ignored for an Item without
+ * Charges.
+ */
+export const setChargesUsed = createAction<{ itemId: UUID, used: number }>("gear/setChargesUsed")
 
 /** Lets a caller decide whether to dispatch `addItem` or `setItem` for a save. */
 export function isNewItem(item: ItemData): boolean {
@@ -146,7 +160,9 @@ export const ItemActions = {
   setState,
   applyBulkStateAction,
   consumeItem,
+  setChargesUsed,
   bondFocus,
+  bondFocusWithBuildPoints,
   unbondFocus,
   sellItem,
   setDamage,

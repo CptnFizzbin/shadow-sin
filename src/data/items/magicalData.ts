@@ -32,7 +32,7 @@ export interface FocusData extends MagicalData {
   spellCategory?: SpellCategory
   /** The spirit type the Focus is tied to, when its type links to one. */
   spiritType?: SpiritType
-  /** Whether the Runner has paid the Karma to Bond this Focus. */
+  /** Whether this Focus is Bonded to the Runner. */
   bonded?: boolean
 }
 

@@ -22,11 +22,13 @@ import {
   addItem,
   applyBulkStateAction,
   bondFocus,
+  bondFocusWithBuildPoints,
   consumeItem,
   patchItem,
   removeItem,
   removeItems,
   sellItem,
+  setChargesUsed,
   setDamage,
   setItem,
   setState,
@@ -164,6 +166,13 @@ function unbondFocusById(state: ItemCatalog, id: UUID) {
   reconcileItemState(state, id, previousState)
 }
 
+/** Sets how many of `id`'s Charges are used, kept between 0 and its maximum. A no-op unless the Item has Charges. */
+function setChargesUsedById(state: ItemCatalog, id: UUID, used: number) {
+  const charges = state[id]?.charges
+  if (!charges) return
+  charges.used = Math.min(Math.max(0, used), charges.max)
+}
+
 /** Sets `id`'s `track` damage to `value`, floored at 0. A no-op unless the Item has damage tracks. */
 function setDamageById(state: ItemCatalog, id: UUID, track: DamageTrackKey, value: number) {
   const item = state[id]
@@ -182,6 +191,7 @@ export const ItemStateUtils = {
   bondFocusById,
   unbondFocusById,
   setDamageById,
+  setChargesUsedById,
   /** Applies a write's Item State rules to one Item — see `reconcileItemState`. */
   reconcileState: reconcileItemState,
 }
@@ -244,10 +254,16 @@ export const gearReducer = createReducer(initialState, (builder) => {
     .addCase(bondFocus, (state, action) => {
       bondFocusById(state, action.payload.id)
     })
+    .addCase(bondFocusWithBuildPoints, (state, action) => {
+      bondFocusById(state, action.payload.id)
+    })
     .addCase(unbondFocus, (state, action) => {
       unbondFocusById(state, action.payload.id)
     })
     .addCase(setDamage, (state, action) => {
       setDamageById(state, action.payload.itemId, action.payload.track, action.payload.value)
+    })
+    .addCase(setChargesUsed, (state, action) => {
+      setChargesUsedById(state, action.payload.itemId, action.payload.used)
     })
 })

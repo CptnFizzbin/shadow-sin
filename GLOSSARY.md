@@ -257,8 +257,10 @@ most types, or another benefit, such as initiate grade when using a metamagic.
 _Avoid_: fetish, magical tool
 
 **Bond** / **Bonding**:
-A one-time Karma cost — the focus's Force times a multiplier set by its type — that permanently
-links a Focus to a Runner, and a prerequisite for activating it. The Karma is lost for good if the focus is later lost, destroyed, or unbonded.
+A one-time cost that permanently links a Focus to a Runner, and a prerequisite for activating it.
+In a BP Build, bonding during creation costs BP equal to the focus's Force (SR4A p.87); after
+creation it costs Karma — the Force times a multiplier set by its type — which is lost for good if
+the focus is later lost, destroyed, or unbonded.
 _Avoid_: activate, attune (a bonded focus can still be inactive)
 
 **Activate** / **Activation**:
@@ -438,6 +440,11 @@ _Avoid_: unequipped (an Item can be on hand and unequipped, e.g. a spare pistol 
 An Item that is used up, one unit at a time, to take effect — so far only **Drugs**. Its primary
 action is **Consume**, or **End Effect** while it is **Active**.
 _Avoid_: disposable, expendable
+
+**Charges**:
+A limited count an Item can spend from before it needs refilling, such as a vehicle's nitrous boosts
+or the doses in a vial of acid.
+_Avoid_: ammo (only a firearm's rounds), uses, quantity (how many of the Item the Runner owns)
 
 **Magical**:
 The category of Items with a magical nature — so far only **Foci**.

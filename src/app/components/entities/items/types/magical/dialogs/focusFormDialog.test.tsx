@@ -6,7 +6,7 @@ import type { FocusData } from "#data/items/magicalData.ts"
 import { MagicalType } from "#data/items/magicalData.ts"
 import { FocusType } from "#data/magic/focusData.ts"
 import { SpiritType } from "#data/magic/spiritData.ts"
-import { renderInBuilder } from "#testUtils/renderUtils.tsx"
+import { renderInBuilder, renderWithProviders } from "#testUtils/renderUtils.tsx"
 import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 
 import { FocusFormDialog } from "./focusFormDialog.tsx"
@@ -47,11 +47,25 @@ describe("FocusFormDialog", () => {
     expect(savedFocus).not.toHaveProperty("matrix")
   })
 
-  it("shows the Karma it costs to Bond the Focus", () => {
+  it("in the Builder, shows the BP it costs to Bond the Focus", () => {
     // Arrange
     const ctrl = new DialogCtrl<FocusData>()
     ctrl.open()
     renderInBuilder(<FocusFormDialog ctrl={ctrl} />)
+    const dialog = screen.getByRole("dialog", { name: "Add Focus" })
+
+    // Act
+    pickOption(dialog, 0, FocusType.Spellcasting)
+
+    // Assert
+    expect(within(dialog).getByText("Bonding costs 1 BP.")).toBeDefined()
+  })
+
+  it("outside the Builder, shows the Karma it costs to Bond the Focus", () => {
+    // Arrange
+    const ctrl = new DialogCtrl<FocusData>()
+    ctrl.open()
+    renderWithProviders(<FocusFormDialog ctrl={ctrl} />)
     const dialog = screen.getByRole("dialog", { name: "Add Focus" })
 
     // Act

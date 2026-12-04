@@ -25,6 +25,7 @@ export const itemDefaults: ItemData = {
   name: "",
   cost: 0,
   quantity: 1,
+  charges: undefined,
   rating: undefined,
   description: "",
   availability: {

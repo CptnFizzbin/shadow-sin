@@ -199,6 +199,24 @@ describe("ItemDialog", () => {
     })
   })
 
+  it("saves the Charges set in the dialog", async () => {
+    // Arrange
+    const onSave = vi.fn()
+    renderInBuilder(<ItemDialogWrapper itemType={ItemType.other} title="Add Gadget" onSave={onSave} />)
+
+    // Act
+    fireEvent.click(screen.getByRole("switch", { name: /limited charges or uses/i }))
+    fireEvent.change(screen.getByRole("textbox", { name: "Charge Label" }), { target: { value: "Boosts" } })
+    fireEvent.change(screen.getByRole("textbox", { name: "Max Charges" }), { target: { value: "2" } })
+    fillNameAndClickSave("NO2 Kit")
+
+    // Assert
+    await waitFor(() => {
+      const submitted: ItemData = onSave.mock.calls[0][0]
+      expect(submitted.charges).toEqual({ max: 2, used: 0, label: "Boosts" })
+    })
+  })
+
   it("opens the options dialog when the settings button is clicked", () => {
     renderInBuilder(
       <ItemDialogWrapper title="Add Item" onSave={vi.fn()} />,

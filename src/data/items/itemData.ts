@@ -4,6 +4,7 @@ import { EntityKind } from "#data/entities/entityKind.ts"
 import type { EntityWithItems } from "#data/entities/entityTraits.ts"
 
 import type { AvailabilityInfo } from "./availabilityInfo.ts"
+import type { ItemCharges } from "./itemCharges.ts"
 import type { ItemState } from "./itemState.ts"
 import type { ItemType } from "./itemType.ts"
 
@@ -17,6 +18,8 @@ export interface ItemData extends EntityData, EntityWithItems {
 
   cost?: number
   quantity?: number
+  /** Limited uses the Item has before it needs refilling. */
+  charges?: ItemCharges
   availability?: AvailabilityInfo
 
   /**

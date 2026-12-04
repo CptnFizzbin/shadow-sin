@@ -19,7 +19,15 @@ const toughness: QualityData = {
   bpValue: 10,
 }
 
-function renderWithQualities(qualities: QualityData[]) {
+const negativeQuality = (name: string, bpValue: number): QualityData => ({
+  kind: EntityKind.quality,
+  id: NullUuid,
+  name,
+  type: "negative",
+  bpValue,
+})
+
+function renderWithQualities(qualities: QualityData[], type?: "positive" | "negative" | "all") {
   const runnerData = runnerDataFactory({ afterBuild: (data) => {
     data.qualities = qualities
   } })
@@ -29,7 +37,7 @@ function renderWithQualities(qualities: QualityData[]) {
     <RunnerStoreProvider store={store}>{children}</RunnerStoreProvider>
   )
 
-  render(<QualitiesList />, { wrapper: Wrapper })
+  render(<QualitiesList type={type} />, { wrapper: Wrapper })
 
   return store
 }
@@ -76,5 +84,16 @@ describe("QualitiesList", () => {
     // ...and the UI re-rendered off that same state.
     expect(await screen.findByText("15 BP")).toBeDefined()
     expect(screen.queryByText("10 BP")).toBeNull()
+  })
+
+  it.each([
+    { totalBp: 35, warns: false },
+    { totalBp: 40, warns: true },
+  ])("warns about the negative quality bonus limit only above it ($totalBp BP)", ({ totalBp, warns }) => {
+    // Arrange / Act
+    renderWithQualities([negativeQuality("Addiction", 20), negativeQuality("Enemy", totalBp - 20)], "negative")
+
+    // Assert
+    expect(screen.queryByText(/exceed the 35 BP bonus limit/) !== null).toBe(warns)
   })
 })

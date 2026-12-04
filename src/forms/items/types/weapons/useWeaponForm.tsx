@@ -39,6 +39,7 @@ const defaultFormValues = {
   description: "",
   state: ItemState.available as ItemState,
   matrix: undefined as ItemData["matrix"],
+  charges: undefined as ItemData["charges"],
   availability: {
     rating: 0,
     restricted: false,
@@ -97,6 +98,7 @@ function toWeaponData(values: WeaponFormState): WeaponData {
     dmgType: values.dmgType,
     state: values.state,
     ...(values.matrix !== undefined && { matrix: values.matrix }),
+    ...(values.charges !== undefined && { charges: values.charges }),
     ...(values.ap !== 0 && { ap: values.ap }),
     skill: values.skill as SkillKey,
     ...(values.attribute && { attribute: values.attribute as WeaponData["attribute"] }),
@@ -156,6 +158,7 @@ function weaponToFormState(weapon: WeaponData): WeaponFormState {
     description: weapon.description ?? "",
     state: weapon.state ?? ItemState.available,
     matrix: weapon.matrix,
+    charges: weapon.charges,
     availability: {
       rating: weapon.availability?.rating ?? 0,
       restricted: weapon.availability?.restricted ?? false,

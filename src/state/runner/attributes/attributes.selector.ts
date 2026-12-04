@@ -279,7 +279,8 @@ export namespace AttrSelectors {
     selectAllInfo,
     (attrs) => Object.values(attrs)
       .filter((info) => !info.computed)
-      .map((info) => ({ max: Math.max(info.max), value: info.value ?? 0 }))
+      // Essence lost to implants mustn't un-max a bought Magic.
+      .map((info) => ({ max: Math.max(info.max), value: info.base ?? 0 }))
       .filter(({ max, value }) => max >= 1 && value >= 1)
       .some((info) => info.value >= info.max),
   )
