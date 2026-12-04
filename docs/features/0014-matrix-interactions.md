@@ -3,7 +3,7 @@
 > **Status:** In Progress
 >
 > **GitHub Issues / PRs:**
-> #438, #439, #440
+> #438, #439, #440, #445
 
 Player-facing helper tools for managing Matrix presence during a run: an active `MatrixNode`,
 a roster of Known Nodes, running Programs/Agents, and a Matrix Actions cheatsheet — on the
