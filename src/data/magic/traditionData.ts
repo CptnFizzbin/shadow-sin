@@ -3,13 +3,18 @@ import { z } from "zod"
 import { AttributeKey, AttributeLabels } from "#data/attributes/attributeKey.ts"
 
 import { SpiritType, SpiritTypeLabels } from "./spiritData.ts"
+import { isTraditionSpirit } from "./spiritRegistry.ts"
 
 export { SpiritType }
 
-export const spiritTypeSelectOptions = Object.values(SpiritType).map((spiritType) => ({
+export const spiritTypeSelectOptions = Object.values(SpiritType).filter(isTraditionSpirit).map((spiritType) => ({
   value: spiritType,
   label: SpiritTypeLabels[spiritType],
 }))
+
+const traditionSpiritTypeSchema = (slotLabel: string) =>
+  z.enum(SpiritType, { error: `${slotLabel} spirit type is required` })
+    .refine(isTraditionSpirit, `${slotLabel} spirit type can't be a Watcher or other non-tradition spirit`)
 
 export interface TraditionSpiritTypes {
   combat: SpiritType
@@ -35,11 +40,11 @@ export interface TraditionData {
 export const TraditionDataSchema = z.object({
   name: z.string().min(1, "Name is required"),
   spiritTypes: z.object({
-    combat: z.enum(SpiritType, { error: "Combat spirit type is required" }),
-    detection: z.enum(SpiritType, { error: "Detection spirit type is required" }),
-    health: z.enum(SpiritType, { error: "Health spirit type is required" }),
-    illusion: z.enum(SpiritType, { error: "Illusion spirit type is required" }),
-    manipulation: z.enum(SpiritType, { error: "Manipulation spirit type is required" }),
+    combat: traditionSpiritTypeSchema("Combat"),
+    detection: traditionSpiritTypeSchema("Detection"),
+    health: traditionSpiritTypeSchema("Health"),
+    illusion: traditionSpiritTypeSchema("Illusion"),
+    manipulation: traditionSpiritTypeSchema("Manipulation"),
   }),
   drainAttribute: z.enum(DrainAttributes, { error: "Drain attribute must be Charisma, Intuition or Logic" }),
   concept: z.string().optional(),

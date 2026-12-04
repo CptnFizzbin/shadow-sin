@@ -5,10 +5,12 @@ import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
 import type { FC } from "react"
 
-import { SpiritType, SpiritTypeLabels } from "#data/magic/spiritData.ts"
+import type { SpiritType } from "#data/magic/spiritData.ts"
+import { SpiritTypeLabels } from "#data/magic/spiritData.ts"
 import { SpiritRegistry } from "#data/magic/spiritRegistry.ts"
 import type { TraditionData } from "#data/magic/traditionData.ts"
 import type { SpiritForm } from "#forms/magician/spirits/useSpiritForm.ts"
+import { conjurableSpiritTypes } from "#rules/magic/conjurableSpiritTypes.ts"
 import { Label } from "#ui/text/label.tsx"
 
 interface SpiritFormFieldsProps {
@@ -23,15 +25,10 @@ export const SpiritFormFields: FC<SpiritFormFieldsProps> = ({ form, tradition })
         const maxOptionalPowers = Math.floor(force / 3)
         const registryInfo = SpiritRegistry[spiritType]
 
-        const spiritOptions = tradition
-          ? [...new Set(Object.values(tradition.spiritTypes) as SpiritType[])].map((type) => ({
-              label: SpiritTypeLabels[type],
-              value: type,
-            }))
-          : Object.values(SpiritType).map((value) => ({
-              label: SpiritTypeLabels[value],
-              value,
-            }))
+        const spiritOptions = conjurableSpiritTypes(tradition).map((type) => ({
+          label: SpiritTypeLabels[type],
+          value: type,
+        }))
 
         return (
           <Stack sx={{ gap: 2 }}>
