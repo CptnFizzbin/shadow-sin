@@ -13,6 +13,7 @@ import {
 import { SpiritRegistry } from "#data/magic/spiritRegistry.ts"
 import { attrValue } from "#rules/attributes/attributeFormulas.ts"
 import { spiritBasePowers } from "#rules/magic/spiritManifestation.ts"
+import { UnderConstruction } from "#ui/alerts/underConstruction.tsx"
 
 import { CritterPowerChip } from "./critterPowerChip.tsx"
 
@@ -84,6 +85,15 @@ export const SpiritDataCard: FC<SpiritDataCardProps> = ({ spirit, possessionBase
       {spirit.notes && (
         <SpiritCard.Layout.BodyRow>
           <SpiritCard.Notes value={spirit.notes} />
+        </SpiritCard.Layout.BodyRow>
+      )}
+
+      {possessionBased && (
+        <SpiritCard.Layout.BodyRow>
+          <UnderConstruction
+            title="Vessel"
+            description="Stats for the vessel this spirit possesses aren't tracked yet."
+          />
         </SpiritCard.Layout.BodyRow>
       )}
 

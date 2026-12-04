@@ -87,6 +87,22 @@ describe("SpiritDataCard", () => {
     expect(screen.queryByText("Materialization")).toBeNull()
   })
 
+  it("shows a Vessel under-construction notice only for a possession-based tradition", () => {
+    // Arrange / Act
+    const { rerender } = render(
+      <SpiritDataCard spirit={namedFireSpirit} possessionBased={false} onEdit={noop} onRemove={noop} onDamageChange={noop} />,
+      { wrapper: ThemeWrapper },
+    )
+    const vesselWithoutPossession = screen.queryByText("Vessel")
+    rerender(
+      <SpiritDataCard spirit={namedFireSpirit} possessionBased onEdit={noop} onRemove={noop} onDamageChange={noop} />,
+    )
+
+    // Assert
+    expect(vesselWithoutPossession).toBeNull()
+    expect(screen.getByText("Vessel")).toBeDefined()
+  })
+
   it("renders optional powers under their own label", () => {
     // Arrange / Act
     render(
