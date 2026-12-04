@@ -2,11 +2,16 @@ import { describe, expect, it } from "vitest"
 
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
 
-import { SpiritType } from "./spiritData.ts"
 import type { TraditionData } from "./traditionData.ts"
-import { spiritTypeSelectOptions, TraditionDataSchema } from "./traditionData.ts"
+import { drainAttributeSelectOptions, SpiritType, spiritTypeSelectOptions, TraditionDataSchema } from "./traditionData.ts"
 
-const makeTradition = (spiritTypes: Partial<TraditionData["spiritTypes"]> = {}): TraditionData => ({
+const makeTradition = ({
+  drainAttribute = AttributeKey.logic,
+  spiritTypes = {},
+}: {
+  drainAttribute?: AttributeKey
+  spiritTypes?: Partial<TraditionData["spiritTypes"]>
+} = {}): TraditionData => ({
   name: "Hermetic",
   spiritTypes: {
     combat: SpiritType.fire,
@@ -16,24 +21,61 @@ const makeTradition = (spiritTypes: Partial<TraditionData["spiritTypes"]> = {}):
     manipulation: SpiritType.earth,
     ...spiritTypes,
   },
-  drainAttribute: AttributeKey.logic,
+  drainAttribute,
 })
 
-describe.concurrent("spiritTypeSelectOptions", () => {
+describe.concurrent("traditionData", () => {
+  it("offers only Charisma, Intuition and Logic as drain attributes", () => {
+    // Arrange
+    const expected = [AttributeKey.charisma, AttributeKey.intuition, AttributeKey.logic]
+
+    // Act
+    const offered = drainAttributeSelectOptions.map((option) => option.value)
+
+    // Assert
+    expect(offered).toEqual(expected)
+  })
+
+  it.each([AttributeKey.charisma, AttributeKey.intuition, AttributeKey.logic])(
+    "accepts %s as a drain attribute",
+    (drainAttribute) => {
+      // Arrange
+      const tradition = makeTradition({ drainAttribute })
+
+      // Act
+      const result = TraditionDataSchema.safeParse(tradition)
+
+      // Assert
+      expect(result.success).toBe(true)
+    },
+  )
+
+  it.each([AttributeKey.willpower, AttributeKey.body, AttributeKey.magic])(
+    "rejects %s as a drain attribute",
+    (drainAttribute) => {
+      // Arrange
+      const tradition = makeTradition({ drainAttribute })
+
+      // Act
+      const result = TraditionDataSchema.safeParse(tradition)
+
+      // Assert
+      expect(result.success).toBe(false)
+    },
+  )
+
   it("doesn't offer Watcher for a tradition slot", () => {
     // Arrange
     const watcher = SpiritType.watcher
 
     // Act
-    const values = spiritTypeSelectOptions.map((option) => option.value)
+    const offered = spiritTypeSelectOptions.map((option) => option.value)
 
     // Assert
-    expect(values).not.toContain(watcher)
-    expect(values).toContain(SpiritType.fire)
+    expect(offered).not.toContain(watcher)
+    expect(offered).toContain(SpiritType.fire)
   })
-})
 
-describe.concurrent("TraditionDataSchema", () => {
   it("accepts a tradition of tradition spirits", () => {
     // Arrange
     const tradition = makeTradition()
@@ -47,7 +89,7 @@ describe.concurrent("TraditionDataSchema", () => {
 
   it("rejects a Watcher in a spirit slot", () => {
     // Arrange
-    const tradition = makeTradition({ detection: SpiritType.watcher })
+    const tradition = makeTradition({ spiritTypes: { detection: SpiritType.watcher } })
 
     // Act
     const result = TraditionDataSchema.safeParse(tradition)

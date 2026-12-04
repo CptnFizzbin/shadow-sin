@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import { AttributeKey, AttributeLabels, MentalAttributes, PhysicalAttributes } from "#data/attributes/attributeKey.ts"
+import { AttributeKey, AttributeLabels } from "#data/attributes/attributeKey.ts"
 
 import { SpiritType, SpiritTypeLabels } from "./spiritData.ts"
 import { isTraditionSpirit } from "./spiritRegistry.ts"
@@ -24,9 +24,13 @@ export interface TraditionSpiritTypes {
   manipulation: SpiritType
 }
 
+/** The attributes a tradition may pair with Willpower to resist Drain. */
+const DrainAttributes = [AttributeKey.charisma, AttributeKey.intuition, AttributeKey.logic] as const
+
 export interface TraditionData {
   name: string
   spiritTypes: TraditionSpiritTypes
+  // Wider than `DrainAttributes`: saved runners holding any other attribute are deliberately left as they are.
   drainAttribute: AttributeKey
   concept?: string
   /** Whether the tradition's spirits possess a vessel instead of materializing; absent means they materialize. */
@@ -42,11 +46,9 @@ export const TraditionDataSchema = z.object({
     illusion: traditionSpiritTypeSchema("Illusion"),
     manipulation: traditionSpiritTypeSchema("Manipulation"),
   }),
-  drainAttribute: z.enum(AttributeKey),
+  drainAttribute: z.enum(DrainAttributes, { error: "Drain attribute must be Charisma, Intuition or Logic" }),
   concept: z.string().optional(),
   possessionBased: z.boolean().optional(),
 }) satisfies z.ZodType<TraditionData>
 
-export const drainAttributeSelectOptions = [...PhysicalAttributes, ...MentalAttributes].map(
-  (key) => ({ value: key, label: AttributeLabels[key] }),
-)
+export const drainAttributeSelectOptions = DrainAttributes.map((key) => ({ value: key, label: AttributeLabels[key] }))
