@@ -47,7 +47,7 @@ function RouteComponent() {
         </Tabs>
       </Paper>
 
-      <TraditionDisplay />
+      <TraditionDisplay showSpiritInfo={activeTab === "spirits"} />
 
       {activeTab === "spells" && <SpellsViewerSection />}
       {activeTab === "spirits" && <SpiritList />}
