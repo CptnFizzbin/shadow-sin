@@ -43,7 +43,7 @@ have multiple Runners.
 _Avoid_: character, PC
 
 **Contact**:
-An NPC a Runner has an established relationship with, rated by **Connection** (how useful and
+An NPC **Entity** a Runner has an established relationship with, rated by **Connection** (how useful and
 well-networked they are) and **Loyalty** (how much they like the Runner).
 _Avoid_: ally, NPC (too broad)
 
@@ -55,19 +55,23 @@ _Avoid_: patch, partial export, bundle
 
 **Entity**:
 Anything with a stat block, ratings, or effects it can contribute — a stat-bearing thing, not just
-carried equipment. Runners, Items, Spirits, Sprites, Qualities, Spells, Complex Forms, Adept
-Powers, and **Matrix Entities** are all Entities. Every Item is an Entity; not every Entity is an
+carried equipment. Runners, Contacts, Items, Spirits, Sprites, Critter Powers, Qualities, Spells,
+Complex Forms, Adept Powers, and **Matrix Entities** are all Entities. Every Item is an Entity; not every Entity is an
 Item.
 _Avoid_: object, game entity
 
 **Rating**:
-The strength or level of an Entity — e.g. Armor's protection, an Adept Power's level, a Spirit's
-Force, a Program's or Device's rating. Not every Entity has one (Spells don't). Cases with no
+The strength or level of an Entity — e.g. Armor's protection, an Adept Power's level, a Program's or
+Device's rating, or the **Force** of a Spirit, Sprite or Focus. Not every Entity has one (Spells don't). Cases with no
 meaningful rating — a Real SIN, a Real Licence, a native Language — are marked as such rather than
 given a placeholder rating. For an **Attribute** or **Skill**, the Rating is the number a test
 actually uses: its **Raw Value** plus its **Modifiers**.
 _Avoid_: value (say **Raw Value** or Rating); confusing with **AI Rating**, an unrelated
 AI-metatype value
+
+**Force**:
+The **Rating** of a Spirit, Sprite or **Focus**, called Force for those Entities.
+_Avoid_: level (for Sprites), power
 
 **Raw Value**:
 An Attribute's or Skill's number before any **Modifiers** apply — the points bought for it (for a
@@ -220,13 +224,15 @@ A positive or negative trait (e.g. High Pain Tolerance, Uneducated). Bought at c
 innate to the metatype.
 
 **Spirit**:
-A magical being summoned and bound by a Magician or Mystic Adept. Has its own stat block, Force,
-and a number of Services owed. Needs a **StatusSheet**.
-_Avoid_: creature, critter (critter is a specific Shadowrun term for paranatural animals)
+A magical being summoned and bound by a Magician or Mystic Adept. Has a spirit type, its own stat
+block, **Force**, **Critter Powers**, and a number of Services owed. Needs a **StatusSheet**.
+_Avoid_: creature, critter (critter is a specific Shadowrun term for paranatural animals, though a
+Spirit's abilities are still called **Critter Powers**)
 
 **Sprite**:
-A matrix being compiled by a Technomancer — the matrix counterpart of a Spirit. Has its own stat
-block, Level, and Services owed. Needs a **StatusSheet**.
+A matrix being compiled by a Technomancer — the matrix counterpart of a Spirit. Has a sprite type
+(as a Spirit has a spirit type), its own stat block, **Force**, and Services owed. Needs a
+**StatusSheet**.
 _Avoid_: creature, critter
 
 ### Magic
@@ -244,6 +250,11 @@ to them.
 **Possession-based Tradition**:
 A Tradition whose spirits cannot materialize and instead possess a vessel (a living, dead or
 inanimate body) to act in the physical world.
+
+**Critter Power**:
+An innate ability of a Spirit or other paranormal being, such as Materialization or Fear. Each one
+is an **Entity**.
+_Avoid_: spirit power, power (too broad — see **Adept Power**)
 
 **Adept Power**:
 A physical or mystical ability for Adepts and Mystic Adepts, bought with Power Points that come
