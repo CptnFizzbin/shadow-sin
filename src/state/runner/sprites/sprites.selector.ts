@@ -1,3 +1,4 @@
+import { toArray } from "#common/array/arrayUtils.ts"
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import { AwakeningType } from "#data/magic/awakeningType.ts"
@@ -34,7 +35,7 @@ export namespace SpriteSelectors {
     (state: GameEffectsState) => GameEffectSelectors.selectByType(state, { gameEffectType: GameEffectType.skillMod }),
     (skillRating, resonance, skillMods) => {
       const totalMod = skillMods
-        .filter((effect) => effect.target === SkillKey.compiling)
+        .filter((effect) => toArray<string>(effect.target).includes(SkillKey.compiling))
         .reduce((sum, effect) => sum + effect.value, 0)
       return skillRating + resonance + totalMod
     },

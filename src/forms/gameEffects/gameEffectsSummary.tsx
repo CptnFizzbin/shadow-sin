@@ -6,6 +6,7 @@ import Typography from "@mui/material/Typography"
 import { RiFlashlightLine } from "@remixicon/react"
 import type { FC } from "react"
 
+import { toArray } from "#common/array/arrayUtils.ts"
 import type { GameEffectData } from "#data/gameEffects/gameEffectData.ts"
 import { GameEffectTypeOptions } from "#data/gameEffects/gameEffectTypeOptions.ts"
 
@@ -15,9 +16,9 @@ export function getEffectLabel(effect: GameEffectData): string {
   const typeOption = GameEffectTypeOptions.find((o) => o.value === effect.type)
   const typeLabel = typeOption?.label ?? effect.type
 
-  const targetLabel = effect.target
-    ? typeOption?.targets?.find((t) => t.value === effect.target)?.label ?? effect.target
-    : undefined
+  const targetLabels = toArray(effect.target)
+    .map((target) => typeOption?.targets?.find((t) => t.value === target)?.label ?? target)
+  const targetLabel = targetLabels.length > 0 ? targetLabels.join(", ") : undefined
 
   const sign = effect.value >= 0 ? "+" : ""
 

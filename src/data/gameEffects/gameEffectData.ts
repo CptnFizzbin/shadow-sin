@@ -13,7 +13,8 @@ import { GameEffectType } from "./gameEffectType.ts"
  */
 export interface GameEffectData {
   type: GameEffectType | string
-  target?: string
+  /** One or several Pool Ids, Attributes, Skills or Damage Tracks (or `"all"` for pain tolerance) the effect modifies. */
+  target?: string | string[]
   subTarget?: string
   /**
    * Which Item instance(s) the effect reaches. Omitted, it reaches the granting Item itself for an
@@ -33,7 +34,7 @@ export interface GameEffectData {
  */
 export interface AttrModEffect extends GameEffectData {
   type: GameEffectType.attrMod
-  target: AttributeKey
+  target: AttributeKey | AttributeKey[]
 }
 
 /**
@@ -41,7 +42,7 @@ export interface AttrModEffect extends GameEffectData {
  */
 export interface SkillModEffect extends GameEffectData {
   type: GameEffectType.skillMod
-  target: SkillKey
+  target: SkillKey | SkillKey[]
 }
 
 /**
@@ -49,7 +50,7 @@ export interface SkillModEffect extends GameEffectData {
  */
 export interface SkillSpecializationModEffect extends GameEffectData {
   type: GameEffectType.skillSpecializationMod
-  target: SkillKey
+  target: SkillKey | SkillKey[]
   subTarget: string
 }
 
@@ -73,7 +74,7 @@ export interface RecoilReductionEffect extends GameEffectData {
  */
 export interface DicePoolModEffect extends GameEffectData {
   type: GameEffectType.dicePoolMod
-  target: string
+  target: string | string[]
   subTarget?: string
 }
 
@@ -98,7 +99,7 @@ export interface ExtraInitiativeDiceEffect extends GameEffectData {
  */
 export interface HighPainToleranceEffect extends GameEffectData {
   type: GameEffectType.highPainTolerance
-  target: DamageTrackKey | "all"
+  target: DamageTrackKey | "all" | (DamageTrackKey | "all")[]
 }
 
 /**
@@ -107,7 +108,7 @@ export interface HighPainToleranceEffect extends GameEffectData {
  */
 export interface LowPainToleranceEffect extends GameEffectData {
   type: GameEffectType.lowPainTolerance
-  target: DamageTrackKey | "all"
+  target: DamageTrackKey | "all" | (DamageTrackKey | "all")[]
 }
 
 /**
@@ -126,9 +127,11 @@ export type EffectByType = {
   [GameEffectType.dicePoolMod]: DicePoolModEffect
 }
 
+const PainToleranceTargetSchema = z.union([z.enum(DamageTrackKey), z.literal("all")])
+
 const InitiativeBonusSchema = z.object({
   type: z.literal(GameEffectType.initiativeBonus),
-  target: z.string().optional(),
+  target: z.union([z.string(), z.array(z.string())]).optional(),
   scope: EffectScopeSchema.optional(),
   value: z.number(),
   tags: z.array(z.string()).optional(),
@@ -136,7 +139,7 @@ const InitiativeBonusSchema = z.object({
 
 const RecoilReductionSchema = z.object({
   type: z.literal(GameEffectType.recoilReduction),
-  target: z.string().optional(),
+  target: z.union([z.string(), z.array(z.string())]).optional(),
   scope: EffectScopeSchema.optional(),
   value: z.number(),
   tags: z.array(z.string()).optional(),
@@ -144,7 +147,7 @@ const RecoilReductionSchema = z.object({
 
 const DicePoolModSchema = z.object({
   type: z.literal(GameEffectType.dicePoolMod),
-  target: z.string(),
+  target: z.union([z.string(), z.array(z.string())]),
   subTarget: z.string().optional(),
   scope: EffectScopeSchema.optional(),
   value: z.number(),
@@ -153,7 +156,7 @@ const DicePoolModSchema = z.object({
 
 const AttrModSchema = z.object({
   type: z.literal(GameEffectType.attrMod),
-  target: z.enum(AttributeKey),
+  target: z.union([z.enum(AttributeKey), z.array(z.enum(AttributeKey))]),
   scope: EffectScopeSchema.optional(),
   value: z.number(),
   tags: z.array(z.string()).optional(),
@@ -161,7 +164,7 @@ const AttrModSchema = z.object({
 
 const SkillModSchema = z.object({
   type: z.literal(GameEffectType.skillMod),
-  target: z.enum(SkillKey),
+  target: z.union([z.enum(SkillKey), z.array(z.enum(SkillKey))]),
   scope: EffectScopeSchema.optional(),
   value: z.number(),
   tags: z.array(z.string()).optional(),
@@ -169,7 +172,7 @@ const SkillModSchema = z.object({
 
 const SkillSpecializationModSchema = z.object({
   type: z.literal(GameEffectType.skillSpecializationMod),
-  target: z.enum(SkillKey),
+  target: z.union([z.enum(SkillKey), z.array(z.enum(SkillKey))]),
   subTarget: z.string(),
   scope: EffectScopeSchema.optional(),
   value: z.number(),
@@ -192,7 +195,7 @@ const ExtraInitiativeDiceSchema = z.object({
 
 const HighPainToleranceSchema = z.object({
   type: z.literal(GameEffectType.highPainTolerance),
-  target: z.union([z.enum(DamageTrackKey), z.literal("all")]),
+  target: z.union([PainToleranceTargetSchema, z.array(PainToleranceTargetSchema)]),
   scope: EffectScopeSchema.optional(),
   value: z.number(),
   tags: z.array(z.string()).optional(),
@@ -200,7 +203,7 @@ const HighPainToleranceSchema = z.object({
 
 const LowPainToleranceSchema = z.object({
   type: z.literal(GameEffectType.lowPainTolerance),
-  target: z.union([z.enum(DamageTrackKey), z.literal("all")]),
+  target: z.union([PainToleranceTargetSchema, z.array(PainToleranceTargetSchema)]),
   scope: EffectScopeSchema.optional(),
   value: z.number(),
   tags: z.array(z.string()).optional(),
