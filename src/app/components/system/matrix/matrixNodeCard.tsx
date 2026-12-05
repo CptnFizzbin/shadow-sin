@@ -8,6 +8,8 @@ import { NodeTypeLabels } from "#data/matrix/nodeType.ts"
 import type { MatrixAttributeKey } from "#rules/matrix/matrixNodeFormulas.ts"
 import { MatrixNodeFormulas } from "#rules/matrix/matrixNodeFormulas.ts"
 
+import { NodeProgramsControls } from "./nodeProgramsControls.tsx"
+
 const MATRIX_STAT_LABELS: { key: MatrixAttributeKey, label: string }[] = [
   { key: AttributeKey.system, label: "Sys" },
   { key: AttributeKey.firewall, label: "FWL" },
@@ -58,6 +60,10 @@ export const MatrixNodeCard: FC<MatrixNodeCardProps> = ({
         label="Processor Limit"
         value={`${runningProgramCount}/${MatrixNodeFormulas.getProcessorLimit(node)}`}
       />
+    </EntityCard.Layout.BodyRow>
+
+    <EntityCard.Layout.BodyRow>
+      <NodeProgramsControls nodeId={node.id} />
     </EntityCard.Layout.BodyRow>
 
     <EntityCard.Action

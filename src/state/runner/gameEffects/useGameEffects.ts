@@ -1,5 +1,6 @@
 import { createSelector } from "reselect"
 
+import { toArray } from "#common/array/arrayUtils.ts"
 import type { EffectByType, GameEffectData } from "#data/gameEffects/gameEffectData.ts"
 import type { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import type { ItemCatalog } from "#data/items/itemUtils.ts"
@@ -16,15 +17,18 @@ import { QualitiesSelectors } from "#state/runner/qualities/qualities.selector.t
 import { SelectorOptions } from "#state/runner/selectorOptions.ts"
 import { SpellsSelectors } from "#state/runner/spells/spells.selector.ts"
 
-function getGameEffects(item: { effects?: GameEffectData[] }): GameEffectData[] {
-  return item.effects ?? []
+/** A GameEffect tagged with the id of the Quality, Item, Spell, Complex Form, or Power that grants it. */
+type TaggedGameEffect = GameEffectData & { sourceId: string }
+
+function getGameEffects(source: { id: string, effects?: GameEffectData[] }): TaggedGameEffect[] {
+  return (source.effects ?? []).map((effect) => ({ ...effect, sourceId: source.id }))
 }
 
 /** `items` is only pulled in for `ItemSelectors.selectAll` — see docs/adr/0014-selector-input-decomposition.md
  *  on why a multi-source selector intersects the wrapper shapes it needs instead of taking bare `RunnerData`. */
 export type GameEffectsState = { runner: RunnerData } & { items: ItemCatalog }
 
-const selectAll: Selector<GameEffectsState, GameEffectData[]> = createSelector(
+const selectAll: Selector<GameEffectsState, TaggedGameEffect[]> = createSelector(
   [
     QualitiesSelectors.selectAll,
     ItemSelectors.selectAll,
@@ -32,10 +36,10 @@ const selectAll: Selector<GameEffectsState, GameEffectData[]> = createSelector(
     ComplexFormsSelectors.selectAll,
     PowersSelectors.selectAll,
   ],
-  (qualities, items, spells, complexForms, powers): GameEffectData[] => {
+  (qualities, items, spells, complexForms, powers): TaggedGameEffect[] => {
     return [
       ...qualities,
-      ...Object.values(items).filter(itemEffectsApply).map((item) => ({ effects: getItemGameEffects(item) })),
+      ...Object.values(items).filter(itemEffectsApply).map((item) => ({ id: item.id, effects: getItemGameEffects(item) })),
       ...spells.filter(spellEffectsApply),
       ...complexForms,
       ...powers,
@@ -47,7 +51,7 @@ interface GameEffectsByTypeSelector {
   <TType extends GameEffectType>(
     state: GameEffectsState,
     options: { gameEffectType: TType },
-  ): EffectByType[TType][]
+  ): (EffectByType[TType] & { sourceId: string })[]
 }
 
 export const GameEffectSelectors = {
@@ -67,7 +71,7 @@ export const GameEffectSelectors = {
     (allEffects, gameEffectType) => keepHighestPerTag(allEffects.filter(filterByEffectType(gameEffectType)), {
       getTags: (effect) => effect.tags,
       getValue: (effect) => effect.value,
-      getGroupKey: (effect) => JSON.stringify([effect.target, effect.subTarget]),
+      getGroupKey: (effect) => JSON.stringify([toArray<string>(effect.target).toSorted(), effect.subTarget]),
     }),
   ) as GameEffectsByTypeSelector,
 }

@@ -130,6 +130,42 @@ describe("GameEffectSelectors.selectAll", () => {
     expect(effects).toEqual([])
   })
 
+  it("tags each effect with the id of its source", () => {
+    // Arrange
+    const qualityId = "00000000-0000-4000-8000-000000000001"
+    const [booster] = createItem({
+      name: "Synaptic Booster",
+      itemType: ItemType.implant,
+      state: ItemState.implanted,
+      effects: [{ type: GameEffectType.initiativeBonus, value: 1 }],
+    })
+    const sheet = runnerDataFactory({
+      items: createItemMap([booster]),
+      afterBuild: (s) => {
+        s.qualities = [
+          {
+            kind: EntityKind.quality,
+            id: qualityId,
+            name: "Analytical Mind",
+            type: "positive",
+            effects: [{ type: GameEffectType.attrMod, target: [AttributeKey.logic, AttributeKey.intuition], value: 1 }],
+          },
+        ]
+      },
+    })
+
+    // Act
+    const effects = GameEffectSelectors.selectAll({ runner: sheet, items: getItemCatalog(sheet) })
+
+    // Assert
+    expect(effects).toHaveLength(2)
+    expect(effects.find((e) => e.type === GameEffectType.attrMod)).toMatchObject({
+      sourceId: qualityId,
+      target: [AttributeKey.logic, AttributeKey.intuition],
+    })
+    expect(effects.find((e) => e.type === GameEffectType.initiativeBonus)).toMatchObject({ sourceId: booster.id })
+  })
+
   it("collects effects from spells", () => {
     // Arrange
     const sheet = runnerDataFactory({ afterBuild: (s) => {
@@ -308,12 +344,12 @@ describe("GameEffectSelectors.selectAll", () => {
     // Assert
     expect(effects).toHaveLength(6)
     expect(effects).toEqual(expect.arrayContaining([
-      { type: GameEffectType.attrMod, target: AttributeKey.logic, value: 1 },
-      { type: GameEffectType.attrMod, target: AttributeKey.intuition, value: 2 },
-      { type: GameEffectType.initiativeBonus, value: 1 },
-      { type: GameEffectType.initiativeBonus, value: 2 },
-      { type: GameEffectType.attrMod, target: AttributeKey.resonance, value: 1 },
-      { type: GameEffectType.recoilReduction, value: 1 },
+      expect.objectContaining({ type: GameEffectType.attrMod, target: AttributeKey.logic, value: 1 }),
+      expect.objectContaining({ type: GameEffectType.attrMod, target: AttributeKey.intuition, value: 2 }),
+      expect.objectContaining({ type: GameEffectType.initiativeBonus, value: 1 }),
+      expect.objectContaining({ type: GameEffectType.initiativeBonus, value: 2 }),
+      expect.objectContaining({ type: GameEffectType.attrMod, target: AttributeKey.resonance, value: 1 }),
+      expect.objectContaining({ type: GameEffectType.recoilReduction, value: 1 }),
     ]))
   })
 

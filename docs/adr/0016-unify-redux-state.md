@@ -1,7 +1,8 @@
 # Application state unifies under one top-level `RunnerState`
 
 **Status:** proposed — describes the target end-state only; see Sequencing below before starting
-any implementation.
+any implementation. Superseded in part by [ADR-0026](./0026-entity-types-are-pure-trait-intersections.md): the Phase 1
+step that has Spirits and Sprites extend `EntityData`.
 
 Selectors answer "what is needed"; the `useXSelector` hooks answer "from where" — and "from
 where" has become its own hard problem. `useRunnerSelector`'s `assembleRunnerState` and

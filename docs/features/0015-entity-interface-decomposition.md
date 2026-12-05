@@ -119,7 +119,9 @@ its own node.
   join `AttributeKey`; `accel` and `speed` stay as Vehicle's own plain fields (not independently
   tested) — `pilot`/`sensor`'s membership ships without a rulebook citation, an explicit,
   recorded waiver of AGENTS.md's citation policy for this feature only (see Open Questions).
-- No new codebase-wide Zod schema-composition pattern. Every existing schema (`ArmorDataSchema`,
+- No new codebase-wide Zod schema-composition pattern — lifted by
+  [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md), which composes every Entity schema from
+  per-trait schemas; [`0024`](./0024-entity-trait-composition.md) carries that out. Every existing schema (`ArmorDataSchema`,
   `MatrixNodeDataSchema`, ~12 others) hand-duplicates its full field list today, several not yet
   wired to a real validator ("kept for parity" per `ArmorDataSchema`'s own comment) — cleaning
   that up is a separate dead-code pass, not this feature's problem. The only place this feature
@@ -305,7 +307,9 @@ interface LanguageSkillData {
 - Program "loaded"/"running" lifecycle states — belongs to a future pass on
   `docs/features/0014-matrix-interactions.md`'s `ActiveProgram` model, not this decomposition.
 - Retrofitting the rest of the codebase's flat, duplicated Zod schemas onto a composable pattern —
-  out of scope entirely; this feature's own new schemas use a private per-file base only.
+  out of scope for this feature; this feature's own new schemas use a private per-file base only.
+  [`0024`](./0024-entity-trait-composition.md) does the retrofit under
+  [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md).
 - MatrixNode/Commlink StatusSheet UI, Matrix Test dice pool computation — unrelated to this doc.
 - Citing the actual SR4A rulebook passage justifying `pilot`/`sensor`'s `AttributeKey`
   membership — the requirement was explicitly waived for this feature (see Open Questions); no
@@ -327,3 +331,7 @@ interface LanguageSkillData {
   `AttributeKey` extension continues ADR-0012's attribute-unification decision.
 - [`docs/features/0001-license-quick-buy.md`](./0001-license-quick-buy.md) — already derives
   `isReal` informally from `rating`; this doc promotes it to a real stored field.
+- [`docs/features/0024-entity-trait-composition.md`](./0024-entity-trait-composition.md) — continues this
+  decomposition: every Entity type becomes an intersection of capability traits.
+  [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md) lifts the schema-composition constraint
+  above.

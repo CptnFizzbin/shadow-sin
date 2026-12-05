@@ -9,6 +9,7 @@ import MuiTextField from "@mui/material/TextField"
 import { RiDeleteBin6Line } from "@remixicon/react"
 import type { FC } from "react"
 
+import { toArray } from "#common/array/arrayUtils.ts"
 import type { GameEffectData } from "#data/gameEffects/gameEffectData.ts"
 import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import { GameEffectTypeOptions } from "#data/gameEffects/gameEffectTypeOptions.ts"
@@ -36,15 +37,17 @@ interface GameEffectRowProps {
 
 export const GameEffectRow: FC<GameEffectRowProps> = ({ effect, onChange, onRemove }) => {
   const targetOptions = getTargetOptions(effect.type)
+  // The Target select is single-valued, so an effect carrying several targets shows only its first.
+  const selectedTarget = toArray(effect.target)[0]
 
   const customModeActive =
     effect.type === GameEffectType.skillSpecializationMod
-    && !!effect.target
+    && !!selectedTarget
     && !!effect.subTarget
-    && Object.values(SkillKey).includes(effect.target as SkillKey)
-    && isCustomSpec(effect.target as SkillKey, effect.subTarget)
+    && Object.values(SkillKey).includes(selectedTarget as SkillKey)
+    && isCustomSpec(selectedTarget as SkillKey, effect.subTarget)
 
-  const selectedSkillName = effect.target as SkillKey
+  const selectedSkillName = selectedTarget as SkillKey
   const selectedSkillInfo = selectedSkillName ? skillList[selectedSkillName] : undefined
   const allSpecs = selectedSkillInfo?.specializations ?? []
   const fixedSpecs = allSpecs.filter((s): s is string => typeof s === "string")
@@ -114,7 +117,7 @@ export const GameEffectRow: FC<GameEffectRowProps> = ({ effect, onChange, onRemo
             <FormControl size="small" sx={{ flex: "1 1 120px" }}>
               <InputLabel>Target</InputLabel>
               <Select
-                value={effect.target ?? ""}
+                value={selectedTarget ?? ""}
                 label="Target"
                 onChange={(e) => {
                   onChange({ ...effect, target: e.target.value, subTarget: undefined })
