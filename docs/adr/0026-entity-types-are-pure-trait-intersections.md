@@ -4,7 +4,8 @@
 
 **Supersedes:** the "No new codebase-wide Zod schema-composition pattern" constraint in
 [`docs/features/0015-entity-interface-decomposition.md`](../features/0015-entity-interface-decomposition.md), and the
-matching Out of Scope item there.
+matching Out of Scope item there; and the part of [ADR-0016](./0016-unify-redux-state.md)'s Phase 1 that has
+Spirits and Sprites extend `EntityData`.
 
 Entity types were built three ways at once: most extended a flat `EntityData` that gave every Entity a `rating` it
 might not have, five kinds redeclared `id` and `name` by hand, and the capability interfaces from feature `0015` sat
@@ -18,11 +19,15 @@ ban on a codebase-wide Zod schema-composition pattern. The design and its rollou
 - **A concrete Entity type is a `type` alias that intersects traits**, never an `interface` that extends them and
   never a type with fields of its own. What makes one type differ from another is which traits it takes and their
   type arguments (`EntityOf<K>`, `TypedAs<F, V>`, `CollectionOf<F, T>`, `EntityWithState<S>`,
-  `EntityWithDamage<T>`).
+  `EntityWithDamage<T>`). The one exception is ShadowSIN's own bookkeeping that isn't game data — a Runner's
+  `_meta_` and `_data_` — which its type declares directly rather than through a trait.
 - **Every trait is named `EntityWith*`**, apart from the generic building blocks above and `Credential`. A field only
-  one type has goes in that type's `EntityWithFieldsFor<Type>` trait, so no field is ever declared outside a trait.
+  one type has goes in that type's `EntityWithFieldsFor<Type>` trait, so no game-data field is ever declared outside
+  a trait.
 - **A trait's fields mean the same thing on every type that takes it.** A name that would mean two things is renamed
   on all but one type, with a migration.
+- **There is no shared `EntityData` base.** Code that accepts any Entity takes the union of the concrete types
+  (`AnyEntity`) or the traits it needs.
 - **Capabilities are opt-in.** Nothing is on every Entity except its identity (`EntityOf<K>`). A Rating is
   `EntityWithRating` or `Partial<EntityWithRating>`, chosen per type.
 - **One schema and guard per trait.** Each trait exports a Zod schema and a type guard, and each concrete Entity

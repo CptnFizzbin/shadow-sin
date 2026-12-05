@@ -226,7 +226,8 @@ innate to the metatype.
 **Spirit**:
 A magical being summoned and bound by a Magician or Mystic Adept. Has a spirit type, its own stat
 block, **Force**, **Critter Powers**, and a number of Services owed. Needs a **StatusSheet**.
-_Avoid_: creature, critter (critter is a specific Shadowrun term for paranatural animals)
+_Avoid_: creature, critter (critter is a specific Shadowrun term for paranatural animals, though a
+Spirit's abilities are still called **Critter Powers**)
 
 **Sprite**:
 A matrix being compiled by a Technomancer — the matrix counterpart of a Spirit. Has a sprite type

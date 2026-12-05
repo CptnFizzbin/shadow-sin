@@ -20,7 +20,10 @@ The decision that concrete types are trait intersections, each trait with its ow
 
 ## Open Questions
 
-All resolved.
+- [ ] **Collection names shared across kinds** (gates stage 7) — a Spirit's Critter Powers and a Runner's Adept
+      Powers would both be `powers`, and a Contact's `skills` is a flat list while `EntityWithSkills.skills` is a
+      Runner's grouped skill set. Keep the shared names (the element type tells them apart), or rename one side
+      (e.g. `critterPowers`, `adeptPowers`, `contactSkills`) with a migration?
 
 - [x] **Force** — stored as the Entity's Rating (`EntityWithRating`), not a separate field. Spirits, Sprites and
       Foci display it as "Force".
@@ -44,7 +47,7 @@ All resolved.
       have guards (`EntityWithQualities`, `EntityWithSkills`, `EntityWithBiology`), plus `EntityWithEdge` and
       `EntityWithInitiative`, split out so Spirits, Sprites and drones can take them later.
 - [x] **Runner storage fields** — `RunnerData` declares `_meta_` and `_data_` on its own type. They are ShadowSIN
-      app state, not game data, so there is no `EntityWithStorage` trait.
+      app state, not game data, so there is no `EntityWithStorage` trait; ADR-0026 names this as its one exception.
 - [x] **Commlink vs Device** — model and operating system only apply to Commlinks. Device splits on `deviceType`
       into `CommlinkData` (with `model?` and `operatingSystem?`) and `DeviceData` (`deviceType: "other"`, with
       `customDeviceType?`). A Vehicle's `model` is its own field.
@@ -62,6 +65,8 @@ All resolved.
 - Spirit attributes stay derived from Force and spirit type, never stored — the "derive, don't snapshot" rule from
   [`0015`](./0015-entity-interface-decomposition.md) and [ADR-0023](../adr/0023-matrix-presence-on-the-entity.md).
 - `EntityWithItems` stays single-parent, as `0015` decided.
+- `EntityData` stops being the base of every Entity. Code that accepts any Entity — entity scopes and stacks, Matrix
+  presence defaults — takes `AnyEntity` or the traits it reads instead.
 - Concrete Zod schemas are composed from per-trait schemas
   ([ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md)); stage 9 makes that change across the
   codebase, so stages 2–8 change types and migrations, not schema structure.
@@ -261,7 +266,7 @@ Each stage is one PR, stacked on the one before it.
 | 4 | force-and-usage-track | Migrations: `force` → `rating`; one `UsageTrack` for charges and services; backfill Vehicle `damage`. | |
 | 5 | device-and-sprite | Migrations: split Commlink from Device, rename its fields, drop the derived fields. Types: add the optional `spriteType`. | |
 | 6 | recompose-magic-kinds | Rebuild Spirit, Sprite, Spell and Quality on `EntityOf` and the identity traits. | |
-| 7 | new-entity-kinds | Add the Contact and Critter Power kinds; migrate Contacts and Spirit powers; make sure Contacts arriving through a Data Packet or a GM import get a `kind`. | |
+| 7 | new-entity-kinds | Add the Contact and Critter Power kinds; migrate Contacts and Spirit powers; make sure Contacts arriving through a Data Packet or a GM import get a `kind`. | Collection names |
 | 8 | runner-split | Edge, Initiative, Biology, the Runner-only fields and the collections on `RunnerData`; a guard per new trait. | |
 | 9 | schemas-and-guards | One Zod schema and guard per trait, concrete schemas composed from them; fix the `Schmea` misspellings. | |
 
