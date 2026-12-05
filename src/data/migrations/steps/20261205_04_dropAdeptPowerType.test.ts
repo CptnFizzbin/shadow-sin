@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import migration from "./20261205_03_dropAdeptPowerType.ts"
+import migration from "./20261205_04_dropAdeptPowerType.ts"
 
 describe.concurrent("dropAdeptPowerType", () => {
   it("drops an Adept Power's type", () => {
