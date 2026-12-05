@@ -20,7 +20,7 @@ const makeFocus = (overrides: Partial<FocusData> = {}): FocusData => ({
   itemType: ItemType.magical,
   magicalType: MagicalType.focus,
   focusType: FocusType.Weapon,
-  force: 2,
+  rating: 2,
   items: { parentId: null, childIds: [] },
   ...overrides,
 })
@@ -41,7 +41,7 @@ describe.concurrent("bondFocus", () => {
 
   it("spends Force × the type's multiplier in Karma and records it on the ledger", () => {
     // Arrange
-    const focus = makeFocus({ focusType: FocusType.Weapon, force: 2 })
+    const focus = makeFocus({ focusType: FocusType.Weapon, rating: 2 })
 
     // Act
     const next = karmaReducer(makeKarma(10), bondFocus(focus))
@@ -55,7 +55,7 @@ describe.concurrent("bondFocus", () => {
 
   it("throws when the Runner has too little Karma", () => {
     // Arrange
-    const focus = makeFocus({ focusType: FocusType.Power, force: 2 })
+    const focus = makeFocus({ focusType: FocusType.Power, rating: 2 })
 
     // Act / Assert
     expect(() => karmaReducer(makeKarma(15), bondFocus(focus))).toThrow(/Insufficient karma/)

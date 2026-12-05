@@ -9,7 +9,7 @@ import { useEditorMode } from "#state/editor/editorMode.tsx"
  *
  * @returns a function that takes a Focus and returns its bonding cost with its currency, e.g. "3 BP"
  */
-export function useFocusBondingCostLabel(): (focus: Pick<FocusData, "focusType" | "force">) => string {
+export function useFocusBondingCostLabel(): (focus: Pick<FocusData, "focusType" | "rating">) => string {
   const { isBuilder } = useEditorMode()
   return (focus) => isBuilder ? `${getFocusBondingBp(focus)} BP` : `${getFocusBondingCost(focus)} Karma`
 }

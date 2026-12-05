@@ -17,7 +17,7 @@ const fireSpirit: SpiritData = {
   id: NullUuid,
   name: "Ember",
   spiritType: SpiritType.fire,
-  force: 4,
+  rating: 4,
   services: { max: 4, used: 0 },
   bound: true,
   optionalPowers: [],

@@ -31,9 +31,9 @@ interface SpiritDataCardProps {
 export const SpiritDataCard: FC<SpiritDataCardProps> = ({ spirit, possessionBased, onEdit, onRemove, onDamageChange }) => {
   const title = spirit.name || SpiritTypeLabels[spirit.spiritType]
 
-  const { physicalScore, physicalIp, astralBase, astralIp } = calculateSpiritInitiative(spirit.force, spirit.spiritType)
-  const attrs = calculateSpiritAttributes(spirit.force, spirit.spiritType)
-  const { physical: physicalMax, stun: stunMax } = calculateSpiritConditionMonitor(spirit.force, spirit.spiritType)
+  const { physicalScore, physicalIp, astralBase, astralIp } = calculateSpiritInitiative(spirit.rating, spirit.spiritType)
+  const attrs = calculateSpiritAttributes(spirit.rating, spirit.spiritType)
+  const { physical: physicalMax, stun: stunMax } = calculateSpiritConditionMonitor(spirit.rating, spirit.spiritType)
   const registry = SpiritRegistry[spirit.spiritType]
 
   return (
@@ -45,7 +45,7 @@ export const SpiritDataCard: FC<SpiritDataCardProps> = ({ spirit, possessionBase
       )}
 
       <SpiritCard.Layout.BodyRow sx={{ flexWrap: "wrap" }}>
-        <SpiritCard.Stat label="Force" value={spirit.force} />
+        <SpiritCard.Stat label="Force" value={spirit.rating} />
         <SpiritCard.Stat label="Services" value={`${spirit.services.used}/${spirit.services.max}`} />
         <SpiritCard.Stat label="Init" value={`${physicalScore} (${physicalIp}IP)`} />
         <SpiritCard.Stat label="Astral" value={`${astralBase} (${astralIp}IP)`} />
@@ -58,7 +58,7 @@ export const SpiritDataCard: FC<SpiritDataCardProps> = ({ spirit, possessionBase
           <SpiritCard.SkillList
             skills={registry.skills.map((skill) => ({
               name: skill.name,
-              pool: spirit.force + attrValue(attrs, skill.attribute),
+              pool: spirit.rating + attrValue(attrs, skill.attribute),
             }))}
           />
         </SpiritCard.Layout.BodyRow>
@@ -67,7 +67,7 @@ export const SpiritDataCard: FC<SpiritDataCardProps> = ({ spirit, possessionBase
       <SpiritCard.Layout.BodyRow>
         <SpiritCard.PowerList>
           {spiritBasePowers(spirit.spiritType, possessionBased).map((power) => (
-            <CritterPowerChip key={power} name={power} force={spirit.force} attrs={attrs} />
+            <CritterPowerChip key={power} name={power} force={spirit.rating} attrs={attrs} />
           ))}
         </SpiritCard.PowerList>
       </SpiritCard.Layout.BodyRow>
@@ -76,7 +76,7 @@ export const SpiritDataCard: FC<SpiritDataCardProps> = ({ spirit, possessionBase
         <SpiritCard.Layout.BodyRow>
           <SpiritCard.PowerList label="Optional Powers">
             {spirit.optionalPowers.map((power) => (
-              <CritterPowerChip key={power} name={power} force={spirit.force} attrs={attrs} color="secondary" />
+              <CritterPowerChip key={power} name={power} force={spirit.rating} attrs={attrs} color="secondary" />
             ))}
           </SpiritCard.PowerList>
         </SpiritCard.Layout.BodyRow>

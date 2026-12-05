@@ -8,8 +8,8 @@ import type { SpellData } from "#data/magic/spellData.ts"
 import { getItemState, isItemOnHand } from "#rules/items/itemStateRules.ts"
 
 /** The Karma it costs to Bond `focus`: its Force times its type's multiplier. */
-export function getFocusBondingCost(focus: Pick<FocusData, "focusType" | "force">): number {
-  return Math.max(0, focus.force) * focusBondingKarmaMultiplier[focus.focusType]
+export function getFocusBondingCost(focus: Pick<FocusData, "focusType" | "rating">): number {
+  return Math.max(0, focus.rating) * focusBondingKarmaMultiplier[focus.focusType]
 }
 
 /** Whether `focus`'s Game Effects apply: only while it is both Bonded and Equipped. */
@@ -35,7 +35,7 @@ const poolMod = (target: DicePoolId, value: number, subTarget?: string): DicePoo
  *   needs, or its type's bonus has no dice pool on the sheet.
  */
 export function getFocusGameEffects(focus: FocusData): DicePoolModEffect[] {
-  const { force, spellCategory, spiritType } = focus
+  const { rating: force, spellCategory, spiritType } = focus
   if (force <= 0) return []
 
   switch (focus.focusType) {
@@ -70,11 +70,11 @@ export function getFocusGameEffects(focus: FocusData): DicePoolModEffect[] {
  * some Force, tied to the Spell's category.
  */
 export function canFocusSustainSpell(
-  focus: Pick<FocusData, "focusType" | "force" | "spellCategory" | "bonded" | "state">,
+  focus: Pick<FocusData, "focusType" | "rating" | "spellCategory" | "bonded" | "state">,
   spell: Pick<SpellData, "category">,
 ): boolean {
   return focus.focusType === FocusType.Sustaining
-    && focus.force > 0
+    && focus.rating > 0
     && focus.spellCategory === spell.category
     && !!focus.bonded
     && isItemOnHand(focus)
@@ -110,10 +110,10 @@ export interface BondedFociLimits {
 }
 
 /** Checks the Bonded foci among `foci` against the limits a Runner with `magic` can sustain. */
-export function getBondedFociLimits(foci: Pick<FocusData, "bonded" | "force">[], magic: number): BondedFociLimits {
+export function getBondedFociLimits(foci: Pick<FocusData, "bonded" | "rating">[], magic: number): BondedFociLimits {
   const bonded = foci.filter((focus) => focus.bonded)
   const bondedCount = bonded.length
-  const totalForce = bonded.reduce((sum, focus) => sum + Math.max(0, focus.force), 0)
+  const totalForce = bonded.reduce((sum, focus) => sum + Math.max(0, focus.rating), 0)
   const maxBondedCount = Math.max(0, magic)
   const maxTotalForce = maxBondedCount * 5
 

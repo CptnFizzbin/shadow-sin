@@ -6,13 +6,13 @@ import { RiAddLine, RiSubtractLine } from "@remixicon/react"
 import type { FC } from "react"
 
 import { DamageTrackCell } from "#app/components/system/damage/damageTrack.tsx"
-import type { ItemCharges } from "#data/items/itemCharges.ts"
+import type { UsageTrack } from "#data/entities/usageTrack.ts"
 
 /** Past this many charges a row of boxes gets unwieldy, so the track shows as a counter instead. */
 const maxChargeBoxes = 12
 
 export interface ChargeTrackProps {
-  charges: ItemCharges
+  charges: UsageTrack
   /** Called with the new number of charges used. */
   onChange: (used: number) => void
 }

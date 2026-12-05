@@ -39,7 +39,7 @@ describe("FocusFormDialog", () => {
         name: "Ember Totem",
         focusType: FocusType.Summoning,
         spiritType: SpiritType.fire,
-        force: 1,
+        rating: 1,
         bonded: false,
       })
     })

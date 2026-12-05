@@ -19,7 +19,7 @@ const makeFocus = (overrides: Partial<FocusData> = {}): FocusData => ({
   itemType: ItemType.magical,
   magicalType: MagicalType.focus,
   focusType: FocusType.Power,
-  force: 2,
+  rating: 2,
   items: { parentId: null, childIds: [] },
   ...overrides,
 })
@@ -41,8 +41,8 @@ describe("useFociBuildPoints", () => {
   it("charges the Force of each Bonded Focus", () => {
     // Arrange
     const foci = [
-      makeFocus({ force: 3, bonded: true }),
-      makeFocus({ force: 4 }),
+      makeFocus({ rating: 3, bonded: true }),
+      makeFocus({ rating: 4 }),
     ]
 
     // Act

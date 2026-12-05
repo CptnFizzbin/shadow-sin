@@ -5,7 +5,7 @@ import { useFocusBondingCostLabel } from "#app/hooks/items/types/magical/useFocu
 import type { FocusData } from "#data/items/magicalData.ts"
 
 interface FocusBondingHintProps {
-  focus: Pick<FocusData, "focusType" | "force" | "bonded">
+  focus: Pick<FocusData, "focusType" | "rating" | "bonded">
 }
 
 /** Under a Focus's fields: what Bonding it costs, or that it's locked while Bonded. */

@@ -49,7 +49,7 @@ export const FocusItemDetails: FC<FocusItemDetailsProps> = ({ focus, onRemoved }
   return (
     <>
       <ItemDetailsRoot item={focus} type={`${focus.focusType} Focus`} onEdit={handleEdit} onRemove={removeFocus}>
-        <ItemDetailsSlot.Stat label="Force" value={focus.force} />
+        <ItemDetailsSlot.Stat label="Force" value={focus.rating} />
         {linkLabel ? <ItemDetailsSlot.Stat label="Linked To" value={linkLabel} /> : null}
         <ItemDetailsSlot.Stat label="Bonding Cost" value={bondingCost} />
 

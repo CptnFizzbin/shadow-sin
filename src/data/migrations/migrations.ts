@@ -60,6 +60,8 @@ import v20261205_00_renameArmorDamage from "./steps/20261205_00_renameArmorDamag
 import v20261205_01_renameSpellTypeAndDamage from "./steps/20261205_01_renameSpellTypeAndDamage.ts"
 import v20261205_02_renameQualityTypeToPolarity from "./steps/20261205_02_renameQualityTypeToPolarity.ts"
 import v20261205_03_dropAdeptPowerType from "./steps/20261205_03_dropAdeptPowerType.ts"
+import v20261205_04_renameForceToRating from "./steps/20261205_04_renameForceToRating.ts"
+import v20261205_05_backfillVehicleDamage from "./steps/20261205_05_backfillVehicleDamage.ts"
 
 export const migrations: AnyCharacterMigration[] = [
   v20250101_00_normalizeOldFormatCharacter,
@@ -123,6 +125,8 @@ export const migrations: AnyCharacterMigration[] = [
   v20261205_01_renameSpellTypeAndDamage,
   v20261205_02_renameQualityTypeToPolarity,
   v20261205_03_dropAdeptPowerType,
+  v20261205_04_renameForceToRating,
+  v20261205_05_backfillVehicleDamage,
 ]
 
 migrations.forEach((migration, index) => {

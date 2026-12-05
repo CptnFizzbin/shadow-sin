@@ -91,7 +91,7 @@ describe("VehicleDataCard", () => {
 
     // Assert
     expect(screen.getByText("Damage 3/10")).toBeDefined()
-    expect((runnerStore.getState().items[car.id] as VehicleData).damage?.physical).toBe(3)
+    expect((runnerStore.getState().items[car.id] as VehicleData).damage.physical).toBe(3)
   })
 
   it("renders attached mods as nested subitems", () => {

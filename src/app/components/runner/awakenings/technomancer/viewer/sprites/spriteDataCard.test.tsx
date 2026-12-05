@@ -11,7 +11,7 @@ const courierSprite: SpriteData = {
   kind: EntityKind.sprite,
   id: "00000000-0000-0000-0000-000000000001",
   name: "Courier",
-  force: 4,
+  rating: 4,
   services: { max: 3, used: 1 },
   bound: true,
   notes: "Compiled to fetch a datastore.",

@@ -49,7 +49,7 @@ const sustainingFocus: FocusData = {
   itemType: ItemType.magical,
   magicalType: MagicalType.focus,
   focusType: FocusType.Sustaining,
-  force: 2,
+  rating: 2,
   spellCategory: SpellCategory.Combat,
   bonded: true,
   state: ItemState.available,

@@ -29,7 +29,7 @@ const makeFocus = (overrides: Partial<FocusData> = {}): FocusData => ({
   itemType: ItemType.magical,
   magicalType: MagicalType.focus,
   focusType: FocusType.Power,
-  force: 2,
+  rating: 2,
   bonded: true,
   state: ItemState.equipped,
   items: { parentId: null, childIds: [] },
@@ -46,7 +46,7 @@ const focusGroup = (name: string, size: number) => ({ name, size, type: "bonus",
 describe.concurrent("focus bonuses in dice pools", () => {
   it("add a Spellcasting Focus's Force when casting a spell of its category only", () => {
     // Arrange
-    const focus = makeFocus({ name: "Combat Focus", focusType: FocusType.Spellcasting, force: 3, spellCategory: SpellCategory.Combat })
+    const focus = makeFocus({ name: "Combat Focus", focusType: FocusType.Spellcasting, rating: 3, spellCategory: SpellCategory.Combat })
     const state = stateWith(focus)
 
     // Act
@@ -74,7 +74,7 @@ describe.concurrent("focus bonuses in dice pools", () => {
 
   it("add a Summoning Focus's Force to summoning, but not binding, its spirit type", () => {
     // Arrange
-    const focus = makeFocus({ name: "Fire Focus", focusType: FocusType.Summoning, force: 2, spiritType: SpiritType.fire })
+    const focus = makeFocus({ name: "Fire Focus", focusType: FocusType.Summoning, rating: 2, spiritType: SpiritType.fire })
     const state = stateWith(focus)
 
     // Act
@@ -90,7 +90,7 @@ describe.concurrent("focus bonuses in dice pools", () => {
 
   it("add a Power Focus's Force to tests that roll Magic, but not to Drain Resistance", () => {
     // Arrange
-    const focus = makeFocus({ name: "Power Focus", focusType: FocusType.Power, force: 2 })
+    const focus = makeFocus({ name: "Power Focus", focusType: FocusType.Power, rating: 2 })
     const state = stateWith(focus)
 
     // Act
@@ -104,7 +104,7 @@ describe.concurrent("focus bonuses in dice pools", () => {
 
   it("add a Counterspelling Focus for combat spells to combat spell defense", () => {
     // Arrange
-    const focus = makeFocus({ name: "Shield Focus", focusType: FocusType.Counterspelling, force: 1, spellCategory: SpellCategory.Combat })
+    const focus = makeFocus({ name: "Shield Focus", focusType: FocusType.Counterspelling, rating: 1, spellCategory: SpellCategory.Combat })
     const state = stateWith(focus)
 
     // Act
@@ -118,7 +118,7 @@ describe.concurrent("focus bonuses in dice pools", () => {
     // Arrange
     const weaponId = crypto.randomUUID() as UUID
     const otherWeaponId = crypto.randomUUID() as UUID
-    const focus = makeFocus({ name: "Sword Focus", focusType: FocusType.Weapon, force: 3, items: { parentId: weaponId, childIds: [] } })
+    const focus = makeFocus({ name: "Sword Focus", focusType: FocusType.Weapon, rating: 3, items: { parentId: weaponId, childIds: [] } })
     const state = stateWith(focus)
     const attack = { attr: AttributeKey.agility, skill: SkillKey.blades, extraGroups: [] }
 
@@ -135,8 +135,8 @@ describe.concurrent("focus bonuses in dice pools", () => {
 describe.concurrent("stacking foci", () => {
   it("count only the larger of a Power Focus and a Spellcasting Focus on the same pool, listing the other as overridden", () => {
     // Arrange
-    const power = makeFocus({ name: "Power Focus", focusType: FocusType.Power, force: 2 })
-    const wand = makeFocus({ name: "Wand", focusType: FocusType.Spellcasting, force: 4, spellCategory: SpellCategory.Combat })
+    const power = makeFocus({ name: "Power Focus", focusType: FocusType.Power, rating: 2 })
+    const wand = makeFocus({ name: "Wand", focusType: FocusType.Spellcasting, rating: 4, spellCategory: SpellCategory.Combat })
     const state = stateWith(power, wand)
 
     // Act
@@ -157,7 +157,7 @@ describe.concurrent("stacking foci", () => {
 describe.concurrent("focus bonuses in skill test pools", () => {
   it("add a Power Focus to a skill test rolled with Magic, but not with another attribute", () => {
     // Arrange
-    const focus = makeFocus({ name: "Power Focus", focusType: FocusType.Power, force: 2 })
+    const focus = makeFocus({ name: "Power Focus", focusType: FocusType.Power, rating: 2 })
     const state = stateWith(focus)
 
     // Act
@@ -171,7 +171,7 @@ describe.concurrent("focus bonuses in skill test pools", () => {
 
   it("add a Spellcasting Focus only to the skill test rolled for its spell category", () => {
     // Arrange
-    const focus = makeFocus({ name: "Combat Focus", focusType: FocusType.Spellcasting, force: 3, spellCategory: SpellCategory.Combat })
+    const focus = makeFocus({ name: "Combat Focus", focusType: FocusType.Spellcasting, rating: 3, spellCategory: SpellCategory.Combat })
     const state = stateWith(focus)
     const spellcasting = { skill: SkillKey.spellcasting, attr: AttributeKey.magic }
 

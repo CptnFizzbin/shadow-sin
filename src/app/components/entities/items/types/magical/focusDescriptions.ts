@@ -25,7 +25,7 @@ export function getFocusLinkLabel(focus: FocusData, weaponName?: string): string
  * summon Spirits of Fire". Names what's missing instead when the Focus lacks its link.
  */
 export function getFocusBonusDescription(focus: FocusData, weaponName?: string): string {
-  const dice = `+${focus.force} ${focus.force === 1 ? "die" : "dice"}`
+  const dice = `+${focus.rating} ${focus.rating === 1 ? "die" : "dice"}`
   const link = getFocusLinkLabel(focus, weaponName)
 
   switch (focus.focusType) {
@@ -48,11 +48,11 @@ export function getFocusBonusDescription(focus: FocusData, weaponName?: string):
     case FocusType.Anchoring:
       return link ? `Anchors one of your ${link}` : "Choose a spell category"
     case FocusType.Centering:
-      return `+${focus.force} initiate grade when Centering against Drain`
+      return `+${focus.rating} initiate grade when Centering against Drain`
     case FocusType.Masking:
-      return `+${focus.force} initiate grade against attempts to pierce your Masking`
+      return `+${focus.rating} initiate grade against attempts to pierce your Masking`
     case FocusType.Shielding:
-      return `+${focus.force} initiate grade when Shielding with Counterspelling`
+      return `+${focus.rating} initiate grade when Shielding with Counterspelling`
     case FocusType.SymbolicLink:
       return `${dice} to establish a symbolic link to its ritual target`
   }
