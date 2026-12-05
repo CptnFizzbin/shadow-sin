@@ -33,9 +33,15 @@ export type DeviceData =
 /** Any Device Item, Commlink or not. */
 export type AnyDeviceData = CommlinkData | DeviceData
 
-/** The label a Device is shown under: a Commlink's model, or a Device's own type. */
+/**
+ * Returns the label a Device is shown under.
+ *
+ * @param device - the Device to label
+ * @returns a Commlink's model, or "Commlink" when it is blank or unset; any other Device's custom device type,
+ *   or "Device" when it is blank or unset
+ */
 export function deviceTypeLabel(device: AnyDeviceData): string {
   return device.deviceType === "commlink"
-    ? (device.model ?? "Commlink")
-    : (device.customDeviceType ?? "Device")
+    ? (device.model || "Commlink")
+    : (device.customDeviceType || "Device")
 }

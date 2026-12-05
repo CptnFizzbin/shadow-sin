@@ -98,8 +98,9 @@ function toDeviceShape(values: Omit<DeviceFormState, keyof DeviceMatrixFormField
 }
 
 /**
- * Moves the flat Matrix stat fields into the Device's `matrix` field. A Device with no Matrix node
- * of its own (`matrix: false` or `"inherit"`) keeps none of them.
+ * Turns the form state into a Device of the selected Device Type, keeping only that shape's fields,
+ * and moves the flat Matrix stat fields into its `matrix` field. A Device with no Matrix node of its
+ * own (`matrix: false` or `"inherit"`) keeps none of them.
  */
 function toDeviceData(values: DeviceFormState): AnyDeviceData {
   const { deviceRating, response, signal, system, firewall, ...shapeFields } = values

@@ -86,6 +86,14 @@ describe("DeviceDataCard", () => {
     expect(screen.queryByText(/FW:/)).toBeNull()
   })
 
+  it("labels a Commlink with a blank model as a Commlink", () => {
+    // Arrange / Act
+    renderDeviceCard({ ...commlink, model: "" })
+
+    // Assert
+    expect(screen.getByText("Commlink")).toBeDefined()
+  })
+
   it("falls back to a custom device type label when it isn't a commlink", () => {
     // Arrange / Act
     const { model: _model, ...item } = commlink

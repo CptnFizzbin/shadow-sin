@@ -6,8 +6,8 @@ import type { EntityWithServices } from "#data/entities/traits/entityWithService
 import type { TypedAs } from "#data/entities/traits/typedAs.ts"
 
 /**
- * A Sprite's Rating is its Force, and is shown as "Force". Its `spriteType` is free text, since there is no fixed list
- * of sprite types.
+ * A Sprite's Rating is its Force, and is shown as "Force". Its `spriteType` is free text: ShadowSIN doesn't limit it to a
+ * fixed list of sprite types.
  */
 export type SpriteData = EntityWithRating & EntityWithServices & Partial<TypedAs<"spriteType", string>> & {
   kind: EntityKind.sprite

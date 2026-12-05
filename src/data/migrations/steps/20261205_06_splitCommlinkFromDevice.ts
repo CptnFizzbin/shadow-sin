@@ -52,7 +52,7 @@ const migrateOtherDevice = (device: MigratingDevice) => {
 
 /**
  * Split Commlinks from other Devices: a Commlink's `deviceModel` and `deviceOS` become `model` and
- * `operatingSystem`, and the field that only the other shape has moves into the Device's notes. The derived
+ * `operatingSystem`, and the fields only the other shape has move into the Device's notes. The derived
  * `dataProcessing` and `programSlots` are dropped.
  */
 const migration: CharacterMigration<{ _data_?: { items?: Record<string, MigratingDevice> } }> = {
