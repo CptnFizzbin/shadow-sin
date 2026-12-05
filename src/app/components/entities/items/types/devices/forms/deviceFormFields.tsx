@@ -39,15 +39,15 @@ export const DeviceFormFields = withFieldGroup({
                 )
               : (
                   <Stack direction="row">
-                    <group.AppField name="deviceModel">
+                    <group.AppField name="model">
                       {(field) => (
                         <field.TextField label="Model" size="small" sx={{ flex: 1 }} />
                       )}
                     </group.AppField>
 
-                    <group.AppField name="deviceOS">
+                    <group.AppField name="operatingSystem">
                       {(field) => (
-                        <field.TextField label="OS" size="small" sx={{ flex: 1 }} />
+                        <field.TextField label="Operating System" size="small" sx={{ flex: 1 }} />
                       )}
                     </group.AppField>
                   </Stack>
@@ -84,18 +84,6 @@ export const DeviceFormFields = withFieldGroup({
           <group.AppField name="firewall">
             {(field) => (
               <field.CounterField label="Firewall" min={0} max={99} />
-            )}
-          </group.AppField>
-
-          <group.AppField name="dataProcessing">
-            {(field) => (
-              <field.CounterField label="Data Processing" min={0} max={99} />
-            )}
-          </group.AppField>
-
-          <group.AppField name="programSlots">
-            {(field) => (
-              <field.CounterField label="Program Slots" min={0} max={99} />
             )}
           </group.AppField>
         </Stack>

@@ -33,6 +33,17 @@ describe("SpriteDataCard", () => {
     expect(screen.getByText("Services: 1/3")).toBeDefined()
   })
 
+  it("renders the sprite type when it has one", () => {
+    // Arrange / Act
+    render(
+      <SpriteDataCard sprite={{ ...courierSprite, spriteType: "Courier" }} onEdit={noop} onRemove={noop} onDamageChange={noop} />,
+      { wrapper: ThemeWrapper },
+    )
+
+    // Assert
+    expect(screen.getAllByText("Courier")).toHaveLength(2)
+  })
+
   it("renders a Registered stat only when bound", () => {
     // Arrange / Act
     const { unmount } = render(

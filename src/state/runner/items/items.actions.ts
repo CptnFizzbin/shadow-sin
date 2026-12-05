@@ -5,7 +5,7 @@ import { NullUuid } from "#common/uuid/uuidUtils.ts"
 import type { DamageTrackKey } from "#data/entities/damageTrackKey.ts"
 import type { ArmorData } from "#data/items/armorData.ts"
 import type { CredstickData } from "#data/items/credstickData.ts"
-import type { DeviceData } from "#data/items/deviceData.ts"
+import type { AnyDeviceData } from "#data/items/deviceData.ts"
 import type { ImplantData } from "#data/items/implantData.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import type { ItemState } from "#data/items/itemState.ts"
@@ -144,7 +144,7 @@ export const firearms = makeTypeActions<ItemData>()
 export const software = makeTypeActions<SoftwareData>()
 export const vehicles = makeTypeActions<VehicleData>()
 export const weapons = makeTypeActions<WeaponData>()
-export const devices = makeTypeActions<DeviceData>()
+export const devices = makeTypeActions<AnyDeviceData>()
 export const firearmAccessories = makeTypeActions<FirearmAccessoryData>()
 export const sins = makeTypeActions<SinData>()
 export const credsticks = makeTypeActions<CredstickData>()

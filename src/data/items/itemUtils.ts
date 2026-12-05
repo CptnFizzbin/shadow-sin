@@ -3,7 +3,7 @@ import type { UUID } from "#common/uuid/uuidUtils.ts"
 import type { ArmorData } from "./armorData.ts"
 import type { DrugData } from "./consumableData.ts"
 import type { CredstickData } from "./credstickData.ts"
-import type { DeviceData } from "./deviceData.ts"
+import type { AnyDeviceData } from "./deviceData.ts"
 import type { ImplantData } from "./implantData.ts"
 import type { ItemData } from "./itemData.ts"
 import type { ItemType } from "./itemType.ts"
@@ -30,7 +30,7 @@ export type AnyItemData =
   | ArmorData
   | AnyWeaponData
   | ImplantData
-  | DeviceData
+  | AnyDeviceData
   | VehicleData
   | SoftwareData
   | LicenseData

@@ -4,14 +4,14 @@ import { ItemDialog } from "#app/components/entities/items/dialogs/itemDialog.ts
 import { DeviceFormFields } from "#app/components/entities/items/types/devices/forms/deviceFormFields.tsx"
 import { GearFormLicenseSection } from "#app/components/entities/items/types/licenses/gearFormLicenseSection.tsx"
 import type { UUID } from "#common/uuid/uuidUtils.ts"
-import type { DeviceData } from "#data/items/deviceData.ts"
+import type { AnyDeviceData } from "#data/items/deviceData.ts"
 import { deviceFieldMap, useDeviceForm } from "#forms/items/types/devices/useDeviceForm.tsx"
 import type { AnyDialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 import { useDialog } from "#ui/dialog/useDialog.tsx"
 
 interface DeviceFormDialogProps {
   ctrl: AnyDialogCtrl
-  device?: DeviceData
+  device?: AnyDeviceData
   wizard?: boolean
   parentId?: UUID
 }
@@ -49,6 +49,6 @@ export const DeviceFormDialog: FC<DeviceFormDialogProps> = ({ ctrl, device, wiza
 
 type UseDeviceFormDialogProps = Omit<DeviceFormDialogProps, "ctrl">
 
-export const useDeviceFormDialog = () => useDialog<DeviceData, UseDeviceFormDialogProps | undefined>(
+export const useDeviceFormDialog = () => useDialog<AnyDeviceData, UseDeviceFormDialogProps | undefined>(
   (ctrl, props) => <DeviceFormDialog ctrl={ctrl} {...props} />,
 )

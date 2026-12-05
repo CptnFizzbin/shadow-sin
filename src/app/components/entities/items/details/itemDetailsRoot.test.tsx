@@ -2,7 +2,6 @@ import { fireEvent, screen, within } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { EntityKind } from "#data/entities/entityKind.ts"
-import type { DeviceData } from "#data/items/deviceData.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import { createItemMap } from "#data/items/itemData.ts"
 import { ItemState } from "#data/items/itemState.ts"
@@ -205,7 +204,7 @@ describe("ItemDetailsRoot", () => {
 
     it("marks only the stats a device doesn't set as default", () => {
       // Arrange
-      const device: DeviceData = { ...baseItem, itemType: ItemType.device, matrix: { rating: 4, attributes: { response: 3 } } }
+      const device: ItemData = { ...baseItem, itemType: ItemType.device, matrix: { rating: 4, attributes: { response: 3 } } }
 
       // Act
       renderWithRunner(<ItemDetailsRoot item={device} />, createItemMap(device))
@@ -242,7 +241,7 @@ describe("ItemDetailsRoot", () => {
 
     it("renders Matrix slot content inside the Matrix section", () => {
       // Arrange
-      const device: DeviceData = { ...baseItem, itemType: ItemType.device }
+      const device: ItemData = { ...baseItem, itemType: ItemType.device }
 
       // Act
       renderWithRunner(
