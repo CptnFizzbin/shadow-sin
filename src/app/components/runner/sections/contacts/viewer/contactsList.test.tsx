@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest"
 import type { ContactData } from "#data/contacts/contactData.ts"
 import { ContactSkillType } from "#data/contacts/contactSkillData.ts"
 import { FavourDirection } from "#data/contacts/favourData.ts"
+import { EntityKind } from "#data/entities/entityKind.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import { ContactsSelectors } from "#state/runner/contacts/contacts.selector.ts"
 import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
@@ -14,10 +15,13 @@ import { createRunnerStateStore } from "#state/runnerState.ts"
 import { ContactsList } from "./contactsList.tsx"
 
 const fixer: ContactData = {
+  kind: EntityKind.contact,
   id: "00000000-0000-0000-0000-000000000001",
   name: "Mr. Johnson",
   connection: 4,
   loyalty: 3,
+  contactSkills: [],
+  favours: [],
 }
 
 // Mirrors how real parents (ContactsBuilderSection, the contacts route) wire
@@ -106,7 +110,7 @@ describe("ContactsList", () => {
     // Assert
     await waitFor(() => expect(store.getState().runner.contacts).toHaveLength(1))
     const [contact] = store.getState().runner.contacts
-    expect(contact.skills).toEqual([
+    expect(contact.contactSkills).toEqual([
       { id: expect.any(String), name: "Pistols", type: ContactSkillType.keyActive },
       { id: expect.any(String), name: "Street Gangs", type: ContactSkillType.knowledge },
     ])

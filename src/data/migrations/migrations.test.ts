@@ -171,7 +171,7 @@ describe.concurrent("runner migrations + yaml round-trip", () => {
 
     // spells promoted from awakened to top-level
     expect(migrated.spells).toHaveLength(2)
-    expect(migrated.powers).toHaveLength(4)
+    expect(migrated.adeptPowers).toHaveLength(4)
     expect(migrated.complexForms).toHaveLength(0)
 
     // gear is a Record, empty items stripped, itemTypes normalised
@@ -224,7 +224,7 @@ describe.concurrent("runner migrations + yaml round-trip", () => {
 
     // spells promoted from awakened wrapper
     expect(runner.spells).toHaveLength(2)
-    expect(runner.powers).toHaveLength(4)
+    expect(runner.adeptPowers).toHaveLength(4)
 
     // gear is a Record, empty entries stripped, itemTypes normalised
     const gearValues = Object.values(getItemCatalog(runner))

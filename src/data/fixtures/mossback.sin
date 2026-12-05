@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2e-75c6-8fad-0332fec01fc0
 name: Mossback
 _meta_:
-  sinVersion: '2026-12-05T13:25:00Z'
+  sinVersion: '2026-12-05T17:38:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -168,13 +168,29 @@ spirits:
       max: 4
       used: 1
     bound: true
-    optionalPowers:
-      - Fear
     damage:
       physical: 0
       stun: 0
     notes: Mossback's first bound spirit; protective of the team.
     rating: 5
+    critterPowers:
+      - kind: critterPower
+        id: a54b414f-2598-4ee2-b9d7-1f1607bce9c0
+        name: Fear
+        rollType: Opposed
+        spiritPool:
+          type: force_plus
+          attribute: willpower
+        targetPool: Willpower
+        description: >-
+          The critter fills its victims with overwhelming terror (Type: M, Complex, LOS, Special). Opposed Test: Magic +
+          Willpower vs. target's Willpower. The victim races in panic toward the nearest apparent safety and will not
+          stop until out of sight and a safe distance away. The terror lasts 1 Combat Turn per net hit. After the effect
+          ends, the target must succeed in a Willpower + Charisma Test (threshold = critter's net hits) to return or
+          face the critter again.
+        source:
+          book: SR20A
+          page: 295
   - kind: spirit
     id: 6f83a0bf-68fd-450b-a501-1480d71e5df3
     name: Whisper
@@ -183,12 +199,28 @@ spirits:
       max: 2
       used: 0
     bound: true
-    optionalPowers:
-      - Search
     damage:
       physical: 0
       stun: 0
     rating: 4
+    critterPowers:
+      - kind: critterPower
+        id: 41b08059-0823-44a5-8db6-0b70241c67db
+        name: Search
+        rollType: Standard
+        spiritPool:
+          type: force_plus
+          attribute: intuition
+        description: >-
+          The critter may seek any person, place, or object (Type: P, Complex, Special, Special). Extended Test: Magic +
+          Intuition (threshold 5, interval 10 minutes). Apply Search Modifiers: threshold +kilometers if target is more
+          than 1 km away; threshold +5 if target is a nonliving object or place; −concealer's Magic if target is hidden
+          by Concealment; −barrier's Force if hidden behind a mana barrier. The critter must have seen what it is
+          searching for before; spirits may search for anything their summoner provides them with a mental image of.
+          Critters with Astral Form may use Search in astral space without materializing.
+        source:
+          book: SR20A
+          page: 297
   - kind: spirit
     id: b03b4ec3-4706-4119-b5af-95c10d1cf91c
     name: The Neighbor
@@ -197,13 +229,28 @@ spirits:
       max: 1
       used: 0
     bound: false
-    optionalPowers:
-      - Innate Spell (Heal)
     damage:
       physical: 0
       stun: 0
     notes: Summoned for tonight's run only.
     rating: 6
+    critterPowers:
+      - kind: critterPower
+        id: 02f08758-d8b8-446e-89f0-f03242125cb9
+        name: Innate Spell (Heal)
+        rollType: Opposed
+        spiritPool:
+          type: force_plus
+          attribute: magic
+        targetPool: Willpower + Logic
+        description: >-
+          The critter has the instinctive ability to cast one spell using the Spellcasting skill (Type: A, Complex, See
+          Spell, per spell). The critter must possess the Spellcasting skill. Innate Spells are treated the same as
+          those cast by magicians; magicians may use Counterspelling against them normally. Drain is resisted with
+          Intuition or Charisma (GM's discretion).
+        source:
+          book: SR20A
+          page: 296
   - kind: spirit
     id: 9665afbd-933a-41bc-99c3-d9a9cc0ce9d7
     name: Watcher
@@ -212,13 +259,12 @@ spirits:
       max: 3
       used: 1
     bound: false
-    optionalPowers: []
     damage:
       physical: 0
       stun: 0
     notes: Watching the safehouse.
     rating: 1
-powers: []
+    critterPowers: []
 complexForms: []
 sprites: []
 contacts:
@@ -227,16 +273,20 @@ contacts:
     role: Tribal Elder
     connection: 3
     loyalty: 4
-    skills:
+    kind: contact
+    contactSkills:
       - id: a8ea72de-3b6d-4826-87a1-312a8b0bff0d
         name: Salish Politics
         type: knowledge
+    favours: []
   - id: 4b31b75d-4405-4891-a955-b6d99ececdd4
     name: Javier Ruiz
     role: Fixer
     connection: 3
     loyalty: 2
-    skills: []
+    kind: contact
+    contactSkills: []
+    favours: []
 extendedTests: []
 notes: ''
 initiateGrade: 0
@@ -253,6 +303,7 @@ nuyen:
 items:
   parentId: null
   childIds: []
+adeptPowers: []
 _data_:
   featureFlags: {}
 gear:

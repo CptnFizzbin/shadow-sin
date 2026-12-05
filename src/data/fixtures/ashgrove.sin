@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2e-75c6-8fac-ff53fc65a494
 name: Ashgrove
 _meta_:
-  sinVersion: '2026-12-05T13:25:00Z'
+  sinVersion: '2026-12-05T17:38:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -265,7 +265,6 @@ spells:
     spellType: Physical
     damageType: Stun
 spirits: []
-powers: []
 complexForms: []
 sprites: []
 contacts:
@@ -274,22 +273,26 @@ contacts:
     role: Talismonger
     connection: 3
     loyalty: 3
-    skills:
+    kind: contact
+    contactSkills:
       - id: 193b61e5-5e2e-40ca-a9af-a043f590a3b4
         name: Magical Goods
         type: knowledge
       - id: 95f65133-815a-4f93-a17d-18a20e4b4fc5
         name: Foci
         type: knowledge
+    favours: []
   - id: 12d93e61-f523-437e-a45b-a327d21e2c4c
     name: Dean Patricia Wu
     role: MIT&T Faculty
     connection: 4
     loyalty: 2
-    skills:
+    kind: contact
+    contactSkills:
       - id: 322bc45d-6f42-4ec9-a128-7ce263e41290
         name: Academic Politics
         type: knowledge
+    favours: []
 extendedTests: []
 notes: ''
 initiateGrade: 1
@@ -306,6 +309,7 @@ nuyen:
 items:
   parentId: null
   childIds: []
+adeptPowers: []
 _data_:
   featureFlags: {}
 gear:

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import type { ContactData } from "#data/contacts/contactData.ts"
+import { EntityKind } from "#data/entities/entityKind.ts"
 
 import { loadGmContacts, saveGmContacts } from "./gmContactsStore.ts"
 
@@ -17,10 +18,13 @@ const makeStorage = (): Storage => {
 }
 
 const contact: ContactData = {
+  kind: EntityKind.contact,
   id: "5b0d2d0e-3f1c-4a8e-9b7a-2f6c1d9e4a10",
   name: "Mama Hu",
   connection: 4,
   loyalty: 2,
+  contactSkills: [],
+  favours: [],
 }
 
 describe.concurrent("GM contacts persistence", () => {

@@ -1,15 +1,19 @@
 import { describe, expect, it } from "vitest"
 
 import type { ContactData } from "#data/contacts/contactData.ts"
+import { EntityKind } from "#data/entities/entityKind.ts"
 
 import { mergeContacts } from "./contacts.actions.ts"
 import { contactsReducer } from "./contacts.state.ts"
 
 const makeContact = (overrides: Partial<ContactData>): ContactData => ({
+  kind: EntityKind.contact,
   id: crypto.randomUUID(),
   name: "Fixer",
   connection: 3,
   loyalty: 2,
+  contactSkills: [],
+  favours: [],
   ...overrides,
 })
 

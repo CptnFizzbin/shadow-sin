@@ -2,6 +2,7 @@ import { act, renderHook, waitFor } from "@testing-library/react"
 import type { ChangeEvent } from "react"
 import { describe, expect, it, vi } from "vitest"
 
+import { EntityKind } from "#data/entities/entityKind.ts"
 import { contactsDataPacket, dataPacketToYaml } from "#data/exportImport/dataPacketUtils.ts"
 import { runnerDataToYaml } from "#data/exportImport/exportUtils.ts"
 import { loadFixtureRunner } from "#data/fixtures/fixtureRunners.ts"
@@ -172,7 +173,15 @@ describe("useYamlFileImport", () => {
   it("passes a data packet to onDataPacket instead of onParsed", async () => {
     // Arrange
     const packet = contactsDataPacket([
-      { id: "5b0d2d0e-3f1c-4a8e-9b7a-2f6c1d9e4a10", name: "Mama Hu", connection: 4, loyalty: 2 },
+      {
+        kind: EntityKind.contact,
+        id: "5b0d2d0e-3f1c-4a8e-9b7a-2f6c1d9e4a10",
+        name: "Mama Hu",
+        connection: 4,
+        loyalty: 2,
+        contactSkills: [],
+        favours: [],
+      },
     ])
     const onParsed = vi.fn()
     const onDataPacket = vi.fn()

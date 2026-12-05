@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2f-73aa-b7cf-add084758908
 name: Echo
 _meta_:
-  sinVersion: '2026-12-05T13:25:00Z'
+  sinVersion: '2026-12-05T17:38:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -124,7 +124,6 @@ initiative:
 tradition: null
 spells: []
 spirits: []
-powers: []
 complexForms: []
 sprites: []
 contacts:
@@ -133,19 +132,23 @@ contacts:
     role: Decker
     connection: 3
     loyalty: 3
-    skills:
+    kind: contact
+    contactSkills:
       - id: a44f6492-f60e-4077-abcb-584db14fadb9
         name: Matrix Security
         type: knowledge
+    favours: []
   - id: 774ec9e6-3589-47a5-b6e6-cb703ed30eca
     name: Sister Agnes
     role: Technomancer Activist
     connection: 2
     loyalty: 4
-    skills:
+    kind: contact
+    contactSkills:
       - id: cb82db3a-6ea0-427b-93e3-88f5cb8f68bc
         name: Emergence
         type: knowledge
+    favours: []
 extendedTests: []
 notes: ''
 initiateGrade: 0
@@ -162,6 +165,7 @@ nuyen:
 items:
   parentId: null
   childIds: []
+adeptPowers: []
 _data_:
   featureFlags: {}
 gear:

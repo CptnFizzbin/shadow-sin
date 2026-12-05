@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { EntityKind } from "#data/entities/entityKind.ts"
+import { createCritterPower } from "#data/magic/critterPowerCatalog.ts"
 import type { SpiritData } from "#data/magic/spiritData.ts"
 import { SpiritType } from "#data/magic/spiritData.ts"
 import { ThemeWrapper } from "#testUtils/renderUtils.tsx"
@@ -16,7 +17,7 @@ const namedFireSpirit: SpiritData = {
   rating: 4,
   services: { max: 4, used: 1 },
   bound: true,
-  optionalPowers: ["Fear"],
+  critterPowers: [createCritterPower("Fear")],
   notes: "Summoned during the Halloween run.",
   damage: { physical: 0, stun: 0 },
 }
@@ -29,7 +30,7 @@ const unnamedSpirit: SpiritData = {
   rating: 3,
   services: { max: 2, used: 0 },
   bound: false,
-  optionalPowers: [],
+  critterPowers: [],
   damage: { physical: 0, stun: 0 },
 }
 

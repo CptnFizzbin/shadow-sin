@@ -263,7 +263,7 @@ describe("GameEffectSelectors.selectAll", () => {
     // Arrange
     const sheet = runnerDataFactory({
       afterBuild: (s) => {
-        s.powers = [
+        s.adeptPowers = [
           {
             kind: EntityKind.adeptPower,
             id: NullUuid,
@@ -333,7 +333,7 @@ describe("GameEffectSelectors.selectAll", () => {
             effects: [{ type: GameEffectType.attrMod, target: AttributeKey.resonance, value: 1 }],
           },
         ]
-        s.powers = [
+        s.adeptPowers = [
           {
             kind: EntityKind.adeptPower,
             id: NullUuid,
@@ -366,7 +366,7 @@ describe("GameEffectSelectors.selectAll", () => {
     const sheet = runnerDataFactory({
       afterBuild: (s) => {
         s.qualities = [{ kind: EntityKind.quality, id: NullUuid, name: "Toughness", polarity: "positive" }]
-        s.powers = [{
+        s.adeptPowers = [{
           kind: EntityKind.adeptPower,
           id: NullUuid,
           name: "Killing Hands",

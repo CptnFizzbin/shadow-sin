@@ -25,7 +25,7 @@ export const ContactRow: FC<ContactRowProps> = ({
   onLegwork,
   onRemove,
 }) => {
-  const namedSkills = (contact.skills ?? []).filter((skill) => skill.name)
+  const namedSkills = contact.contactSkills.filter((skill) => skill.name)
   const skills = [
     ...namedSkills.filter((skill) => skill.type === ContactSkillType.keyActive),
     ...namedSkills.filter((skill) => skill.type !== ContactSkillType.keyActive),

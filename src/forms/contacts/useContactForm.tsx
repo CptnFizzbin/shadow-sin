@@ -2,15 +2,17 @@ import { createFieldMap, formOptions } from "@tanstack/form-core"
 
 import { NullUuid } from "#common/uuid/uuidUtils.ts"
 import type { ContactData } from "#data/contacts/contactData.ts"
+import { EntityKind } from "#data/entities/entityKind.ts"
 import { useAppForm } from "#forms/tanstackForm/useAppForm.ts"
 
 const defaultValues: ContactData = {
+  kind: EntityKind.contact,
   id: NullUuid,
   name: "",
   connection: 1,
   loyalty: 1,
   notes: "",
-  skills: [],
+  contactSkills: [],
   favours: [],
 }
 

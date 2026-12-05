@@ -8,8 +8,8 @@ import { PowerCard } from "#app/components/ui/cards/powerCard/powerCard.tsx"
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import type { AdeptPowerData } from "#data/powers/adeptPowerData.ts"
 import { useEntitySelector } from "#state/entity/useEntitySelector.ts"
+import { AdeptPowersSelectors } from "#state/runner/adeptPowers/adeptPowers.selector.ts"
 import { AttrSelectors } from "#state/runner/attributes/attributes.selector.ts"
-import { PowersSelectors } from "#state/runner/powers/powers.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
 import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
@@ -18,17 +18,17 @@ import { useAdeptPowerFormDialog } from "./dialogs/adeptPowerFormDialog.tsx"
 
 export const AdeptPowersViewerSection: FC = () => {
   const dispatch = useRunnerStoreDispatch()
-  const adeptPowers = useRunnerSelector(PowersSelectors.selectAll)
-  const powerPointsUsed = useRunnerSelector(PowersSelectors.selectUsed)
+  const adeptPowers = useRunnerSelector(AdeptPowersSelectors.selectAll)
+  const powerPointsUsed = useRunnerSelector(AdeptPowersSelectors.selectUsed)
   const powerPointsMax = useEntitySelector(AttrSelectors.selectValue, { key: AttributeKey.magic })
   const adeptPowerFormDialog = useAdeptPowerFormDialog()
 
   const handleEditPower = async (power: AdeptPowerData) => {
     const updated = await adeptPowerFormDialog.open({
       power,
-      onDelete: () => dispatch(Actions.powers.removePower(power.id)),
+      onDelete: () => dispatch(Actions.adeptPowers.removePower(power.id)),
     })
-    if (updated) dispatch(Actions.powers.updatePower(updated))
+    if (updated) dispatch(Actions.adeptPowers.updatePower(updated))
   }
 
   if (adeptPowers.length === 0) {

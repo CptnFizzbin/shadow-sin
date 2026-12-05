@@ -20,7 +20,7 @@ const fireSpirit: SpiritData = {
   rating: 4,
   services: { max: 4, used: 0 },
   bound: true,
-  optionalPowers: [],
+  critterPowers: [],
   damage: { physical: 2, stun: 0 },
 }
 

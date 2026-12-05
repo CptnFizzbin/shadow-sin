@@ -17,7 +17,7 @@ const defaultValues: SpiritData = {
     used: 0,
   },
   bound: false,
-  optionalPowers: [],
+  critterPowers: [],
   notes: "",
   damage: {
     physical: 0,
@@ -51,7 +51,7 @@ export function useSpiritForm(props: SpiritFormOptions) {
         if (fieldApi.name !== "spiritType" && fieldApi.name !== "rating") return
 
         if (fieldApi.name === "spiritType") {
-          formApi.setFieldValue("optionalPowers", [])
+          formApi.setFieldValue("critterPowers", [])
         }
 
         const { name, spiritType, rating } = formApi.state.values

@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2d-70b3-9673-a4adf06fa8f3
 name: Razor
 _meta_:
-  sinVersion: '2026-12-05T13:25:00Z'
+  sinVersion: '2026-12-05T17:38:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -117,7 +117,6 @@ initiative:
 tradition: null
 spells: []
 spirits: []
-powers: []
 complexForms: []
 sprites: []
 contacts:
@@ -126,22 +125,26 @@ contacts:
     role: Arms Dealer
     connection: 3
     loyalty: 3
-    skills:
+    kind: contact
+    contactSkills:
       - id: 476f72dc-2821-43aa-bbcc-34bd22521e13
         name: Weapons
         type: knowledge
       - id: 1b72785a-442b-4b35-bb8e-f93b34ec0cc4
         name: Black Market
         type: knowledge
+    favours: []
   - id: 3fb9df89-1de0-4410-b299-a5db8109889a
     name: Sgt. Tamsin Reyes
     role: Lone Star Sergeant
     connection: 3
     loyalty: 2
-    skills:
+    kind: contact
+    contactSkills:
       - id: 75eadbed-881d-4e2f-8d60-7f2b2c877f5c
         name: Police Procedures
         type: knowledge
+    favours: []
 extendedTests: []
 notes: ''
 initiateGrade: 0
@@ -158,6 +161,7 @@ nuyen:
 items:
   parentId: null
   childIds: []
+adeptPowers: []
 _data_:
   featureFlags: {}
 gear:

@@ -36,7 +36,7 @@ describe.concurrent("fixture Runners", () => {
     const runners = loadFixtureRunners()
 
     it.each(runners)("'$name' stores valid adept powers and spirits on every fixture Runner", (runner) => {
-      for (const power of runner.powers) expect(AdeptPowerDataSchema.safeParse(power).success).toBe(true)
+      for (const power of runner.adeptPowers) expect(AdeptPowerDataSchema.safeParse(power).success).toBe(true)
       for (const spirit of runner.spirits) expect(SpiritDataSchema.safeParse(spirit).success).toBe(true)
     })
   })
@@ -59,10 +59,10 @@ describe.concurrent("fixture Runners", () => {
 
   it("includes an adept with powers", () => {
     // Arrange / Act
-    const { powers } = loadFixtureRunner("kestrel")
+    const { adeptPowers } = loadFixtureRunner("kestrel")
 
     // Assert
-    expect(powers.length).toBeGreaterThan(1)
+    expect(adeptPowers.length).toBeGreaterThan(1)
   })
 
   it("includes a magician with multiple bonded foci", () => {

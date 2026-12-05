@@ -7,6 +7,7 @@ import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
 import { BuilderActions } from "#state/builder/builderStore.actions.ts"
 
+import { adeptPowersReducer } from "./adeptPowers/adeptPowers.state.ts"
 import { attributesReducer } from "./attributes/attributes.state.ts"
 import { biologyReducer } from "./biology/biology.state.ts"
 import { complexFormsReducer } from "./complexForms/complexForms.state.ts"
@@ -24,7 +25,6 @@ import { lifestyleReducer } from "./lifestyle/lifestyle.state.ts"
 import { metaReducer } from "./meta/meta.state.ts"
 import { notesReducer } from "./notes/notes.state.ts"
 import { nuyenReducer } from "./nuyen/nuyen.state.ts"
-import { powersReducer } from "./powers/powers.state.ts"
 import { profileReducer } from "./profile/profile.state.ts"
 import { qualitiesReducer } from "./qualities/qualities.state.ts"
 import { reputationReducer } from "./reputation/reputation.state.ts"
@@ -103,7 +103,7 @@ const domainReducer = combineReducers({
   spirits: spiritsReducer,
   complexForms: complexFormsReducer,
   sprites: spritesReducer,
-  powers: powersReducer,
+  adeptPowers: adeptPowersReducer,
   tradition: traditionReducer,
   edge: edgeReducer,
   damage: damageReducer,

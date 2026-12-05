@@ -63,6 +63,10 @@ import v20261205_04_dropAdeptPowerType from "./steps/20261205_04_dropAdeptPowerT
 import v20261205_05_renameForceToRating from "./steps/20261205_05_renameForceToRating.ts"
 import v20261205_06_backfillVehicleDamage from "./steps/20261205_06_backfillVehicleDamage.ts"
 import v20261205_07_splitCommlinkFromDevice from "./steps/20261205_07_splitCommlinkFromDevice.ts"
+import v20261205_08_makeContactsEntities from "./steps/20261205_08_makeContactsEntities.ts"
+import v20261205_09_renameContactSkills from "./steps/20261205_09_renameContactSkills.ts"
+import v20261205_10_renameAdeptPowers from "./steps/20261205_10_renameAdeptPowers.ts"
+import v20261205_11_storeSpiritCritterPowers from "./steps/20261205_11_storeSpiritCritterPowers.ts"
 
 export const migrations: AnyCharacterMigration[] = [
   v20250101_00_normalizeOldFormatCharacter,
@@ -129,6 +133,10 @@ export const migrations: AnyCharacterMigration[] = [
   v20261205_05_renameForceToRating,
   v20261205_06_backfillVehicleDamage,
   v20261205_07_splitCommlinkFromDevice,
+  v20261205_08_makeContactsEntities,
+  v20261205_09_renameContactSkills,
+  v20261205_10_renameAdeptPowers,
+  v20261205_11_storeSpiritCritterPowers,
 ]
 
 migrations.forEach((migration, index) => {

@@ -3,8 +3,8 @@ import { getItemGameEffects, itemEffectsApply } from "#rules/gameEffects/gameEff
 import { spellEffectsApply } from "#rules/magic/spellSustaining.ts"
 import type { SourcedGameEffect } from "#rules/ratings/ratingFormulas.ts"
 import { createMemoizedSelector } from "#state/reselect/selectorUtils.ts"
+import { AdeptPowersSelectors } from "#state/runner/adeptPowers/adeptPowers.selector.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
-import { PowersSelectors } from "#state/runner/powers/powers.selector.ts"
 import { QualitiesSelectors } from "#state/runner/qualities/qualities.selector.ts"
 import { SpellsSelectors } from "#state/runner/spells/spells.selector.ts"
 import { ViewerStateSelectors } from "#state/runner/viewerSelector.ts"
@@ -26,7 +26,7 @@ export namespace SourcedGameEffectSelectors {
     ItemSelectors.selectAll,
     SpellsSelectors.selectAll,
     selectComplexForms,
-    PowersSelectors.selectAll,
+    AdeptPowersSelectors.selectAll,
     (qualities, items, spells, complexForms, powers): SourcedGameEffect[] =>
       [
         ...qualities,
