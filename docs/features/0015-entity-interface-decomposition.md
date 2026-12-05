@@ -327,3 +327,7 @@ interface LanguageSkillData {
   `AttributeKey` extension continues ADR-0012's attribute-unification decision.
 - [`docs/features/0001-license-quick-buy.md`](./0001-license-quick-buy.md) — already derives
   `isReal` informally from `rating`; this doc promotes it to a real stored field.
+- [`docs/features/0024-entity-trait-composition.md`](./0024-entity-trait-composition.md) — continues this
+  decomposition: every Entity type becomes an intersection of capability traits.
+  [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md) proposes lifting the schema-composition
+  constraint above.
