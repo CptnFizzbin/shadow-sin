@@ -4,7 +4,7 @@ import { ItemCardGrid } from "#app/components/entities/items/card/itemCardGrid.t
 import { DeviceDataCard } from "#app/components/entities/items/types/devices/deviceDataCard.tsx"
 import { useDeviceFormDialog } from "#app/components/entities/items/types/devices/dialogs/deviceFormDialog.tsx"
 import { useOpenItemDetails } from "#app/hooks/items/useOpenItemDetails.ts"
-import type { DeviceData } from "#data/items/deviceData.ts"
+import type { AnyDeviceData } from "#data/items/deviceData.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import type { ItemCatalog } from "#data/items/itemUtils.ts"
 import { isNewItem } from "#state/runner/items/items.actions.ts"
@@ -18,14 +18,14 @@ import { useGearListView } from "./gearListFilter.ts"
 export const DevicesSectionContent: FC = () => {
   const dispatch = useRunnerStoreDispatch()
   const openItemDetails = useOpenItemDetails()
-  const devices = useRunnerSelector(ItemSelectors.selectByType, { itemType: ItemType.device }) as ItemCatalog<DeviceData>
+  const devices = useRunnerSelector(ItemSelectors.selectByType, { itemType: ItemType.device }) as ItemCatalog<AnyDeviceData>
   const deviceFormDialog = useDeviceFormDialog()
   const gearListView = useGearListView()
 
-  const saveItem = (item: DeviceData) =>
+  const saveItem = (item: AnyDeviceData) =>
     dispatch(isNewItem(item) ? Actions.item.addItem(item) : Actions.item.setItem(item))
 
-  const handleEditDevice = async (device?: DeviceData) => {
+  const handleEditDevice = async (device?: AnyDeviceData) => {
     const saved = await deviceFormDialog.open({ device })
     if (saved) saveItem(saved)
   }

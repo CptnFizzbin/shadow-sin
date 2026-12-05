@@ -8,7 +8,7 @@ import useMediaQuery from "@mui/material/useMediaQuery"
 import type { FC } from "react"
 import { useState } from "react"
 
-import type { DeviceData } from "#data/items/deviceData.ts"
+import type { AnyDeviceData } from "#data/items/deviceData.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import type { ProgramData } from "#data/items/programData.ts"
 import { Label } from "#ui/text/label.tsx"
@@ -19,7 +19,7 @@ import { DeviceRunningProgramsList } from "./deviceRunningProgramsList.tsx"
 type ProgramsTab = "loaded" | "running"
 
 export interface DeviceProgramsSectionProps {
-  device: DeviceData
+  device: AnyDeviceData
   /** The Programs and Agents loaded on `device`. */
   programs: ProgramData[]
   onOpenProgram?: (item: ItemData) => void

@@ -15,7 +15,7 @@ import { isAgentData } from "#data/items/agentData.ts"
 import type { ArmorData } from "#data/items/armorData.ts"
 import { isDrugData } from "#data/items/consumableData.ts"
 import type { CredstickData } from "#data/items/credstickData.ts"
-import type { DeviceData } from "#data/items/deviceData.ts"
+import type { AnyDeviceData } from "#data/items/deviceData.ts"
 import type { ImplantData } from "#data/items/implantData.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import { ItemType } from "#data/items/itemType.ts"
@@ -62,7 +62,7 @@ export function useEditItemDialog() {
       case ItemType.armor:
         return armorFormDialog.open({ armor: item as ArmorData })
       case ItemType.device:
-        return deviceFormDialog.open({ device: item as DeviceData })
+        return deviceFormDialog.open({ device: item as AnyDeviceData })
       case ItemType.program:
         return isAgentData(item)
           ? agentFormDialog.open({ agent: item })

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import migration from "./20261205_04_renameForceToRating.ts"
+import migration from "./20261205_05_renameForceToRating.ts"
 
 describe.concurrent("renameForceToRating", () => {
   it("renames a Spirit's and a Sprite's force to rating", () => {

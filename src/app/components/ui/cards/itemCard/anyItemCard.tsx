@@ -17,7 +17,7 @@ import { isAgentData } from "#data/items/agentData.ts"
 import type { ArmorData } from "#data/items/armorData.ts"
 import { isDrugData } from "#data/items/consumableData.ts"
 import type { CredstickData } from "#data/items/credstickData.ts"
-import type { DeviceData } from "#data/items/deviceData.ts"
+import type { AnyDeviceData } from "#data/items/deviceData.ts"
 import type { ImplantData } from "#data/items/implantData.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import { ItemType } from "#data/items/itemType.ts"
@@ -68,7 +68,7 @@ export const AnyItemCard: FC<AnyItemCardProps> = ({ item, onOpen, onEdit, onRemo
       return <CredstickDataCard credstick={item as CredstickData} onOpen={onOpen} onEdit={onEdit} />
 
     case ItemType.device:
-      return <DeviceDataCard device={item as DeviceData} onOpen={onOpen} onEdit={onEdit} />
+      return <DeviceDataCard device={item as AnyDeviceData} onOpen={onOpen} onEdit={onEdit} />
 
     case ItemType.program:
       return isAgentData(item)
