@@ -13,6 +13,7 @@ const QualityDataSchema = z.object({
   bpValue: z.number().optional(),
   rating: z.number().optional(),
   description: z.string().optional(),
+  notes: z.string().optional(),
   source: SourceDataSchema.optional(),
   effects: GameEffectDataSchema.array().optional(),
   incompatibleWith: z.string().array().optional(),
