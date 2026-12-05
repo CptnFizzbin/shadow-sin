@@ -134,9 +134,7 @@ export type RunnerData =
   & CollectionOf<"extendedTests", ExtendedTestEntry>
   & {
     _meta_: RunnerMeta
-    /** ShadowSIN's internal storage for the Runner, sibling to `_meta_`; read it through its accessors. */
     _data_: {
-      /** Per-runner feature flags. */
       featureFlags: FeatureFlagsData
       items: ItemCatalog
     }
