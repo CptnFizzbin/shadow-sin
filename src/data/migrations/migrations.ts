@@ -56,17 +56,17 @@ import v20261204_00_addItemCharges from "./steps/20261204_00_addItemCharges.ts"
 import v20261204_01_addActiveCommlink from "./steps/20261204_01_addActiveCommlink.ts"
 import v20261204_02_moveVehicleStatsToAttributes from "./steps/20261204_02_moveVehicleStatsToAttributes.ts"
 import v20261205_00_backfillVehicleDamage from "./steps/20261205_00_backfillVehicleDamage.ts"
-import v20261205_00_renameArmorDamage from "./steps/20261205_00_renameArmorDamage.ts"
-import v20261205_01_renameSpellTypeAndDamage from "./steps/20261205_01_renameSpellTypeAndDamage.ts"
-import v20261205_02_renameQualityTypeToPolarity from "./steps/20261205_02_renameQualityTypeToPolarity.ts"
-import v20261205_03_dropAdeptPowerType from "./steps/20261205_03_dropAdeptPowerType.ts"
-import v20261205_04_renameForceToRating from "./steps/20261205_04_renameForceToRating.ts"
-import v20261205_05_backfillVehicleDamage from "./steps/20261205_05_backfillVehicleDamage.ts"
-import v20261205_06_splitCommlinkFromDevice from "./steps/20261205_06_splitCommlinkFromDevice.ts"
-import v20261205_07_makeContactsEntities from "./steps/20261205_07_makeContactsEntities.ts"
-import v20261205_08_renameContactSkills from "./steps/20261205_08_renameContactSkills.ts"
-import v20261205_09_renameAdeptPowers from "./steps/20261205_09_renameAdeptPowers.ts"
-import v20261205_10_storeSpiritCritterPowers from "./steps/20261205_10_storeSpiritCritterPowers.ts"
+import v20261205_01_renameArmorDamage from "./steps/20261205_01_renameArmorDamage.ts"
+import v20261205_02_renameSpellTypeAndDamage from "./steps/20261205_02_renameSpellTypeAndDamage.ts"
+import v20261205_03_renameQualityTypeToPolarity from "./steps/20261205_03_renameQualityTypeToPolarity.ts"
+import v20261205_04_dropAdeptPowerType from "./steps/20261205_04_dropAdeptPowerType.ts"
+import v20261205_05_renameForceToRating from "./steps/20261205_05_renameForceToRating.ts"
+import v20261205_06_backfillVehicleDamage from "./steps/20261205_06_backfillVehicleDamage.ts"
+import v20261205_07_splitCommlinkFromDevice from "./steps/20261205_07_splitCommlinkFromDevice.ts"
+import v20261205_08_makeContactsEntities from "./steps/20261205_08_makeContactsEntities.ts"
+import v20261205_09_renameContactSkills from "./steps/20261205_09_renameContactSkills.ts"
+import v20261205_10_renameAdeptPowers from "./steps/20261205_10_renameAdeptPowers.ts"
+import v20261205_11_storeSpiritCritterPowers from "./steps/20261205_11_storeSpiritCritterPowers.ts"
 
 export const migrations: AnyCharacterMigration[] = [
   v20250101_00_normalizeOldFormatCharacter,
@@ -126,17 +126,17 @@ export const migrations: AnyCharacterMigration[] = [
   v20261204_01_addActiveCommlink,
   v20261204_02_moveVehicleStatsToAttributes,
   v20261205_00_backfillVehicleDamage,
-  v20261205_00_renameArmorDamage,
-  v20261205_01_renameSpellTypeAndDamage,
-  v20261205_02_renameQualityTypeToPolarity,
-  v20261205_03_dropAdeptPowerType,
-  v20261205_04_renameForceToRating,
-  v20261205_05_backfillVehicleDamage,
-  v20261205_06_splitCommlinkFromDevice,
-  v20261205_07_makeContactsEntities,
-  v20261205_08_renameContactSkills,
-  v20261205_09_renameAdeptPowers,
-  v20261205_10_storeSpiritCritterPowers,
+  v20261205_01_renameArmorDamage,
+  v20261205_02_renameSpellTypeAndDamage,
+  v20261205_03_renameQualityTypeToPolarity,
+  v20261205_04_dropAdeptPowerType,
+  v20261205_05_renameForceToRating,
+  v20261205_06_backfillVehicleDamage,
+  v20261205_07_splitCommlinkFromDevice,
+  v20261205_08_makeContactsEntities,
+  v20261205_09_renameContactSkills,
+  v20261205_10_renameAdeptPowers,
+  v20261205_11_storeSpiritCritterPowers,
 ]
 
 migrations.forEach((migration, index) => {

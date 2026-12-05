@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import migration from "./20261205_08_renameContactSkills.ts"
+import migration from "./20261205_09_renameContactSkills.ts"
 
 const skill = { id: "00000000-0000-4000-8000-000000000002", name: "Street Gangs", type: "knowledge" }
 const favour = { description: "Safehouse", direction: "runnerOwes", rating: 1 }
