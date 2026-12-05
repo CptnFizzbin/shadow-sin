@@ -1,13 +1,17 @@
 import { z } from "zod"
 
-import type { UUID } from "#common/uuid/uuidUtils.ts"
 import type { AttributeCatalog } from "#data/attributes/attributeCatalog.ts"
 import { AttrKey } from "#data/attributes/attributeKey.ts"
 import type { DamageTrackKey } from "#data/entities/damageTrackKey.ts"
-import type { EntityDamage } from "#data/entities/entityData.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
+import type { EntityOf } from "#data/entities/traits/entityOf.ts"
+import type { EntityWithDamage } from "#data/entities/traits/entityWithDamage.ts"
 import type { EntityWithRating } from "#data/entities/traits/entityWithRating.ts"
 import type { EntityWithServices } from "#data/entities/traits/entityWithServices.ts"
+import type { EntityWithSource } from "#data/entities/traits/entityWithSource.ts"
+import type { EntityWithText } from "#data/entities/traits/entityWithText.ts"
+import type { TypedAs } from "#data/entities/traits/typedAs.ts"
+import { SourceDataSchema } from "#data/source/sourceData.ts"
 
 export enum SpiritType {
   wind = "wind",
@@ -73,16 +77,22 @@ export const SpiritTypePluralLabels: Record<SpiritType, string> = {
   [SpiritType.watcher]: "Watchers",
 }
 
-/** A Spirit's Rating is its Force, and is shown as "Force". */
-export type SpiritData = EntityWithRating & EntityWithServices & {
-  kind: EntityKind.spirit
-  id: UUID
-  name: string
-  spiritType: SpiritType
+/** The fields only a Spirit has. */
+type EntityWithFieldsForSpirit = {
+  /** The names of the optional Critter Powers chosen for the Spirit. */
   optionalPowers: string[]
-  notes?: string
-  damage: EntityDamage<DamageTrackKey.physical | DamageTrackKey.stun>
 }
+
+/** A Spirit's Rating is its Force, and is shown as "Force". */
+export type SpiritData =
+  & EntityOf<EntityKind.spirit>
+  & TypedAs<"spiritType", SpiritType>
+  & EntityWithText
+  & EntityWithSource
+  & EntityWithRating
+  & EntityWithServices
+  & EntityWithDamage<DamageTrackKey.physical | DamageTrackKey.stun>
+  & EntityWithFieldsForSpirit
 
 export const SpiritDataSchema = z.object({
   kind: z.literal(EntityKind.spirit),
@@ -97,7 +107,9 @@ export const SpiritDataSchema = z.object({
   }),
   bound: z.boolean().optional(),
   optionalPowers: z.string().array(),
+  description: z.string().optional(),
   notes: z.string().optional(),
+  source: SourceDataSchema.optional(),
   damage: z.object({
     physical: z.number().int().min(0),
     stun: z.number().int().min(0),
