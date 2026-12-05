@@ -5,7 +5,6 @@ import { NullUuid } from "#common/uuid/uuidUtils.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
 import type { ArmorData } from "#data/items/armorData.ts"
 import { ArmorRatingType } from "#data/items/armorData.ts"
-import type { DeviceData } from "#data/items/deviceData.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import { createItem, createItemMap } from "#data/items/itemData.ts"
 import { ItemState } from "#data/items/itemState.ts"
@@ -347,7 +346,7 @@ describe("ItemSelectors.Armor.DiceGroups.selectArmor", () => {
 describe.concurrent("ItemSelectors.Matrix.selectStats", () => {
   it("returns a Device's own Rating and Matrix attributes", () => {
     // Arrange
-    const device: DeviceData = {
+    const device: ItemData = {
       ...makeItem({ itemType: ItemType.device }),
       itemType: ItemType.device,
       matrix: { rating: 4, attributes: { response: 3, system: 5, firewall: 2, signal: 6 } },

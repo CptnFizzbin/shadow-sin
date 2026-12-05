@@ -5,7 +5,7 @@ import Typography from "@mui/material/Typography"
 import type { FC } from "react"
 
 import { useRunProgramDialog } from "#app/components/system/matrix/dialogs/runProgramDialog.tsx"
-import type { DeviceData } from "#data/items/deviceData.ts"
+import type { AnyDeviceData } from "#data/items/deviceData.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import type { ProgramData } from "#data/items/programData.ts"
 import { isNewItem } from "#state/runner/items/items.actions.ts"
@@ -18,7 +18,7 @@ import { useProgramFormDialog } from "./dialogs/programFormDialog.tsx"
 import { LoadedProgramCard } from "./loadedProgramCard.tsx"
 
 export interface DeviceLoadedProgramsListProps {
-  device: DeviceData
+  device: AnyDeviceData
   /** The Programs and Agents loaded on `device`. */
   programs: ProgramData[]
   onOpenProgram?: (item: ItemData) => void

@@ -18,6 +18,12 @@ export const SpriteDataCard: FC<SpriteDataCardProps> = ({ sprite, onEdit, onRemo
 
   return (
     <SpriteCard id={sprite.id} name={sprite.name} kind={sprite.kind} onEdit={onEdit} onRemove={onRemove}>
+      {sprite.spriteType && (
+        <SpriteCard.Layout.HeaderRow>
+          <SpriteCard.SubType label={sprite.spriteType} />
+        </SpriteCard.Layout.HeaderRow>
+      )}
+
       <SpriteCard.Layout.BodyRow sx={{ flexWrap: "wrap" }}>
         <SpriteCard.Stat label="Force" value={sprite.rating} />
         <SpriteCard.Stat label="Services" value={`${sprite.services.used}/${sprite.services.max}`} />

@@ -3,7 +3,8 @@ import type { FC } from "react"
 import { useAddItemDialogContext } from "#app/components/entities/items/addItemDialogContext.ts"
 import { ItemDetailsRoot } from "#app/components/entities/items/details/itemDetailsRoot.tsx"
 import { ItemDetailsSlot } from "#app/components/entities/items/details/itemDetailsSlot.tsx"
-import type { DeviceData } from "#data/items/deviceData.ts"
+import type { AnyDeviceData } from "#data/items/deviceData.ts"
+import { deviceTypeLabel } from "#data/items/deviceData.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import type { ProgramData } from "#data/items/programData.ts"
@@ -17,7 +18,7 @@ import { DeviceProgramsSection } from "./deviceProgramsSection.tsx"
 import { useDeviceFormDialog } from "./dialogs/deviceFormDialog.tsx"
 
 export interface DeviceItemDetailsProps {
-  device: DeviceData
+  device: AnyDeviceData
   onRemoved?: () => void
   onOpenAttachment?: (item: ItemData) => void
 }
@@ -35,11 +36,6 @@ export const DeviceItemDetails: FC<DeviceItemDetailsProps> = ({
   const programs = attachments.filter((item): item is ProgramData => item.itemType === ItemType.program)
   const subitems = attachments.filter((item) => item.itemType !== ItemType.program)
 
-  const deviceTypeLabel =
-    device.deviceType === "commlink"
-      ? (device.deviceModel ?? "Commlink")
-      : (device.customDeviceType ?? "Device")
-
   const removeDevice = () => {
     dispatch(Actions.item.removeItem({ id: device.id, removeChildren: true }))
     onRemoved?.()
@@ -56,7 +52,7 @@ export const DeviceItemDetails: FC<DeviceItemDetailsProps> = ({
     <>
       <ItemDetailsRoot
         item={device}
-        type={deviceTypeLabel}
+        type={deviceTypeLabel(device)}
         onEdit={handleEdit}
         onRemove={removeDevice}
         onAddSubitem={handleAddSubitem}

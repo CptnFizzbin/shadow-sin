@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import migration from "./20261205_00_renameArmorDamage.ts"
+import migration from "./20261205_01_renameArmorDamage.ts"
 
 describe.concurrent("renameArmorDamage", () => {
   it("renames an Armor's damage to armorDamage", () => {

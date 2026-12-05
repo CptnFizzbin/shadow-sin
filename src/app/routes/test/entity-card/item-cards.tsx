@@ -22,7 +22,7 @@ import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import type { ArmorData } from "#data/items/armorData.ts"
 import type { CredstickData } from "#data/items/credstickData.ts"
 import { CredstickType } from "#data/items/credstickData.ts"
-import type { DeviceData } from "#data/items/deviceData.ts"
+import type { CommlinkData } from "#data/items/deviceData.ts"
 import type { ImplantData } from "#data/items/implantData.ts"
 import { ImplantGrade, ImplantLocation, ImplantType } from "#data/items/implantData.ts"
 import type { ItemData } from "#data/items/itemData.ts"
@@ -337,14 +337,14 @@ const DEMO_ARMOR_MOD: ArmorData = {
   isModifier: true,
 }
 
-const DEMO_DEVICE: DeviceData = {
+const DEMO_DEVICE: CommlinkData = {
   kind: EntityKind.item,
   items: { parentId: null, childIds: [PROGRAM_ID] },
   id: DEVICE_ID,
   name: "Erika Elite",
   itemType: ItemType.device,
   deviceType: "commlink",
-  deviceModel: "Erika Elite",
+  model: "Erika Elite",
   matrix: { rating: 4, attributes: { response: 4, signal: 5, system: 4, firewall: 4 } },
   source: { book: "SR4A", page: 333 },
   cost: 3_000,

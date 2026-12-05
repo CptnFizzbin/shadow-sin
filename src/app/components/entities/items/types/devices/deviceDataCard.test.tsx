@@ -3,7 +3,7 @@ import type { FC } from "react"
 import { describe, expect, it, vi } from "vitest"
 
 import { EntityKind } from "#data/entities/entityKind.ts"
-import type { DeviceData } from "#data/items/deviceData.ts"
+import type { AnyDeviceData, CommlinkData } from "#data/items/deviceData.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import type { ProgramData } from "#data/items/programData.ts"
 import { ProgramType } from "#data/items/programData.ts"
@@ -13,14 +13,14 @@ import { renderWithRunner } from "#testUtils/renderUtils.tsx"
 
 import { DeviceDataCard } from "./deviceDataCard.tsx"
 
-const commlink: DeviceData = {
+const commlink: CommlinkData = {
   kind: EntityKind.item,
   items: { parentId: null, childIds: [] },
   id: crypto.randomUUID(),
   name: "Renraku Sensei",
   itemType: ItemType.device,
   deviceType: "commlink",
-  deviceModel: "Renraku Sensei",
+  model: "Renraku Sensei",
   matrix: { rating: 4, attributes: { response: 3, signal: 3, system: 4, firewall: 4 } },
 }
 
@@ -34,13 +34,13 @@ const runningProgram: ProgramData = {
   items: { parentId: commlink.id, childIds: [] },
 }
 
-const deviceWithProgram: DeviceData = { ...commlink, items: { ...commlink.items, childIds: [runningProgram.id] } }
+const deviceWithProgram: AnyDeviceData = { ...commlink, items: { ...commlink.items, childIds: [runningProgram.id] } }
 
-const renderDeviceCard = (device: DeviceData, extraGear: Record<string, ProgramData> = {}, onOpen?: () => void) =>
+const renderDeviceCard = (device: AnyDeviceData, extraGear: Record<string, ProgramData> = {}, onOpen?: () => void) =>
   renderWithRunner(<DeviceDataCard device={device} onOpen={onOpen} />, { [device.id]: device, ...extraGear })
 
 interface RemovableDeviceCardProps {
-  deviceId: DeviceData["id"]
+  deviceId: AnyDeviceData["id"]
 }
 
 /**
@@ -50,11 +50,11 @@ interface RemovableDeviceCardProps {
  * selector against a missing parent and throw.
  */
 const RemovableDeviceCard: FC<RemovableDeviceCardProps> = ({ deviceId }) => {
-  const device = useRunnerSelector(ItemSelectors.selectById, { itemId: deviceId }) as DeviceData | undefined
+  const device = useRunnerSelector(ItemSelectors.selectById, { itemId: deviceId }) as AnyDeviceData | undefined
   return device ? <DeviceDataCard device={device} /> : null
 }
 
-const renderRemovableDeviceCard = (device: DeviceData, extraGear: Record<string, ProgramData> = {}) =>
+const renderRemovableDeviceCard = (device: AnyDeviceData, extraGear: Record<string, ProgramData> = {}) =>
   renderWithRunner(<RemovableDeviceCard deviceId={device.id} />, { [device.id]: device, ...extraGear })
 
 describe("DeviceDataCard", () => {
@@ -86,9 +86,18 @@ describe("DeviceDataCard", () => {
     expect(screen.queryByText(/FW:/)).toBeNull()
   })
 
+  it("labels a Commlink with a blank model as a Commlink", () => {
+    // Arrange / Act
+    renderDeviceCard({ ...commlink, model: "" })
+
+    // Assert
+    expect(screen.getByText("Commlink")).toBeDefined()
+  })
+
   it("falls back to a custom device type label when it isn't a commlink", () => {
     // Arrange / Act
-    renderDeviceCard({ ...commlink, deviceType: "other", customDeviceType: "Sensor Array", deviceModel: undefined })
+    const { model: _model, ...item } = commlink
+    renderDeviceCard({ ...item, deviceType: "other", customDeviceType: "Sensor Array" })
 
     // Assert
     expect(screen.getByText("Sensor Array")).toBeDefined()

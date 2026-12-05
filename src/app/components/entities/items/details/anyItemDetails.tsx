@@ -17,7 +17,7 @@ import { isAgentData } from "#data/items/agentData.ts"
 import type { ArmorData } from "#data/items/armorData.ts"
 import { isDrugData } from "#data/items/consumableData.ts"
 import type { CredstickData } from "#data/items/credstickData.ts"
-import type { DeviceData } from "#data/items/deviceData.ts"
+import type { AnyDeviceData } from "#data/items/deviceData.ts"
 import type { ImplantData } from "#data/items/implantData.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import { ItemType } from "#data/items/itemType.ts"
@@ -119,7 +119,7 @@ export const AnyItemDetails: FC<AnyItemDetailsProps> = ({ item, onRemove, onRemo
     case ItemType.device:
       return (
         <DeviceItemDetails
-          device={item as DeviceData}
+          device={item as AnyDeviceData}
           onRemoved={onRemoved}
           onOpenAttachment={onOpenAttachment}
         />

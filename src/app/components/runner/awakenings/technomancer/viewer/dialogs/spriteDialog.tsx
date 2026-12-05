@@ -27,6 +27,7 @@ const SpriteDialog: FC<SpriteDialogProps> = ({
   const isEditMode = !!sprite
 
   const [name, setName] = useState<string>(sprite?.name ?? "")
+  const [spriteType, setSpriteType] = useState<string>(sprite?.spriteType ?? "")
   const [tasks, setTasks] = useState<number>(sprite?.services.max ?? 1)
   const [nameError, setNameError] = useState(false)
 
@@ -39,6 +40,7 @@ const SpriteDialog: FC<SpriteDialogProps> = ({
       kind: EntityKind.sprite,
       id: sprite?.id ?? NullUuid,
       name: name.trim(),
+      ...(spriteType.trim() ? { spriteType: spriteType.trim() } : {}),
       rating: sprite?.rating ?? 0,
       services: {
         max: Math.min(tasks, maxSpriteTasks),
@@ -50,6 +52,7 @@ const SpriteDialog: FC<SpriteDialogProps> = ({
 
   const handleClosed = () => {
     setName(sprite?.name ?? "")
+    setSpriteType(sprite?.spriteType ?? "")
     setTasks(sprite?.services.max ?? 1)
     setNameError(false)
   }
@@ -72,6 +75,14 @@ const SpriteDialog: FC<SpriteDialogProps> = ({
             size="small"
             fullWidth
             autoFocus
+          />
+
+          <TextField
+            label="Sprite Type"
+            value={spriteType}
+            onChange={(e) => setSpriteType(e.target.value)}
+            size="small"
+            fullWidth
           />
 
           {maxSpriteTasks === 0
