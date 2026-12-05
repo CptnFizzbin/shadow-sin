@@ -55,7 +55,7 @@ export const SpellCastSection: FC<SpellCastSectionProps> = ({
   const [chosenForce, setForce] = useState<number>(Math.max(1, magicAttr))
   const [drainResistanceHits, setDrainResistanceHits] = useState<number>(0)
 
-  const maxForce = Math.max(1, Math.min(magicAttr * 2, sustainingFocus?.force ?? Infinity))
+  const maxForce = Math.max(1, Math.min(magicAttr * 2, sustainingFocus?.rating ?? Infinity))
   // Choosing a focus can lower the cap below the Force already picked, so clamp rather than reset it.
   const force = Math.min(chosenForce, maxForce)
   const isOvercasting = force > magicAttr
@@ -135,7 +135,7 @@ export const SpellCastSection: FC<SpellCastSectionProps> = ({
           helperText={[
             `Magic ${magicAttr}`,
             isOvercasting && "overcasting",
-            sustainingFocus && `capped by ${sustainingFocus.name} (Force ${sustainingFocus.force})`,
+            sustainingFocus && `capped by ${sustainingFocus.name} (Force ${sustainingFocus.rating})`,
           ].filter(Boolean).join(" — ")}
         />
 

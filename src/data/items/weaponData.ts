@@ -39,13 +39,11 @@ export type WeaponData =
   & EntityWithAttack
   & EntityWithSkillLink
 
-export interface FirearmData extends WeaponData {
-  weaponType: WeaponType.firearm
-  firearmType: FirearmTypeKey
+/** The fields only a Firearm has. */
+type EntityWithFieldsForFirearm = {
   firemodes: string[]
   recoil: number
   attachmentPoints?: FirearmAttachmentPoint[]
-
   ammo: {
     size: number
     remaining: number
@@ -59,6 +57,15 @@ export interface FirearmData extends WeaponData {
       | "belt"
   }
 }
+
+export type FirearmData =
+  & ItemTraits<EquippableState>
+  & TypedAs<"itemType", ItemType.weapon>
+  & TypedAs<"weaponType", WeaponType.firearm>
+  & TypedAs<"firearmType", FirearmTypeKey>
+  & EntityWithAttack
+  & EntityWithSkillLink
+  & EntityWithFieldsForFirearm
 
 /** The fields only a Melee Weapon has. */
 type EntityWithFieldsForMeleeWeapon = {

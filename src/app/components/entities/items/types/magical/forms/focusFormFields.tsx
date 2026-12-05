@@ -66,7 +66,7 @@ export const FocusFormFields = withFieldGroup({
                 )}
               </group.AppField>
 
-              <group.AppField name="force">
+              <group.AppField name="rating">
                 {(field) => <field.CounterField label="Force" min={1} max={12} disabled={isBonded} />}
               </group.AppField>
 

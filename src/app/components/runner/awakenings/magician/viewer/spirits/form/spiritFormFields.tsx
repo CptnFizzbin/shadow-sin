@@ -20,7 +20,7 @@ interface SpiritFormFieldsProps {
 
 export const SpiritFormFields: FC<SpiritFormFieldsProps> = ({ form, tradition }) => {
   return (
-    <form.Subscribe selector={(state): [SpiritType, number] => [state.values.spiritType, state.values.force]}>
+    <form.Subscribe selector={(state): [SpiritType, number] => [state.values.spiritType, state.values.rating]}>
       {([spiritType, force]) => {
         const maxOptionalPowers = Math.floor(force / 3)
         const registryInfo = SpiritRegistry[spiritType]
@@ -41,7 +41,7 @@ export const SpiritFormFields: FC<SpiritFormFieldsProps> = ({ form, tradition })
             </form.AppField>
 
             <Stack direction="row" sx={{ gap: 2 }}>
-              <form.AppField name="force">
+              <form.AppField name="rating">
                 {(field) => (
                   <field.NumberField
                     label="Force"

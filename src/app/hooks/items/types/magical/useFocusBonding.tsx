@@ -26,7 +26,7 @@ export function useFocusBonding() {
     const bpCost = getFocusBondingBp(focus)
     const confirmed = await confirmDialog.confirm({
       title: `Bond ${focus.name}?`,
-      body: `Bonding this Force ${focus.force} ${focus.focusType} Focus during creation costs ${bpCost} BP. Once Bonded, it can be equipped and stashed freely.`,
+      body: `Bonding this Force ${focus.rating} ${focus.focusType} Focus during creation costs ${bpCost} BP. Once Bonded, it can be equipped and stashed freely.`,
       confirmLabel: `Bond for ${bpCost} BP`,
       slotProps: { confirmButton: { color: "primary" } },
     })
@@ -47,7 +47,7 @@ export function useFocusBonding() {
 
     const confirmed = await confirmDialog.confirm({
       title: `Bond ${focus.name}?`,
-      body: `Bonding this Force ${focus.force} ${focus.focusType} Focus costs ${karmaCost} Karma (you have ${currentKarma}). Once Bonded, it can be equipped and stashed freely.`,
+      body: `Bonding this Force ${focus.rating} ${focus.focusType} Focus costs ${karmaCost} Karma (you have ${currentKarma}). Once Bonded, it can be equipped and stashed freely.`,
       confirmLabel: `Bond for ${karmaCost} Karma`,
       slotProps: { confirmButton: { color: "primary" } },
     })

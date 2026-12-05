@@ -3,13 +3,13 @@ import Stack from "@mui/material/Stack"
 import Switch from "@mui/material/Switch"
 import TextField from "@mui/material/TextField"
 
-import type { ItemCharges } from "#data/items/itemCharges.ts"
+import type { UsageTrack } from "#data/entities/usageTrack.ts"
 import { withFieldGroup } from "#forms/tanstackForm/useAppForm.ts"
 import { CounterInput } from "#ui/form/inputs/counter/counterInput.tsx"
 
 import { itemFormOpts } from "./useItemForm.tsx"
 
-const newCharges: ItemCharges = { max: 1, used: 0 }
+const newCharges: UsageTrack = { max: 1, used: 0 }
 
 /**
  * Turns an Item's Charges on or off and sets their maximum and label. Lowering the maximum below

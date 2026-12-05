@@ -103,7 +103,7 @@ const powerFocus: FocusData = {
   itemType: ItemType.magical,
   magicalType: MagicalType.focus,
   focusType: FocusType.Power,
-  force: 3,
+  rating: 3,
   items: { parentId: null, childIds: [] },
 }
 

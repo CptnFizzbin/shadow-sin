@@ -61,13 +61,13 @@ export const applyBulkStateAction = createAction<{ ids: UUID[], action: ItemBulk
  * Bonded, the Focus can be Equipped and Stashed freely. Ignored unless the Item is an unbonded
  * Focus; throws from the karma reducer when the Runner has less than `karmaCost` current Karma.
  */
-export const bondFocus = createAction("gear/bondFocus", (focus: Pick<FocusData, "id" | "name" | "focusType" | "force">) => {
+export const bondFocus = createAction("gear/bondFocus", (focus: Pick<FocusData, "id" | "name" | "focusType" | "rating">) => {
   const karmaCost = getFocusBondingCost(focus)
   const entry: KarmaLedgerEntry = {
     id: crypto.randomUUID() as UUID,
     timestamp: new Date().toISOString(),
     amount: -karmaCost,
-    description: `Bonded ${focus.name} (${focus.focusType} Focus, Force ${focus.force})`,
+    description: `Bonded ${focus.name} (${focus.focusType} Focus, Force ${focus.rating})`,
     source: "bondFocus",
   }
   return { payload: { id: focus.id, karmaCost, entry } }

@@ -23,7 +23,7 @@ const defaultFormValues: FocusData = {
   itemType: ItemType.magical,
   magicalType: MagicalType.focus,
   focusType: FocusType.Power,
-  force: 1,
+  rating: 1,
   // Listed even while unset so the focus field group's field map includes them.
   spellCategory: undefined,
   spiritType: undefined,

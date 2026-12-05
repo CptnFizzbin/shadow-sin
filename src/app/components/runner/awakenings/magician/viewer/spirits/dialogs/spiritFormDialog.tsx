@@ -43,7 +43,7 @@ export const SpiritFormDialog: FC<SpiritFormDialogProps> = ({
           <SpiritFormFields form={form} tradition={tradition} />
           <Divider />
           <form.Subscribe
-            selector={(state): [SpiritType, number, boolean] => [state.values.spiritType, state.values.force, state.values.bound]}
+            selector={(state): [SpiritType, number, boolean] => [state.values.spiritType, state.values.rating, state.values.bound ?? false]}
           >
             {([spiritType, force, bound]) => <SummoningSection spiritType={spiritType} force={force} isBound={bound} />}
           </form.Subscribe>

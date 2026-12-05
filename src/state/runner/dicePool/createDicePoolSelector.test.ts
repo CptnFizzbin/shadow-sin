@@ -85,7 +85,7 @@ describe.concurrent("createDicePoolSelector sustaining penalty", () => {
       itemType: ItemType.magical,
       magicalType: MagicalType.focus,
       focusType: FocusType.Sustaining,
-      force: 3,
+      rating: 3,
       spellCategory: SpellCategory.Manipulation,
       bonded: true,
       state: ItemState.available,

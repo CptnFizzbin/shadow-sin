@@ -63,7 +63,7 @@ export const VehicleItemDetails: FC<VehicleItemDetailsProps> = ({ vehicle, onRem
         <ItemDetailsSlot.DamageTrack
           label="Physical"
           max={damageMax}
-          current={vehicle.damage.physical ?? 0}
+          current={vehicle.damage.physical}
           onChange={handleDamageChange}
         />
 

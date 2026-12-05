@@ -39,7 +39,7 @@ const SpriteDialog: FC<SpriteDialogProps> = ({
       kind: EntityKind.sprite,
       id: sprite?.id ?? NullUuid,
       name: name.trim(),
-      force: sprite?.force ?? 0,
+      rating: sprite?.rating ?? 0,
       services: {
         max: Math.min(tasks, maxSpriteTasks),
         used: sprite?.services.used ?? 0,

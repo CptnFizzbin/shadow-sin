@@ -77,7 +77,7 @@ describe.concurrent("getItemActions", () => {
       itemType: ItemType.magical,
       magicalType: MagicalType.focus,
       focusType: FocusType.Power,
-      force: 1,
+      rating: 1,
     }
     const bonded: FocusData = { ...unbonded, bonded: true }
 
