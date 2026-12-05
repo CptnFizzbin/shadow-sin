@@ -3,7 +3,7 @@
 > **Status:** In Progress
 >
 > **GitHub Issues / PRs:**
-> #438, #439, #440, #445
+> #438, #439, #440, #441, #445
 
 Player-facing helper tools for managing Matrix presence during a run: an active `MatrixNode`,
 a roster of Known Nodes, running Programs/Agents, and a Matrix Actions cheatsheet — on the
@@ -25,9 +25,8 @@ only this slice). Those stay open/deferred to later slices of this same doc.
 
 #438/#439/#440 landed the roster itself — `MatrixNodeData`/`KnownNode` types, the
 `gameState.matrix` store slice and migration, and the Known Node list/dialog/Active Node control
-on the Matrix tab (`knownNodesList.tsx`). The store slice includes `startActiveProgram`/
-`stopActiveProgram` actions, but the per-card "Load Program" picker UI described above is not
-wired up yet — still open for a follow-up slice.
+on the Matrix tab (`knownNodesList.tsx`). The store slice includes `startActiveProgram`/`stopActiveProgram` actions, and #441 adds the per-card
+"Load Program" picker and running-Program stop controls on each Known Node card.
 
 ## Open Questions
 

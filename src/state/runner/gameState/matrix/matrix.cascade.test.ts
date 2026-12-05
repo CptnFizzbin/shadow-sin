@@ -64,6 +64,17 @@ describe.concurrent("runnerRootReducer Running Program cascade", () => {
     expect(next.gameState.matrix.activePrograms).toEqual([{ sourceId: "program", nodeId: "node-1" }])
   })
 
+  it("stops every running copy of a Program when the Program is removed", () => {
+    // Arrange
+    const runner = runnerWith([makeDevice("commlink"), makeDevice("program")])
+
+    // Act
+    const next = runnerRootReducer(runner, removeItem({ id: "program" }))
+
+    // Assert
+    expect(next.gameState.matrix.activePrograms).toEqual([])
+  })
+
   it("keeps Programs whose nodes still exist", () => {
     // Arrange
     const commlink = makeDevice("commlink")
