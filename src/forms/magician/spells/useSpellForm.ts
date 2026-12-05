@@ -16,9 +16,9 @@ const defaultValues: SpellData = {
   kind: EntityKind.spell,
   id: NullUuid,
   name: "",
-  type: SpellType.Physical,
+  spellType: SpellType.Physical,
   range: SpellRange.LoS,
-  damage: SpellDamage.Physical,
+  damageType: SpellDamage.Physical,
   category: SpellCategory.Combat,
   drain: {
     type: SpellDrainType.Force,

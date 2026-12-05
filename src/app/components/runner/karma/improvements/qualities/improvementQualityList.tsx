@@ -34,7 +34,7 @@ export const ImprovementQualityList: FC = () => {
   const qualityFormDialog = useQualityFormDialog()
 
   const remainingKarma = currentKarma - totalQueuedCost
-  const negativeQualities = qualities.filter((quality) => quality.type === "negative")
+  const negativeQualities = qualities.filter((quality) => quality.polarity === "negative")
   const queuedBuyOffs = allImprovements.filter(isQualityBuyOffEntry)
   const queuedLearns = allImprovements.filter(isLearnQualityEntry)
 

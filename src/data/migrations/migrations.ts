@@ -56,6 +56,10 @@ import v20261204_00_addItemCharges from "./steps/20261204_00_addItemCharges.ts"
 import v20261204_01_addActiveCommlink from "./steps/20261204_01_addActiveCommlink.ts"
 import v20261204_02_moveVehicleStatsToAttributes from "./steps/20261204_02_moveVehicleStatsToAttributes.ts"
 import v20261205_00_backfillVehicleDamage from "./steps/20261205_00_backfillVehicleDamage.ts"
+import v20261205_00_renameArmorDamage from "./steps/20261205_00_renameArmorDamage.ts"
+import v20261205_01_renameSpellTypeAndDamage from "./steps/20261205_01_renameSpellTypeAndDamage.ts"
+import v20261205_02_renameQualityTypeToPolarity from "./steps/20261205_02_renameQualityTypeToPolarity.ts"
+import v20261205_03_dropAdeptPowerType from "./steps/20261205_03_dropAdeptPowerType.ts"
 
 export const migrations: AnyCharacterMigration[] = [
   v20250101_00_normalizeOldFormatCharacter,
@@ -115,6 +119,10 @@ export const migrations: AnyCharacterMigration[] = [
   v20261204_01_addActiveCommlink,
   v20261204_02_moveVehicleStatsToAttributes,
   v20261205_00_backfillVehicleDamage,
+  v20261205_00_renameArmorDamage,
+  v20261205_01_renameSpellTypeAndDamage,
+  v20261205_02_renameQualityTypeToPolarity,
+  v20261205_03_dropAdeptPowerType,
 ]
 
 migrations.forEach((migration, index) => {

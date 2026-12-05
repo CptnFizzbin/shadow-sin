@@ -49,7 +49,7 @@ const SpellCastDialog: FC<SpellCastDialogProps> = ({ ctrl, spell }) => {
             <Grid size={1}>
               <Label label="Type" variant="outlined" />
               <Typography sx={{ textAlign: "center" }}>
-                {spell.type}
+                {spell.spellType}
               </Typography>
             </Grid>
             <Grid size={1}>
@@ -68,7 +68,7 @@ const SpellCastDialog: FC<SpellCastDialogProps> = ({ ctrl, spell }) => {
               <Grid size={1}>
                 <Label label="Damage" variant="outlined" />
                 <Typography sx={{ textAlign: "center" }}>
-                  {spell.damage}
+                  {spell.damageType}
                 </Typography>
                 <Typography
                   variant="caption"

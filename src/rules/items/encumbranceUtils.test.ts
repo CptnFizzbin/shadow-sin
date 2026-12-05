@@ -67,7 +67,7 @@ describe.concurrent("calculateArmorTotals", () => {
     // Arrange
     const equipped = [
       armor({ name: "Armor Jacket", ballistic: 6, impact: 4 }),
-      armor({ name: "Full Body Armor", ballistic: 8, impact: 6, damage: { ballistic: 5, impact: 0 } }),
+      armor({ name: "Full Body Armor", ballistic: 8, impact: 6, armorDamage: { ballistic: 5, impact: 0 } }),
     ]
 
     // Act
@@ -102,7 +102,7 @@ describe.concurrent("calculateArmorBulk", () => {
   it("does not subtract damage, since damage doesn't reduce bulk", () => {
     // Arrange
     const equipped = [
-      armor({ name: "Full Body Armor", ballistic: 8, impact: 6, damage: { ballistic: 5, impact: 0 } }),
+      armor({ name: "Full Body Armor", ballistic: 8, impact: 6, armorDamage: { ballistic: 5, impact: 0 } }),
     ]
 
     // Act

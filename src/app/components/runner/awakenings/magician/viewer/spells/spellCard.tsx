@@ -48,10 +48,10 @@ const SpellCardRoot: FC<SpellCardProps> = ({ spell, onOpen, onToggleSustained, s
       )}
 
       <EntityCard.Layout.BodyRow sx={{ flexWrap: "wrap" }}>
-        <EntityCard.Stat label="Type" value={spell.type} />
+        <EntityCard.Stat label="Type" value={spell.spellType} />
         <EntityCard.Stat label="Range" value={spell.range} />
         <EntityCard.Stat label="Duration" value={spell.duration} />
-        {spell.dealsDamage && <EntityCard.Stat label="Damage" value={spell.damage} type="damage" />}
+        {spell.dealsDamage && <EntityCard.Stat label="Damage" value={spell.damageType} type="damage" />}
         <EntityCard.Stat label="Drain" value={formatDrainFormula(spell)} />
       </EntityCard.Layout.BodyRow>
 

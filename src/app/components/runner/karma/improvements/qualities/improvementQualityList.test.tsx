@@ -49,7 +49,7 @@ describe("ImprovementQualityList", () => {
     // Arrange
     renderList((sheet) => {
       sheet.qualities = [
-        { kind: EntityKind.quality, id: "00000000-0000-0000-0000-000000000001", name: "Uneducated", type: "negative", bpValue: 20 },
+        { kind: EntityKind.quality, id: "00000000-0000-0000-0000-000000000001", name: "Uneducated", polarity: "negative", bpValue: 20 },
       ]
       sheet.karma.current = 50
     })
@@ -64,7 +64,7 @@ describe("ImprovementQualityList", () => {
     // Arrange
     renderList((sheet) => {
       sheet.qualities = [
-        { kind: EntityKind.quality, id: "00000000-0000-0000-0000-000000000001", name: "Toughness", type: "positive", bpValue: 15 },
+        { kind: EntityKind.quality, id: "00000000-0000-0000-0000-000000000001", name: "Toughness", polarity: "positive", bpValue: 15 },
       ]
     })
 
@@ -78,7 +78,7 @@ describe("ImprovementQualityList", () => {
     // Arrange
     renderList((sheet) => {
       sheet.qualities = [
-        { kind: EntityKind.quality, id: "00000000-0000-0000-0000-000000000001", name: "Uneducated", type: "negative", bpValue: 20 },
+        { kind: EntityKind.quality, id: "00000000-0000-0000-0000-000000000001", name: "Uneducated", polarity: "negative", bpValue: 20 },
       ]
       sheet.karma.current = 50
     })

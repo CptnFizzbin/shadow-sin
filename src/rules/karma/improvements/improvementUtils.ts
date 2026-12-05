@@ -76,7 +76,7 @@ export const getImprovementCost = (entry: ImprovementEntry) => {
         kind: EntityKind.quality,
         id: entry.qualityId,
         name: entry.qualityName,
-        type: "negative",
+        polarity: "negative",
         bpValue: entry.bpValue,
       })
     case ImprovementType.initiationIncrease:

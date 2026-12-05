@@ -45,7 +45,6 @@ const stateFor = (runner: RunnerData) => ({
 
 const improvedReflexes = (reactionBonus: number): AdeptPowerData => ({
   kind: EntityKind.adeptPower,
-  type: "adeptPower",
   id: "00000000-0000-4000-8000-000000000001",
   name: "Improved Reflexes",
   rating: reactionBonus,
@@ -57,9 +56,9 @@ const increaseAgility = (sustain: Pick<SpellData, "sustained" | "sustainedOn">):
   kind: EntityKind.spell,
   id: NullUuid,
   name: "Increase Agility",
-  type: SpellType.Physical,
+  spellType: SpellType.Physical,
   range: SpellRange.Touch,
-  damage: SpellDamage.Physical,
+  damageType: SpellDamage.Physical,
   category: SpellCategory.Health,
   drain: { type: SpellDrainType.Force, value: -2 },
   dealsDamage: false,

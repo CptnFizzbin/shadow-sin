@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest"
 
 import { NullUuid } from "#common/uuid/uuidUtils.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
-import type { QualityData } from "#data/qualities/qualityData.ts"
+import type { QualityData, QualityPolarity } from "#data/qualities/qualityData.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import { RunnerStoreProvider } from "#state/runner/runnerStoreProvider.tsx"
 import { createRunnerStateStore } from "#state/runnerState.ts"
@@ -15,7 +15,7 @@ const toughness: QualityData = {
   kind: EntityKind.quality,
   id: NullUuid,
   name: "Toughness",
-  type: "positive",
+  polarity: "positive",
   bpValue: 10,
 }
 
@@ -23,11 +23,11 @@ const negativeQuality = (name: string, bpValue: number): QualityData => ({
   kind: EntityKind.quality,
   id: NullUuid,
   name,
-  type: "negative",
+  polarity: "negative",
   bpValue,
 })
 
-function renderWithQualities(qualities: QualityData[], type?: "positive" | "negative" | "all") {
+function renderWithQualities(qualities: QualityData[], polarity?: QualityPolarity | "all") {
   const runnerData = runnerDataFactory({ afterBuild: (data) => {
     data.qualities = qualities
   } })
@@ -37,7 +37,7 @@ function renderWithQualities(qualities: QualityData[], type?: "positive" | "nega
     <RunnerStoreProvider store={store}>{children}</RunnerStoreProvider>
   )
 
-  render(<QualitiesList type={type} />, { wrapper: Wrapper })
+  render(<QualitiesList polarity={polarity} />, { wrapper: Wrapper })
 
   return store
 }

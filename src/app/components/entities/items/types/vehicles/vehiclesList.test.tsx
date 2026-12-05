@@ -21,7 +21,7 @@ const bike: VehicleData = {
   attributes: { handling: 5, pilot: 1, body: 4, armor: 6, sensors: 2 },
   accel: "1/2",
   speed: 5,
-  damage: {},
+  damage: { physical: 0 },
 }
 
 const drone: VehicleData = {
@@ -35,7 +35,7 @@ const drone: VehicleData = {
   attributes: { handling: 4, pilot: 3, body: 0, armor: 0, sensors: 3 },
   accel: "5/10",
   speed: 10,
-  damage: {},
+  damage: { physical: 0 },
 }
 
 describe("VehiclesList", () => {

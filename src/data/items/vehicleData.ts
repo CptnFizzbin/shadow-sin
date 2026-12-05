@@ -1,6 +1,6 @@
 import type { DamageTrackKey } from "#data/entities/damageTrackKey.ts"
-import type { EntityDamage } from "#data/entities/entityData.ts"
 import type { EntityWithAttrs } from "#data/entities/traits/entityWithAttrs.ts"
+import type { EntityWithDamage } from "#data/entities/traits/entityWithDamage.ts"
 import type { ItemTraits } from "#data/entities/traits/itemTraits.ts"
 import type { TypedAs } from "#data/entities/traits/typedAs.ts"
 
@@ -19,9 +19,6 @@ type EntityWithFieldsForVehicle = {
   accel: `${number}/${number}`
   speed: number
   seats?: number
-  // TODO: replace with `EntityWithDamage<DamageTrackKey.physical>` once a migration gives every stored
-  // Vehicle a `physical` track (stage 4 of docs/features/0024-entity-trait-composition.md).
-  damage: Partial<EntityDamage<DamageTrackKey.physical>>
 }
 
 export type VehicleData =
@@ -30,6 +27,7 @@ export type VehicleData =
   & TypedAs<"vehicleCategory", VehicleCategory>
   & TypedAs<"vehicleType", string>
   & EntityWithAttrs
+  & EntityWithDamage<DamageTrackKey.physical>
   & EntityWithFieldsForVehicle
 
 export function isVehicleData(item: ItemData): item is VehicleData {

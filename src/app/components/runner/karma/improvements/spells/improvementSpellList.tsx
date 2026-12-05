@@ -58,7 +58,7 @@ export const ImprovementSpellList: FC = () => {
                 >
                   <ListItemText
                     primary={spell.name}
-                    secondary={`${spell.category} · ${spell.type}`}
+                    secondary={`${spell.category} · ${spell.spellType}`}
                   />
                 </ListItem>
               )

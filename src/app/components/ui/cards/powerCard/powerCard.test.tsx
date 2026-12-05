@@ -10,7 +10,6 @@ import { PowerCard } from "./powerCard.tsx"
 
 const improvedReflexes: AdeptPowerData = {
   kind: EntityKind.adeptPower,
-  type: "adeptPower",
   id: "00000000-0000-0000-0000-000000000001",
   name: "Improved Reflexes",
   rating: 2,

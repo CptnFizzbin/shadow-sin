@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2e-75c6-8fac-f89d9e5f0ac8
 name: Kestrel
 _meta_:
-  sinVersion: '2026-12-05T02:40:00Z'
+  sinVersion: '2026-12-05T13:13:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -26,13 +26,13 @@ qualities:
   - kind: quality
     id: 45fb24e3-1bcd-4190-9398-ecc344d98c20
     name: Way of the Adept (Warrior)
-    type: positive
     bpValue: 20
+    polarity: positive
   - kind: quality
     id: 550f2485-ce73-45ef-9ac7-ac884b3ecfdc
     name: Spirit Bane (Spirits of Man)
-    type: negative
     bpValue: 10
+    polarity: negative
 attributes:
   body: 4
   agility: 5
@@ -104,7 +104,6 @@ spells: []
 spirits: []
 powers:
   - kind: adeptPower
-    type: adeptPower
     id: 9b37adcf-8329-40eb-85ee-a858a7228302
     name: Improved Reflexes
     rating: 2
@@ -116,7 +115,6 @@ powers:
       - type: extraInitiativePasses
         value: 2
   - kind: adeptPower
-    type: adeptPower
     id: 4ed7e330-a227-478e-b0d6-ef77402830a5
     name: Killing Hands
     rating: 1
@@ -124,7 +122,6 @@ powers:
     effects: []
     description: Unarmed attacks may deal Physical damage and affect dual-natured critters.
   - kind: adeptPower
-    type: adeptPower
     id: ecca0910-291b-4ce7-a687-8859d5cf164d
     name: Improved Ability (Unarmed Combat)
     rating: 2
@@ -134,7 +131,6 @@ powers:
         target: Unarmed Combat
         value: 2
   - kind: adeptPower
-    type: adeptPower
     id: 0f6b166f-e759-4489-9e82-b750fe997731
     name: Critical Strike
     rating: 2
@@ -142,7 +138,6 @@ powers:
     effects: []
     description: +1 DV per rating to unarmed attacks.
   - kind: adeptPower
-    type: adeptPower
     id: d760eb96-b367-4935-8b06-a63cbeee93bf
     name: Mystic Armor
     rating: 1
@@ -150,7 +145,6 @@ powers:
     effects: []
     description: +1 Ballistic / +1 Impact armor per rating, also against astral attacks.
   - kind: adeptPower
-    type: adeptPower
     id: 6ff1f73d-40b5-458f-9cad-fb15913df01c
     name: Enhanced Perception
     rating: 1

@@ -6,7 +6,6 @@ import type { EntityWithEffects } from "#data/entities/traits/entityWithEffects.
 import type { EntityWithRating } from "#data/entities/traits/entityWithRating.ts"
 import type { EntityWithSource } from "#data/entities/traits/entityWithSource.ts"
 import type { EntityWithText } from "#data/entities/traits/entityWithText.ts"
-import type { TypedAs } from "#data/entities/traits/typedAs.ts"
 import { GameEffectDataSchema } from "#data/gameEffects/gameEffectData.ts"
 import { SourceDataSchema } from "#data/source/sourceData.ts"
 
@@ -19,8 +18,6 @@ type EntityWithFieldsForAdeptPower = {
 /** An Adept Power and the Game Effects it grants. */
 export type AdeptPowerData =
   & EntityOf<EntityKind.adeptPower>
-  // TODO: drop `type` in favour of `kind` (stage 3 of docs/features/0024-entity-trait-composition.md).
-  & TypedAs<"type", "adeptPower">
   & EntityWithText
   & EntityWithSource
   & EntityWithEffects
@@ -28,9 +25,8 @@ export type AdeptPowerData =
   & EntityWithFieldsForAdeptPower
 
 export const AdeptPowerDataSchema = z.object({
-  kind: z.literal(EntityKind.adeptPower),
-  type: z.literal("adeptPower"),
   id: z.uuid(),
+  kind: z.literal(EntityKind.adeptPower),
   name: z.string().min(1, "Name is required"),
   rating: z.number().int().min(1, "Rating must be at least 1"),
   costPerRating: z.number().min(0, "Cost per rating must be 0 or greater"),

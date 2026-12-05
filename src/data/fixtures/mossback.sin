@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2e-75c6-8fad-0332fec01fc0
 name: Mossback
 _meta_:
-  sinVersion: '2026-12-05T02:40:00Z'
+  sinVersion: '2026-12-05T13:13:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -26,19 +26,19 @@ qualities:
   - kind: quality
     id: 304ef5c6-5ae9-48af-aedc-fbfe4e1afbbd
     name: Mentor Spirit (Bear)
-    type: positive
     bpValue: 5
     description: +2 dice to Health spells and healing; may go berserk when hurt.
+    polarity: positive
   - kind: quality
     id: cb55a098-686b-438c-8a52-29e680a874ac
     name: Spirit Affinity (Beasts)
-    type: positive
     bpValue: 10
+    polarity: positive
   - kind: quality
     id: 5a084179-95e5-4ddd-a58d-d54dd5c6338a
     name: Allergy (Pollen, Mild)
-    type: negative
     bpValue: 5
+    polarity: negative
 attributes:
   body: 4
   agility: 2
@@ -118,9 +118,7 @@ spells:
     id: 0142e88c-1470-45f6-9faa-8ab5fa9d61d4
     name: Heal
     category: Health
-    type: Mana
     range: Touch
-    damage: Stun
     drain:
       type: Force
       value: -4
@@ -129,13 +127,13 @@ spells:
     voluntaryTargetsOnly: true
     description: Heals Physical damage; each net hit removes one box.
     sustainedBy: null
+    spellType: Mana
+    damageType: Stun
   - kind: spell
     id: 9a2e3e00-b011-4391-aeeb-4a8d262bcb78
     name: Confusion
     category: Illusion
-    type: Mana
     range: LoS
-    damage: Stun
     drain:
       type: Force
       value: -1
@@ -144,13 +142,13 @@ spells:
     voluntaryTargetsOnly: false
     description: Floods the target with conflicting sensory input, imposing a penalty on all tests.
     sustainedBy: null
+    spellType: Mana
+    damageType: Stun
   - kind: spell
     id: 132e0f5b-e8b4-497e-873d-cc902ac53e61
     name: Detect Enemies
     category: Detection
-    type: Mana
     range: Touch
-    damage: Stun
     drain:
       type: Force
       value: -1
@@ -159,6 +157,8 @@ spells:
     voluntaryTargetsOnly: false
     description: Detects living beings within range that intend harm to the subject.
     sustainedBy: null
+    spellType: Mana
+    damageType: Stun
 spirits:
   - kind: spirit
     id: 7a33618a-e5b1-4f26-8d80-ce868e2b8b84

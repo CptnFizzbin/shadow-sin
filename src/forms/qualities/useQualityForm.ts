@@ -13,7 +13,7 @@ const defaultValues: QualityData = {
   kind: EntityKind.quality,
   id: NullUuid,
   name: "",
-  type: "positive",
+  polarity: "positive",
   description: "",
   effects: [],
 }

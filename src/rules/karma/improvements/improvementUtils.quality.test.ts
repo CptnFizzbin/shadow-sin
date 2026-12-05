@@ -17,7 +17,7 @@ describe.concurrent("applyImprovement — learnQuality", () => {
     const entry: LearnQualityEntry = {
       id: FAKE_ID,
       type: ImprovementType.learnQuality,
-      quality: { kind: EntityKind.quality, id: "q1" as UUID, name: "Toughness", type: "positive", bpValue: 15 },
+      quality: { kind: EntityKind.quality, id: "q1" as UUID, name: "Toughness", polarity: "positive", bpValue: 15 },
     }
     const sheet = runnerDataFactory({ afterBuild: (draft) => {
       draft.karma.current = 30
@@ -43,7 +43,7 @@ describe.concurrent("applyImprovement — qualityBuyOff", () => {
       bpValue: 20,
     }
     const sheet = runnerDataFactory({ afterBuild: (draft) => {
-      draft.qualities = [{ kind: EntityKind.quality, id: "q1" as UUID, name: "Uneducated", type: "negative", bpValue: 20 }]
+      draft.qualities = [{ kind: EntityKind.quality, id: "q1" as UUID, name: "Uneducated", polarity: "negative", bpValue: 20 }]
       draft.karma.current = 40
     } })
 

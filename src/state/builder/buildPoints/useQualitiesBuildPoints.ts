@@ -13,13 +13,13 @@ export const useQualitiesBuildPoints = (): QualitiesBuildPoints => {
   const qualities = useRunnerSelector(QualitiesSelectors.selectAll)
 
   const positiveQualities = qualities
-    .filter((q) => q.type === "positive")
+    .filter((q) => q.polarity === "positive")
 
   const positiveBp = positiveQualities
     .reduce((acc, q) => acc + (q.bpValue ?? 0), 0)
 
   const negativeQualities = qualities
-    .filter((q) => q.type === "negative")
+    .filter((q) => q.polarity === "negative")
 
   const negativeBp = negativeQualities
     .reduce((acc, q) => acc + (q.bpValue ?? 0), 0)

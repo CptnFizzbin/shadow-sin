@@ -11,7 +11,7 @@ const makeQuality = (overrides: Partial<QualityData> = {}): QualityData => ({
   kind: EntityKind.quality,
   id: crypto.randomUUID() as UUID,
   name: "Pain Tolerance",
-  type: "positive",
+  polarity: "positive",
   ...overrides,
 })
 

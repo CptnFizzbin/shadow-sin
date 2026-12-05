@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2d-70b3-9673-a4adf06fa8f3
 name: Razor
 _meta_:
-  sinVersion: '2026-12-05T02:40:00Z'
+  sinVersion: '2026-12-05T13:13:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -26,23 +26,23 @@ qualities:
   - kind: quality
     id: 91edd628-8994-499d-9c59-82bed5dc59b8
     name: Guts
-    type: positive
     bpValue: 5
+    polarity: positive
   - kind: quality
     id: dc3e3df4-f6b7-41f8-9d33-af0473979748
     name: High Pain Tolerance
-    type: positive
     bpValue: 5
     rating: 2
     effects:
       - type: highPainTolerance
         target: all
         value: 2
+    polarity: positive
   - kind: quality
     id: 147a1ffd-2803-4f3c-aaa7-c4def43aa9db
     name: Code of Honor (Never harm a child)
-    type: negative
     bpValue: 5
+    polarity: negative
 attributes:
   body: 6
   agility: 5

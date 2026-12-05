@@ -15,7 +15,7 @@ interface QualityInfoDialogProps extends ControlledDialogProps<void> {
 }
 
 const QualityInfoDialog: FC<QualityInfoDialogProps> = ({ ctrl, quality }) => {
-  const bpLabel = quality.type === "positive" ? "BP Cost" : "BP Bonus"
+  const bpLabel = quality.polarity === "positive" ? "BP Cost" : "BP Bonus"
 
   const bookLabel = quality.source
     ? (bookOptions.find((option) => option.value === quality.source?.book)?.label ?? quality.source.book)
@@ -28,7 +28,7 @@ const QualityInfoDialog: FC<QualityInfoDialogProps> = ({ ctrl, quality }) => {
           <Stack sx={{ minWidth: 80 }}>
             <Label label="Type" variant="outlined" />
             <Typography sx={{ textAlign: "center", textTransform: "capitalize" }}>
-              {quality.type}
+              {quality.polarity}
             </Typography>
           </Stack>
 

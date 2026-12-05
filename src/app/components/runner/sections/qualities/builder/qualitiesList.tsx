@@ -4,6 +4,7 @@ import Typography from "@mui/material/Typography"
 import type { FC } from "react"
 
 import { useQualityFormDialog } from "#app/components/runner/sections/qualities/viewer/dialogs/qualityFormDialog.tsx"
+import type { QualityPolarity } from "#data/qualities/qualityData.ts"
 import { BuilderConfig } from "#rules/buildPoints/builderConfig.ts"
 import { useQualitiesBuildPoints } from "#state/builder/buildPoints/useQualitiesBuildPoints.ts"
 import { EditorMode } from "#state/editor/editorMode.tsx"
@@ -16,10 +17,10 @@ import { Label } from "#ui/text/label.tsx"
 import { QualitiesListItem } from "./qualitiesListItem.tsx"
 
 interface QualitiesListProps {
-  type?: "positive" | "negative" | "all"
+  polarity?: QualityPolarity | "all"
 }
 
-export const QualitiesList: FC<QualitiesListProps> = ({ type = "all" }) => {
+export const QualitiesList: FC<QualitiesListProps> = ({ polarity = "all" }) => {
   const dispatch = useRunnerStoreDispatch()
   const qualities = useRunnerSelector(QualitiesSelectors.selectAll)
   const qualitiesBuildPoints = useQualitiesBuildPoints()
@@ -28,7 +29,7 @@ export const QualitiesList: FC<QualitiesListProps> = ({ type = "all" }) => {
   let label: string
   let bpLabel: string
   let bpValue: number
-  switch (type) {
+  switch (polarity) {
     case "positive":
       label = "Positive Qualities"
       bpLabel = "Cost"
@@ -48,7 +49,7 @@ export const QualitiesList: FC<QualitiesListProps> = ({ type = "all" }) => {
   }
 
   const filteredQualities = qualities.filter(
-    (q) => type === "all" || q.type === type,
+    (q) => polarity === "all" || q.polarity === polarity,
   )
 
   return (
@@ -63,7 +64,7 @@ export const QualitiesList: FC<QualitiesListProps> = ({ type = "all" }) => {
         </Stack>
       </EditorMode.IsBuilder>
 
-      {type === "negative" && qualitiesBuildPoints.negative > BuilderConfig.qualities.maxNegativeBpBonus && (
+      {polarity === "negative" && qualitiesBuildPoints.negative > BuilderConfig.qualities.maxNegativeBpBonus && (
         <EditorMode.IsBuilder>
           <Alert severity="warning" sx={{ py: 0 }}>
             Negative qualities exceed the {BuilderConfig.qualities.maxNegativeBpBonus} BP bonus limit.

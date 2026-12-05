@@ -32,15 +32,13 @@ describe.concurrent("fixture Runners", () => {
     expect(new Set(ids).size).toBe(ids.length)
   })
 
-  it("stores valid adept powers and spirits on every fixture Runner", () => {
-    // Arrange / Act
+  describe("each fixture", () => {
     const runners = loadFixtureRunners()
 
-    // Assert
-    for (const runner of runners) {
+    it.each(runners)("'$name' stores valid adept powers and spirits on every fixture Runner", (runner) => {
       for (const power of runner.powers) expect(AdeptPowerDataSchema.safeParse(power).success).toBe(true)
       for (const spirit of runner.spirits) expect(SpiritDataSchema.safeParse(spirit).success).toBe(true)
-    }
+    })
   })
 
   it("includes a face with bioware", () => {

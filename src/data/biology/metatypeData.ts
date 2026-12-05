@@ -175,19 +175,16 @@ export const metatypes: Record<MetatypeType, MetatypeData> = {
     }),
     innatePowers: [
       {
-        type: "critterPower",
         id: "3f8a1b2c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
         name: "Concealment (Self Only)",
         source: { book: "SR4A", page: 293 },
       },
       {
-        type: "critterPower",
         id: "4a9b2c3d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
         name: "Enhanced Senses (Astral Perception)",
         source: { book: "SR4A", page: 294 },
       },
       {
-        type: "critterPower",
         id: "5b0c3d4e-6f7a-8b9c-0d1e-2f3a4b5c6d7e",
         name: "Sapience",
         source: { book: "SR4A", page: 297 },
@@ -198,7 +195,7 @@ export const metatypes: Record<MetatypeType, MetatypeData> = {
         kind: EntityKind.quality,
         id: "364b1c68-15fa-45ef-8c4c-621498a05d72",
         name: "Vanish",
-        type: "negative",
+        polarity: "negative",
         // Innate to the Pixie metatype package, not separately bought/sold BP — see Uneducated below.
         bpValue: 0,
         source: { book: "RC", page: 85 },
@@ -207,7 +204,7 @@ export const metatypes: Record<MetatypeType, MetatypeData> = {
         kind: EntityKind.quality,
         id: "38d53d59-5237-4a50-9f34-29aebb478218",
         name: "Uneducated",
-        type: "negative",
+        polarity: "negative",
         // Innate to being a sentient critter (SR4A p.94) rather than a separately bought/sold
         // Quality — priced at 0 BP here instead of the normal 20 BP a metahuman would get for it.
         bpValue: 0,

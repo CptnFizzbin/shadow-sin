@@ -53,7 +53,7 @@ describe("DamageSelectors.selectWoundInterval", () => {
           kind: EntityKind.quality,
           id: NullUuid,
           name: "Low Pain Tolerance",
-          type: "negative",
+          polarity: "negative",
           effects: [
             { type: GameEffectType.lowPainTolerance, target: DamageTrackKey.physical, value: -1 },
           ],
@@ -74,7 +74,7 @@ describe("DamageSelectors.selectWoundInterval", () => {
           kind: EntityKind.quality,
           id: NullUuid,
           name: "Extreme Pain Intolerance",
-          type: "negative",
+          polarity: "negative",
           effects: [
             { type: GameEffectType.lowPainTolerance, target: DamageTrackKey.physical, value: -10 },
           ],
@@ -159,7 +159,7 @@ describe("DamageSelectors.selectWoundInterval", () => {
           kind: EntityKind.quality,
           id: NullUuid,
           name: "High Pain Tolerance",
-          type: "positive",
+          polarity: "positive",
           effects: [
             { type: GameEffectType.highPainTolerance, target: DamageTrackKey.stun, value: 1 },
           ],
@@ -180,7 +180,7 @@ describe("DamageSelectors.selectWoundInterval", () => {
           kind: EntityKind.quality,
           id: NullUuid,
           name: "High Pain Tolerance",
-          type: "positive",
+          polarity: "positive",
           effects: [
             { type: GameEffectType.highPainTolerance, target: "all", value: 1 },
           ],
@@ -211,7 +211,7 @@ describe("DamageSelectors.selectWoundIntervalOffset", () => {
           kind: EntityKind.quality,
           id: NullUuid,
           name: "High Pain Tolerance",
-          type: "positive",
+          polarity: "positive",
           effects: [
             { type: GameEffectType.highPainTolerance, target: DamageTrackKey.stun, value: 1 },
           ],
@@ -232,7 +232,7 @@ describe("DamageSelectors.selectWoundIntervalOffset", () => {
           kind: EntityKind.quality,
           id: NullUuid,
           name: "High Pain Tolerance",
-          type: "positive",
+          polarity: "positive",
           effects: [
             { type: GameEffectType.highPainTolerance, target: "all", value: 1 },
           ],
@@ -281,7 +281,7 @@ describe("DamageSelectors.selectWoundModForTrack", () => {
           kind: EntityKind.quality,
           id: NullUuid,
           name: "High Pain Tolerance",
-          type: "positive",
+          polarity: "positive",
           effects: [
             { type: GameEffectType.highPainTolerance, target: DamageTrackKey.physical, value: 1 },
           ],
@@ -303,7 +303,7 @@ describe("DamageSelectors.selectWoundModForTrack", () => {
           kind: EntityKind.quality,
           id: NullUuid,
           name: "High Pain Tolerance",
-          type: "positive",
+          polarity: "positive",
           effects: [
             { type: GameEffectType.highPainTolerance, target: DamageTrackKey.physical, value: 1 },
           ],
@@ -392,7 +392,7 @@ describe("DamageSelectors.track", () => {
           kind: EntityKind.quality,
           id: NullUuid,
           name: "Low Pain Tolerance",
-          type: "negative",
+          polarity: "negative",
           effects: [
             { type: GameEffectType.lowPainTolerance, target: DamageTrackKey.stun, value: -1 },
           ],

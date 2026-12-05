@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2f-73aa-b7cf-add084758908
 name: Echo
 _meta_:
-  sinVersion: '2026-12-05T02:40:00Z'
+  sinVersion: '2026-12-05T13:13:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -27,13 +27,13 @@ qualities:
   - kind: quality
     id: 9cbdb1b3-3c96-4fe9-bb62-00e4d3c80785
     name: Codeslinger (Spoof)
-    type: positive
     bpValue: 10
+    polarity: positive
   - kind: quality
     id: 0565945d-91a4-4158-9a30-01050bc3e4d3
     name: Paranoia (Being Deleted)
-    type: negative
     bpValue: 10
+    polarity: negative
 attributes:
   body: 0
   agility: 0

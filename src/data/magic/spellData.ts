@@ -51,9 +51,9 @@ export interface SpellData {
   kind: EntityKind.spell
   id: string
   name: string
-  type: SpellType
+  spellType: SpellType
   range: SpellRange
-  damage: SpellDamage
+  damageType: SpellDamage
   category: SpellCategory
   drain: {
     type: SpellDrainType
@@ -80,9 +80,9 @@ export const SpellDataSchema = z.object({
   kind: z.literal(EntityKind.spell),
   id: z.uuid(),
   name: z.string().min(1, "Name is required"),
-  type: z.enum(SpellType),
+  spellType: z.enum(SpellType),
   range: z.enum(SpellRange),
-  damage: z.enum(SpellDamage),
+  damageType: z.enum(SpellDamage),
   category: z.enum(SpellCategory),
   drain: z.object({
     type: z.enum(SpellDrainType),
