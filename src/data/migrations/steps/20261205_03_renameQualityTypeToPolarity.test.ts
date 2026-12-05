@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import migration from "./20261205_02_renameQualityTypeToPolarity.ts"
+import migration from "./20261205_03_renameQualityTypeToPolarity.ts"
 
 describe.concurrent("renameQualityTypeToPolarity", () => {
   it("renames a Quality's type to polarity", () => {
