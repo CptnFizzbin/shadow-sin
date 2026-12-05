@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import migration from "./20261205_07_makeContactsEntities.ts"
+import migration from "./20261205_08_makeContactsEntities.ts"
 
 describe.concurrent("makeContactsEntities", () => {
   it("gives a Contact its kind and keeps its id", () => {

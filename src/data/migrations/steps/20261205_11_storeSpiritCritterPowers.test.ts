@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import migration from "./20261205_10_storeSpiritCritterPowers.ts"
+import migration from "./20261205_11_storeSpiritCritterPowers.ts"
 
 describe.concurrent("storeSpiritCritterPowers", () => {
   it("fills in a Spirit's optional power from the critter-power catalogue", () => {

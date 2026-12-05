@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import migration from "./20261205_09_renameAdeptPowers.ts"
+import migration from "./20261205_10_renameAdeptPowers.ts"
 
 const killingHands = { kind: "adeptPower", id: "00000000-0000-4000-8000-000000000001", name: "Killing Hands" }
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import migration from "./20261205_05_backfillVehicleDamage.ts"
+import migration from "./20261205_06_backfillVehicleDamage.ts"
 
 describe.concurrent("backfillVehicleDamage", () => {
   it("gives a Vehicle without damage an undamaged Physical track", () => {

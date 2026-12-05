@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import migration from "./20261205_06_splitCommlinkFromDevice.ts"
+import migration from "./20261205_07_splitCommlinkFromDevice.ts"
 
 describe.concurrent("splitCommlinkFromDevice", () => {
   it("renames a Commlink's model and operating system fields", () => {
