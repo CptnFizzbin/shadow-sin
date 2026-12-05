@@ -17,7 +17,7 @@ import {
 } from "#data/magic/spellData.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
-import { getItemCatalog } from "#data/runner/runnerTraits.ts"
+import { getItemCatalog } from "#data/runner/runnerData.ts"
 import { SkillKey } from "#data/skills/skillKey.ts"
 import { loadMouse } from "#testUtils/fixtures/characters/mouse.ts"
 

@@ -14,7 +14,7 @@ import { focusEffectTag, FocusType } from "#data/magic/focusData.ts"
 import { SpellCategory } from "#data/magic/spellData.ts"
 import { SpiritType } from "#data/magic/spiritData.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
-import { getItemCatalog } from "#data/runner/runnerTraits.ts"
+import { getItemCatalog } from "#data/runner/runnerData.ts"
 import { SkillKey } from "#data/skills/skillKey.ts"
 import { DicePoolModSelectors } from "#state/runner/gameEffects/dicePoolMods.selector.ts"
 

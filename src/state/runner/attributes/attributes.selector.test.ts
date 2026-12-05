@@ -29,7 +29,7 @@ import { NodeType } from "#data/matrix/nodeType.ts"
 import type { AdeptPowerData } from "#data/powers/adeptPowerData.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
-import { getItemCatalog } from "#data/runner/runnerTraits.ts"
+import { getItemCatalog } from "#data/runner/runnerData.ts"
 
 import { AttrSelectors } from "./attributes.selector.ts"
 

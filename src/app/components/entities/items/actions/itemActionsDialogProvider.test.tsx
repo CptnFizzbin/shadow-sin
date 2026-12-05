@@ -11,7 +11,7 @@ import type { FocusData } from "#data/items/magicalData.ts"
 import { MagicalType } from "#data/items/magicalData.ts"
 import { FocusType } from "#data/magic/focusData.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
-import { getItemCatalog } from "#data/runner/runnerTraits.ts"
+import { getItemCatalog } from "#data/runner/runnerData.ts"
 import { renderInBuilder, renderWithProviders } from "#testUtils/renderUtils.tsx"
 
 import { ItemActionsDialogProvider } from "./itemActionsDialogProvider.tsx"

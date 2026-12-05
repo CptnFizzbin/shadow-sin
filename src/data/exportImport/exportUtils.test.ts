@@ -6,7 +6,7 @@ import { createItem, createItemMap } from "#data/items/itemData.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import type { LicenseData } from "#data/items/licenseData.ts"
 import type { SinData } from "#data/items/sinData.ts"
-import { getItemCatalog } from "#data/runner/runnerTraits.ts"
+import { getItemCatalog } from "#data/runner/runnerData.ts"
 
 import type { GearTreeNode } from "./exportUtils.ts"
 import { gearFromTree, gearToTree, runnerDataToYaml, yamlToRunnerData } from "./exportUtils.ts"

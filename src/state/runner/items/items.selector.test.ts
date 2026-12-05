@@ -12,7 +12,7 @@ import { ItemType } from "#data/items/itemType.ts"
 import type { ItemCatalog } from "#data/items/itemUtils.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
-import { getItemCatalog } from "#data/runner/runnerTraits.ts"
+import { getItemCatalog } from "#data/runner/runnerData.ts"
 
 import { ItemSelectors } from "./items.selector.ts"
 
