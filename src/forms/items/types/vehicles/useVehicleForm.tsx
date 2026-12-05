@@ -137,7 +137,7 @@ function vehicleToFormState(vehicle: VehicleData): VehicleFormState {
     seats: vehicle.seats,
     rating: typeof vehicle.rating === "number" ? vehicle.rating : undefined,
     damage: {
-      physical: vehicle.damage?.physical ?? 0,
+      physical: vehicle.damage.physical ?? 0,
     },
   }
 }

@@ -21,6 +21,7 @@ const bike: VehicleData = {
   attributes: { handling: 5, pilot: 1, body: 4, armor: 6, sensors: 2 },
   accel: "1/2",
   speed: 5,
+  damage: {},
 }
 
 describe("VehiclesSectionContent", () => {
