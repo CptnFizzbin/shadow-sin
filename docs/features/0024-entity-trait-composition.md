@@ -38,7 +38,8 @@ All resolved.
 - [x] **Schema composition** — accepted: each trait gets its own Zod schema and guard, and concrete schemas are
       composed from them. This lifts `0015`'s ban on a codebase-wide schema-composition pattern; see
       [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md).
-- [x] **Trait naming** — every trait is named `EntityWith*`. Fields that only one type has go in that type's
+- [x] **Trait naming** — every trait is named `EntityWith*`, apart from the generic building blocks (`EntityOf`,
+      `TypedAs`, `CollectionOf`) and `Credential`. Fields that only one type has go in that type's
       `EntityWithFieldsFor<Type>` trait. Kept standalone even though few types use them: the traits that already
       have guards (`EntityWithQualities`, `EntityWithSkills`, `EntityWithBiology`), plus `EntityWithEdge` and
       `EntityWithInitiative`, split out so Spirits, Sprites and drones can take them later.
@@ -70,10 +71,10 @@ All resolved.
 - **Entity** (`GLOSSARY.md`) — Contacts and Critter Powers join the Entity kinds.
 - **Force** (`GLOSSARY.md`) — new entry: the name a Spirit's, Sprite's or Focus's Rating is shown under. There is no
   separate Force value.
-- **Critter Power** (`GLOSSARY.md`) — new entry: an ability a Spirit has.
+- **Critter Power** (`GLOSSARY.md`) — new entry: an innate ability of a Spirit or other paranormal being.
 - **Sprite** (`GLOSSARY.md`) — gains a sprite type, like a Spirit's spirit type; its strength is its Force.
 - **Trait** — a code-level term for one capability an Entity type is built from. Not a domain term, so not in
-  `GLOSSARY.md`; distinct from a **Quality**, which players sometimes call a "trait".
+  `GLOSSARY.md`, and unrelated to a **Quality**.
 
 ## Field clashes
 
@@ -102,7 +103,7 @@ Smaller inconsistencies, fixed in the same stages:
 - Matrix Node declares `matrix?: never` to rule the field out; once traits are opt-in it simply doesn't include
   `EntityWithMatrix`.
 - Three schemas are misspelt `…Schmea` (`EntityWithAttrsSchmea`, `EntityWithItemsSchmea`, `EntityWithSkillsSchmea`).
-- The per-type allowed Item States should be checked against `EntityWithState<S>` with `satisfies`.
+- The per-type lists of allowed Item States aren't tied to the type's own state field, so the two can drift apart.
 
 ## Rough Interface Sketches
 
@@ -255,7 +256,7 @@ Each stage is one PR, stacked on the one before it.
 | # | Stage | Scope | Gate |
 |---|---|---|---|
 | 1 | docs | This feature doc, [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md) and the `GLOSSARY.md` terms. | |
-| 2 | foundation | Type-only: the generic, identity, stat, gear and combat traits and `ItemTraits<S>` under `src/data/entities/traits/`; Rating becomes opt-in; recompose the types whose stored shape doesn't change. | |
+| 2 | foundation | Type-only: the generic, identity, stat, gear and combat traits and `ItemTraits<S>` under `src/data/entities/traits/`; Rating becomes opt-in; recompose the types whose stored shape doesn't change; check each type's allowed Item States against `EntityWithState<S>`. | |
 | 3 | damage-and-type-renames | Migrations: Armor `damage` → `armorDamage`; Spell `damage` → `damageType` and `type` → `spellType`; Quality `type` → `polarity`; drop Adept Power's `type`. | |
 | 4 | force-and-usage-track | Migrations: `force` → `rating`; one `UsageTrack` for charges and services; backfill Vehicle `damage`. | |
 | 5 | device-and-sprite | Migrations: split Commlink from Device, rename its fields, drop the derived fields. Types: add the optional `spriteType`. | |

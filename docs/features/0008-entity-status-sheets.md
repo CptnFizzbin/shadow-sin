@@ -12,7 +12,7 @@ Viewer-side StatusSheets.
 | Thing | Type | Key Stats |
 |---|---|---|
 | **Spirit** | Entity | Force, Services owed, Physical damage track |
-| **Sprite** | Entity | Level, Services owed, Matrix damage track |
+| **Sprite** | Entity | Force, Services owed, Matrix damage track |
 | **Vehicle** | Item (`ItemType.vehicle`) | Pilot, Sensor, Armor, Body, Physical damage track |
 | **Drone** | Vehicle (conceptual subtype) | Same as Vehicle |
 | **Commlink / matrix device** | Item | Device Rating, Matrix damage track |
@@ -53,7 +53,7 @@ matrix devices are stored as Items in `RunnerData.gear`. `ItemData` has no damag
   here only because it shares the StatusSheet need, not because it's a distinct category from
   Entity the way the table above implies.
 - **Spirit** — magical being with Force and Services owed; Physical damage track
-- **Sprite** — matrix being with Level and Services owed; Matrix damage track
+- **Sprite** — matrix being with Force and Services owed; Matrix damage track
 - **Vehicle** — Item with its own stat block; Physical damage track
 - **Drone** — conceptual Vehicle subtype; no mechanical distinction in the data model
 - **StatusSheet** — the Viewer-side tracking view for an Entity (including Vehicle)

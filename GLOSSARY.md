@@ -70,8 +70,7 @@ _Avoid_: value (say **Raw Value** or Rating); confusing with **AI Rating**, an u
 AI-metatype value
 
 **Force**:
-The **Rating** of a Spirit, Sprite or **Focus**, called Force for those Entities. It is not a
-separate value: a Spirit's Force is its Rating.
+The **Rating** of a Spirit, Sprite or **Focus**, called Force for those Entities.
 _Avoid_: level (for Sprites), power
 
 **Raw Value**:
@@ -253,7 +252,7 @@ inanimate body) to act in the physical world.
 
 **Critter Power**:
 An innate ability of a Spirit or other paranormal being, such as Materialization or Fear. Each one
-is an **Entity**; a Spirit has its own set of them.
+is an **Entity**.
 _Avoid_: spirit power, power (too broad — see **Adept Power**)
 
 **Adept Power**:
