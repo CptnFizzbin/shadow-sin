@@ -119,7 +119,9 @@ its own node.
   join `AttributeKey`; `accel` and `speed` stay as Vehicle's own plain fields (not independently
   tested) — `pilot`/`sensor`'s membership ships without a rulebook citation, an explicit,
   recorded waiver of AGENTS.md's citation policy for this feature only (see Open Questions).
-- No new codebase-wide Zod schema-composition pattern. Every existing schema (`ArmorDataSchema`,
+- No new codebase-wide Zod schema-composition pattern — lifted by
+  [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md), which composes every Entity schema from
+  per-trait schemas; [`0024`](./0024-entity-trait-composition.md) carries that out. Every existing schema (`ArmorDataSchema`,
   `MatrixNodeDataSchema`, ~12 others) hand-duplicates its full field list today, several not yet
   wired to a real validator ("kept for parity" per `ArmorDataSchema`'s own comment) — cleaning
   that up is a separate dead-code pass, not this feature's problem. The only place this feature
@@ -329,5 +331,5 @@ interface LanguageSkillData {
   `isReal` informally from `rating`; this doc promotes it to a real stored field.
 - [`docs/features/0024-entity-trait-composition.md`](./0024-entity-trait-composition.md) — continues this
   decomposition: every Entity type becomes an intersection of capability traits.
-  [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md) proposes lifting the schema-composition
-  constraint above.
+  [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md) lifts the schema-composition constraint
+  above.

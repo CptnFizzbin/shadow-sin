@@ -16,21 +16,11 @@ Entity whether or not it means anything, the same field name (`damage`, `type`) 
 types, and Force is stored as a second Rating. Composing every type from the same traits makes each capability exist
 exactly once, so code written against a trait (a selector, a guard, a form section) works on every type that has it.
 
-The decision that concrete types are trait intersections, and the proposal to give every trait its own Zod schema,
-are recorded in [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md).
+The decision that concrete types are trait intersections, each trait with its own Zod schema, is recorded in [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md).
 
 ## Open Questions
 
-- [ ] **Ammo direction** (gates stage 4) — a firearm's `ammo { size, remaining, type }` counts *down*, while
-      `UsageTrack { max, used }` counts *up*. Convert ammo to a `UsageTrack` (and migrate stored Firearms), or keep
-      ammo as its own shape and leave Firearm out of the usage-track unification?
-- [ ] **Sprite types and default** (gates stage 5) — which values `SpriteType` has, and which one existing Sprites
-      are backfilled with when `spriteType` is added.
-- [ ] **Schema composition** (gates stage 9) — whether to lift `0015`'s ban on a codebase-wide Zod
-      schema-composition pattern. Proposed in [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md);
-      stage 9 starts only once that ADR is accepted.
-
-### Resolved
+All resolved.
 
 - [x] **Force** — stored as the Entity's Rating (`EntityWithRating`), not a separate field. Spirits, Sprites and
       Foci display it as "Force".
@@ -40,7 +30,14 @@ are recorded in [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections
       Every other Entity opts in to a Rating explicitly, required or optional per type.
 - [x] **Derived Device fields** — `dataProcessing` and `programSlots` are derived, so they are dropped from stored
       data.
-- [x] **Sprite subtype** — Sprites get a `spriteType` discriminant, matching a Spirit's `spiritType`.
+- [x] **Sprite subtype** — Sprites get a `spriteType` discriminant, matching a Spirit's `spiritType`. It is an
+      optional free-text `string`: no fixed list of sprite types and no backfilled default. A fixed list can come
+      later.
+- [x] **Ammo direction** — a Firearm's `ammo { size, remaining, type }` counts down and keeps its own shape; it does
+      not become a `UsageTrack`. `UsageTrack` covers Item charges and Spirit/Sprite services only.
+- [x] **Schema composition** — accepted: each trait gets its own Zod schema and guard, and concrete schemas are
+      composed from them. This lifts `0015`'s ban on a codebase-wide schema-composition pattern; see
+      [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md).
 - [x] **Trait naming** — every trait is named `EntityWith*`. Fields that only one type has go in that type's
       `EntityWithFieldsFor<Type>` trait. Kept standalone even though few types use them: the traits that already
       have guards (`EntityWithQualities`, `EntityWithSkills`, `EntityWithBiology`), plus `EntityWithEdge` and
@@ -64,9 +61,9 @@ are recorded in [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections
 - Spirit attributes stay derived from Force and spirit type, never stored — the "derive, don't snapshot" rule from
   [`0015`](./0015-entity-interface-decomposition.md) and [ADR-0023](../adr/0023-matrix-presence-on-the-entity.md).
 - `EntityWithItems` stays single-parent, as `0015` decided.
-- Until [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md) is accepted, `0015`'s ban on a
-  codebase-wide Zod schema-composition pattern still holds: stages 2–8 change types and migrations, not schema
-  structure.
+- Concrete Zod schemas are composed from per-trait schemas
+  ([ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md)); stage 9 makes that change across the
+  codebase, so stages 2–8 change types and migrations, not schema structure.
 
 ## Domain Notes
 
@@ -88,7 +85,7 @@ changes.
 | `damage` means three things | `EntityWithDamage` (damage track boxes), `ArmorData.damage { ballistic, impact }` (armor degradation), `SpellData.damage` (Physical or Stun) | Keep `damage` for the damage-track trait. Rename Armor's to `armorDamage` and Spell's to `damageType`. | Armor, Spell |
 | `type` means three things | `QualityData.type` (positive or negative), `SpellData.type` (Physical or Mana), `PowerData.type` (duplicates `kind` on Adept Power) | Rename to `polarity` and `spellType`; drop `PowerData.type` in favour of `kind`. | Quality, Spell, Adept Power |
 | Force is a second Rating | `SpiritData.force`, `SpriteData.force`, `FocusData.force`, while the glossary calls a Spirit's Force its Rating | Store as `rating` via `EntityWithRating`; the UI labels it Force. | Spirit, Sprite, Focus |
-| One usage track, three shapes | Item charges `{ max, used, label? }`, Spirit/Sprite services `{ max, used }`, Firearm ammo `{ size, remaining }` | One `UsageTrack` value type; ammo depends on the open question above. | Firearm, if ammo moves |
+| One usage track, three shapes | Item charges `{ max, used, label? }`, Spirit/Sprite services `{ max, used }`, Firearm ammo `{ size, remaining }` | One `UsageTrack` value type for charges and services. Ammo counts down and keeps its own shape. | None |
 | Five kinds don't extend `EntityData` | Spirit, Sprite, Spell, Complex Form and Quality redeclare `id` and `name`; Spirit has no description, source or effects; Sprite's source is an inline `{ book, page }`; `id` is a `string` on some and a `UUID` on others | Compose from `EntityOf` plus the identity traits. | None (new fields are optional) |
 | Rating is on every Entity | `EntityData.rating?` appears where it means nothing | Opt in through `EntityWithRating`, required or `Partial` per type. | None |
 | Damage tracks aren't typed | `EntityWithDamage` is a string-keyed record; `RunnerData` restates its three keys; a Vehicle's `damage` is optional | `EntityWithDamage<T>` over the tracks the type has; backfill Vehicle `damage` (`0015` slice 3). | Vehicle |
@@ -230,7 +227,7 @@ type OtherItemData = ItemTraits<EquippableState> & TypedAs<"itemType", ItemType.
 type SpiritData = EntityOf<EntityKind.spirit> & TypedAs<"spiritType", SpiritType> & EntityWithText
   & EntityWithSource & EntityWithRating & EntityWithServices
   & EntityWithDamage<DamageTrackKey.physical | DamageTrackKey.stun> & CollectionOf<"powers", CritterPowerData>
-type SpriteData = EntityOf<EntityKind.sprite> & TypedAs<"spriteType", SpriteType> & EntityWithText
+type SpriteData = EntityOf<EntityKind.sprite> & Partial<TypedAs<"spriteType", string>> & EntityWithText
   & EntityWithSource & EntityWithRating & EntityWithServices & EntityWithDamage<DamageTrackKey.matrix>
 type SpellData = EntityOf<EntityKind.spell> & TypedAs<"spellType", SpellType> & TypedAs<"category", SpellCategory>
   & EntityWithText & EntityWithSource & EntityWithEffects & EntityWithFieldsForSpell
@@ -260,12 +257,12 @@ Each stage is one PR, stacked on the one before it.
 | 1 | docs | This feature doc, [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md) and the `GLOSSARY.md` terms. | |
 | 2 | foundation | Type-only: the generic, identity, stat, gear and combat traits and `ItemTraits<S>` under `src/data/entities/traits/`; Rating becomes opt-in; recompose the types whose stored shape doesn't change. | |
 | 3 | damage-and-type-renames | Migrations: Armor `damage` → `armorDamage`; Spell `damage` → `damageType` and `type` → `spellType`; Quality `type` → `polarity`; drop Adept Power's `type`. | |
-| 4 | force-and-usage-track | Migrations: `force` → `rating`; one `UsageTrack`; backfill Vehicle `damage`. | Ammo direction |
-| 5 | device-and-sprite | Migrations: split Commlink from Device, rename its fields, drop the derived fields; add `spriteType`. | Sprite types |
+| 4 | force-and-usage-track | Migrations: `force` → `rating`; one `UsageTrack` for charges and services; backfill Vehicle `damage`. | |
+| 5 | device-and-sprite | Migrations: split Commlink from Device, rename its fields, drop the derived fields. Types: add the optional `spriteType`. | |
 | 6 | recompose-magic-kinds | Rebuild Spirit, Sprite, Spell and Quality on `EntityOf` and the identity traits. | |
 | 7 | new-entity-kinds | Add the Contact and Critter Power kinds; migrate Contacts and Spirit powers; make sure Contacts arriving through a Data Packet or a GM import get a `kind`. | |
 | 8 | runner-split | Edge, Initiative, Biology, the Runner-only fields and the collections on `RunnerData`; a guard per new trait. | |
-| 9 | schemas-and-guards | One Zod schema and guard per trait, concrete schemas composed from them; fix the `Schmea` misspellings. | ADR-0026 accepted |
+| 9 | schemas-and-guards | One Zod schema and guard per trait, concrete schemas composed from them; fix the `Schmea` misspellings. | |
 
 ## Out of Scope
 
@@ -279,8 +276,7 @@ Each stage is one PR, stacked on the one before it.
 ## Related Features
 
 - [`0015-entity-interface-decomposition.md`](./0015-entity-interface-decomposition.md) — the first capability
-  interfaces; this doc finishes the decomposition and, through ADR-0026, proposes lifting its schema-composition
-  ban.
+  interfaces; this doc finishes the decomposition, and ADR-0026 lifts its schema-composition ban.
 - [`0023-item-charges.md`](./0023-item-charges.md) — Item charges, which become a `UsageTrack`.
 - [`0021-item-states.md`](./0021-item-states.md) — the allowed Item States that `EntityWithState<S>` takes.
 - [`0004-contact-legwork-rolls.md`](./0004-contact-legwork-rolls.md) — Contacts, which become an Entity kind.
