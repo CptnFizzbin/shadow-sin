@@ -1,8 +1,11 @@
+import type { ItemTraits } from "#data/entities/traits/itemTraits.ts"
+import type { TypedAs } from "#data/entities/traits/typedAs.ts"
 import type { FocusType } from "#data/magic/focusData.ts"
 import type { SpellCategory } from "#data/magic/spellData.ts"
 import type { SpiritType } from "#data/magic/spiritData.ts"
 
 import type { ItemData } from "./itemData.ts"
+import type { EquippableState } from "./itemState.ts"
 import { ItemType } from "./itemType.ts"
 
 /** The kinds of Magical gear. */
@@ -15,18 +18,14 @@ export const MagicalTypeLabel: Record<MagicalType, string> = {
 }
 
 /** Gear with a magical nature, such as a Focus. */
-export interface MagicalData extends ItemData {
-  itemType: ItemType.magical
-  magicalType: MagicalType
-}
+type MagicalData =
+  & ItemTraits<EquippableState>
+  & TypedAs<"itemType", ItemType.magical>
+  & TypedAs<"magicalType", MagicalType>
 
-/**
- * A Focus: owning one does nothing by itself. Once Bonded it can be Equipped (and Stashed) freely,
- * and only a Bonded, Equipped Focus adds its Game Effects.
- */
-export interface FocusData extends MagicalData {
-  magicalType: MagicalType.focus
-  focusType: FocusType
+/** The fields only a Focus has. */
+type EntityWithFieldsForFocus = {
+  // TODO: store Force as the Focus's `rating` (stage 4 of docs/features/0024-entity-trait-composition.md).
   force: number
   /** The spell category the Focus is tied to, when its type links to one. */
   spellCategory?: SpellCategory
@@ -35,6 +34,17 @@ export interface FocusData extends MagicalData {
   /** Whether this Focus is Bonded to the Runner. */
   bonded?: boolean
 }
+
+/**
+ * A Focus: owning one does nothing by itself. Once Bonded it can be Equipped (and Stashed) freely,
+ * and only a Bonded, Equipped Focus adds its Game Effects.
+ */
+export type FocusData =
+  & ItemTraits<EquippableState>
+  & TypedAs<"itemType", ItemType.magical>
+  & TypedAs<"magicalType", MagicalType.focus>
+  & TypedAs<"focusType", FocusType>
+  & EntityWithFieldsForFocus
 
 function isMagicalData(item: ItemData): item is MagicalData {
   return item.itemType === ItemType.magical

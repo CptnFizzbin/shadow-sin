@@ -1,6 +1,5 @@
-import { z } from "zod"
-
 import { ItemType } from "./itemType.ts"
+import type { ItemDataFor } from "./itemUtils.ts"
 
 /**
  * Where an Item is right now. Exactly one applies at a time, and the Item's type decides which it
@@ -19,15 +18,27 @@ export enum ItemState {
   stashed = "stashed",
 }
 
-export const ItemStateSchema = z.enum(ItemState) satisfies z.ZodType<ItemState>
-
 const equippable = [ItemState.equipped, ItemState.available, ItemState.stashed] as const
 const implantable = [ItemState.implanted, ItemState.available, ItemState.stashed] as const
 const consumable = [ItemState.active, ItemState.available, ItemState.stashed] as const
 const carryOnly = [ItemState.available, ItemState.stashed] as const
 
-/** The states each `ItemType` can be in, most active first. */
-export const itemStatesByType: Record<ItemType, readonly ItemState[]> = {
+/** The states of an Item that can be Equipped. */
+export type EquippableState = typeof equippable[number]
+/** The states of an Item that can be Implanted. */
+export type ImplantableState = typeof implantable[number]
+/** The states of an Item that can be consumed. */
+export type ConsumableState = typeof consumable[number]
+/** The states of an Item that can only be carried or Stashed. */
+export type CarryOnlyState = typeof carryOnly[number]
+
+// An `ItemType` with no Item type of its own (`ItemType.firearm`) may be in any state.
+type StatesAllowedBy<T extends ItemType> = [ItemDataFor<T>] extends [never]
+  ? ItemState
+  : NonNullable<ItemDataFor<T>["state"]>
+
+// Ties each list to the `state` field of its type's Item type, so the two can't drift apart.
+const statesByType = {
   [ItemType.weapon]: equippable,
   [ItemType.firearm]: equippable,
   [ItemType.armor]: equippable,
@@ -43,4 +54,7 @@ export const itemStatesByType: Record<ItemType, readonly ItemState[]> = {
   [ItemType.sin]: carryOnly,
   [ItemType.license]: carryOnly,
   [ItemType.firearmAccessory]: carryOnly,
-}
+} satisfies { [T in ItemType]: readonly StatesAllowedBy<T>[] }
+
+/** The states each `ItemType` can be in, most active first. */
+export const itemStatesByType: Record<ItemType, readonly ItemState[]> = statesByType

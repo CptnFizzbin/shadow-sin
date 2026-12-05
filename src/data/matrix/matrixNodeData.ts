@@ -1,9 +1,15 @@
 import { z } from "zod"
 
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
-import type { EntityData } from "#data/entities/entityData.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
+import type { EntityOf } from "#data/entities/traits/entityOf.ts"
 import type { EntityWithAttrs } from "#data/entities/traits/entityWithAttrs.ts"
+import type { EntityWithEffects } from "#data/entities/traits/entityWithEffects.ts"
+import type { EntityWithRating } from "#data/entities/traits/entityWithRating.ts"
+import type { EntityWithSource } from "#data/entities/traits/entityWithSource.ts"
+import type { EntityWithText } from "#data/entities/traits/entityWithText.ts"
+import type { EntityWithWireless } from "#data/entities/traits/entityWithWireless.ts"
+import type { TypedAs } from "#data/entities/traits/typedAs.ts"
 import { GameEffectDataSchema } from "#data/gameEffects/gameEffectData.ts"
 import { SourceDataSchema } from "#data/source/sourceData.ts"
 
@@ -21,21 +27,22 @@ export type MatrixWireless = boolean | "removed"
  * field (see {@link EntityMatrixData}). See GLOSSARY.md's **Node** and **Known Node** glossary
  * entries.
  */
-export interface MatrixNodeData extends EntityData, EntityWithAttrs {
-  kind: EntityKind.matrixNode
-  nodeType: NodeType
-  /** The node's wireless antenna. Unset is treated as `true`. */
-  wireless?: MatrixWireless
-  /** A node can't present a node of its own. */
-  matrix?: never
-}
+export type MatrixNodeData =
+  & EntityOf<EntityKind.matrixNode>
+  & TypedAs<"nodeType", NodeType>
+  & EntityWithText
+  & EntityWithSource
+  & EntityWithEffects
+  & Partial<EntityWithRating>
+  & EntityWithAttrs
+  & EntityWithWireless
 
 /**
  * The parts of a {@link MatrixNodeData} an Entity sets on its own `matrix` field. When the node is
  * resolved, a missing name, source or Rating comes from the Entity; effects and description never
  * do, and Node Type defaults to general.
  */
-export type EntityMatrixData = Partial<Omit<MatrixNodeData, "kind" | "id" | "matrix">>
+export type EntityMatrixData = Partial<Omit<MatrixNodeData, "kind" | "id">>
 
 /**
  * An Entity's `matrix` field. Unset means its type's default — see `getDefaultMatrixPresence`, which

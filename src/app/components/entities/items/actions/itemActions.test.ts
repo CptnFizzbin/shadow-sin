@@ -72,7 +72,8 @@ describe.concurrent("getItemActions", () => {
   it("offers Bond first for an unbonded Focus, and Equip and Unbond once it's Bonded", () => {
     // Arrange
     const unbonded: FocusData = {
-      ...makeItem({ state: ItemState.available }),
+      ...makeItem(),
+      state: ItemState.available,
       itemType: ItemType.magical,
       magicalType: MagicalType.focus,
       focusType: FocusType.Power,

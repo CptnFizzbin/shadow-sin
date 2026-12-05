@@ -13,12 +13,9 @@ import type { EntityKind } from "./entityKind.ts"
 export type EntityDamage<TTrack extends DamageTrackKey = DamageTrackKey> = { [track in TTrack]: number }
 
 /**
- * Base interface for anything with a stat block, ratings, or effects it can contribute — Item,
- * Quality, Spell, Adept Power, MatrixNode, etc. See GLOSSARY.md's Entity glossary entry.
- *
- * `rating` is always a plain number. A category whose rating admits its own unrated/default case
- * (a Real SIN/Licence, a native Language skill) expresses that with its own explicit flag
- * (`isReal`, `isNative`) instead of a sentinel value here — see GLOSSARY.md's **Rating** entry.
+ * Base interface for anything with a stat block or effects it can contribute — Item, Quality,
+ * Spell, Adept Power, MatrixNode, etc. See GLOSSARY.md's Entity glossary entry. A Rating is not part
+ * of it: types that have one take `EntityWithRating`.
  */
 export interface EntityData {
   kind: EntityKind
@@ -27,7 +24,6 @@ export interface EntityData {
   description?: string
   source?: SourceData
   effects?: GameEffectData[]
-  rating?: number
   /**
    * The Entity's Matrix presence (see {@link EntityMatrixPresence}). Absent means its type's default —
    * see `getDefaultMatrixPresence`.

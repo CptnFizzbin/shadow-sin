@@ -1,4 +1,8 @@
+import type { ItemTraits } from "#data/entities/traits/itemTraits.ts"
+import type { TypedAs } from "#data/entities/traits/typedAs.ts"
+
 import type { ItemData } from "./itemData.ts"
+import type { CarryOnlyState } from "./itemState.ts"
 import { ItemType } from "./itemType.ts"
 
 export enum CredstickType {
@@ -28,11 +32,16 @@ export const CredstickTypeLabel: Record<CredstickType, string> = {
 /** Flat nuyen cost to purchase (certify) a credstick regardless of type */
 export const CredstickPurchaseCost = 25
 
-export interface CredstickData extends ItemData {
-  itemType: ItemType.credstick
-  credstickType: CredstickType
+/** The fields only a Credstick has. */
+type EntityWithFieldsForCredstick = {
   balance: number
 }
+
+export type CredstickData =
+  & ItemTraits<CarryOnlyState>
+  & TypedAs<"itemType", ItemType.credstick>
+  & TypedAs<"credstickType", CredstickType>
+  & EntityWithFieldsForCredstick
 
 export function isCredstickData(item: ItemData): item is CredstickData {
   return item.itemType === ItemType.credstick

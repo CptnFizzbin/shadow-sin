@@ -1,4 +1,8 @@
+import type { ItemTraits } from "#data/entities/traits/itemTraits.ts"
+import type { TypedAs } from "#data/entities/traits/typedAs.ts"
+
 import type { ItemData } from "./itemData.ts"
+import type { ImplantableState } from "./itemState.ts"
 import { ItemType } from "./itemType.ts"
 
 export enum ImplantType {
@@ -34,18 +38,20 @@ export enum ImplantLocation {
 
 }
 
-export interface ImplantData extends ItemData {
-  itemType: ItemType.implant
-  implantType?: ImplantType | string
-
+/** The fields only an Implant has. */
+type EntityWithFieldsForImplant = {
   grade?: ImplantGrade
   essenceCost: number
-
   location?: ImplantLocation
-
   capacity?: number
   capacityCost?: number
 }
+
+export type ImplantData =
+  & ItemTraits<ImplantableState>
+  & TypedAs<"itemType", ItemType.implant>
+  & Partial<TypedAs<"implantType", ImplantType | string>>
+  & EntityWithFieldsForImplant
 
 export function isImplant(item: ItemData): item is ImplantData {
   return item.itemType === ItemType.implant

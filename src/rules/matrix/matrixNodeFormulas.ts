@@ -1,6 +1,7 @@
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import type { EntityData } from "#data/entities/entityData.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
+import type { EntityWithRating } from "#data/entities/traits/entityWithRating.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import type { ItemCatalog } from "#data/items/itemUtils.ts"
 import type { EntityMatrixData, EntityMatrixPresence, MatrixNodeData, MatrixWireless } from "#data/matrix/matrixNodeData.ts"
@@ -20,10 +21,13 @@ export type MatrixAttributeKey = typeof matrixAttributeKeys[number]
 /** The value a Matrix attribute takes when nothing sets it and there's no Rating to fall back to. */
 const defaultMatrixAttribute = 1
 
+/** Any Entity, with the optional Rating its node falls back to. */
+type MatrixEntity = EntityData & Partial<EntityWithRating>
+
 /**
  * Looks up the Entity `entity` is attached to, or `undefined` for a top-level Entity.
  */
-export type GetParentEntity = (entity: EntityData) => EntityData | undefined
+export type GetParentEntity = (entity: EntityData) => MatrixEntity | undefined
 
 const inheritsNode = Symbol("inheritsNode")
 
@@ -42,7 +46,7 @@ const isMatrixNodeEntity = (entity: EntityData): entity is MatrixNodeData => ent
  * @param isAttached - whether `entity` is attached to a parent, which makes an unset `matrix` inherit when its type has a node
  * @returns the node, `null`, or {@link inheritsNode}
  */
-function resolveOwnNode(entity: EntityData, isAttached: boolean): MatrixNodeData | null | typeof inheritsNode {
+function resolveOwnNode(entity: MatrixEntity, isAttached: boolean): MatrixNodeData | null | typeof inheritsNode {
   if (isMatrixNodeEntity(entity)) return entity
 
   const typeDefault = getDefaultMatrixPresence(entity)
@@ -64,7 +68,7 @@ function withTypeDefault(typeDefault: EntityMatrixPresence, presence: EntityMatr
   }
 }
 
-function buildNode(entity: EntityData, presence: EntityMatrixData): MatrixNodeData {
+function buildNode(entity: MatrixEntity, presence: EntityMatrixData): MatrixNodeData {
   const rating = presence.rating ?? entity.rating
   const parentAttributes = "attributes" in entity
     ? entity.attributes as Partial<Record<AttributeKey, number>>
@@ -100,7 +104,7 @@ const getParentInCatalog = (items: ItemCatalog): GetParentEntity => (entity) => 
   return parentId ? items[parentId] : undefined
 }
 
-const resolveNode = (entity: EntityData, getParent: GetParentEntity): MatrixNodeData | null => {
+const resolveNode = (entity: MatrixEntity, getParent: GetParentEntity): MatrixNodeData | null => {
   let parent = getParent(entity)
   const ownNode = resolveOwnNode(entity, parent !== undefined)
   if (ownNode !== inheritsNode) return ownNode

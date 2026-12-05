@@ -1,4 +1,5 @@
 import { NullUuid } from "#common/uuid/uuidUtils.ts"
+import { ItemState } from "#data/items/itemState.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import type { SinData } from "#data/items/sinData.ts"
 import type { GearSubmitMeta } from "#forms/items/gearSubmitMeta.ts"
@@ -12,6 +13,7 @@ interface SinFormOptions {
 
 const defaultValues: SinData = {
   ...itemDefaults,
+  state: ItemState.available,
   itemType: ItemType.sin,
   id: NullUuid,
   name: "",

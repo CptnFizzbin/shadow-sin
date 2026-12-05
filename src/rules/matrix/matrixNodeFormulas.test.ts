@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import type { EntityData } from "#data/entities/entityData.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
+import type { EntityWithRating } from "#data/entities/traits/entityWithRating.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import type { MatrixNodeData } from "#data/matrix/matrixNodeData.ts"
@@ -11,7 +12,7 @@ import { NodeType } from "#data/matrix/nodeType.ts"
 import type { GetParentEntity } from "./matrixNodeFormulas.ts"
 import { MatrixNodeFormulas } from "./matrixNodeFormulas.ts"
 
-type TestEntity = EntityData & {
+type TestEntity = EntityData & Partial<EntityWithRating> & {
   itemType?: ItemType
   parentId?: string
   attributes?: Partial<Record<AttributeKey, number>>

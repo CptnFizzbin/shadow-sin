@@ -11,6 +11,7 @@ import { useState } from "react"
 
 import type { EntityData } from "#data/entities/entityData.ts"
 import { isCredential } from "#data/entities/entityTraits.ts"
+import type { EntityWithRating } from "#data/entities/traits/entityWithRating.ts"
 import EntityCardLayout from "#ui/cards/entityCard/entityCardLayout.tsx"
 
 import { EntityCardElements } from "./entityCardElements.tsx"
@@ -50,7 +51,7 @@ export interface EntityCardSelection {
 }
 
 export interface EntityCardProps extends PropsWithChildren {
-  entity: EntityData
+  entity: EntityData & Partial<EntityWithRating>
   /** When provided, the whole card becomes tappable/keyboard-activatable and invokes this (e.g. navigate to the entity's details page). */
   onOpen?: () => void
   /** When provided, adds an "Edit" action to the actions menu (opened via the menu button). */
@@ -89,7 +90,7 @@ export interface EntityCardProps extends PropsWithChildren {
 
 /** An Entity implementing `Credential` (a SIN/Licence) shows "Real" instead of its (absent)
  *  numeric rating when `isReal` is `true`; every other Entity just shows its plain `rating`. */
-function getRatingDisplay(entity: EntityData): string | number | undefined {
+function getRatingDisplay(entity: EntityData & Partial<EntityWithRating>): string | number | undefined {
   if (isCredential(entity) && entity.isReal) return "Real"
   return entity.rating
 }
