@@ -25,6 +25,9 @@ The decision that concrete types are trait intersections, each trait with its ow
 - [x] **Collection names shared across kinds** — renamed, with migrations, so no field name means two things: a
       Spirit's Critter Powers are `critterPowers`, a Runner's Adept Powers are `adeptPowers`, and a Contact's flat
       skill list is `contactSkills` (a Runner's grouped skill set keeps `skills`).
+- [x] **Critter Powers are copies** — a Spirit's chosen Critter Power is filled in from the critter-power
+      catalogue when it's added, and keeps that copy; later catalogue changes don't reach it. A Spirit's base
+      powers stay names looked up in the catalogue, since they come with its spirit type rather than being chosen.
 - [x] **Contacts and Critter Powers** — both become Entity kinds (`EntityKind.contact`, `EntityKind.critterPower`).
       A Spirit's optional powers become a collection of Critter Power Entities instead of a list of names.
 - [x] **Rating on Items** — every Item keeps an *optional* Rating; Program, Software, Focus and Agent require one.

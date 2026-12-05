@@ -26,7 +26,8 @@ export type ContactData =
   & CollectionOf<"favours", FavourData>
 
 // Data Packets and the GM's saved contacts never pass through Runner migrations, so a contact shared
-// before Contacts were an Entity kind, or before their skills were `contactSkills`, is brought up to date here.
+// before the Key Active / Knowledge skill split (`knowledgeSkills`), before Contacts were an Entity kind,
+// or before their skills were `contactSkills`, is brought up to date here.
 const upgradeImportedContact = (input: unknown): unknown => {
   if (typeof input !== "object" || input === null) return input
   const { knowledgeSkills, skills, ...contact } = input as Record<string, unknown>

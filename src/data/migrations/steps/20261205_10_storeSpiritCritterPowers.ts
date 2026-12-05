@@ -18,7 +18,8 @@ const powerNames = (powers: unknown[] | undefined): string[] =>
  * Replace each Spirit's optional power names (`optionalPowers`, or the older `powers`) with
  * `critterPowers`: a Critter Power Entity per name, filled in from the critter-power catalogue where
  * the name matches an entry. A name the catalogue doesn't know is kept as a Critter Power with just
- * that name.
+ * that name. Critter Powers the Spirit already has are kept, and a name one of them already has isn't
+ * added twice.
  */
 const migration: CharacterMigration<{ spirits?: MigratingSpirit[] }> = {
   timestamp: "2026-12-05T17:38:00Z",

@@ -485,7 +485,7 @@ const weaknesses: Record<string, CritterWeaknessData> = {
   },
 }
 
-// No consuming UI yet (mirrors describeCritterPower/critterPowerChip.tsx, which is wired up) — kept for a future critter-weakness display
+// No consuming UI yet — kept for a future critter-weakness display, as describeCritterPower serves the Critter Power chips
 // fallow-ignore-next-line unused-export
 export function lookupCritterWeakness(name: string): CritterWeaknessData | undefined {
   const exact = weaknesses[name.toLowerCase()]
