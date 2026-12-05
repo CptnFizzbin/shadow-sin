@@ -6,6 +6,7 @@ import { entityOfSchema } from "#data/entities/traits/entityOf.ts"
 import type { EntityWithEffects } from "#data/entities/traits/entityWithEffects.ts"
 import { EntityWithEffectsSchema } from "#data/entities/traits/entityWithEffects.ts"
 import type { EntityWithRating } from "#data/entities/traits/entityWithRating.ts"
+import { EntityWithRatingSchema } from "#data/entities/traits/entityWithRating.ts"
 import type { EntityWithSource } from "#data/entities/traits/entityWithSource.ts"
 import { EntityWithSourceSchema } from "#data/entities/traits/entityWithSource.ts"
 import type { EntityWithText } from "#data/entities/traits/entityWithText.ts"
@@ -35,6 +36,7 @@ export const AdeptPowerDataSchema = z.object({
   ...EntityWithTextSchema.shape,
   ...EntityWithSourceSchema.shape,
   ...EntityWithEffectsSchema.shape,
+  ...EntityWithRatingSchema.shape,
   ...EntityWithFieldsForAdeptPowerSchema.shape,
   name: z.string().min(1, "Name is required"),
   rating: z.number().int().min(1, "Rating must be at least 1"),

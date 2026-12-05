@@ -1,13 +1,16 @@
 # Entity Trait Composition
 
-> **Status:** Implemented
+> **Status:** In Progress
 >
 > **GitHub Issues / PRs:**
 > - No spec Issues; the work ships as a stack of PRs, one per stage under "Rollout" below.
+>
+> Every stage under "Rollout" is done. Left before this is Implemented: code that accepts any Entity still
+> takes `EntityData` (see "Constraints"), and most traits have a schema but no guard (see "Open Questions").
 
 Every Entity type is rebuilt as a pure intersection of small, named **traits**, one per capability (identity, text,
 source, effects, Rating, damage, attributes, gear, ...). This continues
-[`0015-entity-interface-decomposition.md`](../0015-entity-interface-decomposition.md), which introduced the first
+[`0015-entity-interface-decomposition.md`](./0015-entity-interface-decomposition.md), which introduced the first
 capability interfaces (`EntityWithAttrs`, `EntityWithDamage`, `EntityWithItems`) but left most types extending a flat
 `EntityData` or redeclaring its fields by hand.
 
@@ -16,7 +19,7 @@ Entity whether or not it means anything, the same field name (`damage`, `type`) 
 types, and Force is stored as a second Rating. Composing every type from the same traits makes each capability exist
 exactly once, so code written against a trait (a selector, a guard, a form section) works on every type that has it.
 
-The decision that concrete types are trait intersections, each trait with its own Zod schema, is recorded in [ADR-0026](../../adr/0026-entity-types-are-pure-trait-intersections.md).
+The decision that concrete types are trait intersections, each trait with its own Zod schema, is recorded in [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md).
 
 ## Open Questions
 
@@ -41,7 +44,9 @@ The decision that concrete types are trait intersections, each trait with its ow
       not become a `UsageTrack`. `UsageTrack` covers Item charges and Spirit/Sprite services only.
 - [x] **Schema composition** — accepted: each trait gets its own Zod schema and guard, and concrete schemas are
       composed from them. This lifts `0015`'s ban on a codebase-wide schema-composition pattern; see
-      [ADR-0026](../../adr/0026-entity-types-are-pure-trait-intersections.md).
+      [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md).
+- [ ] **Guards for every trait** — ADR-0026 gives each trait a guard, but stage 9 adds guards only where code detects a
+      trait at runtime, so no guard ships unused. Add the rest, or narrow the ADR's wording.
 - [x] **Trait naming** — every trait is named `EntityWith*`, apart from the generic building blocks (`EntityOf`,
       `TypedAs`, `CollectionOf`) and `Credential`. Fields that only one type has go in that type's
       `EntityWithFieldsFor<Type>` trait. Kept standalone even though few types use them: the traits that already
@@ -64,13 +69,16 @@ The decision that concrete types are trait intersections, each trait with its ow
 - A trait holds fields that mean the same thing on every type that has it. A field name that means different things
   on different types is renamed on all but one (see "Field clashes").
 - Spirit attributes stay derived from Force and spirit type, never stored — the "derive, don't snapshot" rule from
-  [`0015`](../0015-entity-interface-decomposition.md) and [ADR-0023](../../adr/0023-matrix-presence-on-the-entity.md).
+  [`0015`](./0015-entity-interface-decomposition.md) and [ADR-0023](../adr/0023-matrix-presence-on-the-entity.md).
 - `EntityWithItems` stays single-parent, as `0015` decided.
 - `EntityData` stops being the base of every Entity. Code that accepts any Entity — entity scopes and stacks, Matrix
   presence defaults — takes `AnyEntity` or the traits it reads instead.
 - Concrete Zod schemas are composed from per-trait schemas
-  ([ADR-0026](../../adr/0026-entity-types-are-pure-trait-intersections.md)); stage 9 makes that change across the
+  ([ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md)); stage 9 makes that change across the
   codebase, so stages 2–8 change types and migrations, not schema structure.
+- A concrete schema may narrow a trait's field — a required `name`, a Spirit's Force range — by redeclaring it after
+  spreading the trait's schema. It never loosens one, and it always spreads the trait first, so its list of trait
+  schemas still mirrors its type.
 
 ## Domain Notes
 
@@ -261,7 +269,7 @@ Each stage is one PR, stacked on the one before it.
 
 | # | Stage | Scope | Gate |
 |---|---|---|---|
-| 1 | docs | This feature doc, [ADR-0026](../../adr/0026-entity-types-are-pure-trait-intersections.md) and the `GLOSSARY.md` terms. | |
+| 1 | docs | This feature doc, [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md) and the `GLOSSARY.md` terms. | |
 | 2 | foundation | Type-only: the generic, identity, stat, gear and combat traits and `ItemTraits<S>` under `src/data/entities/traits/`; Rating becomes opt-in; recompose the types whose stored shape doesn't change; check each type's allowed Item States against `EntityWithState<S>`. | |
 | 3 | damage-and-type-renames | Migrations: Armor `damage` → `armorDamage`; Spell `damage` → `damageType` and `type` → `spellType`; Quality `type` → `polarity`; drop Adept Power's `type`. | |
 | 4 | force-and-usage-track | Migrations: `force` → `rating`; one `UsageTrack` for charges and services; backfill Vehicle `damage`. | |
@@ -280,14 +288,14 @@ Each stage is one PR, stacked on the one before it.
 - Adding a Zod schema to an Entity type that has none. Stage 9 composes the schemas that exist from trait schemas;
   the other types stay validated by their TypeScript type alone.
 - Program "loaded"/"running" states, still owned by
-  [`0014-matrix-interactions.md`](../0014-matrix-interactions.md).
+  [`0014-matrix-interactions.md`](./0014-matrix-interactions.md).
 
 ## Related Features
 
-- [`0015-entity-interface-decomposition.md`](../0015-entity-interface-decomposition.md) — the first capability
+- [`0015-entity-interface-decomposition.md`](./0015-entity-interface-decomposition.md) — the first capability
   interfaces; this doc finishes the decomposition, and ADR-0026 lifts its schema-composition ban.
-- [`0023-item-charges.md`](../0023-item-charges.md) — Item charges, which become a `UsageTrack`.
-- [`0021-item-states.md`](../0021-item-states.md) — the allowed Item States that `EntityWithState<S>` takes.
-- [`0004-contact-legwork-rolls.md`](../0004-contact-legwork-rolls.md) — Contacts, which become an Entity kind.
-- [ADR-0026](../../adr/0026-entity-types-are-pure-trait-intersections.md) — the decision this doc implements.
-- [ADR-0023](../../adr/0023-matrix-presence-on-the-entity.md) — the `matrix` field `EntityWithMatrix` carries.
+- [`0023-item-charges.md`](./0023-item-charges.md) — Item charges, which become a `UsageTrack`.
+- [`0021-item-states.md`](./0021-item-states.md) — the allowed Item States that `EntityWithState<S>` takes.
+- [`0004-contact-legwork-rolls.md`](./0004-contact-legwork-rolls.md) — Contacts, which become an Entity kind.
+- [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md) — the decision this doc implements.
+- [ADR-0023](../adr/0023-matrix-presence-on-the-entity.md) — the `matrix` field `EntityWithMatrix` carries.

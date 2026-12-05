@@ -11,6 +11,7 @@ import { entityOfSchema } from "#data/entities/traits/entityOf.ts"
 import type { EntityWithDamage } from "#data/entities/traits/entityWithDamage.ts"
 import { entityWithDamageSchema } from "#data/entities/traits/entityWithDamage.ts"
 import type { EntityWithRating } from "#data/entities/traits/entityWithRating.ts"
+import { EntityWithRatingSchema } from "#data/entities/traits/entityWithRating.ts"
 import type { EntityWithServices } from "#data/entities/traits/entityWithServices.ts"
 import { EntityWithServicesSchema } from "#data/entities/traits/entityWithServices.ts"
 import type { EntityWithSource } from "#data/entities/traits/entityWithSource.ts"
@@ -102,11 +103,11 @@ export const SpiritDataSchema = z.object({
   ...typedAsSchema("spiritType", z.enum(SpiritType)).shape,
   ...EntityWithTextSchema.shape,
   ...EntityWithSourceSchema.shape,
-  // A Spirit's Rating is its Force, so it's held to the Force range rather than any number.
-  rating: z.number().int().min(1).max(20),
+  ...EntityWithRatingSchema.shape,
   ...EntityWithServicesSchema.shape,
   ...entityWithDamageSchema([DamageTrackKey.physical, DamageTrackKey.stun]).shape,
   ...collectionOfSchema("critterPowers", CritterPowerDataSchema).shape,
+  rating: z.number().int().min(1).max(20),
 }).superRefine(({ spiritType, rating }, ctx) => {
   if (spiritType === SpiritType.watcher && rating !== 1) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["rating"], message: "Watchers always have Force 1" })

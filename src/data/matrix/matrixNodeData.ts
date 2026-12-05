@@ -68,8 +68,6 @@ export const MatrixNodeDataSchema = z.object({
   ...EntityWithRatingSchema.partial().shape,
   ...EntityWithAttrsSchema.shape,
   ...EntityWithWirelessSchema.shape,
-  // A Known Node being added is parsed before `addKnownNode` gives it its UUID.
-  id: z.string(),
   name: z.string().min(1, "Name is required"),
 }) satisfies z.ZodType<MatrixNodeData>
 

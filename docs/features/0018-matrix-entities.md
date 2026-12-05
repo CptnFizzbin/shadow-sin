@@ -82,7 +82,7 @@ for the structural "why".
       which feature?
 - [x] **Device hardware stats** — Device Rating and the four Matrix stats move into the
       device's `matrix` field (ADR-0023). `dataProcessing` and `programSlots` are derived, so
-      they are dropped from stored data (see `archive/0024-entity-trait-composition.md`).
+      they are dropped from stored data (see `0024-entity-trait-composition.md`).
 - [ ] **Reconcile with the shipped Agent (#622)** — Agents now exist (`ProgramType.agent`,
       `AgentData` with its own `attributes`), and a Program attached to an Agent currently means
       it is *running* on the Agent. This doc treats attachment as **Loaded** and tracks

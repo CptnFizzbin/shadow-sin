@@ -59,7 +59,7 @@ available) but are illustrative — actual numbers depend on what else lands fir
 |---|-------|--------------|----------------|
 | 1 | `kind` discriminant | **One** migration (`026_addEntityKind.ts`) covering every `RunnerData` subtree (`gear`, `spirits`, `sprites`, `gameState.matrix.knownNodes`, `qualities`, `spells`, `complexForms`, `adeptPowers`) plus `RunnerData` itself — one coherent concern, not split per-collection | #530 |
 | 2 | Vehicle → `attributes` | One migration moving `handling`/`armor`/`body`/`pilot`/`sensor` into `attributes` (`accel`/`speed` stay put) | #531 (citation requirement waived, see Open Questions) |
-| 3 | `damage` universalization | **One** migration for Vehicle only: `SpiritData`/`SpriteData` already declare `damage` as required and structurally satisfy `Partial<Record<DamageTrackKey, number>>` (type-only, no migration). `VehicleData.damage` is currently optional — `021_flattenVehicleDamage.ts` only rewrote the old nested shape, it never guaranteed the field's presence — so a vehicle that predates damage tracking can still have no `damage` at all. Making `VehicleData` implement `EntityWithDamage` requires dropping the `?` and backfilling `damage: {}` on any Vehicle missing it. Shipped as stage 4 of [`0024`](./archive/0024-entity-trait-composition.md) | #532 |
+| 3 | `damage` universalization | **One** migration for Vehicle only: `SpiritData`/`SpriteData` already declare `damage` as required and structurally satisfy `Partial<Record<DamageTrackKey, number>>` (type-only, no migration). `VehicleData.damage` is currently optional — `021_flattenVehicleDamage.ts` only rewrote the old nested shape, it never guaranteed the field's presence — so a vehicle that predates damage tracking can still have no `damage` at all. Making `VehicleData` implement `EntityWithDamage` requires dropping the `?` and backfilling `damage: {}` on any Vehicle missing it. Shipped as stage 4 of [`0024`](./0024-entity-trait-composition.md) | #532 |
 | 4 | Matrix presence | Replaced by slices A–C under "Matrix presence" below | #533 (superseded) |
 | 5 | `EntityWithItems` + `_data_` split | One migration: nest `ItemData.parentId`/`childIds` under `items` (names unchanged); add `items: { parentId: null, childIds: [] }` to `RunnerData`; move `RunnerData.gear` → `RunnerData._data_.items` | #534 |
 | 6 | Rating sentinel → `isReal`/`isNative` | **Three** migrations, one each for `SinData`, `LicenseData`, `LanguageSkillData` (same transform shape, different record types — matches the `024_normalizeArmorRating.ts` precedent), each with its own `*.test.ts` | #535 — one ticket covering all three, same feature, ships together, despite the file-level split |
@@ -121,14 +121,7 @@ its own node.
   recorded waiver of AGENTS.md's citation policy for this feature only (see Open Questions).
 - No new codebase-wide Zod schema-composition pattern — lifted by
   [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md), which composes every Entity schema from
-  per-trait schemas; [`0024`](./archive/0024-entity-trait-composition.md) carries that out. Every existing schema (`ArmorDataSchema`,
-  `MatrixNodeDataSchema`, ~12 others) hand-duplicates its full field list today, several not yet
-  wired to a real validator ("kept for parity" per `ArmorDataSchema`'s own comment) — cleaning
-  that up is a separate dead-code pass, not this feature's problem. The only place this feature
-  introduces any reuse is inside each new discriminated-union schema (`SinDataSchema`,
-  `LicenseDataSchema`, `LanguageSkillDataSchema`): a private, file-local base `z.object` that both
-  union branches `.extend()`, so the ~15 shared `ItemData`/`EntityData` fields aren't duplicated
-  twice in the same file. That base is never exported and doesn't touch any other schema.
+  per-trait schemas; [`0024`](./0024-entity-trait-composition.md) carries that out.
 - `EntityWithItems` (Attachment position) stays single-parent. `RunnerData` implements it
   (always-degenerate `{ parentId: null, childIds: [] }`) alongside `ItemData`, but no other Entity
   kind does — see the Rough Interface Sketch for why the line is drawn there. The
@@ -308,7 +301,7 @@ interface LanguageSkillData {
   `docs/features/0014-matrix-interactions.md`'s `ActiveProgram` model, not this decomposition.
 - Retrofitting the rest of the codebase's flat, duplicated Zod schemas onto a composable pattern —
   out of scope for this feature; this feature's own new schemas use a private per-file base only.
-  [`0024`](./archive/0024-entity-trait-composition.md) does the retrofit under
+  [`0024`](./0024-entity-trait-composition.md) does the retrofit under
   [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md).
 - MatrixNode/Commlink StatusSheet UI, Matrix Test dice pool computation — unrelated to this doc.
 - Citing the actual SR4A rulebook passage justifying `pilot`/`sensor`'s `AttributeKey`
@@ -331,7 +324,7 @@ interface LanguageSkillData {
   `AttributeKey` extension continues ADR-0012's attribute-unification decision.
 - [`docs/features/0001-license-quick-buy.md`](./0001-license-quick-buy.md) — already derives
   `isReal` informally from `rating`; this doc promotes it to a real stored field.
-- [`docs/features/0024-entity-trait-composition.md`](./archive/0024-entity-trait-composition.md) — continues this
+- [`docs/features/0024-entity-trait-composition.md`](./0024-entity-trait-composition.md) — continues this
   decomposition: every Entity type becomes an intersection of capability traits.
   [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md) lifts the schema-composition constraint
   above.
