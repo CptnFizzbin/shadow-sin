@@ -18,7 +18,7 @@ import {
 } from "#data/magic/spellData.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
-import { getItemCatalog } from "#data/runner/runnerTraits.ts"
+import { getItemCatalog } from "#data/runner/runnerData.ts"
 import type { DiceGroup } from "#rules/dicePool/diceGroup.tsx"
 import type { EntityScope } from "#state/entityScope.ts"
 

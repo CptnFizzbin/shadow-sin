@@ -1,7 +1,7 @@
 import { createReducer } from "@reduxjs/toolkit"
 
 import type { ItemCatalog } from "#data/items/itemUtils.ts"
-import { getItemCatalog } from "#data/runner/runnerTraits.ts"
+import { getItemCatalog } from "#data/runner/runnerData.ts"
 import { getItemState } from "#rules/items/itemStateRules.ts"
 import { ItemActions, setItem } from "#state/runner/items/items.actions.ts"
 import { ItemStateUtils } from "#state/runner/items/items.state.ts"

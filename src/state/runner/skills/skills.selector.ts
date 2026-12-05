@@ -1,6 +1,6 @@
 import { isEntityWithSkills } from "#data/entities/traits/entityWithSkills.ts"
 import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
-import { isRunnerWithBiology } from "#data/runner/runnerTraits.ts"
+import { isRunner } from "#data/runner/runnerData.ts"
 import type { SkillInfo } from "#data/skills/skillInfo.ts"
 import type { SkillKey } from "#data/skills/skillKey.ts"
 import { skillList } from "#data/skills/skillList.ts"
@@ -83,7 +83,7 @@ export namespace SkillsSelectors {
     SelectorOptions.skill,
     (entity, sourcedEffects, skill): RatingModifier[] =>
       // GameEffects belong to the Runner, so they only modify the Runner's own skills.
-      isRunnerWithBiology(entity)
+      isRunner(entity)
         ? RatingFormulas.getModifiers({ sourcedEffects, type: GameEffectType.skillMod, target: skill })
         : [],
   )
@@ -112,7 +112,7 @@ export namespace SkillsSelectors {
     SelectorOptions.specialization,
     (entity, sourcedEffects, skill, specialization): RatingBreakdown | undefined => {
       if (!specialization) return undefined
-      const modifiers = isRunnerWithBiology(entity)
+      const modifiers = isRunner(entity)
         ? RatingFormulas.getModifiers({
             sourcedEffects,
             type: GameEffectType.skillSpecializationMod,

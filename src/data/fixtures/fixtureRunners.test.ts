@@ -9,7 +9,7 @@ import { isVehicleData, VehicleCategory } from "#data/items/vehicleData.ts"
 import { SpiritDataSchema } from "#data/magic/spiritData.ts"
 import { LATEST_MIGRATION_TIMESTAMP } from "#data/migrations/migrations.ts"
 import { AdeptPowerDataSchema } from "#data/powers/adeptPowerData.ts"
-import { getItemCatalog } from "#data/runner/runnerTraits.ts"
+import { getItemCatalog } from "#data/runner/runnerData.ts"
 
 import { fixtureRunnerYaml, loadFixtureRunner, loadFixtureRunners } from "./fixtureRunners.ts"
 

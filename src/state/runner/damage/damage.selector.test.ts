@@ -9,7 +9,7 @@ import { ItemState } from "#data/items/itemState.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
-import { getItemCatalog } from "#data/runner/runnerTraits.ts"
+import { getItemCatalog } from "#data/runner/runnerData.ts"
 import { makeAgent } from "#testUtils/fixtures/makeAgent.ts"
 
 import { DamageSelectors } from "./damage.selector.ts"

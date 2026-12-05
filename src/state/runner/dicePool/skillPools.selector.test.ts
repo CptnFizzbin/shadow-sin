@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
-import { getItemCatalog } from "#data/runner/runnerTraits.ts"
+import { getItemCatalog } from "#data/runner/runnerData.ts"
 import { SkillKey } from "#data/skills/skillKey.ts"
 
 import { SkillPoolSelectors } from "./skillPools.selector.ts"
