@@ -1,3 +1,4 @@
+import { toArray } from "#common/array/arrayUtils.ts"
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import type { ImplantData } from "#data/items/implantData.ts"
@@ -41,7 +42,7 @@ export const useActiveSkill = (skill: SkillKey) => {
 
   const skillMods = useRunnerSelector(GameEffectSelectors.selectByType, { gameEffectType: GameEffectType.skillMod })
   const totalMod = skillMods
-    .filter((e) => e.target === skill)
+    .filter((e) => toArray<string>(e.target).includes(skill))
     .reduce((sum, e) => sum + e.value, 0)
 
   return rating + attribute + totalMod

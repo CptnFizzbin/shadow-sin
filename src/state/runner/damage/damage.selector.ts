@@ -1,3 +1,4 @@
+import { toArray } from "#common/array/arrayUtils.ts"
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import { DamageTrackKey } from "#data/entities/damageTrackKey.ts"
 import { isEntityWithDamage, isEntityWithQualities } from "#data/entities/entityTraits.ts"
@@ -35,7 +36,7 @@ function sumPainToleranceEffects(
 ): number {
   const itemEffects = Object.values(getItemCatalog(runner)).filter(itemEffectsApply).flatMap(getItemGameEffects)
   const effects = [...qualities.flatMap((quality) => quality.effects ?? []), ...itemEffects]
-    .filter((effect) => effect.type === type && (effect.target === track || effect.target === "all"))
+    .filter((effect) => effect.type === type && toArray<string>(effect.target).some((target) => target === track || target === "all"))
 
   return keepHighestPerTag(effects, {
     getTags: (effect) => effect.tags,

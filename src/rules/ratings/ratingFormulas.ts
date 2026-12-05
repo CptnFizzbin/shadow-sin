@@ -1,3 +1,4 @@
+import { toArray } from "#common/array/arrayUtils.ts"
 import type { GameEffectData } from "#data/gameEffects/gameEffectData.ts"
 import type { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import type { OverrideReason } from "#rules/gameEffects/effectTagStacking.ts"
@@ -48,7 +49,7 @@ export const RatingFormulas = {
     subTarget?: string
   }): RatingModifier[] => {
     const matching = sourcedEffects.filter(({ effect }) => effect.type === type
-      && effect.target === target
+      && toArray(effect.target).includes(target)
       && (subTarget === undefined || effect.subTarget === subTarget))
     const overridden = findOverriddenByTag(matching, {
       getTags: ({ effect }) => effect.tags,

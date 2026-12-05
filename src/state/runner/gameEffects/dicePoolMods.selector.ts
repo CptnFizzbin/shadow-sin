@@ -1,3 +1,4 @@
+import { toArray } from "#common/array/arrayUtils.ts"
 import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import { isRunnerWithBiology } from "#data/runner/runnerTraits.ts"
 import type { DiceGroup } from "#rules/dicePool/diceGroup.tsx"
@@ -28,7 +29,7 @@ export namespace DicePoolModSelectors {
 
       const groups = sourcedEffects
         .filter(({ effect }) => effect.type === GameEffectType.dicePoolMod
-          && effect.target === poolId
+          && toArray<string>(effect.target).includes(poolId)
           && (effect.subTarget === undefined || effect.subTarget === poolSubTarget))
         .map(({ sourceName, effect }): DiceGroup => ({
           name: sourceName,
@@ -53,7 +54,7 @@ export namespace DicePoolModSelectors {
       if (!isRunnerWithBiology(entity)) return NO_SUB_TARGETS
 
       const subTargets = new Set(sourcedEffects
-        .filter(({ effect }) => effect.type === GameEffectType.dicePoolMod && effect.target === poolId)
+        .filter(({ effect }) => effect.type === GameEffectType.dicePoolMod && toArray<string>(effect.target).includes(poolId))
         .flatMap(({ effect }) => effect.subTarget === undefined ? [] : [effect.subTarget]))
 
       return subTargets.size > 0 ? [...subTargets].sort() : NO_SUB_TARGETS

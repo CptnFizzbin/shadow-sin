@@ -26,6 +26,23 @@ describe.concurrent("RatingFormulas.getModifiers", () => {
     expect(modifiers).toEqual([{ name: "Muscle Toner", value: 2 }])
   })
 
+  it("matches an effect whose target lists several values", () => {
+    // Arrange
+    const sourcedEffects = [
+      { sourceName: "Muscle Toner", effect: { type: GameEffectType.attrMod, target: [AttributeKey.agility, AttributeKey.strength], value: 2 } },
+    ]
+
+    // Act
+    const agility = RatingFormulas.getModifiers({ sourcedEffects, type: GameEffectType.attrMod, target: AttributeKey.agility })
+    const strength = RatingFormulas.getModifiers({ sourcedEffects, type: GameEffectType.attrMod, target: AttributeKey.strength })
+    const body = RatingFormulas.getModifiers({ sourcedEffects, type: GameEffectType.attrMod, target: AttributeKey.body })
+
+    // Assert
+    expect(agility).toEqual([{ name: "Muscle Toner", value: 2 }])
+    expect(strength).toEqual([{ name: "Muscle Toner", value: 2 }])
+    expect(body).toEqual([])
+  })
+
   it("also matches subTarget when one is given", () => {
     // Arrange
     const sourcedEffects = [
