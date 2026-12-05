@@ -12,9 +12,8 @@ import type { ProgramData } from "./programData.ts"
 import { ProgramType } from "./programData.ts"
 
 /**
- * An autonomous Program — an `Item`/`Program` subtype (`Entity → Item → Program → Agent`) that
- * carries its own `attributes` bag and Matrix damage track, rather than the single `rating` a
- * plain Program uses. See GLOSSARY.md's **Agent** glossary entry.
+ * An autonomous Program: a Program that also has its own `attributes` and a Matrix damage track.
+ * See GLOSSARY.md's **Agent** glossary entry.
  */
 export type AgentData =
   & ItemTraits<CarryOnlyState>

@@ -1,3 +1,5 @@
+import { z } from "zod"
+
 import { ItemType } from "./itemType.ts"
 import type { ItemDataFor } from "./itemUtils.ts"
 
@@ -23,6 +25,9 @@ const implantable = [ItemState.implanted, ItemState.available, ItemState.stashed
 const consumable = [ItemState.active, ItemState.available, ItemState.stashed] as const
 const carryOnly = [ItemState.available, ItemState.stashed] as const
 
+/** Validates the state of an Item that can only be carried or Stashed. */
+export const CarryOnlyStateSchema = z.enum(carryOnly)
+
 /** The states of an Item that can be Equipped. */
 export type EquippableState = typeof equippable[number]
 /** The states of an Item that can be Implanted. */
@@ -37,7 +42,7 @@ type StatesAllowedBy<T extends ItemType> = [ItemDataFor<T>] extends [never]
   ? ItemState
   : NonNullable<ItemDataFor<T>["state"]>
 
-// Ties each list to the `state` field of its type's Item type, so the two can't drift apart.
+// Keeps each list from holding a state that its type's `state` field doesn't allow.
 const statesByType = {
   [ItemType.weapon]: equippable,
   [ItemType.firearm]: equippable,

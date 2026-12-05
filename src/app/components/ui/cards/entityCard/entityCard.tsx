@@ -97,7 +97,7 @@ function getRatingDisplay(entity: EntityData & Partial<EntityWithRating>): strin
 
 /**
  * The card's outer frame — the one piece every EntityCard-based card renders unconditionally.
- * Auto-renders every field common to `EntityData` — name, rating, effects, source — the same
+ * Auto-renders name, effects and source from `EntityData`, and an optional Rating — the same
  * way `ItemCard` auto-renders every field common to `ItemData`, so category tiers only
  * need to supply their own type-specific content as `children`. Recognizes `Layout.*` regions
  * among `children` and renders whichever are present in the fixed HeaderRow/BodyRow/FooterRow

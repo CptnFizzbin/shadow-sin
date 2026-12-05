@@ -4,7 +4,7 @@ import { ItemCardElements } from "./itemCardElements.tsx"
 
 /**
  * `EntityCardSlotManager` plus getters for `ItemCard`'s own incremental elements (availability,
- * cost, quantity, ...) — `layout` and the `EntityData`-level getters (`title`, `rating`, ...) come
+ * cost, quantity, ...) — `layout` and the `EntityCard`-level getters (`title`, `rating`, ...) come
  * from the base class unchanged, the same way `ItemCardElements` pulls `EntityCardElements` in by
  * name rather than duplicating them.
  */

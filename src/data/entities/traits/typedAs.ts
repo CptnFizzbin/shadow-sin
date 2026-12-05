@@ -3,6 +3,6 @@
  * as an Item's `itemType` or a Weapon's `weaponType`. Wrap it in `Partial<>` for an optional one.
  *
  * @example
- * type CredstickData = ItemTraits<CarryOnlyState> & TypedAs<"itemType", ItemType.credstick>
+ * type SimpleCredstick = ItemTraits<CarryOnlyState> & TypedAs<"itemType", ItemType.credstick>
  */
 export type TypedAs<F extends string, V> = { [key in F]: V }

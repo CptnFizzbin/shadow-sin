@@ -10,7 +10,7 @@ import { SourceDataSchema } from "#data/source/sourceData.ts"
 
 import type { ItemData } from "./itemData.ts"
 import type { CarryOnlyState } from "./itemState.ts"
-import { ItemState } from "./itemState.ts"
+import { CarryOnlyStateSchema } from "./itemState.ts"
 import { ItemType } from "./itemType.ts"
 
 /**
@@ -45,7 +45,7 @@ export const SinDataSchema = z.object({
   }).optional(),
   licenseId: z.uuid().nullable().optional(),
   notes: z.string().optional(),
-  state: z.enum([ItemState.available, ItemState.stashed]).optional(),
+  state: CarryOnlyStateSchema.optional(),
   fixed: z.boolean().optional(),
   matrix: EntityMatrixPresenceSchema.optional(),
   items: z.object({

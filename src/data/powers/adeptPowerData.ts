@@ -17,9 +17,9 @@ type EntityWithFieldsForAdeptPower = {
 }
 
 /** An Adept Power and the Game Effects it grants. */
-// TODO: drop `type` in favour of `kind` (stage 3 of docs/features/0024-entity-trait-composition.md).
 export type AdeptPowerData =
   & EntityOf<EntityKind.adeptPower>
+  // TODO: drop `type` in favour of `kind` (stage 3 of docs/features/0024-entity-trait-composition.md).
   & TypedAs<"type", "adeptPower">
   & EntityWithText
   & EntityWithSource
@@ -27,9 +27,6 @@ export type AdeptPowerData =
   & EntityWithRating
   & EntityWithFieldsForAdeptPower
 
-/**
- * Zod schema for validating AdeptPowerData.
- */
 export const AdeptPowerDataSchema = z.object({
   kind: z.literal(EntityKind.adeptPower),
   type: z.literal("adeptPower"),
