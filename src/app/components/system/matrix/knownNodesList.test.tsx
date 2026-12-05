@@ -3,6 +3,8 @@ import type { FC, PropsWithChildren } from "react"
 import { describe, expect, it } from "vitest"
 
 import { EntityKind } from "#data/entities/entityKind.ts"
+import type { ItemData } from "#data/items/itemData.ts"
+import { ItemType } from "#data/items/itemType.ts"
 import { AccessLevel } from "#data/matrix/accessLevel.ts"
 import type { KnownNode } from "#data/matrix/knownNode.ts"
 import type { MatrixGameState } from "#data/matrix/matrixGameState.ts"
@@ -22,9 +24,18 @@ const arcologyNode: KnownNode = {
   accessLevel: AccessLevel.public,
 }
 
-function renderWithMatrixState(matrixState: MatrixGameState) {
+function renderWithMatrixState(matrixState: MatrixGameState, programs: { id: string, name: string }[] = []) {
   const runnerData = runnerDataFactory({ afterBuild: (data) => {
     data.gameState.matrix = matrixState
+    for (const { id, name } of programs) {
+      data._data_.items[id] = {
+        kind: EntityKind.item,
+        id,
+        name,
+        itemType: ItemType.program,
+        items: { parentId: null, childIds: [] },
+      } as ItemData
+    }
   } })
   const store = createRunnerStateStore({ mode: "viewer", runner: runnerData })
 
@@ -207,5 +218,43 @@ describe("KnownNodesList", () => {
     // Assert
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
     expect(store.getState().runner.gameState.matrix).toEqual(matrixState)
+  })
+
+  it("loading an owned Program from a node's picker starts it on that node only", async () => {
+    // Arrange
+    const otherNode: KnownNode = { ...arcologyNode, id: "node-2", name: "Ares Datavault" }
+    const store = renderWithMatrixState(
+      { knownNodes: [arcologyNode, otherNode], activePrograms: [{ sourceId: "p1", nodeId: "node-2" }] },
+      [{ id: "p1", name: "Browse" }],
+    )
+
+    // Act
+    fireEvent.mouseDown(screen.getAllByRole("combobox", { name: "Load Program" })[0])
+    fireEvent.click(await screen.findByRole("option", { name: "Browse" }))
+
+    // Assert
+    await waitFor(() => expect(store.getState().runner.gameState.matrix.activePrograms).toEqual([
+      { sourceId: "p1", nodeId: "node-2" },
+      { sourceId: "p1", nodeId: "node-1" },
+    ]))
+  })
+
+  it("stopping a running Program from its node removes only that entry", async () => {
+    // Arrange
+    const store = renderWithMatrixState(
+      {
+        knownNodes: [arcologyNode],
+        activePrograms: [{ sourceId: "p1", nodeId: "node-1" }, { sourceId: "p1", nodeId: "node-2" }],
+      },
+      [{ id: "p1", name: "Browse" }],
+    )
+
+    // Act
+    fireEvent.click(screen.getByRole("button", { name: "Stop Browse" }))
+
+    // Assert
+    await waitFor(() => expect(store.getState().runner.gameState.matrix.activePrograms).toEqual([
+      { sourceId: "p1", nodeId: "node-2" },
+    ]))
   })
 })
