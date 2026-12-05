@@ -1,9 +1,12 @@
 import { z } from "zod"
 
 import { EntityKind } from "#data/entities/entityKind.ts"
-import type { GameEffectData } from "#data/gameEffects/gameEffectData.ts"
+import type { EntityOf } from "#data/entities/traits/entityOf.ts"
+import type { EntityWithEffects } from "#data/entities/traits/entityWithEffects.ts"
+import type { EntityWithSource } from "#data/entities/traits/entityWithSource.ts"
+import type { EntityWithText } from "#data/entities/traits/entityWithText.ts"
+import type { TypedAs } from "#data/entities/traits/typedAs.ts"
 import { GameEffectDataSchema } from "#data/gameEffects/gameEffectData.ts"
-import type { SourceData } from "#data/source/sourceData.ts"
 import { SourceDataSchema } from "#data/source/sourceData.ts"
 
 export enum SpellType {
@@ -47,14 +50,11 @@ export enum SpellSustainTarget {
   Other = "Other",
 }
 
-export interface SpellData {
-  kind: EntityKind.spell
-  id: string
-  name: string
-  spellType: SpellType
+/** The fields only a Spell has. */
+type EntityWithFieldsForSpell = {
   range: SpellRange
+  /** Whether a damaging Spell deals Physical or Stun damage. */
   damageType: SpellDamage
-  category: SpellCategory
   drain: {
     type: SpellDrainType
     value: number
@@ -63,9 +63,6 @@ export interface SpellData {
   duration: SpellDuration
   threshold?: string
   voluntaryTargetsOnly: boolean
-  description?: string
-  source?: SourceData
-  effects?: GameEffectData[]
   sustained?: boolean
   /** Who the Spell is sustained on; absent means `Self`. */
   sustainedOn?: SpellSustainTarget
@@ -75,6 +72,15 @@ export interface SpellData {
    */
   sustainedBy?: string | null
 }
+
+export type SpellData =
+  & EntityOf<EntityKind.spell>
+  & TypedAs<"spellType", SpellType>
+  & TypedAs<"category", SpellCategory>
+  & EntityWithText
+  & EntityWithSource
+  & EntityWithEffects
+  & EntityWithFieldsForSpell
 
 export const SpellDataSchema = z.object({
   kind: z.literal(EntityKind.spell),
@@ -93,6 +99,7 @@ export const SpellDataSchema = z.object({
   threshold: z.string().optional(),
   voluntaryTargetsOnly: z.boolean(),
   description: z.string().optional(),
+  notes: z.string().optional(),
   source: SourceDataSchema.optional(),
   effects: GameEffectDataSchema.array().optional(),
   sustained: z.boolean().optional(),
