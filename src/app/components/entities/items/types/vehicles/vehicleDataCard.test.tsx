@@ -24,6 +24,7 @@ const car: VehicleData = {
   attributes: { handling: 4, pilot: 1, body: 4, armor: 6, sensors: 3 },
   accel: "2/4",
   speed: 4,
+  damage: {},
 }
 
 const mod: ItemData = {

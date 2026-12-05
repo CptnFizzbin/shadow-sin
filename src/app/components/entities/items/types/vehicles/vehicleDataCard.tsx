@@ -42,7 +42,7 @@ export const VehicleDataCard: FC<VehicleDataCardProps> = ({ vehicle, onOpen, onE
         <ItemCard.DamageTrack
           label="Damage"
           max={damageMax}
-          current={vehicle.damage?.physical ?? 0}
+          current={vehicle.damage.physical ?? 0}
           onChange={handleDamageChange}
         />
       </ItemCard.Layout.BodyRow>
