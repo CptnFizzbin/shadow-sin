@@ -20,9 +20,9 @@ interface SpiritCardProps extends Omit<EntityCardProps, "entity"> {
 
 /**
  * Category tier from ADR-0010 for Spirit and Sprite — both conjured/compiled beings with a stat
- * block, Force/Level rating, and Services owed, but neither implements `EntityData` (no `source`
- * field, ratings aren't `EntityData.rating`), so this constructs a minimal entity (`id`/`name`/
- * `kind` only) rather than accepting one. `EntityCard`'s own Rating/Source/Effects are dropped
+ * block, Force/Level rating, and Services owed, but neither has the `rating`, `source` or `effects` fields that
+ * `EntityCard` renders, so this constructs a minimal entity (`id`/`name`/`kind` only) rather than
+ * accepting one. `EntityCard`'s own Rating/Source/Effects are dropped
  * from the re-exposed elements for the same reason — there's nothing on Spirit/Sprite to feed
  * them. `SkillList`/`PowerList`/`AttributeBlock`/`Notes` are this tier's own incremental
  * elements; `DamageTrack` is `CardElementDamageTrack`, shared with `ItemCard`'s Vehicle usage

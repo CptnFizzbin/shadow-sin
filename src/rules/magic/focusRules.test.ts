@@ -4,6 +4,7 @@ import type { UUID } from "#common/uuid/uuidUtils.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
 import { DicePoolId } from "#data/gameEffects/dicePoolId.ts"
 import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
+import type { EquippableState } from "#data/items/itemState.ts"
 import { ItemState } from "#data/items/itemState.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import type { FocusData } from "#data/items/magicalData.ts"
@@ -61,7 +62,7 @@ describe.concurrent("getFocusBondingCost", () => {
 })
 
 describe.concurrent("focusEffectsApply", () => {
-  it.each([
+  it.each<[boolean | undefined, EquippableState, boolean]>([
     [true, ItemState.equipped, true],
     [true, ItemState.available, false],
     [true, ItemState.stashed, false],
@@ -214,7 +215,7 @@ const makeSustainingFocus = (overrides: Partial<FocusData> = {}): FocusData => m
 })
 
 describe.concurrent("canFocusSustainSpell", () => {
-  it.each([ItemState.available, ItemState.equipped])("holds a spell of its category while bonded and %s", (state) => {
+  it.each<EquippableState>([ItemState.available, ItemState.equipped])("holds a spell of its category while bonded and %s", (state) => {
     // Arrange
     const focus = makeSustainingFocus({ state })
 

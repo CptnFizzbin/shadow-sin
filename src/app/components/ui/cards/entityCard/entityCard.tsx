@@ -11,6 +11,7 @@ import { useState } from "react"
 
 import type { EntityData } from "#data/entities/entityData.ts"
 import { isCredential } from "#data/entities/entityTraits.ts"
+import type { EntityWithRating } from "#data/entities/traits/entityWithRating.ts"
 import EntityCardLayout from "#ui/cards/entityCard/entityCardLayout.tsx"
 
 import { EntityCardElements } from "./entityCardElements.tsx"
@@ -50,7 +51,7 @@ export interface EntityCardSelection {
 }
 
 export interface EntityCardProps extends PropsWithChildren {
-  entity: EntityData
+  entity: EntityData & Partial<EntityWithRating>
   /** When provided, the whole card becomes tappable/keyboard-activatable and invokes this (e.g. navigate to the entity's details page). */
   onOpen?: () => void
   /** When provided, adds an "Edit" action to the actions menu (opened via the menu button). */
@@ -89,14 +90,14 @@ export interface EntityCardProps extends PropsWithChildren {
 
 /** An Entity implementing `Credential` (a SIN/Licence) shows "Real" instead of its (absent)
  *  numeric rating when `isReal` is `true`; every other Entity just shows its plain `rating`. */
-function getRatingDisplay(entity: EntityData): string | number | undefined {
+function getRatingDisplay(entity: EntityData & Partial<EntityWithRating>): string | number | undefined {
   if (isCredential(entity) && entity.isReal) return "Real"
   return entity.rating
 }
 
 /**
  * The card's outer frame — the one piece every EntityCard-based card renders unconditionally.
- * Auto-renders every field common to `EntityData` — name, rating, effects, source — the same
+ * Auto-renders name, effects and source from `EntityData`, and an optional Rating — the same
  * way `ItemCard` auto-renders every field common to `ItemData`, so category tiers only
  * need to supply their own type-specific content as `children`. Recognizes `Layout.*` regions
  * among `children` and renders whichever are present in the fixed HeaderRow/BodyRow/FooterRow

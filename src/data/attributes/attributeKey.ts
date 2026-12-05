@@ -28,8 +28,8 @@ export enum AttrKey {
   system = "system",
 
   /**
-   * AI-only, computed. Unrelated to the generic `EntityData.rating?: number` used by
-   * Licenses/SINs/etc — same name, different concept (see GLOSSARY.md's **Rating** entry). Never
+   * AI-only, computed. Unrelated to the Rating an Entity takes from `EntityWithRating`
+   * (Licences, SINs, etc.) — same name, different concept (see GLOSSARY.md's **Rating** entry). Never
    * stored on `RunnerData.attributes`; always derived by `AiAttrFormulas.getRating` from the AI's
    * own Mental attributes.
    */

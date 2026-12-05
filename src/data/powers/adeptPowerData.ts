@@ -1,25 +1,32 @@
 import { z } from "zod"
 
 import { EntityKind } from "#data/entities/entityKind.ts"
+import type { EntityOf } from "#data/entities/traits/entityOf.ts"
+import type { EntityWithEffects } from "#data/entities/traits/entityWithEffects.ts"
+import type { EntityWithRating } from "#data/entities/traits/entityWithRating.ts"
+import type { EntityWithSource } from "#data/entities/traits/entityWithSource.ts"
+import type { EntityWithText } from "#data/entities/traits/entityWithText.ts"
+import type { TypedAs } from "#data/entities/traits/typedAs.ts"
 import { GameEffectDataSchema } from "#data/gameEffects/gameEffectData.ts"
 import { SourceDataSchema } from "#data/source/sourceData.ts"
 
-import type { PowerData } from "./powerData.ts"
-
-/**
- * Represents an adept power and its associated game effects.
- * Cost is measured in Magic points per rating.
- */
-export interface AdeptPowerData extends PowerData {
-  kind: EntityKind.adeptPower
-  type: "adeptPower"
-  rating: number
+/** The fields only an Adept Power has. */
+type EntityWithFieldsForAdeptPower = {
+  /** The Power Points each Rating costs. */
   costPerRating: number
 }
 
-/**
- * Zod schema for validating AdeptPowerData.
- */
+/** An Adept Power and the Game Effects it grants. */
+export type AdeptPowerData =
+  & EntityOf<EntityKind.adeptPower>
+  // TODO: drop `type` in favour of `kind` (stage 3 of docs/features/0024-entity-trait-composition.md).
+  & TypedAs<"type", "adeptPower">
+  & EntityWithText
+  & EntityWithSource
+  & EntityWithEffects
+  & EntityWithRating
+  & EntityWithFieldsForAdeptPower
+
 export const AdeptPowerDataSchema = z.object({
   kind: z.literal(EntityKind.adeptPower),
   type: z.literal("adeptPower"),

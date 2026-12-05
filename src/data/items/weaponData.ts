@@ -1,7 +1,10 @@
-import type { AttributeKey } from "#data/attributes/attributeKey.ts"
-import type { SkillKey } from "#data/skills/skillKey.ts"
+import type { EntityWithAttack } from "#data/entities/traits/entityWithAttack.ts"
+import type { EntityWithSkillLink } from "#data/entities/traits/entityWithSkillLink.ts"
+import type { ItemTraits } from "#data/entities/traits/itemTraits.ts"
+import type { TypedAs } from "#data/entities/traits/typedAs.ts"
 
 import type { ItemData } from "./itemData.ts"
+import type { CarryOnlyState, EquippableState } from "./itemState.ts"
 import { ItemType } from "./itemType.ts"
 import type { FirearmTypeKey } from "./weapons/firearms/firearmTypeKey.ts"
 
@@ -29,15 +32,12 @@ export enum MeleeWeaponType {
   club = "club",
 }
 
-export interface WeaponData extends ItemData {
-  dmg: string
-  dmgType?: "physical" | "stun" | "custom"
-  ap?: number
-  itemType: ItemType.weapon
-  weaponType: WeaponType
-  skill: SkillKey
-  attribute?: AttributeKey
-}
+export type WeaponData =
+  & ItemTraits<EquippableState>
+  & TypedAs<"itemType", ItemType.weapon>
+  & TypedAs<"weaponType", WeaponType>
+  & EntityWithAttack
+  & EntityWithSkillLink
 
 export interface FirearmData extends WeaponData {
   weaponType: WeaponType.firearm
@@ -60,18 +60,31 @@ export interface FirearmData extends WeaponData {
   }
 }
 
-export interface MeleeWeaponData extends WeaponData {
-  weaponType: WeaponType.melee
+/** The fields only a Melee Weapon has. */
+type EntityWithFieldsForMeleeWeapon = {
   reach: number
-  meleeType?: MeleeWeaponType
 }
 
-export interface FirearmAccessoryData extends ItemData {
-  itemType: ItemType.firearmAccessory
+export type MeleeWeaponData =
+  & ItemTraits<EquippableState>
+  & TypedAs<"itemType", ItemType.weapon>
+  & TypedAs<"weaponType", WeaponType.melee>
+  & Partial<TypedAs<"meleeType", MeleeWeaponType>>
+  & EntityWithAttack
+  & EntityWithSkillLink
+  & EntityWithFieldsForMeleeWeapon
+
+/** The fields only a Firearm Accessory has. */
+type EntityWithFieldsForFirearmAccessory = {
   enabled?: boolean
   mountPoints: FirearmAttachmentPoint[]
   parentSlot?: FirearmAttachmentPoint
 }
+
+export type FirearmAccessoryData =
+  & ItemTraits<CarryOnlyState>
+  & TypedAs<"itemType", ItemType.firearmAccessory>
+  & EntityWithFieldsForFirearmAccessory
 
 export type AnyWeaponData =
   | FirearmData

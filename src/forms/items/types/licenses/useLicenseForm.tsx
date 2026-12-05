@@ -1,5 +1,6 @@
 import type { UUID } from "#common/uuid/uuidUtils.ts"
 import { NullUuid } from "#common/uuid/uuidUtils.ts"
+import { ItemState } from "#data/items/itemState.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import type { LicenseData } from "#data/items/licenseData.ts"
 import type { GearSubmitMeta } from "#forms/items/gearSubmitMeta.ts"
@@ -14,6 +15,7 @@ interface LicenseFormOptions {
 
 const defaultValues: LicenseData = {
   ...itemDefaults,
+  state: ItemState.available,
   itemType: ItemType.license,
   id: NullUuid,
   name: "",

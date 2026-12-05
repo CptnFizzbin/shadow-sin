@@ -2,12 +2,15 @@ import { z } from "zod"
 
 import { EntityKind } from "#data/entities/entityKind.ts"
 import type { Credential } from "#data/entities/entityTraits.ts"
+import type { ItemTraits } from "#data/entities/traits/itemTraits.ts"
+import type { TypedAs } from "#data/entities/traits/typedAs.ts"
 import { GameEffectDataSchema } from "#data/gameEffects/gameEffectData.ts"
 import { EntityMatrixPresenceSchema } from "#data/matrix/matrixNodeData.ts"
 import { SourceDataSchema } from "#data/source/sourceData.ts"
 
 import type { ItemData } from "./itemData.ts"
-import { ItemStateSchema } from "./itemState.ts"
+import type { CarryOnlyState } from "./itemState.ts"
+import { CarryOnlyStateSchema } from "./itemState.ts"
 import { ItemType } from "./itemType.ts"
 
 /**
@@ -15,9 +18,7 @@ import { ItemType } from "./itemType.ts"
  * Licence — free, unrestricted, never rolled — matching its SIN's reality; `isReal: false` is a
  * fake Licence carrying a forgery-quality `rating`. See GLOSSARY.md's **Licence** glossary entry.
  */
-export interface LicenseData extends ItemData, Credential {
-  itemType: ItemType.license
-}
+export type LicenseData = ItemTraits<CarryOnlyState> & TypedAs<"itemType", ItemType.license> & Credential
 
 export function isLicenseData(item: ItemData): item is LicenseData {
   return item.itemType === ItemType.license
@@ -45,7 +46,7 @@ export const LicenseDataSchema = z.object({
   }).optional(),
   licenseId: z.uuid().nullable().optional(),
   notes: z.string().optional(),
-  state: ItemStateSchema.optional(),
+  state: CarryOnlyStateSchema.optional(),
   fixed: z.boolean().optional(),
   matrix: EntityMatrixPresenceSchema.optional(),
   items: z.object({

@@ -11,6 +11,7 @@ import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import type { EntityData } from "#data/entities/entityData.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
 import type { Credential } from "#data/entities/entityTraits.ts"
+import type { EntityWithRating } from "#data/entities/traits/entityWithRating.ts"
 import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 
 export const Route = createFileRoute("/test/entity-card/base-entity-card")({
@@ -40,8 +41,8 @@ const REAL_CREDENTIAL_ENTITY: EntityData & Credential = {
   isReal: true,
 }
 
-/** Every common `EntityData` field populated, so `EntityCard` renders every one of its own elements. */
-const TEST_ENTITY: EntityData = {
+/** Every common `EntityData` field and a Rating populated, so `EntityCard` renders every one of its own elements. */
+const TEST_ENTITY: EntityData & Partial<EntityWithRating> = {
   kind: EntityKind.item,
   id: crypto.randomUUID(),
   name: "Test Entity — All Elements",
@@ -55,7 +56,7 @@ const TEST_ENTITY: EntityData = {
 }
 
 /**
- * Renders `EntityCard` with every common `EntityData` field populated (auto Title/Rating/
+ * Renders `EntityCard` with every common `EntityData` field and a Rating populated (auto Title/Rating/
  * Effects/Source) plus every `Layout` region and content element supplied as extra children at
  * once — a single page to visually check the whole foundation without hunting through real
  * runner data for an entity that happens to use every element.

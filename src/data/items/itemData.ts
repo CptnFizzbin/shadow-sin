@@ -1,39 +1,12 @@
-import type { UUID } from "#common/uuid/uuidUtils.ts"
-import type { EntityData } from "#data/entities/entityData.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
-import type { EntityWithItems } from "#data/entities/entityTraits.ts"
+import type { ItemTraits } from "#data/entities/traits/itemTraits.ts"
+import type { TypedAs } from "#data/entities/traits/typedAs.ts"
 
-import type { AvailabilityInfo } from "./availabilityInfo.ts"
-import type { ItemCharges } from "./itemCharges.ts"
 import type { ItemState } from "./itemState.ts"
 import type { ItemType } from "./itemType.ts"
 
-/**
- * Base interface for all gear items, weapons, armor, etc.
- */
-export interface ItemData extends EntityData, EntityWithItems {
-  kind: EntityKind.item
-  id: UUID
-  itemType: ItemType
-
-  cost?: number
-  quantity?: number
-  /** Limited uses the Item has before it needs refilling. */
-  charges?: ItemCharges
-  availability?: AvailabilityInfo
-
-  /**
-   * The Licence (`ItemType.license`) authorizing this Restricted item.
-   * A Licence may cover multiple items — typically several instances of the
-   * same gear — but each item is covered by at most one Licence.
-   */
-  licenseId?: UUID | null
-
-  notes?: string
-  /** Where the Item is right now; its type decides which states are allowed. Absent means Available. */
-  state?: ItemState
-  fixed?: boolean
-}
+/** Any Item — gear, weapons, armor, etc. — before it is narrowed by its `itemType`. */
+export type ItemData = ItemTraits<ItemState> & TypedAs<"itemType", ItemType>
 
 /**
  * Utility to create a gear item with unique IDs and optional attached items (e.g. accessories).

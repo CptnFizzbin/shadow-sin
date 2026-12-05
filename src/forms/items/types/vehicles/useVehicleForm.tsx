@@ -40,7 +40,7 @@ const defaultFormValues = {
   },
   items: { parentId: null, childIds: [] } as VehicleData["items"],
   effects: [] as VehicleData["effects"],
-  state: ItemState.available as ItemState,
+  state: ItemState.available as NonNullable<VehicleData["state"]>,
   matrix: undefined as ItemData["matrix"],
   charges: undefined as ItemData["charges"],
 
