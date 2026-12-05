@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box"
 import Button from "@mui/material/Button"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
@@ -57,18 +58,26 @@ export const KnownNodesList: FC = () => {
         </Typography>
       )}
 
-      {knownNodes.map((node) => (
-        <MatrixNodeCard
-          key={node.id}
-          node={node}
-          runningProgramCount={activePrograms.filter((program) => program.nodeId === node.id).length}
-          isActive={node.id === activeNodeId}
-          onEdit={() => knownNodeFormDialog.open({ node })}
-          onRemove={() => handleRemove(node)}
-          onSetActive={() => dispatch(Actions.gameState.matrix.setActiveNode(node.id))}
-          onDeactivate={() => dispatch(Actions.gameState.matrix.clearActiveNode())}
-        />
-      ))}
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", md: "repeat(2, 1fr)", lg: "repeat(3, 1fr)" },
+          gap: 1,
+        }}
+      >
+        {knownNodes.map((node) => (
+          <MatrixNodeCard
+            key={node.id}
+            node={node}
+            runningProgramCount={activePrograms.filter((program) => program.nodeId === node.id).length}
+            isActive={node.id === activeNodeId}
+            onEdit={() => knownNodeFormDialog.open({ node })}
+            onRemove={() => handleRemove(node)}
+            onSetActive={() => dispatch(Actions.gameState.matrix.setActiveNode(node.id))}
+            onDeactivate={() => dispatch(Actions.gameState.matrix.clearActiveNode())}
+          />
+        ))}
+      </Box>
 
       <ItemList.AddItemButton onClick={() => knownNodeFormDialog.open()}>Add Known Node</ItemList.AddItemButton>
 

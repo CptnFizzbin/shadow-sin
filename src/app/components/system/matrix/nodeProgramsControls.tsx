@@ -38,6 +38,7 @@ export const NodeProgramsControls: FC<NodeProgramsControlsProps> = ({ nodeId }) 
     <Stack sx={{ gap: 1 }}>
       <TextField
         select
+        sx={{ minWidth: "10rem" }}
         size="small"
         label="Load Program"
         value=""
