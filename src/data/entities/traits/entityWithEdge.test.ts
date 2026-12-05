@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { isEntityWithEdge } from "./entityWithEdge.ts"
+import { EntityWithEdgeSchema, isEntityWithEdge } from "./entityWithEdge.ts"
 
 describe.concurrent("isEntityWithEdge", () => {
   it("is true for an Entity with a current Edge", () => {
@@ -34,5 +34,18 @@ describe.concurrent("isEntityWithEdge", () => {
 
     // Assert
     expect(result).toBe(false)
+  })
+})
+
+describe.concurrent("EntityWithEdgeSchema", () => {
+  it("accepts a current Edge", () => {
+    // Arrange
+    const entity = { edge: { current: 0 } }
+
+    // Act
+    const result = EntityWithEdgeSchema.safeParse(entity)
+
+    // Assert
+    expect(result.success).toBe(true)
   })
 })

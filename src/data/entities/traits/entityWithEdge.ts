@@ -7,7 +7,7 @@ export type EntityWithEdge = {
   }
 }
 
-const EntityWithEdgeSchema = z.object({
+export const EntityWithEdgeSchema = z.object({
   edge: z.object({
     current: z.number(),
   }),

@@ -1,17 +1,22 @@
 import { z } from "zod"
 
-import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
 import type { EntityOf } from "#data/entities/traits/entityOf.ts"
+import { entityOfSchema } from "#data/entities/traits/entityOf.ts"
 import type { EntityWithAttrs } from "#data/entities/traits/entityWithAttrs.ts"
+import { EntityWithAttrsSchema } from "#data/entities/traits/entityWithAttrs.ts"
 import type { EntityWithEffects } from "#data/entities/traits/entityWithEffects.ts"
+import { EntityWithEffectsSchema } from "#data/entities/traits/entityWithEffects.ts"
 import type { EntityWithRating } from "#data/entities/traits/entityWithRating.ts"
+import { EntityWithRatingSchema } from "#data/entities/traits/entityWithRating.ts"
 import type { EntityWithSource } from "#data/entities/traits/entityWithSource.ts"
+import { EntityWithSourceSchema } from "#data/entities/traits/entityWithSource.ts"
 import type { EntityWithText } from "#data/entities/traits/entityWithText.ts"
+import { EntityWithTextSchema } from "#data/entities/traits/entityWithText.ts"
 import type { EntityWithWireless } from "#data/entities/traits/entityWithWireless.ts"
+import { EntityWithWirelessSchema } from "#data/entities/traits/entityWithWireless.ts"
 import type { TypedAs } from "#data/entities/traits/typedAs.ts"
-import { GameEffectDataSchema } from "#data/gameEffects/gameEffectData.ts"
-import { SourceDataSchema } from "#data/source/sourceData.ts"
+import { typedAsSchema } from "#data/entities/traits/typedAs.ts"
 
 import { NodeType } from "./nodeType.ts"
 
@@ -54,19 +59,18 @@ export type EntityMatrixData = Partial<Omit<MatrixNodeData, "kind" | "id">>
  */
 export type EntityMatrixPresence = boolean | "inherit" | EntityMatrixData
 
-const matrixAttributesSchema = z.partialRecord(z.nativeEnum(AttributeKey), z.number())
-
 export const MatrixNodeDataSchema = z.object({
-  kind: z.literal(EntityKind.matrixNode),
+  ...entityOfSchema(EntityKind.matrixNode).shape,
+  ...typedAsSchema("nodeType", z.enum(NodeType)).shape,
+  ...EntityWithTextSchema.shape,
+  ...EntityWithSourceSchema.shape,
+  ...EntityWithEffectsSchema.shape,
+  ...EntityWithRatingSchema.partial().shape,
+  ...EntityWithAttrsSchema.shape,
+  ...EntityWithWirelessSchema.shape,
+  // A Known Node being added is parsed before `addKnownNode` gives it its UUID.
   id: z.string(),
   name: z.string().min(1, "Name is required"),
-  attributes: matrixAttributesSchema,
-  nodeType: z.nativeEnum(NodeType),
-  wireless: z.union([z.boolean(), z.literal("removed")]).optional(),
-  rating: z.number().optional(),
-  description: z.string().optional(),
-  source: SourceDataSchema.optional(),
-  effects: z.array(GameEffectDataSchema).optional(),
 }) satisfies z.ZodType<MatrixNodeData>
 
 /** Validates an Entity's `matrix` field (see {@link EntityMatrixPresence}). */

@@ -2,8 +2,11 @@ import { z } from "zod"
 
 import { EntityKind } from "#data/entities/entityKind.ts"
 import type { CollectionOf } from "#data/entities/traits/collectionOf.ts"
+import { collectionOfSchema } from "#data/entities/traits/collectionOf.ts"
 import type { EntityOf } from "#data/entities/traits/entityOf.ts"
+import { entityOfSchema } from "#data/entities/traits/entityOf.ts"
 import type { EntityWithText } from "#data/entities/traits/entityWithText.ts"
+import { EntityWithTextSchema } from "#data/entities/traits/entityWithText.ts"
 
 import type { ContactSkillData } from "./contactSkillData.ts"
 import { ContactSkillDataSchema } from "./contactSkillData.ts"
@@ -16,6 +19,12 @@ type EntityWithFieldsForContact = {
   loyalty: number
   role?: string
 }
+
+const EntityWithFieldsForContactSchema = z.object({
+  connection: z.number().int(),
+  loyalty: z.number().int(),
+  role: z.string().optional(),
+}) satisfies z.ZodType<EntityWithFieldsForContact>
 
 /** A Contact: someone the Runner knows, rated for Connection and Loyalty. */
 export type ContactData =
@@ -41,14 +50,10 @@ const upgradeImportedContact = (input: unknown): unknown => {
 }
 
 export const ContactDataSchema = z.preprocess(upgradeImportedContact, z.object({
-  kind: z.literal(EntityKind.contact),
-  id: z.uuid(),
+  ...entityOfSchema(EntityKind.contact).shape,
+  ...EntityWithTextSchema.shape,
+  ...EntityWithFieldsForContactSchema.shape,
+  ...collectionOfSchema("contactSkills", ContactSkillDataSchema).shape,
+  ...collectionOfSchema("favours", FavourDataSchema).shape,
   name: z.string().min(1, "Name is required"),
-  connection: z.number().int(),
-  loyalty: z.number().int(),
-  role: z.string().optional(),
-  description: z.string().optional(),
-  notes: z.string().optional(),
-  contactSkills: z.array(ContactSkillDataSchema),
-  favours: z.array(FavourDataSchema),
 })) satisfies z.ZodType<ContactData>

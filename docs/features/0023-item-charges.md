@@ -52,7 +52,7 @@ play.
 ## Rough Interface Sketches
 
 ```ts
-// Shared with Spirit and Sprite services (see 0024-entity-trait-composition.md)
+// Shared with Spirit and Sprite services (see archive/0024-entity-trait-composition.md)
 type UsageTrack = {
   max: number
   used: number

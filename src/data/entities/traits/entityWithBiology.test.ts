@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 import { MetatypeType } from "#data/biology/metatypeData.ts"
 import { AwakeningType } from "#data/magic/awakeningType.ts"
 
-import { isEntityWithBiology } from "./entityWithBiology.ts"
+import { EntityWithBiologySchema, isEntityWithBiology } from "./entityWithBiology.ts"
 
 describe.concurrent("isEntityWithBiology", () => {
   it("is true for an Entity with a Metatype and Awakening, whatever its kind", () => {
@@ -40,5 +40,32 @@ describe.concurrent("isEntityWithBiology", () => {
 
     // Assert
     expect(result).toBe(false)
+  })
+})
+
+describe.concurrent("EntityWithBiologySchema", () => {
+  it("accepts a biology with every physical detail left blank", () => {
+    // Arrange
+    const entity = {
+      biology: { metatype: MetatypeType.Human, awakening: AwakeningType.None, gender: null, age: null, weight: null, height: null },
+    }
+
+    // Act
+    const result = EntityWithBiologySchema.safeParse(entity)
+
+    // Assert
+    expect(result.success).toBe(true)
+  })
+
+  it("rejects a biology missing its physical details, which the guard allows", () => {
+    // Arrange
+    const entity = { biology: { metatype: MetatypeType.Human, awakening: AwakeningType.None } }
+
+    // Act
+    const result = EntityWithBiologySchema.safeParse(entity)
+
+    // Assert
+    expect(result.success).toBe(false)
+    expect(isEntityWithBiology(entity)).toBe(true)
   })
 })

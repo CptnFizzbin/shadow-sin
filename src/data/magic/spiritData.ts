@@ -2,19 +2,25 @@ import { z } from "zod"
 
 import type { AttributeCatalog } from "#data/attributes/attributeCatalog.ts"
 import { AttrKey } from "#data/attributes/attributeKey.ts"
-import type { DamageTrackKey } from "#data/entities/damageTrackKey.ts"
+import { DamageTrackKey } from "#data/entities/damageTrackKey.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
 import type { CollectionOf } from "#data/entities/traits/collectionOf.ts"
+import { collectionOfSchema } from "#data/entities/traits/collectionOf.ts"
 import type { EntityOf } from "#data/entities/traits/entityOf.ts"
+import { entityOfSchema } from "#data/entities/traits/entityOf.ts"
 import type { EntityWithDamage } from "#data/entities/traits/entityWithDamage.ts"
+import { entityWithDamageSchema } from "#data/entities/traits/entityWithDamage.ts"
 import type { EntityWithRating } from "#data/entities/traits/entityWithRating.ts"
 import type { EntityWithServices } from "#data/entities/traits/entityWithServices.ts"
+import { EntityWithServicesSchema } from "#data/entities/traits/entityWithServices.ts"
 import type { EntityWithSource } from "#data/entities/traits/entityWithSource.ts"
+import { EntityWithSourceSchema } from "#data/entities/traits/entityWithSource.ts"
 import type { EntityWithText } from "#data/entities/traits/entityWithText.ts"
+import { EntityWithTextSchema } from "#data/entities/traits/entityWithText.ts"
 import type { TypedAs } from "#data/entities/traits/typedAs.ts"
+import { typedAsSchema } from "#data/entities/traits/typedAs.ts"
 import type { CritterPowerData } from "#data/powers/critterPowerData.ts"
 import { CritterPowerDataSchema } from "#data/powers/critterPowerData.ts"
-import { SourceDataSchema } from "#data/source/sourceData.ts"
 
 export enum SpiritType {
   wind = "wind",
@@ -92,25 +98,15 @@ export type SpiritData =
   & CollectionOf<"critterPowers", CritterPowerData>
 
 export const SpiritDataSchema = z.object({
-  kind: z.literal(EntityKind.spirit),
-  id: z.uuid(),
-  name: z.string(),
-  spiritType: z.enum(SpiritType),
+  ...entityOfSchema(EntityKind.spirit).shape,
+  ...typedAsSchema("spiritType", z.enum(SpiritType)).shape,
+  ...EntityWithTextSchema.shape,
+  ...EntityWithSourceSchema.shape,
+  // A Spirit's Rating is its Force, so it's held to the Force range rather than any number.
   rating: z.number().int().min(1).max(20),
-  services: z.object({
-    max: z.number().int().min(0),
-    used: z.number().int().min(0),
-    label: z.string().optional(),
-  }),
-  bound: z.boolean().optional(),
-  critterPowers: z.array(CritterPowerDataSchema),
-  description: z.string().optional(),
-  notes: z.string().optional(),
-  source: SourceDataSchema.optional(),
-  damage: z.object({
-    physical: z.number().int().min(0),
-    stun: z.number().int().min(0),
-  }),
+  ...EntityWithServicesSchema.shape,
+  ...entityWithDamageSchema([DamageTrackKey.physical, DamageTrackKey.stun]).shape,
+  ...collectionOfSchema("critterPowers", CritterPowerDataSchema).shape,
 }).superRefine(({ spiritType, rating }, ctx) => {
   if (spiritType === SpiritType.watcher && rating !== 1) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["rating"], message: "Watchers always have Force 1" })

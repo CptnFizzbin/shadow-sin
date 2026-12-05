@@ -15,7 +15,7 @@ export interface EntityWithSkills {
   }
 }
 
-export const EntityWithSkillsSchmea = z.object({
+export const EntityWithSkillsSchema = z.object({
   skills: z.object({
     // TODO: add in proper schemas for these
     activeSkills: z.any().array(),
@@ -26,5 +26,5 @@ export const EntityWithSkillsSchmea = z.object({
 }) satisfies z.ZodType<EntityWithSkills>
 
 export const isEntityWithSkills = (obj: object): obj is EntityWithSkills => {
-  return EntityWithSkillsSchmea.safeParse(obj).success
+  return EntityWithSkillsSchema.safeParse(obj).success
 }
