@@ -19,7 +19,7 @@ const makeSustainingFocus = (overrides: Partial<FocusData> = {}): FocusData => (
   itemType: ItemType.magical,
   magicalType: MagicalType.focus,
   focusType: FocusType.Sustaining,
-  force: 3,
+  rating: 3,
   spellCategory: SpellCategory.Health,
   bonded: true,
   state: ItemState.available,

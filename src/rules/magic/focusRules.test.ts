@@ -29,7 +29,7 @@ const makeFocus = (overrides: Partial<FocusData> = {}): FocusData => ({
   itemType: ItemType.magical,
   magicalType: MagicalType.focus,
   focusType: FocusType.Power,
-  force: 2,
+  rating: 2,
   items: { parentId: null, childIds: [] },
   ...overrides,
 })
@@ -51,7 +51,7 @@ describe.concurrent("getFocusBondingCost", () => {
     [FocusType.SymbolicLink, 3],
   ])("charges a Force 3 %s Focus %i Karma", (focusType, expectedCost) => {
     // Arrange
-    const focus = makeFocus({ focusType, force: 3 })
+    const focus = makeFocus({ focusType, rating: 3 })
 
     // Act
     const cost = getFocusBondingCost(focus)
@@ -86,7 +86,7 @@ describe.concurrent("getFocusGameEffects", () => {
     [FocusType.Counterspelling, DicePoolId.counterspelling],
   ])("gives a %s Focus +Force dice to %s for its spell category", (focusType, poolId) => {
     // Arrange
-    const focus = makeFocus({ focusType, force: 4, spellCategory: SpellCategory.Illusion })
+    const focus = makeFocus({ focusType, rating: 4, spellCategory: SpellCategory.Illusion })
 
     // Act
     const effects = getFocusGameEffects(focus)
@@ -103,7 +103,7 @@ describe.concurrent("getFocusGameEffects", () => {
     [FocusType.Binding, DicePoolId.binding],
   ])("gives a %s Focus +Force dice to %s against its spirit type", (focusType, poolId) => {
     // Arrange
-    const focus = makeFocus({ focusType, force: 2, spiritType: SpiritType.fire })
+    const focus = makeFocus({ focusType, rating: 2, spiritType: SpiritType.fire })
 
     // Act
     const effects = getFocusGameEffects(focus)
@@ -117,7 +117,7 @@ describe.concurrent("getFocusGameEffects", () => {
   it("gives a Weapon Focus +Force dice to attacks with the weapon it's attached to", () => {
     // Arrange
     const weaponId = crypto.randomUUID() as UUID
-    const focus = makeFocus({ focusType: FocusType.Weapon, force: 3, items: { parentId: weaponId, childIds: [] } })
+    const focus = makeFocus({ focusType: FocusType.Weapon, rating: 3, items: { parentId: weaponId, childIds: [] } })
 
     // Act
     const effects = getFocusGameEffects(focus)
@@ -130,7 +130,7 @@ describe.concurrent("getFocusGameEffects", () => {
 
   it("gives a Power Focus +Force dice to every Magic test", () => {
     // Arrange
-    const focus = makeFocus({ focusType: FocusType.Power, force: 2 })
+    const focus = makeFocus({ focusType: FocusType.Power, rating: 2 })
 
     // Act
     const effects = getFocusGameEffects(focus)
@@ -162,9 +162,9 @@ describe.concurrent("getBondedFociLimits", () => {
   it("counts only Bonded foci against Magic and Magic × 5", () => {
     // Arrange
     const foci = [
-      makeFocus({ bonded: true, force: 4 }),
-      makeFocus({ bonded: true, force: 3 }),
-      makeFocus({ bonded: false, force: 6 }),
+      makeFocus({ bonded: true, rating: 4 }),
+      makeFocus({ bonded: true, rating: 3 }),
+      makeFocus({ bonded: false, rating: 6 }),
     ]
 
     // Act
@@ -183,7 +183,7 @@ describe.concurrent("getBondedFociLimits", () => {
 
   it("flags more Bonded foci than Magic", () => {
     // Arrange
-    const foci = [makeFocus({ bonded: true, force: 1 }), makeFocus({ bonded: true, force: 1 })]
+    const foci = [makeFocus({ bonded: true, rating: 1 }), makeFocus({ bonded: true, rating: 1 })]
 
     // Act
     const limits = getBondedFociLimits(foci, 1)
@@ -195,7 +195,7 @@ describe.concurrent("getBondedFociLimits", () => {
 
   it("flags a combined Force above Magic × 5", () => {
     // Arrange
-    const foci = [makeFocus({ bonded: true, force: 6 })]
+    const foci = [makeFocus({ bonded: true, rating: 6 })]
 
     // Act
     const limits = getBondedFociLimits(foci, 1)
@@ -231,7 +231,7 @@ describe.concurrent("canFocusSustainSpell", () => {
     ["is stashed", { state: ItemState.stashed }],
     ["is tied to another category", { spellCategory: SpellCategory.Combat }],
     ["is not a Sustaining Focus", { focusType: FocusType.Spellcasting }],
-    ["has no Force", { force: 0 }],
+    ["has no Force", { rating: 0 }],
   ])("can't hold a spell when the focus %s", (_, overrides) => {
     // Arrange
     const focus = makeSustainingFocus(overrides)

@@ -40,13 +40,13 @@ export const SustainingFocusSelect: FC<SustainingFocusSelectProps> = ({ foci, va
         <MenuItem value={NO_FOCUS}>None — sustain it yourself</MenuItem>
         {foci.map((focus) => (
           <MenuItem key={focus.id} value={focus.id}>
-            {focus.name} (Force {focus.force})
+            {focus.name} (Force {focus.rating})
           </MenuItem>
         ))}
       </Select>
       <FormHelperText>
         {selectedFocus
-          ? `No sustaining penalty — Force capped at ${selectedFocus.force}`
+          ? `No sustaining penalty — Force capped at ${selectedFocus.rating}`
           : "Sustaining it yourself incurs the sustaining penalty"}
       </FormHelperText>
     </FormControl>

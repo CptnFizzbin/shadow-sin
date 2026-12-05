@@ -14,12 +14,12 @@ export const SpriteDataCard: FC<SpriteDataCardProps> = ({ sprite, onEdit, onRemo
   // No SpriteRegistry equivalent to SpiritRegistry exists yet — Force is the only stat SpriteData
   // tracks today, so it stands in for the Body/Willpower that size Spirit's own condition
   // monitors (calculateSpiritConditionMonitor), following the same 8 + Ceil(X/2) formula.
-  const matrixMax = 8 + Math.ceil(sprite.force / 2)
+  const matrixMax = 8 + Math.ceil(sprite.rating / 2)
 
   return (
     <SpriteCard id={sprite.id} name={sprite.name} kind={sprite.kind} onEdit={onEdit} onRemove={onRemove}>
       <SpriteCard.Layout.BodyRow sx={{ flexWrap: "wrap" }}>
-        <SpriteCard.Stat label="Force" value={sprite.force} />
+        <SpriteCard.Stat label="Force" value={sprite.rating} />
         <SpriteCard.Stat label="Services" value={`${sprite.services.used}/${sprite.services.max}`} />
         {sprite.bound && <SpriteCard.Stat value="Registered" type="rating" />}
       </SpriteCard.Layout.BodyRow>

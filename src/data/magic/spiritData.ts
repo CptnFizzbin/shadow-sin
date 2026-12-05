@@ -6,6 +6,8 @@ import { AttrKey } from "#data/attributes/attributeKey.ts"
 import type { DamageTrackKey } from "#data/entities/damageTrackKey.ts"
 import type { EntityDamage } from "#data/entities/entityData.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
+import type { EntityWithRating } from "#data/entities/traits/entityWithRating.ts"
+import type { EntityWithServices } from "#data/entities/traits/entityWithServices.ts"
 
 export enum SpiritType {
   wind = "wind",
@@ -71,17 +73,12 @@ export const SpiritTypePluralLabels: Record<SpiritType, string> = {
   [SpiritType.watcher]: "Watchers",
 }
 
-export interface SpiritData {
+/** A Spirit's Rating is its Force, and is shown as "Force". */
+export type SpiritData = EntityWithRating & EntityWithServices & {
   kind: EntityKind.spirit
   id: UUID
   name: string
   spiritType: SpiritType
-  force: number
-  services: {
-    max: number
-    used: number
-  }
-  bound: boolean
   optionalPowers: string[]
   notes?: string
   damage: EntityDamage<DamageTrackKey.physical | DamageTrackKey.stun>
@@ -92,21 +89,22 @@ export const SpiritDataSchema = z.object({
   id: z.uuid(),
   name: z.string(),
   spiritType: z.enum(SpiritType),
-  force: z.number().int().min(1).max(20),
+  rating: z.number().int().min(1).max(20),
   services: z.object({
     max: z.number().int().min(0),
     used: z.number().int().min(0),
+    label: z.string().optional(),
   }),
-  bound: z.boolean(),
+  bound: z.boolean().optional(),
   optionalPowers: z.string().array(),
   notes: z.string().optional(),
   damage: z.object({
     physical: z.number().int().min(0),
     stun: z.number().int().min(0),
   }),
-}).superRefine(({ spiritType, force }, ctx) => {
-  if (spiritType === SpiritType.watcher && force !== 1) {
-    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["force"], message: "Watchers always have Force 1" })
+}).superRefine(({ spiritType, rating }, ctx) => {
+  if (spiritType === SpiritType.watcher && rating !== 1) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["rating"], message: "Watchers always have Force 1" })
   }
 }) satisfies z.ZodType<SpiritData>
 

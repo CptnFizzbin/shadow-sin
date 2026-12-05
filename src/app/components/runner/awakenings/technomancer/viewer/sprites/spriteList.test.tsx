@@ -15,7 +15,7 @@ const courierSprite: SpriteData = {
   kind: EntityKind.sprite,
   id: NullUuid,
   name: "Courier",
-  force: 4,
+  rating: 4,
   services: { max: 3, used: 1 },
   bound: true,
   damage: { matrix: 0 },

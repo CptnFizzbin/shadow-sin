@@ -1,3 +1,4 @@
+import type { EntityWithRating } from "#data/entities/traits/entityWithRating.ts"
 import type { ItemTraits } from "#data/entities/traits/itemTraits.ts"
 import type { TypedAs } from "#data/entities/traits/typedAs.ts"
 import type { FocusType } from "#data/magic/focusData.ts"
@@ -25,18 +26,16 @@ type MagicalData =
 
 /** The fields only a Focus has. */
 type EntityWithFieldsForFocus = {
-  // TODO: store Force as the Focus's `rating` (stage 4 of docs/features/0024-entity-trait-composition.md).
-  force: number
+  /** Whether this Focus is Bonded to the Runner. */
+  bonded?: boolean
   /** The spell category the Focus is tied to, when its type links to one. */
   spellCategory?: SpellCategory
   /** The spirit type the Focus is tied to, when its type links to one. */
   spiritType?: SpiritType
-  /** Whether this Focus is Bonded to the Runner. */
-  bonded?: boolean
 }
 
 /**
- * A Focus: owning one does nothing by itself. Once Bonded it can be Equipped (and Stashed) freely,
+ * A Focus: owning one does nothing by itself. Its Rating is its Force, and is shown as "Force". Once Bonded it can be Equipped (and Stashed) freely,
  * and only a Bonded, Equipped Focus adds its Game Effects.
  */
 export type FocusData =
@@ -44,6 +43,7 @@ export type FocusData =
   & TypedAs<"itemType", ItemType.magical>
   & TypedAs<"magicalType", MagicalType.focus>
   & TypedAs<"focusType", FocusType>
+  & EntityWithRating
   & EntityWithFieldsForFocus
 
 function isMagicalData(item: ItemData): item is MagicalData {

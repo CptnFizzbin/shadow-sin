@@ -5,7 +5,7 @@ import { calculateBondedFociBp, getFocusBondingBp } from "./fociUtils.ts"
 describe.concurrent("getFocusBondingBp", () => {
   it("costs one BP per point of Force", () => {
     // Arrange
-    const focus = { force: 4 }
+    const focus = { rating: 4 }
 
     // Act
     const bp = getFocusBondingBp(focus)
@@ -19,10 +19,10 @@ describe.concurrent("calculateBondedFociBp", () => {
   it("sums the Force of Bonded foci only", () => {
     // Arrange
     const foci = [
-      { bonded: true, force: 3 },
-      { bonded: false, force: 5 },
-      { bonded: true, force: 2 },
-      { force: 6 },
+      { bonded: true, rating: 3 },
+      { bonded: false, rating: 5 },
+      { bonded: true, rating: 2 },
+      { rating: 6 },
     ]
 
     // Act
@@ -34,7 +34,7 @@ describe.concurrent("calculateBondedFociBp", () => {
 
   it("costs nothing without Bonded foci", () => {
     // Arrange
-    const foci = [{ bonded: false, force: 5 }]
+    const foci = [{ bonded: false, rating: 5 }]
 
     // Act
     const bp = calculateBondedFociBp(foci)

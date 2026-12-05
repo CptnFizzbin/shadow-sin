@@ -40,7 +40,7 @@ export const FocusDataCard: FC<FocusDataCardProps> = ({ focus, onOpen, onEdit })
       <ItemCard item={focus} onOpen={onOpen} onEdit={onEdit} onRemove={removeFocus} leftAction={leftAction}>
         <ItemCard.SubType label={`${focus.focusType} Focus`} />
 
-        <ItemCard.Stat label="Force" value={focus.force} type="rating" />
+        <ItemCard.Stat label="Force" value={focus.rating} type="rating" />
         {linkLabel ? <ItemCard.Stat value={linkLabel} /> : null}
         {focus.bonded
           ? <ItemCard.Stat value={getFocusBonusDescription(focus, parent?.name)} />

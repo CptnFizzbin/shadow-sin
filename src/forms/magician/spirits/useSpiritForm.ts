@@ -11,7 +11,7 @@ const defaultValues: SpiritData = {
   id: NullUuid,
   name: "",
   spiritType: SpiritType.man,
-  force: 1,
+  rating: 1,
   services: {
     max: 1,
     used: 0,
@@ -33,7 +33,7 @@ interface SpiritFormOptions {
 export function useSpiritForm(props: SpiritFormOptions) {
   const isNew = !props.spirit
   const initialType = props.spirit?.spiritType ?? defaultValues.spiritType
-  const initialForce = props.spirit?.force ?? defaultValues.force
+  const initialForce = props.spirit?.rating ?? defaultValues.rating
   const initialGenerated = generateSpiritName(initialType, initialForce)
 
   // Tracks the last auto-generated name so we can tell if the user has overwritten it
@@ -48,16 +48,16 @@ export function useSpiritForm(props: SpiritFormOptions) {
     },
     listeners: {
       onChange: ({ formApi, fieldApi }) => {
-        if (fieldApi.name !== "spiritType" && fieldApi.name !== "force") return
+        if (fieldApi.name !== "spiritType" && fieldApi.name !== "rating") return
 
         if (fieldApi.name === "spiritType") {
           formApi.setFieldValue("optionalPowers", [])
         }
 
-        const { name, spiritType, force } = formApi.state.values
+        const { name, spiritType, rating } = formApi.state.values
         if (name !== "" && name !== lastGenerated.current) return
 
-        const generated = generateSpiritName(spiritType, force)
+        const generated = generateSpiritName(spiritType, rating)
         if (generated === name) return
 
         lastGenerated.current = generated

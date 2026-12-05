@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2e-75c6-8fad-0332fec01fc0
 name: Mossback
 _meta_:
-  sinVersion: '2026-12-05T13:13:00Z'
+  sinVersion: '2026-12-05T13:21:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -164,7 +164,6 @@ spirits:
     id: 7a33618a-e5b1-4f26-8d80-ce868e2b8b84
     name: Old Grizzle
     spiritType: beast
-    force: 5
     services:
       max: 4
       used: 1
@@ -175,11 +174,11 @@ spirits:
       physical: 0
       stun: 0
     notes: Mossback's first bound spirit; protective of the team.
+    rating: 5
   - kind: spirit
     id: 6f83a0bf-68fd-450b-a501-1480d71e5df3
     name: Whisper
     spiritType: wind
-    force: 4
     services:
       max: 2
       used: 0
@@ -189,11 +188,11 @@ spirits:
     damage:
       physical: 0
       stun: 0
+    rating: 4
   - kind: spirit
     id: b03b4ec3-4706-4119-b5af-95c10d1cf91c
     name: The Neighbor
     spiritType: man
-    force: 6
     services:
       max: 1
       used: 0
@@ -204,11 +203,11 @@ spirits:
       physical: 0
       stun: 0
     notes: Summoned for tonight's run only.
+    rating: 6
   - kind: spirit
     id: 9665afbd-933a-41bc-99c3-d9a9cc0ce9d7
     name: Watcher
     spiritType: watcher
-    force: 1
     services:
       max: 3
       used: 1
@@ -218,6 +217,7 @@ spirits:
       physical: 0
       stun: 0
     notes: Watching the safehouse.
+    rating: 1
 powers: []
 complexForms: []
 sprites: []
@@ -262,7 +262,6 @@ gear:
     bonded: true
     name: Summoning Focus (Beasts)
     focusType: Summoning
-    force: 3
     spiritType: beast
     cost: 30000
     availability:
@@ -270,13 +269,13 @@ gear:
       restricted: true
     id: 490a4fe3-d9ca-4f96-9393-f11aa6075964
     kind: item
+    rating: 3
   - itemType: magical
     magicalType: focus
     state: equipped
     bonded: true
     name: Binding Focus (Beasts)
     focusType: Binding
-    force: 2
     spiritType: beast
     cost: 20000
     availability:
@@ -284,6 +283,7 @@ gear:
       restricted: true
     id: 795b8d93-30d7-41b3-824e-69d4b725debd
     kind: item
+    rating: 2
   - name: Spirit Binding Reagents (40 drams)
     itemType: other
     quantity: 40

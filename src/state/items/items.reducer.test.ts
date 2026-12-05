@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest"
 
 import { DamageTrackKey } from "#data/entities/damageTrackKey.ts"
+import type { UsageTrack } from "#data/entities/usageTrack.ts"
 import type { AgentData } from "#data/items/agentData.ts"
-import type { ItemCharges } from "#data/items/itemCharges.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import { setChargesUsed, setDamage } from "#state/runner/items/items.actions.ts"
@@ -45,7 +45,7 @@ describe.concurrent("itemsRootReducer setDamage", () => {
 })
 
 describe.concurrent("itemsRootReducer setChargesUsed", () => {
-  const makeStoreWith = (charges: ItemCharges | undefined) => {
+  const makeStoreWith = (charges: UsageTrack | undefined) => {
     const item: ItemData = { ...makeAgent(), name: "NO2 Boost", charges }
     const store = createRunnerStateStore({
       mode: "viewer",

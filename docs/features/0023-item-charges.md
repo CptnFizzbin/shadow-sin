@@ -52,15 +52,15 @@ play.
 ## Rough Interface Sketches
 
 ```ts
-interface ItemCharges {
+// Shared with Spirit and Sprite services (see 0024-entity-trait-composition.md)
+type UsageTrack = {
   max: number
   used: number
   label?: string
 }
 
-interface ItemData {
-  // ...
-  charges?: ItemCharges
+type EntityWithCharges = {
+  charges?: UsageTrack
 }
 ```
 
