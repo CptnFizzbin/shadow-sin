@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2c-77e2-8353-8501dfb3dbf8
 name: Silk
 _meta_:
-  sinVersion: '2026-12-05T02:40:00Z'
+  sinVersion: '2026-12-05T13:13:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -28,18 +28,18 @@ qualities:
   - kind: quality
     id: 2366e9d8-b55f-4340-91c2-0a6bf2628c00
     name: First Impression
-    type: positive
     bpValue: 5
+    polarity: positive
   - kind: quality
     id: 6203f777-f4f7-4645-af1a-03cc5f7b81ec
     name: Lucky
-    type: positive
     bpValue: 20
+    polarity: positive
   - kind: quality
     id: 873f841b-a9ae-4358-98ed-97229c3b283e
     name: Day Job (Event Planner)
-    type: negative
     bpValue: 5
+    polarity: negative
 attributes:
   body: 3
   agility: 3

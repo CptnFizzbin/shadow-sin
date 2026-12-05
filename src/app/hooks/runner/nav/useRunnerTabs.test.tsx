@@ -22,7 +22,7 @@ const makeVehicle = (id: VehicleData["id"], vehicleCategory: VehicleCategory): V
   attributes: { handling: 4, pilot: 3, body: 0, armor: 0, sensors: 3 },
   accel: "5/10",
   speed: 10,
-  damage: {},
+  damage: { physical: 0 },
 })
 
 describe("useRunnerTabs", () => {

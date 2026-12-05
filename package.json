@@ -27,7 +27,8 @@
     "eslint:fix": "yarn eslint:lint --fix",
     "fallow": "fallow",
     "browser": "tsx .agents/scripts/browser/browser.ts",
-    "fixtures:update": "tsx .agents/cli/update-fixtures.ts"
+    "fixtures:update": "tsx .agents/cli/update-fixtures.ts",
+    "fixtures:fix": "yarn fixtures:update"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

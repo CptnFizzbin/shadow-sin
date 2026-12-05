@@ -131,7 +131,7 @@ describe.concurrent("sectionForEntry", () => {
     const learnEntry: ImprovementEntry = {
       id: FAKE_ID,
       type: ImprovementType.learnQuality,
-      quality: { kind: EntityKind.quality, id: FAKE_ID, name: "Toughness", type: "positive", bpValue: 15 },
+      quality: { kind: EntityKind.quality, id: FAKE_ID, name: "Toughness", polarity: "positive", bpValue: 15 },
     }
     const buyOffEntry: ImprovementEntry = {
       id: FAKE_ID,

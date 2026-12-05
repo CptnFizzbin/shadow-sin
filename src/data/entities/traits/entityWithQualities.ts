@@ -9,7 +9,7 @@ const QualityDataSchema = z.object({
   kind: z.literal(EntityKind.quality),
   id: z.uuid(),
   name: z.string(),
-  type: z.enum(["positive", "negative"]),
+  polarity: z.enum(["positive", "negative"]),
   bpValue: z.number().optional(),
   rating: z.number().optional(),
   description: z.string().optional(),

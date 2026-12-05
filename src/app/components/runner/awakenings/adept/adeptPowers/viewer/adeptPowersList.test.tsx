@@ -13,7 +13,6 @@ import { AdeptPowersList } from "./adeptPowersList.tsx"
 
 const improvedReflexes: AdeptPowerData = {
   kind: EntityKind.adeptPower,
-  type: "adeptPower",
   id: "00000000-0000-0000-0000-000000000001",
   name: "Improved Reflexes",
   rating: 1,
@@ -21,10 +20,12 @@ const improvedReflexes: AdeptPowerData = {
 }
 
 function renderWithPowers(powers: AdeptPowerData[]) {
-  const runnerData = runnerDataFactory({ afterBuild: (data) => {
-    data.attributes[AttributeKey.magic] = 6
-    data.powers = powers
-  } })
+  const runnerData = runnerDataFactory({
+    afterBuild: (data) => {
+      data.attributes[AttributeKey.magic] = 6
+      data.powers = powers
+    },
+  })
   const store = createRunnerStateStore({ mode: "viewer", runner: runnerData })
 
   const Wrapper: FC<PropsWithChildren> = ({ children }) => (

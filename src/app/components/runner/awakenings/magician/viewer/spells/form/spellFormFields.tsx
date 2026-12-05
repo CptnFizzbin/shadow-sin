@@ -38,7 +38,7 @@ export const SpellFormFields: FC<SpellFormFieldsProps> = ({ form }) => {
           )}
         </form.AppField>
 
-        <form.AppField name="type">
+        <form.AppField name="spellType">
           {(field) => (
             <field.SelectField
               label="Type"
@@ -132,7 +132,7 @@ export const SpellFormFields: FC<SpellFormFieldsProps> = ({ form }) => {
                   </ToggleButton>
                 </ButtonGroup>
 
-                <form.AppField name="damage">
+                <form.AppField name="damageType">
                   {(dmgTypeField) => (
                     <dmgTypeField.SelectField
                       disabled={!dealsDmgfield.state.value}

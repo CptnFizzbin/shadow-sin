@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2f-73aa-b7cf-a96a165371e2
 name: Gearbox
 _meta_:
-  sinVersion: '2026-12-05T02:40:00Z'
+  sinVersion: '2026-12-05T13:13:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -26,14 +26,14 @@ qualities:
   - kind: quality
     id: 8b676967-13ed-4f56-924a-7002c31b75e6
     name: Aptitude (Pilot Ground Craft)
-    type: positive
     bpValue: 10
+    polarity: positive
   - kind: quality
     id: 1d585430-2500-476f-ac7f-a2d424ade7ae
     name: Gremlins
-    type: negative
     bpValue: 5
     rating: 1
+    polarity: negative
 attributes:
   body: 3
   agility: 3

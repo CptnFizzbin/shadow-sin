@@ -43,8 +43,8 @@ export const QualitiesViewerSection: FC = () => {
   const qualities = useRunnerSelector(QualitiesSelectors.selectAll)
   const qualityInfoDialog = useQualityInfoDialog()
 
-  const positiveQualities = qualities.filter((q) => q.type === "positive")
-  const negativeQualities = qualities.filter((q) => q.type === "negative")
+  const positiveQualities = qualities.filter((q) => q.polarity === "positive")
+  const negativeQualities = qualities.filter((q) => q.polarity === "negative")
 
   if (qualities.length === 0) {
     return (

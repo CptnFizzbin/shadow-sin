@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2f-73aa-b7cf-b111e4ab8c4a
 name: Thistle
 _meta_:
-  sinVersion: '2026-12-05T02:40:00Z'
+  sinVersion: '2026-12-05T13:13:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -27,29 +27,29 @@ qualities:
   - kind: quality
     id: 364b1c68-15fa-45ef-8c4c-621498a05d72
     name: Vanish
-    type: negative
     bpValue: 0
     source:
       book: RC
       page: 85
+    polarity: negative
   - kind: quality
     id: 38d53d59-5237-4a50-9f34-29aebb478218
     name: Uneducated
-    type: negative
     bpValue: 0
     source:
       book: SR4A
       page: 119
+    polarity: negative
   - kind: quality
     id: 6806cf7c-0df9-4941-9267-da4900fa8523
     name: Ambidextrous
-    type: positive
     bpValue: 5
+    polarity: positive
   - kind: quality
     id: 4ebfabd3-8d94-488c-8fdf-2b62611fa030
     name: Distinctive Style (Glowing wings)
-    type: negative
     bpValue: 5
+    polarity: negative
 attributes:
   body: 1
   agility: 6
@@ -128,9 +128,7 @@ spells:
     id: 0181eae4-33ff-4d0b-8aae-c4129f444c28
     name: Confusion
     category: Illusion
-    type: Mana
     range: LoS
-    damage: Stun
     drain:
       type: Force
       value: -1
@@ -139,13 +137,13 @@ spells:
     voluntaryTargetsOnly: false
     description: Floods the target with conflicting sensory input, imposing a penalty on all tests.
     sustainedBy: null
+    spellType: Mana
+    damageType: Stun
   - kind: spell
     id: 1f7f5669-c638-4c03-9e0d-2d4e07af939d
     name: Improved Invisibility
     category: Illusion
-    type: Physical
     range: LoS
-    damage: Stun
     drain:
       type: Force
       value: -1
@@ -154,13 +152,13 @@ spells:
     voluntaryTargetsOnly: true
     description: Renders the subject invisible to normal vision and technological sensors.
     sustainedBy: null
+    spellType: Physical
+    damageType: Stun
   - kind: spell
     id: 11b9a792-c908-40c8-aecf-fe4f3c552373
     name: Levitate
     category: Manipulation
-    type: Physical
     range: LoS
-    damage: Stun
     drain:
       type: Force
       value: 0
@@ -169,10 +167,11 @@ spells:
     voluntaryTargetsOnly: false
     description: Lifts the subject into the air and moves it at the caster's direction.
     sustainedBy: null
+    spellType: Physical
+    damageType: Stun
 spirits: []
 powers:
   - kind: adeptPower
-    type: adeptPower
     id: b3e9a7ba-7e13-483d-8cf3-4c44f7ff7e59
     name: Combat Sense
     rating: 2
@@ -180,7 +179,6 @@ powers:
     effects: []
     description: +1 die per rating to defense tests and Surprise tests.
   - kind: adeptPower
-    type: adeptPower
     id: d3669081-78ee-4b7d-aeee-4158d5bb72c4
     name: Improved Reflexes
     rating: 1

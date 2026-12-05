@@ -3,8 +3,8 @@ import type { ArmorData } from "#data/items/armorData.ts"
 
 function effectiveRatings(armor: ArmorData): { ballistic: number, impact: number } {
   return {
-    ballistic: Math.max(0, armor.ballistic - (armor.damage?.ballistic ?? 0)),
-    impact: Math.max(0, armor.impact - (armor.damage?.impact ?? 0)),
+    ballistic: Math.max(0, armor.ballistic - (armor.armorDamage?.ballistic ?? 0)),
+    impact: Math.max(0, armor.impact - (armor.armorDamage?.impact ?? 0)),
   }
 }
 

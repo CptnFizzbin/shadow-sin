@@ -14,7 +14,6 @@ type AdeptPowerFormOptions =
 
 const defaultAdeptPowerValues: AdeptPowerData = {
   kind: EntityKind.adeptPower,
-  type: "adeptPower",
   id: NullUuid,
   name: "",
   rating: 1,

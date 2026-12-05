@@ -39,17 +39,19 @@ describe("GameEffectSelectors.selectAll", () => {
 
   it("collects effects from qualities", () => {
     // Arrange
-    const sheet = runnerDataFactory({ afterBuild: (s) => {
-      s.qualities = [
-        {
-          kind: EntityKind.quality,
-          id: NullUuid,
-          name: "Analytical Mind",
-          type: "positive",
-          effects: [{ type: GameEffectType.attrMod, target: AttributeKey.logic, value: 1 }],
-        },
-      ]
-    } })
+    const sheet = runnerDataFactory({
+      afterBuild: (s) => {
+        s.qualities = [
+          {
+            kind: EntityKind.quality,
+            id: NullUuid,
+            name: "Analytical Mind",
+            polarity: "positive",
+            effects: [{ type: GameEffectType.attrMod, target: AttributeKey.logic, value: 1 }],
+          },
+        ]
+      },
+    })
 
     // Act
     const effects = GameEffectSelectors.selectAll({ runner: sheet, items: getItemCatalog(sheet) })
@@ -147,7 +149,7 @@ describe("GameEffectSelectors.selectAll", () => {
             kind: EntityKind.quality,
             id: qualityId,
             name: "Analytical Mind",
-            type: "positive",
+            polarity: "positive",
             effects: [{ type: GameEffectType.attrMod, target: [AttributeKey.logic, AttributeKey.intuition], value: 1 }],
           },
         ]
@@ -168,25 +170,27 @@ describe("GameEffectSelectors.selectAll", () => {
 
   it("collects effects from spells", () => {
     // Arrange
-    const sheet = runnerDataFactory({ afterBuild: (s) => {
-      s.spells = [
-        {
-          kind: EntityKind.spell,
-          id: NullUuid,
-          name: "Increase Reflexes",
-          type: SpellType.Physical,
-          range: SpellRange.Touch,
-          damage: SpellDamage.Stun,
-          category: SpellCategory.Health,
-          drain: { type: SpellDrainType.Force, value: 0 },
-          dealsDamage: false,
-          duration: SpellDuration.Sustained,
-          sustained: true,
-          voluntaryTargetsOnly: false,
-          effects: [{ type: GameEffectType.initiativeBonus, value: 2 }],
-        },
-      ]
-    } })
+    const sheet = runnerDataFactory({
+      afterBuild: (s) => {
+        s.spells = [
+          {
+            kind: EntityKind.spell,
+            id: NullUuid,
+            name: "Increase Reflexes",
+            spellType: SpellType.Physical,
+            range: SpellRange.Touch,
+            damageType: SpellDamage.Stun,
+            category: SpellCategory.Health,
+            drain: { type: SpellDrainType.Force, value: 0 },
+            dealsDamage: false,
+            duration: SpellDuration.Sustained,
+            sustained: true,
+            voluntaryTargetsOnly: false,
+            effects: [{ type: GameEffectType.initiativeBonus, value: 2 }],
+          },
+        ]
+      },
+    })
 
     // Act
     const effects = GameEffectSelectors.selectAll({ runner: sheet, items: getItemCatalog(sheet) })
@@ -201,26 +205,28 @@ describe("GameEffectSelectors.selectAll", () => {
     { case: "is sustained on someone else", sustained: true, sustainedOn: SpellSustainTarget.Other },
   ])("skips effects from a sustainable spell that $case", ({ sustained, sustainedOn }) => {
     // Arrange
-    const sheet = runnerDataFactory({ afterBuild: (s) => {
-      s.spells = [
-        {
-          kind: EntityKind.spell,
-          id: NullUuid,
-          name: "Increase Reflexes",
-          type: SpellType.Physical,
-          range: SpellRange.Touch,
-          damage: SpellDamage.Stun,
-          category: SpellCategory.Health,
-          drain: { type: SpellDrainType.Force, value: 0 },
-          dealsDamage: false,
-          duration: SpellDuration.Sustained,
-          sustained,
-          sustainedOn,
-          voluntaryTargetsOnly: false,
-          effects: [{ type: GameEffectType.initiativeBonus, value: 2 }],
-        },
-      ]
-    } })
+    const sheet = runnerDataFactory({
+      afterBuild: (s) => {
+        s.spells = [
+          {
+            kind: EntityKind.spell,
+            id: NullUuid,
+            name: "Increase Reflexes",
+            spellType: SpellType.Physical,
+            range: SpellRange.Touch,
+            damageType: SpellDamage.Stun,
+            category: SpellCategory.Health,
+            drain: { type: SpellDrainType.Force, value: 0 },
+            dealsDamage: false,
+            duration: SpellDuration.Sustained,
+            sustained,
+            sustainedOn,
+            voluntaryTargetsOnly: false,
+            effects: [{ type: GameEffectType.initiativeBonus, value: 2 }],
+          },
+        ]
+      },
+    })
 
     // Act
     const effects = GameEffectSelectors.selectAll({ runner: sheet, items: getItemCatalog(sheet) })
@@ -231,17 +237,19 @@ describe("GameEffectSelectors.selectAll", () => {
 
   it("collects effects from complex forms", () => {
     // Arrange
-    const sheet = runnerDataFactory({ afterBuild: (s) => {
-      s.complexForms = [
-        {
-          kind: EntityKind.complexForm,
-          id: NullUuid,
-          name: "Resonance Spike",
-          rating: 3,
-          effects: [{ type: GameEffectType.attrMod, target: AttributeKey.resonance, value: 1 }],
-        },
-      ]
-    } })
+    const sheet = runnerDataFactory({
+      afterBuild: (s) => {
+        s.complexForms = [
+          {
+            kind: EntityKind.complexForm,
+            id: NullUuid,
+            name: "Resonance Spike",
+            rating: 3,
+            effects: [{ type: GameEffectType.attrMod, target: AttributeKey.resonance, value: 1 }],
+          },
+        ]
+      },
+    })
 
     // Act
     const effects = GameEffectSelectors.selectAll({ runner: sheet, items: getItemCatalog(sheet) })
@@ -253,19 +261,20 @@ describe("GameEffectSelectors.selectAll", () => {
 
   it("collects effects from adept powers", () => {
     // Arrange
-    const sheet = runnerDataFactory({ afterBuild: (s) => {
-      s.powers = [
-        {
-          kind: EntityKind.adeptPower,
-          type: "adeptPower",
-          id: NullUuid,
-          name: "Killing Hands",
-          rating: 1,
-          costPerRating: 0.5,
-          effects: [{ type: GameEffectType.attrMod, target: AttributeKey.strength, value: 1 }],
-        },
-      ]
-    } })
+    const sheet = runnerDataFactory({
+      afterBuild: (s) => {
+        s.powers = [
+          {
+            kind: EntityKind.adeptPower,
+            id: NullUuid,
+            name: "Killing Hands",
+            rating: 1,
+            costPerRating: 0.5,
+            effects: [{ type: GameEffectType.attrMod, target: AttributeKey.strength, value: 1 }],
+          },
+        ]
+      },
+    })
 
     // Act
     const effects = GameEffectSelectors.selectAll({ runner: sheet, items: getItemCatalog(sheet) })
@@ -291,7 +300,7 @@ describe("GameEffectSelectors.selectAll", () => {
             kind: EntityKind.quality,
             id: NullUuid,
             name: "Analytical Mind",
-            type: "positive",
+            polarity: "positive",
             effects: [
               { type: GameEffectType.attrMod, target: AttributeKey.logic, value: 1 },
               { type: GameEffectType.attrMod, target: AttributeKey.intuition, value: 2 },
@@ -303,9 +312,9 @@ describe("GameEffectSelectors.selectAll", () => {
             kind: EntityKind.spell,
             id: NullUuid,
             name: "Increase Reflexes",
-            type: SpellType.Physical,
+            spellType: SpellType.Physical,
             range: SpellRange.Touch,
-            damage: SpellDamage.Stun,
+            damageType: SpellDamage.Stun,
             category: SpellCategory.Health,
             drain: { type: SpellDrainType.Force, value: 0 },
             dealsDamage: false,
@@ -327,7 +336,6 @@ describe("GameEffectSelectors.selectAll", () => {
         s.powers = [
           {
             kind: EntityKind.adeptPower,
-            type: "adeptPower",
             id: NullUuid,
             name: "Killing Hands",
             rating: 1,
@@ -355,10 +363,18 @@ describe("GameEffectSelectors.selectAll", () => {
 
   it("handles sources with no effects field gracefully", () => {
     // Arrange
-    const sheet = runnerDataFactory({ afterBuild: (s) => {
-      s.qualities = [{ kind: EntityKind.quality, id: NullUuid, name: "Toughness", type: "positive" }]
-      s.powers = [{ kind: EntityKind.adeptPower, type: "adeptPower", id: NullUuid, name: "Killing Hands", rating: 1, costPerRating: 0.5 }]
-    } })
+    const sheet = runnerDataFactory({
+      afterBuild: (s) => {
+        s.qualities = [{ kind: EntityKind.quality, id: NullUuid, name: "Toughness", polarity: "positive" }]
+        s.powers = [{
+          kind: EntityKind.adeptPower,
+          id: NullUuid,
+          name: "Killing Hands",
+          rating: 1,
+          costPerRating: 0.5,
+        }]
+      },
+    })
 
     // Act
     const effects = GameEffectSelectors.selectAll({ runner: sheet, items: getItemCatalog(sheet) })
@@ -389,20 +405,22 @@ describe("GameEffectSelectors.selectByType", () => {
 
   it("returns only effects matching the requested type", () => {
     // Arrange
-    const sheet = runnerDataFactory({ afterBuild: (s) => {
-      s.qualities = [
-        {
-          kind: EntityKind.quality,
-          id: NullUuid,
-          name: "Aptitude",
-          type: "positive",
-          effects: [
-            { type: GameEffectType.attrMod, target: AttributeKey.logic, value: 1 },
-            { type: GameEffectType.initiativeBonus, value: 1 },
-          ],
-        },
-      ]
-    } })
+    const sheet = runnerDataFactory({
+      afterBuild: (s) => {
+        s.qualities = [
+          {
+            kind: EntityKind.quality,
+            id: NullUuid,
+            name: "Aptitude",
+            polarity: "positive",
+            effects: [
+              { type: GameEffectType.attrMod, target: AttributeKey.logic, value: 1 },
+              { type: GameEffectType.initiativeBonus, value: 1 },
+            ],
+          },
+        ]
+      },
+    })
 
     // Act
     const attrModEffects = GameEffectSelectors.selectByType(
@@ -431,9 +449,9 @@ describe("GameEffectSelectors.selectByType", () => {
             kind: EntityKind.spell,
             id: NullUuid,
             name: "Increase Reflexes",
-            type: SpellType.Physical,
+            spellType: SpellType.Physical,
             range: SpellRange.Touch,
-            damage: SpellDamage.Stun,
+            damageType: SpellDamage.Stun,
             category: SpellCategory.Health,
             drain: { type: SpellDrainType.Force, value: 0 },
             dealsDamage: false,

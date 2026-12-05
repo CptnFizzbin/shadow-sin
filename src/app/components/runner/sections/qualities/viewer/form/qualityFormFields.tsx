@@ -20,7 +20,7 @@ export const QualityFormFields: FC<QualityFormFieldsProps> = ({ form }) => {
         </form.AppField>
 
         <Stack direction="row" sx={{ alignItems: "center" }}>
-          <form.AppField name="type">
+          <form.AppField name="polarity">
             {(field) => (
               <ToggleButton
                 value="positive"
@@ -37,7 +37,7 @@ export const QualityFormFields: FC<QualityFormFieldsProps> = ({ form }) => {
             )}
           </form.AppField>
 
-          <form.Subscribe selector={(g) => g.values.type}>
+          <form.Subscribe selector={(g) => g.values.polarity}>
             {(type) => (
               <form.AppField
                 name="bpValue"

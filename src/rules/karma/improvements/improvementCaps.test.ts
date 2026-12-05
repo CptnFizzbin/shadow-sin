@@ -27,7 +27,7 @@ describe.concurrent("hasAptitudeFor", () => {
   it("returns true for a parenthesized quality name matching the skill (case-insensitive)", () => {
     // Arrange
     const sheet = runnerDataFactory({ afterBuild: (draft) => {
-      draft.qualities = [{ kind: EntityKind.quality, id: NullUuid, name: "aptitude (PISTOLS)", type: "positive" }]
+      draft.qualities = [{ kind: EntityKind.quality, id: NullUuid, name: "aptitude (PISTOLS)", polarity: "positive" }]
     } })
 
     // Act + Assert
@@ -37,7 +37,7 @@ describe.concurrent("hasAptitudeFor", () => {
   it("returns false when the quality targets a different skill", () => {
     // Arrange
     const sheet = runnerDataFactory({ afterBuild: (draft) => {
-      draft.qualities = [{ kind: EntityKind.quality, id: NullUuid, name: "Aptitude (Longarms)", type: "positive" }]
+      draft.qualities = [{ kind: EntityKind.quality, id: NullUuid, name: "Aptitude (Longarms)", polarity: "positive" }]
     } })
 
     // Act + Assert
@@ -58,7 +58,7 @@ describe.concurrent("hasExceptionalAttributeFor", () => {
     // Arrange
     const sheet = runnerDataFactory({ afterBuild: (draft) => {
       draft.qualities = [
-        { kind: EntityKind.quality, id: NullUuid, name: "Exceptional Attribute (Logic)", type: "positive" },
+        { kind: EntityKind.quality, id: NullUuid, name: "Exceptional Attribute (Logic)", polarity: "positive" },
       ]
     } })
 
@@ -69,7 +69,7 @@ describe.concurrent("hasExceptionalAttributeFor", () => {
   it("matches the attribute abbreviation", () => {
     // Arrange
     const sheet = runnerDataFactory({ afterBuild: (draft) => {
-      draft.qualities = [{ kind: EntityKind.quality, id: NullUuid, name: "Exceptional (LOG)", type: "positive" }]
+      draft.qualities = [{ kind: EntityKind.quality, id: NullUuid, name: "Exceptional (LOG)", polarity: "positive" }]
     } })
 
     // Act + Assert
@@ -80,7 +80,7 @@ describe.concurrent("hasExceptionalAttributeFor", () => {
     // Arrange
     const sheet = runnerDataFactory({ afterBuild: (draft) => {
       draft.qualities = [
-        { kind: EntityKind.quality, id: NullUuid, name: "Exceptional Attribute (Body)", type: "positive" },
+        { kind: EntityKind.quality, id: NullUuid, name: "Exceptional Attribute (Body)", polarity: "positive" },
       ]
     } })
 
@@ -101,7 +101,7 @@ describe.concurrent("getActiveSkillCap", () => {
   it("returns the Aptitude cap (7) when the runner has Aptitude for the skill", () => {
     // Arrange
     const sheet = runnerDataFactory({ afterBuild: (draft) => {
-      draft.qualities = [{ kind: EntityKind.quality, id: NullUuid, name: "Aptitude (Pistols)", type: "positive" }]
+      draft.qualities = [{ kind: EntityKind.quality, id: NullUuid, name: "Aptitude (Pistols)", polarity: "positive" }]
     } })
 
     // Act + Assert
@@ -139,7 +139,7 @@ describe.concurrent("getAttributeCap", () => {
     // Arrange
     const sheet = runnerDataFactory({ afterBuild: (draft) => {
       draft.biology.metatype = MetatypeType.Human
-      draft.qualities = [{ kind: EntityKind.quality, id: NullUuid, name: "Exceptional Attribute (Body)", type: "positive" }]
+      draft.qualities = [{ kind: EntityKind.quality, id: NullUuid, name: "Exceptional Attribute (Body)", polarity: "positive" }]
     } })
 
     // Act + Assert

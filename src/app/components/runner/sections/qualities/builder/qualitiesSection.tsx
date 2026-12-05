@@ -16,9 +16,9 @@ export const QualitiesSection: FC = () => {
 
   return (
     <Stack sx={{ gap: 0.5 }}>
-      <QualitiesList type="positive" />
+      <QualitiesList polarity="positive" />
       <Divider sx={{ marginY: 1 }} />
-      <QualitiesList type="negative" />
+      <QualitiesList polarity="negative" />
 
       <Divider sx={{ marginY: 1 }} />
 

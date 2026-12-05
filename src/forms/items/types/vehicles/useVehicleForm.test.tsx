@@ -21,7 +21,7 @@ describe("useVehicleForm", () => {
       attributes: { handling: 1, pilot: 1, body: 10, armor: 4, sensors: 1 },
       accel: "15/30",
       speed: 120,
-      damage: {},
+      damage: { physical: 0 },
       items: { parentId: null, childIds: [] },
       charges: { max: 2, used: 0, label: "NO2 Boosts" },
     }

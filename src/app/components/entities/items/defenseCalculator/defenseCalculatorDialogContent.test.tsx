@@ -423,7 +423,7 @@ describe("DefenseCalculatorDialogContent", () => {
           state: ItemState.equipped,
           ballistic: 8,
           impact: 6,
-          damage: { ballistic: 2, impact: 1 },
+          armorDamage: { ballistic: 2, impact: 1 },
         }
         getItemCatalog(sheet)[jacket.id] = jacket
       })

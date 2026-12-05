@@ -300,7 +300,7 @@ describe.concurrent("getImprovementCost — qualities", () => {
     const entry: LearnQualityEntry = {
       id: FAKE_ID,
       type: ImprovementType.learnQuality,
-      quality: { kind: EntityKind.quality, id: FAKE_ID, name: "Toughness", type: "positive", bpValue: 15 },
+      quality: { kind: EntityKind.quality, id: FAKE_ID, name: "Toughness", polarity: "positive", bpValue: 15 },
     }
 
     // Act
@@ -315,7 +315,7 @@ describe.concurrent("getImprovementCost — qualities", () => {
     const entry: LearnQualityEntry = {
       id: FAKE_ID,
       type: ImprovementType.learnQuality,
-      quality: { kind: EntityKind.quality, id: FAKE_ID, name: "Home-brewed Quality", type: "positive" },
+      quality: { kind: EntityKind.quality, id: FAKE_ID, name: "Home-brewed Quality", polarity: "positive" },
     }
 
     // Act
