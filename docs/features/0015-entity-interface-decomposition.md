@@ -121,14 +121,7 @@ its own node.
   recorded waiver of AGENTS.md's citation policy for this feature only (see Open Questions).
 - No new codebase-wide Zod schema-composition pattern — lifted by
   [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md), which composes every Entity schema from
-  per-trait schemas; [`0024`](./0024-entity-trait-composition.md) carries that out. Every existing schema (`ArmorDataSchema`,
-  `MatrixNodeDataSchema`, ~12 others) hand-duplicates its full field list today, several not yet
-  wired to a real validator ("kept for parity" per `ArmorDataSchema`'s own comment) — cleaning
-  that up is a separate dead-code pass, not this feature's problem. The only place this feature
-  introduces any reuse is inside each new discriminated-union schema (`SinDataSchema`,
-  `LicenseDataSchema`, `LanguageSkillDataSchema`): a private, file-local base `z.object` that both
-  union branches `.extend()`, so the ~15 shared `ItemData`/`EntityData` fields aren't duplicated
-  twice in the same file. That base is never exported and doesn't touch any other schema.
+  per-trait schemas; [`0024`](./0024-entity-trait-composition.md) carries that out.
 - `EntityWithItems` (Attachment position) stays single-parent. `RunnerData` implements it
   (always-degenerate `{ parentId: null, childIds: [] }`) alongside `ItemData`, but no other Entity
   kind does — see the Rough Interface Sketch for why the line is drawn there. The
@@ -307,7 +300,7 @@ interface LanguageSkillData {
 - Program "loaded"/"running" lifecycle states — belongs to a future pass on
   `docs/features/0014-matrix-interactions.md`'s `ActiveProgram` model, not this decomposition.
 - Retrofitting the rest of the codebase's flat, duplicated Zod schemas onto a composable pattern —
-  out of scope for this feature; this feature's own new schemas use a private per-file base only.
+  out of scope for this feature.
   [`0024`](./0024-entity-trait-composition.md) does the retrofit under
   [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md).
 - MatrixNode/Commlink StatusSheet UI, Matrix Test dice pool computation — unrelated to this doc.

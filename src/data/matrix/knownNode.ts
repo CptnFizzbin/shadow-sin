@@ -9,6 +9,10 @@ type EntityWithFieldsForKnownNode = {
   accessLevel: AccessLevel
 }
 
+const EntityWithFieldsForKnownNodeSchema = z.object({
+  accessLevel: z.enum(AccessLevel),
+}) satisfies z.ZodType<EntityWithFieldsForKnownNode>
+
 /**
  * A `MatrixNode` the Runner currently has some access to — see GLOSSARY.md's **Known Node**
  * glossary entry. Lives only inside `MatrixGameState.knownNodes`; there is no separate
@@ -16,6 +20,4 @@ type EntityWithFieldsForKnownNode = {
  */
 export type KnownNode = MatrixNodeData & EntityWithFieldsForKnownNode
 
-export const KnownNodeSchema = MatrixNodeDataSchema.extend({
-  accessLevel: z.nativeEnum(AccessLevel),
-}) satisfies z.ZodType<KnownNode>
+export const KnownNodeSchema = MatrixNodeDataSchema.extend(EntityWithFieldsForKnownNodeSchema.shape) satisfies z.ZodType<KnownNode>

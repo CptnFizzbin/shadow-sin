@@ -2,12 +2,15 @@ import { z } from "zod"
 
 import { EntityKind } from "#data/entities/entityKind.ts"
 import type { EntityOf } from "#data/entities/traits/entityOf.ts"
+import { entityOfSchema } from "#data/entities/traits/entityOf.ts"
 import type { EntityWithEffects } from "#data/entities/traits/entityWithEffects.ts"
+import { EntityWithEffectsSchema } from "#data/entities/traits/entityWithEffects.ts"
 import type { EntityWithSource } from "#data/entities/traits/entityWithSource.ts"
+import { EntityWithSourceSchema } from "#data/entities/traits/entityWithSource.ts"
 import type { EntityWithText } from "#data/entities/traits/entityWithText.ts"
+import { EntityWithTextSchema } from "#data/entities/traits/entityWithText.ts"
 import type { TypedAs } from "#data/entities/traits/typedAs.ts"
-import { GameEffectDataSchema } from "#data/gameEffects/gameEffectData.ts"
-import { SourceDataSchema } from "#data/source/sourceData.ts"
+import { typedAsSchema } from "#data/entities/traits/typedAs.ts"
 
 export enum SpellType {
   Physical = "Physical",
@@ -73,6 +76,22 @@ type EntityWithFieldsForSpell = {
   sustainedBy?: string | null
 }
 
+const EntityWithFieldsForSpellSchema = z.object({
+  range: z.enum(SpellRange),
+  damageType: z.enum(SpellDamage),
+  drain: z.object({
+    type: z.enum(SpellDrainType),
+    value: z.number().int(),
+  }),
+  dealsDamage: z.boolean(),
+  duration: z.enum(SpellDuration),
+  threshold: z.string().optional(),
+  voluntaryTargetsOnly: z.boolean(),
+  sustained: z.boolean().optional(),
+  sustainedOn: z.enum(SpellSustainTarget).optional(),
+  sustainedBy: z.uuid().nullable().optional(),
+}) satisfies z.ZodType<EntityWithFieldsForSpell>
+
 export type SpellData =
   & EntityOf<EntityKind.spell>
   & TypedAs<"spellType", SpellType>
@@ -83,26 +102,12 @@ export type SpellData =
   & EntityWithFieldsForSpell
 
 export const SpellDataSchema = z.object({
-  kind: z.literal(EntityKind.spell),
-  id: z.uuid(),
+  ...entityOfSchema(EntityKind.spell).shape,
+  ...typedAsSchema("spellType", z.enum(SpellType)).shape,
+  ...typedAsSchema("category", z.enum(SpellCategory)).shape,
+  ...EntityWithTextSchema.shape,
+  ...EntityWithSourceSchema.shape,
+  ...EntityWithEffectsSchema.shape,
+  ...EntityWithFieldsForSpellSchema.shape,
   name: z.string().min(1, "Name is required"),
-  spellType: z.enum(SpellType),
-  range: z.enum(SpellRange),
-  damageType: z.enum(SpellDamage),
-  category: z.enum(SpellCategory),
-  drain: z.object({
-    type: z.enum(SpellDrainType),
-    value: z.number().int(),
-  }),
-  dealsDamage: z.boolean(),
-  duration: z.enum(SpellDuration),
-  threshold: z.string().optional(),
-  voluntaryTargetsOnly: z.boolean(),
-  description: z.string().optional(),
-  notes: z.string().optional(),
-  source: SourceDataSchema.optional(),
-  effects: GameEffectDataSchema.array().optional(),
-  sustained: z.boolean().optional(),
-  sustainedOn: z.enum(SpellSustainTarget).optional(),
-  sustainedBy: z.uuid().nullable().optional(),
 }) satisfies z.ZodType<SpellData>

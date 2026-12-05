@@ -4,6 +4,9 @@
 >
 > **GitHub Issues / PRs:**
 > - No spec Issues; the work ships as a stack of PRs, one per stage under "Rollout" below.
+>
+> Every stage under "Rollout" is done. Left before this is Implemented: code that accepts any Entity still
+> takes `EntityData` (see "Constraints"), and most traits have a schema but no guard (see "Open Questions").
 
 Every Entity type is rebuilt as a pure intersection of small, named **traits**, one per capability (identity, text,
 source, effects, Rating, damage, attributes, gear, ...). This continues
@@ -40,8 +43,11 @@ The decision that concrete types are trait intersections, each trait with its ow
 - [x] **Ammo direction** — a Firearm's `ammo { size, remaining, type }` counts down and keeps its own shape; it does
       not become a `UsageTrack`. `UsageTrack` covers Item charges and Spirit/Sprite services only.
 - [x] **Schema composition** — accepted: each trait gets its own Zod schema and guard, and concrete schemas are
-      composed from them. This lifts `0015`'s ban on a codebase-wide schema-composition pattern; see
+      composed from them (for guards, see "Guards for every trait"). This lifts `0015`'s ban on a codebase-wide schema-composition pattern; see
       [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md).
+- [ ] **Guards for every trait** — ADR-0026 gives each trait a guard, but guards exist only for the traits code detects
+      at runtime, and stage 9 adds none, so no guard ships unused. Add the rest, or write an ADR
+      superseding ADR-0026's "one guard per trait" so a guard is added only where code checks for the trait at runtime.
 - [x] **Trait naming** — every trait is named `EntityWith*`, apart from the generic building blocks (`EntityOf`,
       `TypedAs`, `CollectionOf`) and `Credential`. Fields that only one type has go in that type's
       `EntityWithFieldsFor<Type>` trait. Kept standalone even though few types use them: the traits that already
@@ -71,6 +77,10 @@ The decision that concrete types are trait intersections, each trait with its ow
 - Concrete Zod schemas are composed from per-trait schemas
   ([ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md)); stage 9 makes that change across the
   codebase, so stages 2–8 change types and migrations, not schema structure.
+- A concrete schema may narrow a trait's field — a required `name`, a Spirit's Force range — by redeclaring it after
+  spreading the trait's schema. It never loosens one, and it always spreads the trait first, so its list of trait
+  schemas still mirrors its type. Where two traits share a field (a `Credential`'s `rating` and an Item's optional
+  Rating), the narrower trait is spread last.
 
 ## Domain Notes
 
@@ -269,7 +279,7 @@ Each stage is one PR, stacked on the one before it.
 | 6 | recompose-magic-kinds | Rebuild Spirit, Sprite, Spell and Quality on `EntityOf` and the identity traits. | |
 | 7 | new-entity-kinds | Add the Contact and Critter Power kinds; migrate Contacts and Spirit powers; rename `powers` to `adeptPowers` and a Contact's `skills` to `contactSkills`; make sure Contacts arriving through a Data Packet or a GM import get a `kind`. | |
 | 8 | runner-split | Edge, Initiative, Biology, the Runner-only fields and the collections on `RunnerData`; a guard per new trait. | |
-| 9 | schemas-and-guards | One Zod schema and guard per trait, concrete schemas composed from them; fix the `Schmea` misspellings. | |
+| 9 | schemas-and-guards | One Zod schema per trait, and a guard where code detects the trait at runtime (see "Guards for every trait"); concrete schemas composed from them; fix the `Schmea` misspellings. | |
 
 ## Out of Scope
 
@@ -277,6 +287,8 @@ Each stage is one PR, stacked on the one before it.
   is enabled by the split, not done by it.
 - Changing what any field means in play; every stage keeps behaviour and only moves or renames data.
 - The UI of the new Entity kinds beyond keeping today's Contact and Spirit power screens working.
+- Adding a Zod schema to an Entity type that has none. Stage 9 composes the schemas that exist from trait schemas;
+  the other types stay validated by their TypeScript type alone.
 - Program "loaded"/"running" states, still owned by
   [`0014-matrix-interactions.md`](./0014-matrix-interactions.md).
 

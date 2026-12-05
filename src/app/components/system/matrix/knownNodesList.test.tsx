@@ -17,7 +17,7 @@ import { KnownNodesList } from "./knownNodesList.tsx"
 
 const arcologyNode: KnownNode = {
   kind: EntityKind.matrixNode,
-  id: "node-1",
+  id: "00000000-0000-4000-8000-000000000001",
   name: "Renraku Arcology",
   attributes: { system: 4, firewall: 5, response: 3, signal: 6 },
   nodeType: NodeType.general,
@@ -128,7 +128,7 @@ describe("KnownNodesList", () => {
     clickCardAction("Set Active")
 
     // Assert: state updated...
-    await waitFor(() => expect(store.getState().runner.gameState.matrix.activeNodeId).toBe("node-1"))
+    await waitFor(() => expect(store.getState().runner.gameState.matrix.activeNodeId).toBe("00000000-0000-4000-8000-000000000001"))
     // ...and the UI re-rendered off that same state — the actions menu stays open (custom
     // Actions don't auto-close it, unlike the fixed Edit/Remove items) and now offers Deactivate.
     expect(screen.getByText("Active")).toBeDefined()
@@ -139,7 +139,7 @@ describe("KnownNodesList", () => {
     // Arrange
     const store = renderWithMatrixState({
       knownNodes: [arcologyNode],
-      activeNodeId: "node-1",
+      activeNodeId: "00000000-0000-4000-8000-000000000001",
       activePrograms: [],
     })
 
@@ -156,7 +156,7 @@ describe("KnownNodesList", () => {
     // Arrange
     const store = renderWithMatrixState({
       knownNodes: [arcologyNode],
-      activeNodeId: "node-1",
+      activeNodeId: "00000000-0000-4000-8000-000000000001",
       activePrograms: [],
     })
 
@@ -181,15 +181,15 @@ describe("KnownNodesList", () => {
 
     // Assert
     await waitFor(() => expect(store.getState().runner.gameState.matrix.knownNodes[0].name).toBe("Renraku Tsurugi"))
-    expect(store.getState().runner.gameState.matrix.knownNodes[0].id).toBe("node-1")
+    expect(store.getState().runner.gameState.matrix.knownNodes[0].id).toBe("00000000-0000-4000-8000-000000000001")
   })
 
   it("clearing the session, once confirmed, wipes nodes, active programs and the active node", async () => {
     // Arrange
     const store = renderWithMatrixState({
       knownNodes: [arcologyNode],
-      activeNodeId: "node-1",
-      activePrograms: [{ sourceId: "program-1", nodeId: "node-1" }],
+      activeNodeId: "00000000-0000-4000-8000-000000000001",
+      activePrograms: [{ sourceId: "program-1", nodeId: "00000000-0000-4000-8000-000000000001" }],
     })
 
     // Act
@@ -206,8 +206,8 @@ describe("KnownNodesList", () => {
     // Arrange
     const matrixState: MatrixGameState = {
       knownNodes: [arcologyNode],
-      activeNodeId: "node-1",
-      activePrograms: [{ sourceId: "program-1", nodeId: "node-1" }],
+      activeNodeId: "00000000-0000-4000-8000-000000000001",
+      activePrograms: [{ sourceId: "program-1", nodeId: "00000000-0000-4000-8000-000000000001" }],
     }
     const store = renderWithMatrixState(matrixState)
 
@@ -222,9 +222,9 @@ describe("KnownNodesList", () => {
 
   it("loading an owned Program from a node's picker starts it on that node only", async () => {
     // Arrange
-    const otherNode: KnownNode = { ...arcologyNode, id: "node-2", name: "Ares Datavault" }
+    const otherNode: KnownNode = { ...arcologyNode, id: "00000000-0000-4000-8000-000000000002", name: "Ares Datavault" }
     const store = renderWithMatrixState(
-      { knownNodes: [arcologyNode, otherNode], activePrograms: [{ sourceId: "p1", nodeId: "node-2" }] },
+      { knownNodes: [arcologyNode, otherNode], activePrograms: [{ sourceId: "p1", nodeId: "00000000-0000-4000-8000-000000000002" }] },
       [{ id: "p1", name: "Browse" }],
     )
 
@@ -234,8 +234,8 @@ describe("KnownNodesList", () => {
 
     // Assert
     await waitFor(() => expect(store.getState().runner.gameState.matrix.activePrograms).toEqual([
-      { sourceId: "p1", nodeId: "node-2" },
-      { sourceId: "p1", nodeId: "node-1" },
+      { sourceId: "p1", nodeId: "00000000-0000-4000-8000-000000000002" },
+      { sourceId: "p1", nodeId: "00000000-0000-4000-8000-000000000001" },
     ]))
   })
 
@@ -244,7 +244,7 @@ describe("KnownNodesList", () => {
     const store = renderWithMatrixState(
       {
         knownNodes: [arcologyNode],
-        activePrograms: [{ sourceId: "p1", nodeId: "node-1" }, { sourceId: "p1", nodeId: "node-2" }],
+        activePrograms: [{ sourceId: "p1", nodeId: "00000000-0000-4000-8000-000000000001" }, { sourceId: "p1", nodeId: "00000000-0000-4000-8000-000000000002" }],
       },
       [{ id: "p1", name: "Browse" }],
     )
@@ -254,7 +254,7 @@ describe("KnownNodesList", () => {
 
     // Assert
     await waitFor(() => expect(store.getState().runner.gameState.matrix.activePrograms).toEqual([
-      { sourceId: "p1", nodeId: "node-2" },
+      { sourceId: "p1", nodeId: "00000000-0000-4000-8000-000000000002" },
     ]))
   })
 })
