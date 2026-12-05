@@ -1,7 +1,6 @@
 import { z } from "zod"
 
-/** An Entity with a damage track per `DamageTrackKey`. Implemented by `RunnerData`; consumed by
- *  `DamageSelectors` (`damageSlice.selectors.ts`). */
+/** An Entity with a damage track per `DamageTrackKey`. */
 export interface EntityWithDamage {
   damage: {
     [track: string]: number
