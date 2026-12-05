@@ -51,6 +51,8 @@ ban on a codebase-wide Zod schema-composition pattern. The design and its rollou
   per-type case.
 - Renaming clashing fields, storing Force as a Rating and splitting Commlink from Device change stored data, so each
   needs a migration.
+- Proposed ADRs that type an Entity scope or stack as `EntityData` (ADR-0014, ADR-0016, ADR-0017) keep their
+  decisions and take `AnyEntity` in its place.
 - A type's shape is spread over its traits; reading one type means following its trait list.
 - Every Entity schema is rebuilt from trait schemas and each trait gains a guard. `0015`'s schema constraint no
   longer applies.
