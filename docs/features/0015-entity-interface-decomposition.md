@@ -300,7 +300,7 @@ interface LanguageSkillData {
 - Program "loaded"/"running" lifecycle states — belongs to a future pass on
   `docs/features/0014-matrix-interactions.md`'s `ActiveProgram` model, not this decomposition.
 - Retrofitting the rest of the codebase's flat, duplicated Zod schemas onto a composable pattern —
-  out of scope for this feature; this feature's own new schemas use a private per-file base only.
+  out of scope for this feature.
   [`0024`](./0024-entity-trait-composition.md) does the retrofit under
   [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md).
 - MatrixNode/Commlink StatusSheet UI, Matrix Test dice pool computation — unrelated to this doc.

@@ -43,10 +43,10 @@ The decision that concrete types are trait intersections, each trait with its ow
 - [x] **Ammo direction** — a Firearm's `ammo { size, remaining, type }` counts down and keeps its own shape; it does
       not become a `UsageTrack`. `UsageTrack` covers Item charges and Spirit/Sprite services only.
 - [x] **Schema composition** — accepted: each trait gets its own Zod schema and guard, and concrete schemas are
-      composed from them. This lifts `0015`'s ban on a codebase-wide schema-composition pattern; see
+      composed from them (for guards, see "Guards for every trait"). This lifts `0015`'s ban on a codebase-wide schema-composition pattern; see
       [ADR-0026](../adr/0026-entity-types-are-pure-trait-intersections.md).
-- [ ] **Guards for every trait** — ADR-0026 gives each trait a guard, but stage 9 adds guards only where code detects a
-      trait at runtime, so no guard ships unused. Add the rest, or write an ADR
+- [ ] **Guards for every trait** — ADR-0026 gives each trait a guard, but guards exist only for the traits code detects
+      at runtime, and stage 9 adds none, so no guard ships unused. Add the rest, or write an ADR
       superseding ADR-0026's "one guard per trait" so a guard is added only where code checks for the trait at runtime.
 - [x] **Trait naming** — every trait is named `EntityWith*`, apart from the generic building blocks (`EntityOf`,
       `TypedAs`, `CollectionOf`) and `Credential`. Fields that only one type has go in that type's
