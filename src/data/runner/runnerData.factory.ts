@@ -96,7 +96,7 @@ export function runnerDataFactory(options?: {
 
     spells: [],
     spirits: [],
-    powers: [],
+    adeptPowers: [],
     complexForms: [],
     sprites: [],
     contacts: [],

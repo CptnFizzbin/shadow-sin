@@ -1,22 +1,13 @@
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
+import { EntityKind } from "#data/entities/entityKind.ts"
+import type { CritterPowerData, SpiritPoolFormula } from "#data/powers/critterPowerData.ts"
 import type { SourceData } from "#data/source/sourceData.ts"
 
-export type RollType = "Opposed" | "Standard" | "Hidden"
-
-export type SpiritPoolFormula =
-  | { type: "force" }
-  | { type: "force_plus", attribute: AttributeKey }
-
-export interface CritterPowerData {
-  name: string
-  rollType?: RollType
-  /** Formula used to compute how many dice the spirit rolls. Omitted for passive powers. */
-  spiritPool?: SpiritPoolFormula
-  /** Label for what the target rolls (Opposed only). */
-  targetPool?: string
-  description: string
-  source?: SourceData
-}
+/**
+ * A Critter Power as the catalogue describes it, before it is given to a Spirit: everything but the
+ * identity a Spirit's own copy of the power carries.
+ */
+type CritterPowerCatalogEntry = Omit<CritterPowerData, "kind" | "id">
 
 export function formatSpiritPoolLabel(formula: SpiritPoolFormula): string {
   switch (formula.type) {
@@ -31,7 +22,7 @@ export function formatSpiritPoolLabel(formula: SpiritPoolFormula): string {
   }
 }
 
-const powers: Record<string, CritterPowerData> = {
+const powers: Record<string, CritterPowerCatalogEntry> = {
   "astral gateway": {
     name: "Astral Gateway",
     description:
@@ -425,13 +416,34 @@ const powers: Record<string, CritterPowerData> = {
   },
 }
 
-export function lookupCritterPower(name: string): CritterPowerData | undefined {
+function lookupCritterPower(name: string): CritterPowerCatalogEntry | undefined {
   const exact = powers[name.toLowerCase()]
   if (exact) return exact
 
   // Variant powers like "Elemental Attack (Air)" aren't separate dict entries — fall back to the base name.
   const baseName = name.replace(/\s*\(.*\)$/, "").trim().toLowerCase()
   return powers[baseName]
+}
+
+/**
+ * Describes the Critter Power called `name` from the catalogue, keeping `name` as given so a variant such as
+ * "Elemental Attack (Air)" keeps its variant.
+ *
+ * @param name - the power's name, as a Spirit's power list shows it
+ * @returns the catalogue's description of the power, or just its name when the catalogue has no entry for it
+ */
+export function describeCritterPower(name: string): CritterPowerCatalogEntry {
+  return { ...lookupCritterPower(name), name }
+}
+
+/**
+ * Creates a Critter Power Entity called `name`, filled in from the catalogue where it has an entry.
+ *
+ * @param name - the power's name, as a Spirit's power list shows it
+ * @returns a new Critter Power with its own id
+ */
+export function createCritterPower(name: string): CritterPowerData {
+  return { kind: EntityKind.critterPower, id: crypto.randomUUID(), ...describeCritterPower(name) }
 }
 
 interface CritterWeaknessData {
@@ -473,7 +485,7 @@ const weaknesses: Record<string, CritterWeaknessData> = {
   },
 }
 
-// No consuming UI yet (mirrors lookupCritterPower/critterPowerChip.tsx, which is wired up) — kept for a future critter-weakness display
+// No consuming UI yet (mirrors describeCritterPower/critterPowerChip.tsx, which is wired up) — kept for a future critter-weakness display
 // fallow-ignore-next-line unused-export
 export function lookupCritterWeakness(name: string): CritterWeaknessData | undefined {
   const exact = weaknesses[name.toLowerCase()]

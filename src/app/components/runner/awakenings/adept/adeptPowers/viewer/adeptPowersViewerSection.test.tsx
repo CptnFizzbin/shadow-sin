@@ -22,7 +22,7 @@ const improvedReflexes: AdeptPowerData = {
 function renderWithPowers(powers: AdeptPowerData[]) {
   const runnerData = runnerDataFactory({ afterBuild: (data) => {
     data.attributes[AttributeKey.magic] = 6
-    data.powers = powers
+    data.adeptPowers = powers
   } })
   const store = createRunnerStateStore({ mode: "viewer", runner: runnerData })
 
@@ -54,7 +54,7 @@ describe("AdeptPowersViewerSection", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: "Delete" }))
 
     // Assert: state updated...
-    await waitFor(() => expect(store.getState().runner.powers).toHaveLength(0))
+    await waitFor(() => expect(store.getState().runner.adeptPowers).toHaveLength(0))
     // ...and the UI re-rendered off that same state.
     expect(screen.getByText("No adept powers learned")).toBeDefined()
   })

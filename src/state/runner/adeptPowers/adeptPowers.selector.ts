@@ -1,10 +1,10 @@
 import { createMemoizedSelector } from "#state/reselect/selectorUtils.ts"
 import { ViewerStateSelectors } from "#state/runner/viewerSelector.ts"
 
-export namespace PowersSelectors {
+export namespace AdeptPowersSelectors {
   export const selectAll = createMemoizedSelector(
     ViewerStateSelectors.selectRunner,
-    (runner) => runner.powers,
+    (runner) => runner.adeptPowers,
   )
 
   /** Power points spent across every staged Adept Power, summed as `costPerRating * rating`. */

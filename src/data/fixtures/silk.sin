@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2c-77e2-8353-8501dfb3dbf8
 name: Silk
 _meta_:
-  sinVersion: '2026-12-05T13:25:00Z'
+  sinVersion: '2026-12-05T17:38:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -111,7 +111,6 @@ initiative:
 tradition: null
 spells: []
 spirits: []
-powers: []
 complexForms: []
 sprites: []
 contacts:
@@ -120,31 +119,37 @@ contacts:
     role: Fixer
     connection: 4
     loyalty: 3
-    skills:
+    kind: contact
+    contactSkills:
       - id: f9990dfc-4c6e-4827-bf01-114b8bb58195
         name: Shadow Jobs
         type: knowledge
       - id: 4288c2ea-4069-4f39-b6fd-acb777ff260c
         name: Seattle Underworld
         type: knowledge
+    favours: []
   - id: f42e1f23-7431-437d-afff-a1e6499c4550
     name: Dr. Ines Halvorsen
     role: Bodyshop Clinic
     connection: 3
     loyalty: 2
-    skills:
+    kind: contact
+    contactSkills:
       - id: 81cbcc50-f6c2-4863-be27-c8a51b65f311
         name: Bioware
         type: knowledge
+    favours: []
   - id: ec0d143c-9574-4444-af14-95b27878c1b5
     name: Celeste Moreau
     role: Horizon PR Executive
     connection: 5
     loyalty: 1
-    skills:
+    kind: contact
+    contactSkills:
       - id: 53fb35f6-de55-4287-9346-3a1930bf2d0b
         name: Corporate Rumors
         type: knowledge
+    favours: []
 extendedTests: []
 notes: ''
 initiateGrade: 0
@@ -161,6 +166,7 @@ nuyen:
 items:
   parentId: null
   childIds: []
+adeptPowers: []
 _data_:
   featureFlags: {}
 gear:

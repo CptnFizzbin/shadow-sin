@@ -3,6 +3,7 @@ import type { FC } from "react"
 
 import { SpiritCard } from "#app/components/ui/cards/spiritCard/spiritCard.tsx"
 import { AttributeKey, MentalAttributes, PhysicalAttributes } from "#data/attributes/attributeKey.ts"
+import { describeCritterPower } from "#data/magic/critterPowerCatalog.ts"
 import type { SpiritData } from "#data/magic/spiritData.ts"
 import {
   calculateSpiritAttributes,
@@ -67,16 +68,16 @@ export const SpiritDataCard: FC<SpiritDataCardProps> = ({ spirit, possessionBase
       <SpiritCard.Layout.BodyRow>
         <SpiritCard.PowerList>
           {spiritBasePowers(spirit.spiritType, possessionBased).map((power) => (
-            <CritterPowerChip key={power} name={power} force={spirit.rating} attrs={attrs} />
+            <CritterPowerChip key={power} power={describeCritterPower(power)} force={spirit.rating} attrs={attrs} />
           ))}
         </SpiritCard.PowerList>
       </SpiritCard.Layout.BodyRow>
 
-      {spirit.optionalPowers.length > 0 && (
+      {spirit.critterPowers.length > 0 && (
         <SpiritCard.Layout.BodyRow>
           <SpiritCard.PowerList label="Optional Powers">
-            {spirit.optionalPowers.map((power) => (
-              <CritterPowerChip key={power} name={power} force={spirit.rating} attrs={attrs} color="secondary" />
+            {spirit.critterPowers.map((power) => (
+              <CritterPowerChip key={power.id} power={power} force={spirit.rating} attrs={attrs} color="secondary" />
             ))}
           </SpiritCard.PowerList>
         </SpiritCard.Layout.BodyRow>

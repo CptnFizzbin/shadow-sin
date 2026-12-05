@@ -2,11 +2,11 @@ import { createReducer } from "@reduxjs/toolkit"
 
 import type { AdeptPowerData } from "#data/powers/adeptPowerData.ts"
 
-import { addPower, removePower, savePower, updatePower } from "./powers.actions.ts"
+import { addPower, removePower, savePower, updatePower } from "./adeptPowers.actions.ts"
 
 const initialState: AdeptPowerData[] = []
 
-export const powersReducer = createReducer(initialState, (builder) => {
+export const adeptPowersReducer = createReducer(initialState, (builder) => {
   builder
     .addCase(addPower, (state, action) => {
       state.push(action.payload)

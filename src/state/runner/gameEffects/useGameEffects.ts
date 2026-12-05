@@ -10,9 +10,9 @@ import { filterByEffectType, getItemGameEffects, itemEffectsApply } from "#rules
 import { spellEffectsApply } from "#rules/magic/spellSustaining.ts"
 import type { Selector } from "#state/reselect/selectorUtils.ts"
 import { createMemoizedSelector } from "#state/reselect/selectorUtils.ts"
+import { AdeptPowersSelectors } from "#state/runner/adeptPowers/adeptPowers.selector.ts"
 import { ComplexFormsSelectors } from "#state/runner/complexForms/complexForms.selector.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
-import { PowersSelectors } from "#state/runner/powers/powers.selector.ts"
 import { QualitiesSelectors } from "#state/runner/qualities/qualities.selector.ts"
 import { SelectorOptions } from "#state/runner/selectorOptions.ts"
 import { SpellsSelectors } from "#state/runner/spells/spells.selector.ts"
@@ -34,7 +34,7 @@ const selectAll: Selector<GameEffectsState, TaggedGameEffect[]> = createSelector
     ItemSelectors.selectAll,
     SpellsSelectors.selectAll,
     ComplexFormsSelectors.selectAll,
-    PowersSelectors.selectAll,
+    AdeptPowersSelectors.selectAll,
   ],
   (qualities, items, spells, complexForms, powers): TaggedGameEffect[] => {
     return [

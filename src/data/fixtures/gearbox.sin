@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2f-73aa-b7cf-a96a165371e2
 name: Gearbox
 _meta_:
-  sinVersion: '2026-12-05T13:25:00Z'
+  sinVersion: '2026-12-05T17:38:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -97,7 +97,6 @@ initiative:
 tradition: null
 spells: []
 spirits: []
-powers: []
 complexForms: []
 sprites: []
 contacts:
@@ -106,22 +105,26 @@ contacts:
     role: Drone Parts Dealer
     connection: 2
     loyalty: 3
-    skills:
+    kind: contact
+    contactSkills:
       - id: a161f928-03a3-48d1-bfd8-67e213d7a73c
         name: Drones
         type: knowledge
       - id: 5e1467ce-62c6-4be3-900f-f5f974a6d5ba
         name: Salvage
         type: knowledge
+    favours: []
   - id: 21b7c24b-63de-47ca-9939-a5331ee5bcea
     name: Lupe Ortega
     role: Smuggler
     connection: 3
     loyalty: 2
-    skills:
+    kind: contact
+    contactSkills:
       - id: c0d19cbf-5eea-41d7-90e9-7499e3d27356
         name: Smuggling Routes
         type: knowledge
+    favours: []
 extendedTests: []
 notes: ''
 initiateGrade: 0
@@ -138,6 +141,7 @@ nuyen:
 items:
   parentId: null
   childIds: []
+adeptPowers: []
 _data_:
   featureFlags: {}
 gear:

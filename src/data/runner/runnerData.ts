@@ -150,5 +150,5 @@ export interface RunnerData extends RunnerTraits {
   initiateGrade: number
   /** Technomancer submersion grade. 0 until first Submersion. */
   submersionGrade: number
-  powers: AdeptPowerData[]
+  adeptPowers: AdeptPowerData[]
 }

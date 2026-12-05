@@ -1,5 +1,5 @@
 import type { AttributeCatalog } from "#data/attributes/attributeCatalog.ts"
-import type { SpiritPoolFormula } from "#data/magic/critterPowerData.ts"
+import type { SpiritPoolFormula } from "#data/powers/critterPowerData.ts"
 import { attrValue } from "#rules/attributes/attributeFormulas.ts"
 
 /**

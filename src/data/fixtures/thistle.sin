@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2f-73aa-b7cf-b111e4ab8c4a
 name: Thistle
 _meta_:
-  sinVersion: '2026-12-05T13:25:00Z'
+  sinVersion: '2026-12-05T17:38:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -170,7 +170,45 @@ spells:
     spellType: Physical
     damageType: Stun
 spirits: []
-powers:
+complexForms: []
+sprites: []
+contacts:
+  - id: e2cbf85d-9ebe-4d77-9b83-7cfd50e6d933
+    name: Barnaby Quill
+    role: Teahouse Owner
+    connection: 1
+    loyalty: 4
+    kind: contact
+    contactSkills: []
+    favours: []
+  - id: ac7774cf-57f4-4eb6-ba32-998bcc057fb8
+    name: Nim
+    role: Information Broker
+    connection: 3
+    loyalty: 2
+    kind: contact
+    contactSkills:
+      - id: 53006cee-427c-4dcc-8b9b-1871783e2877
+        name: Rumors
+        type: knowledge
+    favours: []
+extendedTests: []
+notes: ''
+initiateGrade: 0
+submersionGrade: 0
+karma:
+  total: 0
+  current: 0
+  log: []
+reputation:
+  ledger: []
+nuyen:
+  current: 3300
+  loans: []
+items:
+  parentId: null
+  childIds: []
+adeptPowers:
   - kind: adeptPower
     id: b3e9a7ba-7e13-483d-8cf3-4c44f7ff7e59
     name: Combat Sense
@@ -189,40 +227,6 @@ powers:
         value: 1
       - type: extraInitiativePasses
         value: 1
-complexForms: []
-sprites: []
-contacts:
-  - id: e2cbf85d-9ebe-4d77-9b83-7cfd50e6d933
-    name: Barnaby Quill
-    role: Teahouse Owner
-    connection: 1
-    loyalty: 4
-    skills: []
-  - id: ac7774cf-57f4-4eb6-ba32-998bcc057fb8
-    name: Nim
-    role: Information Broker
-    connection: 3
-    loyalty: 2
-    skills:
-      - id: 53006cee-427c-4dcc-8b9b-1871783e2877
-        name: Rumors
-        type: knowledge
-extendedTests: []
-notes: ''
-initiateGrade: 0
-submersionGrade: 0
-karma:
-  total: 0
-  current: 0
-  log: []
-reputation:
-  ledger: []
-nuyen:
-  current: 3300
-  loans: []
-items:
-  parentId: null
-  childIds: []
 _data_:
   featureFlags: {}
 gear:

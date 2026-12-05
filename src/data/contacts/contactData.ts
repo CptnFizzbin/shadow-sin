@@ -1,41 +1,53 @@
 import { z } from "zod"
 
-import type { UUID } from "#common/uuid/uuidUtils.ts"
+import { EntityKind } from "#data/entities/entityKind.ts"
+import type { CollectionOf } from "#data/entities/traits/collectionOf.ts"
+import type { EntityOf } from "#data/entities/traits/entityOf.ts"
+import type { EntityWithText } from "#data/entities/traits/entityWithText.ts"
 
 import type { ContactSkillData } from "./contactSkillData.ts"
 import { ContactSkillDataSchema } from "./contactSkillData.ts"
 import type { FavourData } from "./favourData.ts"
 import { FavourDataSchema } from "./favourData.ts"
 
-export interface ContactData {
-  id: UUID
-  name: string
-
+/** The fields only a Contact has. */
+type EntityWithFieldsForContact = {
   connection: number
   loyalty: number
-
   role?: string
-
-  notes?: string
-
-  skills?: ContactSkillData[]
-  favours?: FavourData[]
 }
 
-/** Moves a contact's `knowledgeSkills` into `skills`, so contacts shared before the skill-type split still import. */
-const liftLegacyKnowledgeSkills = (input: unknown): unknown => {
-  if (typeof input !== "object" || input === null || !("knowledgeSkills" in input)) return input
-  const { knowledgeSkills, ...contact } = input as Record<string, unknown>
-  return "skills" in contact ? contact : { ...contact, skills: knowledgeSkills }
+/** A Contact: someone the Runner knows, rated for Connection and Loyalty. */
+export type ContactData =
+  & EntityOf<EntityKind.contact>
+  & EntityWithText
+  & EntityWithFieldsForContact
+  & CollectionOf<"contactSkills", ContactSkillData>
+  & CollectionOf<"favours", FavourData>
+
+// Data Packets and the GM's saved contacts never pass through Runner migrations, so a contact shared
+// before Contacts were an Entity kind, or before their skills were `contactSkills`, is brought up to date here.
+const upgradeImportedContact = (input: unknown): unknown => {
+  if (typeof input !== "object" || input === null) return input
+  const { knowledgeSkills, skills, ...contact } = input as Record<string, unknown>
+  return {
+    ...contact,
+    kind: contact.kind ?? EntityKind.contact,
+    id: contact.id ?? crypto.randomUUID(),
+    contactSkills: contact.contactSkills ?? skills ?? knowledgeSkills ?? [],
+    favours: contact.favours ?? [],
+  }
 }
 
-export const ContactDataSchema = z.preprocess(liftLegacyKnowledgeSkills, z.object({
+export const ContactDataSchema = z.preprocess(upgradeImportedContact, z.object({
+  kind: z.literal(EntityKind.contact),
   id: z.uuid(),
   name: z.string().min(1, "Name is required"),
   connection: z.number().int(),
   loyalty: z.number().int(),
   role: z.string().optional(),
+  description: z.string().optional(),
   notes: z.string().optional(),
-  skills: z.array(ContactSkillDataSchema).optional(),
-  favours: z.array(FavourDataSchema).optional(),
+  contactSkills: z.array(ContactSkillDataSchema),
+  favours: z.array(FavourDataSchema),
 })) satisfies z.ZodType<ContactData>

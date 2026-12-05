@@ -79,15 +79,15 @@ export const ContactFormFields = withFieldGroup({
           )}
         </group.AppField>
 
-        <group.AppField name="skills">
+        <group.AppField name="contactSkills">
           {(field) => (
-            <ContactSkillsEditor skills={field.state.value ?? []} onChange={field.handleChange} />
+            <ContactSkillsEditor skills={field.state.value} onChange={field.handleChange} />
           )}
         </group.AppField>
 
         <group.AppField name="favours">
           {(field) => {
-            const favours = field.state.value ?? []
+            const favours = field.state.value
             return (
               <Stack>
                 <Label label="Favours" variant="outlined" />
