@@ -5,7 +5,7 @@ import Typography from "@mui/material/Typography"
 import type { FC } from "react"
 
 import { KarmaValue } from "#app/components/runner/karma/viewer/karmaValue.tsx"
-import { AttributeKey, AttributeLabels } from "#data/attributes/attributeKey.ts"
+import { AttributeLabels, AttributeOrder } from "#data/attributes/attributeKey.ts"
 import { AttrSelectors } from "#state/runner/attributes/attributes.selector.ts"
 import { DamageSelectors } from "#state/runner/damage/damage.selector.ts"
 import { KarmaSelectors } from "#state/runner/karma/karma.selector.ts"
@@ -15,7 +15,8 @@ import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
 
 /**
  * Compact, always-visible summary of the Runner currently being viewed, rendered as a second
- * row in the app header: name, attributes, damage track values, reputation, and karma.
+ * row in the app header: name, core attributes, damage track values, reputation, and karma.
+ * Matrix Attributes are left out; the quick access panel shows them.
  */
 export const RunnerHeaderSummary: FC = () => {
   const displayName = useRunnerSelector(ProfileSelectors.selectDisplayName)
@@ -25,7 +26,7 @@ export const RunnerHeaderSummary: FC = () => {
   const reputation = useRunnerSelector(ReputationSelectors.selectAll)
   const currentKarma = useRunnerSelector(KarmaSelectors.selectCurrent)
 
-  const visibleAttributeKeys = Object.values(AttributeKey)
+  const visibleAttributeKeys = AttributeOrder
     .filter((key) => attributes[key] && attributes[key] >= 1)
 
   return (

@@ -5,6 +5,7 @@ import type { FC } from "react"
 import type { AttributeKey } from "#data/attributes/attributeKey.ts"
 import {
   AttributeLabels,
+  MatrixAttributes,
   MentalAttributes,
   PhysicalAttributes,
   SpecialAttributes,
@@ -68,6 +69,7 @@ export const AttributesSection: FC<AttributesSectionProps> = ({
       <AttrList attrKeys={PhysicalAttributes} showMaximums={showMaximums} />
       <AttrList attrKeys={MentalAttributes} showMaximums={showMaximums} />
       <AttrList attrKeys={SpecialAttributes} showMaximums={showMaximums} />
+      {!showMaximums && <AttrList attrKeys={MatrixAttributes} />}
     </Stack>
   )
 }
