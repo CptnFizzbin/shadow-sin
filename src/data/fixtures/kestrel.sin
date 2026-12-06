@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2e-75c6-8fac-f89d9e5f0ac8
 name: Kestrel
 _meta_:
-  sinVersion: '2026-12-05T13:25:00Z'
+  sinVersion: '2026-12-05T17:38:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -102,7 +102,45 @@ initiative:
 tradition: null
 spells: []
 spirits: []
-powers:
+complexForms: []
+sprites: []
+contacts:
+  - id: 910abcb0-e584-4ace-8cb4-65d737e241d4
+    name: Master Lo
+    role: Dojo Sifu
+    connection: 2
+    loyalty: 5
+    kind: contact
+    contactSkills:
+      - id: 4753adbb-4152-4367-99e9-4cc47839cfdd
+        name: Martial Arts
+        type: knowledge
+    favours: []
+  - id: 6b5f0f8c-2b43-4912-83f7-340395002ecd
+    name: Kenji
+    role: Street Doc
+    connection: 2
+    loyalty: 2
+    kind: contact
+    contactSkills: []
+    favours: []
+extendedTests: []
+notes: ''
+initiateGrade: 0
+submersionGrade: 0
+karma:
+  total: 0
+  current: 0
+  log: []
+reputation:
+  ledger: []
+nuyen:
+  current: 2600
+  loans: []
+items:
+  parentId: null
+  childIds: []
+adeptPowers:
   - kind: adeptPower
     id: 9b37adcf-8329-40eb-85ee-a858a7228302
     name: Improved Reflexes
@@ -153,40 +191,6 @@ powers:
       - type: skillMod
         target: Perception
         value: 1
-complexForms: []
-sprites: []
-contacts:
-  - id: 910abcb0-e584-4ace-8cb4-65d737e241d4
-    name: Master Lo
-    role: Dojo Sifu
-    connection: 2
-    loyalty: 5
-    skills:
-      - id: 4753adbb-4152-4367-99e9-4cc47839cfdd
-        name: Martial Arts
-        type: knowledge
-  - id: 6b5f0f8c-2b43-4912-83f7-340395002ecd
-    name: Kenji
-    role: Street Doc
-    connection: 2
-    loyalty: 2
-    skills: []
-extendedTests: []
-notes: ''
-initiateGrade: 0
-submersionGrade: 0
-karma:
-  total: 0
-  current: 0
-  log: []
-reputation:
-  ledger: []
-nuyen:
-  current: 2600
-  loans: []
-items:
-  parentId: null
-  childIds: []
 _data_:
   featureFlags: {}
 gear:

@@ -5,6 +5,7 @@ import type { RunnerData } from "#data/runner/runnerData.ts"
 import type { RunnerStateDispatch, RunnerState } from "#state/runnerState.ts"
 import { toRunnerData } from "#state/toRunnerData.ts"
 
+import * as adeptPowersActions from "./adeptPowers/adeptPowers.actions.ts"
 import * as attributesActions from "./attributes/attributes.actions.ts"
 import * as biologyActions from "./biology/biology.actions.ts"
 import * as complexFormsActions from "./complexForms/complexForms.actions.ts"
@@ -19,7 +20,6 @@ import * as karmaActions from "./karma/karma.actions.ts"
 import * as lifestyleActions from "./lifestyle/lifestyle.actions.ts"
 import * as notesActions from "./notes/notes.actions.ts"
 import * as nuyenActions from "./nuyen/nuyen.actions.ts"
-import * as powersActions from "./powers/powers.actions.ts"
 import * as profileActions from "./profile/profile.actions.ts"
 import * as qualitiesActions from "./qualities/qualities.actions.ts"
 import * as reputationActions from "./reputation/reputation.actions.ts"
@@ -72,7 +72,7 @@ export const Actions = {
   notes: notesActions,
   lifestyle: lifestyleActions,
   nuyen: nuyenActions,
-  powers: powersActions,
+  adeptPowers: adeptPowersActions,
   profile: profileActions,
   qualities: qualitiesActions,
   reputation: reputationActions,

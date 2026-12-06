@@ -23,7 +23,7 @@ function renderWithPowers(powers: AdeptPowerData[]) {
   const runnerData = runnerDataFactory({
     afterBuild: (data) => {
       data.attributes[AttributeKey.magic] = 6
-      data.powers = powers
+      data.adeptPowers = powers
     },
   })
   const store = createRunnerStateStore({ mode: "viewer", runner: runnerData })
@@ -66,8 +66,8 @@ describe("AdeptPowersList", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: /save/i }))
 
     // Assert: state updated...
-    await waitFor(() => expect(store.getState().runner.powers).toHaveLength(1))
-    expect(store.getState().runner.powers[0].name).toBe("Combat Sense")
+    await waitFor(() => expect(store.getState().runner.adeptPowers).toHaveLength(1))
+    expect(store.getState().runner.adeptPowers[0].name).toBe("Combat Sense")
     // ...and the UI re-rendered off that same state.
     expect(await screen.findByText("Combat Sense")).toBeDefined()
   })

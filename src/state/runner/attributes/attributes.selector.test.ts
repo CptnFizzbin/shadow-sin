@@ -543,7 +543,7 @@ describe("AttrSelectors.selectRatingBreakdown", () => {
     const runner = runnerDataFactory({
       afterBuild: (s) => {
         s.attributes[AttributeKey.reaction] = 3
-        s.powers = [improvedReflexes(1)]
+        s.adeptPowers = [improvedReflexes(1)]
       },
     })
 
@@ -641,7 +641,7 @@ describe("AttrSelectors.selectAllRatings", () => {
       afterBuild: (s) => {
         s.attributes[AttributeKey.reaction] = 3
         s.attributes[AttributeKey.agility] = 4
-        s.powers = [improvedReflexes(2)]
+        s.adeptPowers = [improvedReflexes(2)]
       },
     })
 
@@ -657,7 +657,7 @@ describe("AttrSelectors.selectAllRatings", () => {
     // Arrange
     const runner = runnerDataFactory({
       afterBuild: (s) => {
-        s.powers = [improvedReflexes(1)]
+        s.adeptPowers = [improvedReflexes(1)]
       },
     })
 

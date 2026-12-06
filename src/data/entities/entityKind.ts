@@ -14,4 +14,6 @@ export enum EntityKind {
   spell = "spell",
   complexForm = "complexForm",
   adeptPower = "adeptPower",
+  critterPower = "critterPower",
+  contact = "contact",
 }

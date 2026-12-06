@@ -104,7 +104,7 @@ export function applyMigrations(runner: object): RunnerData {
     // or skipped migrations.
     draft.spirits ??= []
     draft.spells ??= []
-    draft.powers ??= []
+    draft.adeptPowers ??= []
     draft.complexForms ??= []
     draft.sprites ??= []
     draft.qualities ??= []

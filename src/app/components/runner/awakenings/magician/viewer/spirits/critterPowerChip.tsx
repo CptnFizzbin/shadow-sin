@@ -4,8 +4,8 @@ import Typography from "@mui/material/Typography"
 import type { FC } from "react"
 
 import type { AttributeCatalog } from "#data/attributes/attributeCatalog.ts"
-import type { RollType } from "#data/magic/critterPowerData.ts"
-import { formatSpiritPoolLabel, lookupCritterPower } from "#data/magic/critterPowerData.ts"
+import { formatSpiritPoolLabel } from "#data/magic/critterPowerCatalog.ts"
+import type { CritterPowerData, RollType } from "#data/powers/critterPowerData.ts"
 import { bookOptions } from "#data/source/sourceData.ts"
 import { computeSpiritPowerPool } from "#rules/magic/spiritPowerPool.ts"
 import { DetailDialog } from "#ui/dialog/detailDialog.tsx"
@@ -18,7 +18,7 @@ const ROLL_TYPE_COLORS: Record<RollType, "warning" | "info" | "default"> = {
 }
 
 interface CritterPowerChipProps {
-  name: string
+  power: Omit<CritterPowerData, "kind" | "id">
   force?: number
   attrs?: AttributeCatalog
   color?: "default" | "primary" | "secondary" | "error" | "info" | "success" | "warning"
@@ -26,17 +26,17 @@ interface CritterPowerChipProps {
 }
 
 export const CritterPowerChip: FC<CritterPowerChipProps> = ({
-  name,
+  power,
   force,
   attrs,
   color = "default",
   variant = "outlined",
 }) => {
   const ctrl = useDialogCtrl<void>()
-  const power = lookupCritterPower(name)
+  const { name } = power
 
   const computedPool =
-    power?.spiritPool && force !== undefined && attrs !== undefined
+    power.spiritPool && force !== undefined && attrs !== undefined
       ? computeSpiritPowerPool(power.spiritPool, force, attrs)
       : undefined
 
@@ -55,7 +55,7 @@ export const CritterPowerChip: FC<CritterPowerChipProps> = ({
       />
       <DetailDialog ctrl={ctrl} title={name} dividers>
         <Stack sx={{ gap: 1.5 }}>
-          {power?.rollType && (
+          {power.rollType && (
             <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap" }}>
               <Chip
                 label={power.rollType}
@@ -78,9 +78,9 @@ export const CritterPowerChip: FC<CritterPowerChipProps> = ({
             </Stack>
           )}
           <Typography variant="body2">
-            {power?.description ?? "No description available for this power."}
+            {power.description ?? "No description available for this power."}
           </Typography>
-          {power?.source && (
+          {power.source && (
             <Typography variant="caption" color="text.secondary">
               {bookOptions.find((b) => b.value === power.source!.book)?.label ?? power.source.book}, p. {power.source.page}
             </Typography>

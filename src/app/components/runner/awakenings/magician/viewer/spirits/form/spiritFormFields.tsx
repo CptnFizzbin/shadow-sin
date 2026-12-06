@@ -5,6 +5,7 @@ import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
 import type { FC } from "react"
 
+import { createCritterPower } from "#data/magic/critterPowerCatalog.ts"
 import type { SpiritType } from "#data/magic/spiritData.ts"
 import { SpiritTypeLabels } from "#data/magic/spiritData.ts"
 import { SpiritRegistry } from "#data/magic/spiritRegistry.ts"
@@ -94,9 +95,10 @@ export const SpiritFormFields: FC<SpiritFormFieldsProps> = ({ form, tradition })
                 <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
                   Pick up to {maxOptionalPowers} powers (1 per 3 Force)
                 </Typography>
-                <form.AppField name="optionalPowers">
+                <form.AppField name="critterPowers">
                   {(field) => {
                     const overflow = field.state.value.length - maxOptionalPowers
+                    const isChosen = (power: string) => field.state.value.some((chosen) => chosen.name === power)
                     return (
                       <>
                         <FormGroup>
@@ -106,16 +108,16 @@ export const SpiritFormFields: FC<SpiritFormFieldsProps> = ({ form, tradition })
                               control={(
                                 <Checkbox
                                   size="small"
-                                  checked={field.state.value.includes(power)}
+                                  checked={isChosen(power)}
                                   disabled={
-                                    !field.state.value.includes(power)
+                                    !isChosen(power)
                                     && field.state.value.length >= maxOptionalPowers
                                   }
                                   onChange={(e) => {
                                     if (e.target.checked) {
-                                      field.handleChange([...field.state.value, power])
+                                      field.handleChange([...field.state.value, createCritterPower(power)])
                                     } else {
-                                      field.handleChange(field.state.value.filter((p: string) => p !== power))
+                                      field.handleChange(field.state.value.filter((chosen) => chosen.name !== power))
                                     }
                                   }}
                                 />

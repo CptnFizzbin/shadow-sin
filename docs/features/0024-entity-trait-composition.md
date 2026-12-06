@@ -20,13 +20,14 @@ The decision that concrete types are trait intersections, each trait with its ow
 
 ## Open Questions
 
-- [ ] **Collection names shared across kinds** (gates stage 7) — a Spirit's Critter Powers and a Runner's Adept
-      Powers would both be `powers`, and a Contact's `skills` is a flat list while `EntityWithSkills.skills` is a
-      Runner's grouped skill set. Keep the shared names (the element type tells them apart), or rename one side
-      (e.g. `critterPowers`, `adeptPowers`, `contactSkills`) with a migration?
-
 - [x] **Force** — stored as the Entity's Rating (`EntityWithRating`), not a separate field. Spirits, Sprites and
       Foci display it as "Force".
+- [x] **Collection names shared across kinds** — renamed, with migrations, so no field name means two things: a
+      Spirit's Critter Powers are `critterPowers`, a Runner's Adept Powers are `adeptPowers`, and a Contact's flat
+      skill list is `contactSkills` (a Runner's grouped skill set keeps `skills`).
+- [x] **Critter Powers are copies** — a Spirit's chosen Critter Power is filled in from the critter-power
+      catalogue when it's added, and keeps that copy; later catalogue changes don't reach it. A Spirit's base
+      powers stay names looked up in the catalogue, since they come with its spirit type rather than being chosen.
 - [x] **Contacts and Critter Powers** — both become Entity kinds (`EntityKind.contact`, `EntityKind.critterPower`).
       A Spirit's optional powers become a collection of Critter Power Entities instead of a list of names.
 - [x] **Rating on Items** — every Item keeps an *optional* Rating; Program, Software, Focus and Agent require one.
@@ -187,7 +188,7 @@ type RunnerData =
   & EntityWithDamage<DamageTrackKey> & EntityWithItems & EntityWithQualities & EntityWithSkills
   & EntityWithBiology & EntityWithFieldsForRunner & EntityWithEdge & EntityWithInitiative
   & CollectionOf<"spells", SpellData> & CollectionOf<"spirits", SpiritData> & CollectionOf<"sprites", SpriteData>
-  & CollectionOf<"complexForms", ComplexFormData> & CollectionOf<"powers", AdeptPowerData>
+  & CollectionOf<"complexForms", ComplexFormData> & CollectionOf<"adeptPowers", AdeptPowerData>
   & CollectionOf<"contacts", ContactData> & CollectionOf<"extendedTests", ExtendedTestEntry>
   & { _meta_: RunnerMeta; _data_: { featureFlags: FeatureFlagsData; items: ItemCatalog } }
 
@@ -232,7 +233,7 @@ type OtherItemData = ItemTraits<EquippableState> & TypedAs<"itemType", ItemType.
 // Magic and Resonance
 type SpiritData = EntityOf<EntityKind.spirit> & TypedAs<"spiritType", SpiritType> & EntityWithText
   & EntityWithSource & EntityWithRating & EntityWithServices
-  & EntityWithDamage<DamageTrackKey.physical | DamageTrackKey.stun> & CollectionOf<"powers", CritterPowerData>
+  & EntityWithDamage<DamageTrackKey.physical | DamageTrackKey.stun> & CollectionOf<"critterPowers", CritterPowerData>
 type SpriteData = EntityOf<EntityKind.sprite> & Partial<TypedAs<"spriteType", string>> & EntityWithText
   & EntityWithSource & EntityWithRating & EntityWithServices & EntityWithDamage<DamageTrackKey.matrix>
 type SpellData = EntityOf<EntityKind.spell> & TypedAs<"spellType", SpellType> & TypedAs<"category", SpellCategory>
@@ -251,7 +252,7 @@ type MatrixNodeData = EntityOf<EntityKind.matrixNode> & TypedAs<"nodeType", Node
   & EntityWithSource & EntityWithEffects & Partial<EntityWithRating> & EntityWithAttrs & EntityWithWireless
 type KnownNode = MatrixNodeData & EntityWithFieldsForKnownNode
 type ContactData = EntityOf<EntityKind.contact> & EntityWithText & EntityWithFieldsForContact
-  & CollectionOf<"skills", ContactSkillData> & CollectionOf<"favours", FavourData>
+  & CollectionOf<"contactSkills", ContactSkillData> & CollectionOf<"favours", FavourData>
 ```
 
 ## Rollout
@@ -266,7 +267,7 @@ Each stage is one PR, stacked on the one before it.
 | 4 | force-and-usage-track | Migrations: `force` → `rating`; one `UsageTrack` for charges and services; backfill Vehicle `damage`. | |
 | 5 | device-and-sprite | Migrations: split Commlink from Device, rename its fields, drop the derived fields. Types: add the optional `spriteType`. | |
 | 6 | recompose-magic-kinds | Rebuild Spirit, Sprite, Spell and Quality on `EntityOf` and the identity traits. | |
-| 7 | new-entity-kinds | Add the Contact and Critter Power kinds; migrate Contacts and Spirit powers; make sure Contacts arriving through a Data Packet or a GM import get a `kind`. | Collection names |
+| 7 | new-entity-kinds | Add the Contact and Critter Power kinds; migrate Contacts and Spirit powers; rename `powers` to `adeptPowers` and a Contact's `skills` to `contactSkills`; make sure Contacts arriving through a Data Packet or a GM import get a `kind`. | |
 | 8 | runner-split | Edge, Initiative, Biology, the Runner-only fields and the collections on `RunnerData`; a guard per new trait. | |
 | 9 | schemas-and-guards | One Zod schema and guard per trait, concrete schemas composed from them; fix the `Schmea` misspellings. | |
 
