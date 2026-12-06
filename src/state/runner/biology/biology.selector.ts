@@ -1,17 +1,17 @@
 import { metatypes, MetatypeType } from "#data/biology/metatypeData.ts"
+import type { EntityWithBiology } from "#data/entities/traits/entityWithBiology.ts"
+import { isEntityWithBiology } from "#data/entities/traits/entityWithBiology.ts"
 import { awakenings, AwakeningType } from "#data/magic/awakeningType.ts"
-import type { RunnerWithBiology } from "#data/runner/runnerTraits.ts"
-import { isRunnerWithBiology } from "#data/runner/runnerTraits.ts"
 import { createMemoizedSelector } from "#state/reselect/selectorUtils.ts"
 import { ViewerStateSelectors } from "#state/runner/viewerSelector.ts"
 
-type BiologyData = RunnerWithBiology["biology"]
+type BiologyData = EntityWithBiology["biology"]
 
 export namespace BiologySelectors {
   export const select = createMemoizedSelector(
     ViewerStateSelectors.selectEntity,
     (entity): BiologyData => {
-      if (isRunnerWithBiology(entity)) return entity.biology
+      if (isEntityWithBiology(entity)) return entity.biology
 
       return {
         metatype: MetatypeType.Other,

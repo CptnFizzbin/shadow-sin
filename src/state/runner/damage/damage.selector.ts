@@ -5,7 +5,7 @@ import { isEntityWithDamage, isEntityWithQualities } from "#data/entities/entity
 import type { GameEffectData } from "#data/gameEffects/gameEffectData.ts"
 import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
-import { getItemCatalog } from "#data/runner/runnerTraits.ts"
+import { getItemCatalog } from "#data/runner/runnerData.ts"
 import { DamageFormulas } from "#rules/damage/damageFormulas.ts"
 import type { DiceGroup } from "#rules/dicePool/diceGroup.tsx"
 import { keepHighestPerTag } from "#rules/gameEffects/effectTagStacking.ts"

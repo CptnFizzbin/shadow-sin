@@ -17,7 +17,7 @@ import {
   SpellType,
 } from "#data/magic/spellData.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
-import { getItemCatalog } from "#data/runner/runnerTraits.ts"
+import { getItemCatalog } from "#data/runner/runnerData.ts"
 
 import { GameEffectSelectors } from "./useGameEffects.ts"
 

@@ -142,7 +142,7 @@ _Type shapes only._
 | `EntityWithServices` | `services: UsageTrack; bound?` | Spirit and Sprite. |
 | `EntityWithQualities` | `qualities: QualityData[]` | Kept standalone for its guard. |
 | `EntityWithSkills` | `skills { activeSkills; skillGroups; knowledgeSkills; languageSkills }` | Kept standalone for its guard. |
-| `EntityWithBiology` | `biology { metatype; awakening; gender; age; weight; height }` | Today `RunnerWithBiology`. |
+| `EntityWithBiology` | `biology { metatype; awakening; gender; age; weight; height }` | Not tied to the Runner kind. |
 | `EntityWithEdge` | `edge { current }` | Runner now; Spirits, Sprites and drones later. |
 | `EntityWithInitiative` | `initiative { passesCompleted; rolledResults?; goingFirst?; extraPasses? }` | As above. |
 

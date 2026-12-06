@@ -1,6 +1,6 @@
 import { toArray } from "#common/array/arrayUtils.ts"
 import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
-import { isRunnerWithBiology } from "#data/runner/runnerTraits.ts"
+import { isRunner } from "#data/runner/runnerData.ts"
 import type { DiceGroup } from "#rules/dicePool/diceGroup.tsx"
 import { createMemoizedSelector } from "#state/reselect/selectorUtils.ts"
 import { SelectorOptions } from "#state/runner/selectorOptions.ts"
@@ -25,7 +25,7 @@ export namespace DicePoolModSelectors {
     SelectorOptions.poolSubTarget,
     (entity, sourcedEffects, poolId, poolSubTarget): DiceGroup[] => {
       // GameEffects belong to the Runner, so they only modify the Runner's own dice pools.
-      if (!isRunnerWithBiology(entity)) return NO_GROUPS
+      if (!isRunner(entity)) return NO_GROUPS
 
       const groups = sourcedEffects
         .filter(({ effect }) => effect.type === GameEffectType.dicePoolMod
@@ -51,7 +51,7 @@ export namespace DicePoolModSelectors {
     SourcedGameEffectSelectors.selectAll,
     SelectorOptions.poolId,
     (entity, sourcedEffects, poolId): string[] => {
-      if (!isRunnerWithBiology(entity)) return NO_SUB_TARGETS
+      if (!isRunner(entity)) return NO_SUB_TARGETS
 
       const subTargets = new Set(sourcedEffects
         .filter(({ effect }) => effect.type === GameEffectType.dicePoolMod && toArray<string>(effect.target).includes(poolId))

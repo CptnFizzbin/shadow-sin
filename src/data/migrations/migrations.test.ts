@@ -13,8 +13,7 @@ import type { GearTreeNode } from "#data/exportImport/exportUtils.ts"
 import { gearFromTree, runnerDataToYaml, yamlToRunnerData } from "#data/exportImport/exportUtils.ts"
 import { fixtureRunnerYaml } from "#data/fixtures/fixtureRunners.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
-import { RunnerMetaSchema } from "#data/runner/runnerData.ts"
-import { getItemCatalog } from "#data/runner/runnerTraits.ts"
+import { RunnerMetaSchema, getItemCatalog } from "#data/runner/runnerData.ts"
 import BlurYaml from "#testUtils/fixtures/characters/blur.2026-04-18.sin?raw"
 import {
   TEST_CHARACTER_ID,

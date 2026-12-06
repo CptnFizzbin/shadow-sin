@@ -5,7 +5,7 @@ import type { UUID } from "#common/uuid/uuidUtils.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import { applyMigrations } from "#data/migrations/applyMigrations.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
-import { getItemCatalog } from "#data/runner/runnerTraits.ts"
+import { getItemCatalog } from "#data/runner/runnerData.ts"
 
 export interface GearTreeNode extends Omit<ItemData, "items"> {
   children?: GearTreeNode[]

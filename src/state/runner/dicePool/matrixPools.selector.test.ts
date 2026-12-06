@@ -7,7 +7,7 @@ import { ItemType } from "#data/items/itemType.ts"
 import type { ProgramData } from "#data/items/programData.ts"
 import { ProgramType } from "#data/items/programData.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
-import { getItemCatalog } from "#data/runner/runnerTraits.ts"
+import { getItemCatalog } from "#data/runner/runnerData.ts"
 import { SkillKey } from "#data/skills/skillKey.ts"
 
 import { MatrixPoolSelectors } from "./matrixPools.selector.ts"

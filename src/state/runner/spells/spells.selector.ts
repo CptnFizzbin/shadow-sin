@@ -1,5 +1,5 @@
 import type { FocusData } from "#data/items/magicalData.ts"
-import { isRunnerWithBiology } from "#data/runner/runnerTraits.ts"
+import { isRunner } from "#data/runner/runnerData.ts"
 import type { DiceGroup } from "#rules/dicePool/diceGroup.tsx"
 import { getAvailableSustainingFoci } from "#rules/magic/focusRules.ts"
 import { getSustainingFocus, sustainingPenalty } from "#rules/magic/spellSustaining.ts"
@@ -47,7 +47,7 @@ export namespace SpellsSelectors {
       ItemSelectors.Foci.selectAll,
       (entity, spells, foci): DiceGroup[] => {
         // Spells belong to the Runner, so an Agent or other entity in scope never takes the penalty.
-        if (!isRunnerWithBiology(entity)) return NO_GROUPS
+        if (!isRunner(entity)) return NO_GROUPS
         const penalty = sustainingPenalty(spells, foci)
         return penalty === 0 ? NO_GROUPS : [{ name: "Sustaining", size: penalty, type: "penalty" }]
       },

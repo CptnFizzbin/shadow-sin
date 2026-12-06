@@ -8,13 +8,14 @@ import { AttributeKey, AttributeLabels } from "#data/attributes/attributeKey.ts"
 import { MetatypeType } from "#data/biology/metatypeData.ts"
 import type { EntityBase, EntityWithAttrs } from "#data/entities/entityTraits.ts"
 import { isEntityWithAttrs } from "#data/entities/entityTraits.ts"
+import { isEntityWithBiology } from "#data/entities/traits/entityWithBiology.ts"
 import { resolveFlagValue } from "#data/featureFlags/featureFlagsData.ts"
 import { optionalRules } from "#data/featureFlags/optionalRules.ts"
 import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import type { ItemCatalog } from "#data/items/itemUtils.ts"
 import { isMatrixNode } from "#data/matrix/matrixNodeData.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
-import { isRunnerWithBiology } from "#data/runner/runnerTraits.ts"
+import { isRunner } from "#data/runner/runnerData.ts"
 import { AiAttrFormulas } from "#rules/attributes/aiAttrFormulas.ts"
 import { attrAugmentedMax } from "#rules/attributes/attributeFormulas.ts"
 import type { DiceGroup } from "#rules/dicePool/diceGroup.tsx"
@@ -78,7 +79,7 @@ export namespace AttrSelectors {
           : entity.attributes[attr] ?? 0
       }
 
-      if (isRunnerWithBiology(entity)) {
+      if (isRunner(entity) && isEntityWithBiology(entity)) {
         if (ActiveCommlinkFormulas.hasActiveCommlinkSlot(entity.biology.metatype)) {
           if (MatrixNodeFormulas.isMatrixAttribute(attr)) {
             const commlinkId = (entity as RunnerData).gameState.matrix.activeCommlinkId
@@ -135,13 +136,13 @@ export namespace AttrSelectors {
     (entity, sourcedEffects, attr): RatingModifier[] =>
       // GameEffects belong to the Runner, so they only modify the Runner's own attributes — not
       // those of an Agent or other entity in scope.
-      isRunnerWithBiology(entity)
+      isRunner(entity)
         ? RatingFormulas.getModifiers({ sourcedEffects, type: GameEffectType.attrMod, target: attr })
         : [],
   )
 
   const selectAugmentedMax = (state: { entity: object, runner: RunnerData }, { attr }: { attr: AttributeKey }) =>
-    isRunnerWithBiology(state.entity) && selectBounds(state)[attr]
+    isRunner(state.entity) && selectBounds(state)[attr]
       ? attrAugmentedMax(selectBounds(state), attr)
       : undefined
 
@@ -154,7 +155,7 @@ export namespace AttrSelectors {
     (entity, bulk, body, featureFlags, attr): RatingModifier[] => {
       const isEncumbranceEnabled = resolveFlagValue(featureFlags, optionalRules["items.armor.encumbrance"])
       // Worn armor belongs to the Runner, so it only encumbers the Runner's own attributes.
-      if (!isEncumbranceEnabled || !isRunnerWithBiology(entity) || !isEncumberedAttribute(attr)) return []
+      if (!isEncumbranceEnabled || !isRunner(entity) || !isEncumberedAttribute(attr)) return []
       const penalty = calculateEncumbrancePenalty(bulk.ballistic, bulk.impact, body)
       return penalty === 0 ? [] : [{ name: "Encumbrance", value: -penalty }]
     },
