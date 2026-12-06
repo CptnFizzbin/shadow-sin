@@ -3,6 +3,12 @@ import type { FC, PropsWithChildren } from "react"
 import { describe, expect, it } from "vitest"
 
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
+import { MetatypeType } from "#data/biology/metatypeData.ts"
+import type { ItemData } from "#data/items/itemData.ts"
+import { createItem, createItemMap } from "#data/items/itemData.ts"
+import { ItemType } from "#data/items/itemType.ts"
+import type { ItemCatalog } from "#data/items/itemUtils.ts"
+import { AwakeningType } from "#data/magic/awakeningType.ts"
 import type { RunnerFactoryAfterBuildFn } from "#data/runner/runnerData.factory.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import { RunnerStoreProvider } from "#state/runner/runnerStoreProvider.tsx"
@@ -10,8 +16,8 @@ import { createRunnerStateStore } from "#state/runnerState.ts"
 
 import { RunnerHeaderSummary } from "./runnerHeaderSummary.tsx"
 
-function renderWithRunner(afterBuild: RunnerFactoryAfterBuildFn) {
-  const runnerData = runnerDataFactory({ afterBuild })
+function renderWithRunner(afterBuild: RunnerFactoryAfterBuildFn, items: ItemCatalog = {}) {
+  const runnerData = runnerDataFactory({ items, afterBuild })
   const store = createRunnerStateStore({ mode: "viewer", runner: runnerData })
 
   const Wrapper: FC<PropsWithChildren> = ({ children }) => (
@@ -73,18 +79,40 @@ describe("RunnerHeaderSummary", () => {
     expect(screen.getByText("Stun 1/9")).toBeDefined()
   })
 
-  it("never shows AI-only computed rows (Rating/System/Firewall/Response/Signal)", () => {
-    // Arrange / Act: AttributeOrder deliberately excludes these — see its own doc comment — so
-    // this guards against them leaking back in via a future edit (they were never stored on
-    // `attributes`, so a naive `!== 0` filter treats their `undefined` value as "shown").
-    renderWithRunner(() => {})
+  it("leaves out an AI's Matrix attribute rows (Rating/System/Firewall/Response/Signal)", () => {
+    // Arrange / Act
+    renderWithRunner((data) => {
+      data.biology.metatype = MetatypeType.AI
+      data.biology.awakening = AwakeningType.None
+      data.attributes[AttributeKey.charisma] = 2
+      data.attributes[AttributeKey.intuition] = 5
+      data.attributes[AttributeKey.logic] = 4
+      data.attributes[AttributeKey.willpower] = 3
+    })
 
     // Assert
+    expect(screen.getByText("LOG").nextElementSibling?.textContent).toBe("4")
     expect(screen.queryByText(/RTG/)).toBeNull()
     expect(screen.queryByText(/SYS/)).toBeNull()
     expect(screen.queryByText(/FWL/)).toBeNull()
     expect(screen.queryByText(/RSP/)).toBeNull()
     expect(screen.queryByText(/SIG/)).toBeNull()
+  })
+
+  it("leaves out the Matrix attributes an Active Commlink gives a Runner", () => {
+    // Arrange / Act
+    const [commlink] = createItem<ItemData>({
+      name: "Hermes Ikon",
+      itemType: ItemType.device,
+      matrix: { attributes: { [AttributeKey.response]: 4, [AttributeKey.system]: 3 } },
+    })
+    renderWithRunner((data) => {
+      data.gameState.matrix.activeCommlinkId = commlink.id
+    }, createItemMap(commlink))
+
+    // Assert
+    expect(screen.queryByText("RSP")).toBeNull()
+    expect(screen.queryByText("SYS")).toBeNull()
   })
 
   it("shows street cred as reputation and current karma", () => {
