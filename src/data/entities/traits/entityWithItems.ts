@@ -17,7 +17,7 @@ export interface EntityWithItems {
   fixed?: boolean
 }
 
-export const EntityWithItemsSchmea = z.object({
+export const EntityWithItemsSchema = z.object({
   items: z.object({
     parentId: z.uuid().nullable(),
     childIds: z.uuid().array(),
@@ -26,5 +26,5 @@ export const EntityWithItemsSchmea = z.object({
 }) satisfies z.ZodType<EntityWithItems>
 
 export const isEntityWithItems = (obj: object): obj is EntityWithItems => {
-  return EntityWithItemsSchmea.safeParse(obj).success
+  return EntityWithItemsSchema.safeParse(obj).success
 }

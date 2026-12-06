@@ -1,4 +1,7 @@
+import { z } from "zod"
+
 import type { EntityMatrixPresence } from "#data/matrix/matrixNodeData.ts"
+import { EntityMatrixPresenceSchema } from "#data/matrix/matrixNodeData.ts"
 
 /** An Entity that can have a Matrix presence. See GLOSSARY.md's **Node** entry. */
 export type EntityWithMatrix = {
@@ -8,3 +11,7 @@ export type EntityWithMatrix = {
    */
   matrix?: EntityMatrixPresence
 }
+
+export const EntityWithMatrixSchema = z.object({
+  matrix: EntityMatrixPresenceSchema.optional(),
+}) satisfies z.ZodType<EntityWithMatrix>

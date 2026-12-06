@@ -15,14 +15,22 @@ export type EntityWithBiology = {
   }
 }
 
-// Checks only the fields selectors branch on; the free-text details can be anything a Player typed.
-const EntityWithBiologySchema = z.object({
+export const EntityWithBiologySchema = z.object({
   biology: z.object({
     metatype: z.enum(MetatypeType),
     awakening: z.enum(AwakeningType),
+    gender: z.string().nullable(),
+    age: z.number().nullable(),
+    weight: z.string().nullable(),
+    height: z.string().nullable(),
   }),
+}) satisfies z.ZodType<EntityWithBiology>
+
+// Checks only the fields selectors branch on; the free-text details can be anything a Player typed.
+const BiologyBranchFieldsSchema = z.object({
+  biology: EntityWithBiologySchema.shape.biology.pick({ metatype: true, awakening: true }),
 })
 
 export const isEntityWithBiology = (obj: object): obj is EntityWithBiology => {
-  return EntityWithBiologySchema.safeParse(obj).success
+  return BiologyBranchFieldsSchema.safeParse(obj).success
 }

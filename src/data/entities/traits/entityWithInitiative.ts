@@ -10,7 +10,7 @@ export type EntityWithInitiative = {
   }
 }
 
-const EntityWithInitiativeSchema = z.object({
+export const EntityWithInitiativeSchema = z.object({
   initiative: z.object({
     passesCompleted: z.number().array(),
     rolledResults: z.number().array().optional(),
