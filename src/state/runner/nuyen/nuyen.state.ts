@@ -85,11 +85,11 @@ export const nuyenReducer = createReducer(initialState, (builder) => {
     .addCase(withdrawNuyen, (state, { payload }) => {
       recordOnNuyen(state, payload.stamp, NuyenLedgerAction.withdraw, payload.amount, payload.memo)
     })
-    .addCase(buyKarma, (state, { payload: { nuyenCost, entry } }) => {
-      recordOnNuyen(state, entry, NuyenLedgerAction.withdraw, nuyenCost, entry.description)
+    .addCase(buyKarma, (state, { payload: { nuyenCost, entry, nuyenStamp } }) => {
+      recordOnNuyen(state, nuyenStamp, NuyenLedgerAction.withdraw, nuyenCost, entry.description)
     })
-    .addCase(sellKarma, (state, { payload: { nuyenGain, entry } }) => {
-      recordOnNuyen(state, entry, NuyenLedgerAction.deposit, nuyenGain, entry.description)
+    .addCase(sellKarma, (state, { payload: { nuyenGain, entry, nuyenStamp } }) => {
+      recordOnNuyen(state, nuyenStamp, NuyenLedgerAction.deposit, nuyenGain, entry.description)
     })
     .addCase(sellItem, (state, { payload }) => {
       recordOnNuyen(state, payload.stamp, NuyenLedgerAction.deposit, payload.salePrice, payload.memo)
