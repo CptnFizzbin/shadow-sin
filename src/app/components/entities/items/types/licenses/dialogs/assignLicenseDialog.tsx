@@ -245,7 +245,7 @@ export const AssignLicenseDialog: FC<AssignLicenseDialogProps> = ({ ctrl, item }
   const handlePurchaseNew = () => {
     if (!selectedSinId || !canAfford) return
     handleAcquireNew()
-    dispatch(Actions.nuyen.withdrawNuyen(cost))
+    dispatch(Actions.nuyen.withdrawNuyen(cost, `Bought License: ${item.name}`))
   }
 
   return (

@@ -3,6 +3,7 @@ import { createAction } from "@reduxjs/toolkit"
 import type { UUID } from "#common/uuid/uuidUtils.ts"
 import { NullUuid } from "#common/uuid/uuidUtils.ts"
 import type { DamageTrackKey } from "#data/entities/damageTrackKey.ts"
+import { createNuyenLedgerStamp } from "#data/finances/nuyenLedgerEntry.ts"
 import type { ArmorData } from "#data/items/armorData.ts"
 import type { CredstickData } from "#data/items/credstickData.ts"
 import type { AnyDeviceData } from "#data/items/deviceData.ts"
@@ -87,11 +88,16 @@ export const bondFocusWithBuildPoints = createAction<{ id: UUID }>("gear/bondFoc
 export const unbondFocus = createAction<{ id: UUID }>("gear/unbondFocus")
 
 /**
- * Sells an Item for `salePrice` nuyen, crediting it to the Runner's Nuyen. Fixed Attachments are
- * always sold with it; other Attachments are sold too when `sellAttachments` is set, and otherwise
- * stay behind as top-level Items.
+ * Sells an Item for `salePrice` nuyen, crediting it to the Runner's Nuyen with a Deposit entry that carries `memo`.
+ * Fixed Attachments are always sold with it; other Attachments are sold too when `sellAttachments` is set, and
+ * otherwise stay behind as top-level Items.
  */
-export const sellItem = createAction<{ id: UUID, salePrice: number, sellAttachments: boolean }>("gear/sell")
+export const sellItem = createAction(
+  "gear/sell",
+  (sale: { id: UUID, salePrice: number, sellAttachments: boolean, memo?: string }) => ({
+    payload: { ...sale, stamp: createNuyenLedgerStamp() },
+  }),
+)
 
 /** Sets one damage track on an item that implements `EntityWithDamage` (e.g. Agent, Vehicle) — a no-op if the item doesn't have that track. */
 export const setDamage = createAction<{ itemId: UUID, track: DamageTrackKey, value: number }>("gear/setDamage")

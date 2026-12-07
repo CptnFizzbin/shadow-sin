@@ -180,7 +180,7 @@ const ItemDialogBody: FC<ItemDialogProps> = ({
       const totalCost = getCost
         ? getCost(values)
         : (values.cost ?? 0) * (values.quantity ?? 1)
-      dispatch(Actions.nuyen.withdrawNuyen(totalCost))
+      dispatch(Actions.nuyen.withdrawNuyen(totalCost, `Bought ${values.name}`))
     }
   }
 
@@ -196,7 +196,7 @@ const ItemDialogBody: FC<ItemDialogProps> = ({
   const handleBuyPurchase = (quantity: number, totalCost: number) => {
     const currentQuantity = form.state.values.quantity ?? 0
     form.setFieldValue("quantity", currentQuantity + quantity)
-    dispatch(Actions.nuyen.withdrawNuyen(totalCost))
+    dispatch(Actions.nuyen.withdrawNuyen(totalCost, `Bought ${quantity} × ${form.state.values.name}`))
   }
 
   const allItems = Object.values(allGear)

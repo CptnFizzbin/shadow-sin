@@ -143,7 +143,7 @@ export const StartingNuyenSection: FC = () => {
             variant="outlined"
             color="secondary"
             disabled={isApplied}
-            onClick={() => dispatch(RunnerActions.nuyen.setNuyenAmount(resolvedNuyen))}
+            onClick={() => dispatch(RunnerActions.nuyen.setNuyenAmount(resolvedNuyen, "Starting nuyen"))}
           >
             {isApplied ? "Applied to Nuyen" : "Apply to Nuyen"}
           </Button>

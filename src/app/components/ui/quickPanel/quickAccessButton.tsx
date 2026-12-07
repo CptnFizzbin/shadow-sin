@@ -9,7 +9,7 @@ import { RiBugLine, RiCloseLine, RiFlashlightLine } from "@remixicon/react"
 import type { FC } from "react"
 import { useEffect, useRef, useState } from "react"
 
-import { NuyenSection } from "#app/components/runner/sections/finances/viewer/nuyen/nuyenSection.tsx"
+import { FinancesSummary } from "#app/components/runner/sections/finances/viewer/financesSummary.tsx"
 
 import { QuickAttributesSection } from "./quickAttributesSection.tsx"
 import { QuickDamageSection } from "./quickDamageSection.tsx"
@@ -73,7 +73,7 @@ export const QuickAccessButton: FC = () => {
             <QuickAttributesSection />
             <QuickDamageSection />
             <QuickEdgeSection />
-            <NuyenSection />
+            <FinancesSummary />
             <Button
               startIcon={<RiBugLine size={18} />}
               href="https://github.com/CptnFizzbin/shadow-sin/issues/new"

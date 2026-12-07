@@ -16,6 +16,7 @@ import type { EntityWithSkills } from "#data/entities/traits/entityWithSkills.ts
 import type { EntityWithText } from "#data/entities/traits/entityWithText.ts"
 import type { FeatureFlagsData } from "#data/featureFlags/featureFlagsData.ts"
 import type { LoanData } from "#data/finances/loanData.ts"
+import type { NuyenLedgerEntry } from "#data/finances/nuyenLedgerEntry.ts"
 import type { RunnerLifestyle } from "#data/finances/runnerLifestyle.ts"
 import type { ItemCatalog } from "#data/items/itemUtils.ts"
 import type { KarmaLedgerEntry } from "#data/karma/karmaLedgerEntry.ts"
@@ -91,6 +92,8 @@ type EntityWithFieldsForRunner = {
   nuyen: {
     current: number
     loans: LoanData[]
+    /** Every change to `current`, oldest first. */
+    ledger: NuyenLedgerEntry[]
   }
 
   tradition: TraditionData | null

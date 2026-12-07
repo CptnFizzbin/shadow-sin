@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2f-73aa-b7cf-add084758908
 name: Echo
 _meta_:
-  sinVersion: '2026-12-05T17:38:00Z'
+  sinVersion: '2026-12-07T21:20:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -162,6 +162,13 @@ reputation:
 nuyen:
   current: 7400
   loans: []
+  ledger:
+    - id: 91fccc9b-410f-4200-9b60-a64e20a052de
+      timestamp: '2026-12-07T21:28:14.019Z'
+      action: set
+      change: 7400
+      balance: 7400
+      memo: Opening balance
 items:
   parentId: null
   childIds: []

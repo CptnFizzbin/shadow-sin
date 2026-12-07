@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2e-75c6-8fac-ff53fc65a494
 name: Ashgrove
 _meta_:
-  sinVersion: '2026-12-05T17:38:00Z'
+  sinVersion: '2026-12-07T21:20:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -306,6 +306,13 @@ reputation:
 nuyen:
   current: 9800
   loans: []
+  ledger:
+    - id: bf5e7e00-4402-45ba-a318-80cd15f27503
+      timestamp: '2026-12-07T21:28:14.011Z'
+      action: set
+      change: 9800
+      balance: 9800
+      memo: Opening balance
 items:
   parentId: null
   childIds: []

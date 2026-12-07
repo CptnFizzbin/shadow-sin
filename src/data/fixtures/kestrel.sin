@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2e-75c6-8fac-f89d9e5f0ac8
 name: Kestrel
 _meta_:
-  sinVersion: '2026-12-05T17:38:00Z'
+  sinVersion: '2026-12-07T21:20:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -137,6 +137,13 @@ reputation:
 nuyen:
   current: 2600
   loans: []
+  ledger:
+    - id: b604640c-e7dc-412f-976b-7863c6e6d5f9
+      timestamp: '2026-12-07T21:28:14.025Z'
+      action: set
+      change: 2600
+      balance: 2600
+      memo: Opening balance
 items:
   parentId: null
   childIds: []

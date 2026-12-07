@@ -39,7 +39,7 @@ const SellItemDialog: FC<SellItemDialogProps> = ({ ctrl, item }) => {
   }
 
   const handleSell = () => {
-    dispatch(Actions.item.sellItem({ id: item.id, salePrice: salePrice ?? 0, sellAttachments }))
+    dispatch(Actions.item.sellItem({ id: item.id, salePrice: salePrice ?? 0, sellAttachments, memo: `Sold ${item.name}` }))
     ctrl.close(true)
   }
 

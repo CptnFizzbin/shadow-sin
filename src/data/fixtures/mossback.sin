@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2e-75c6-8fad-0332fec01fc0
 name: Mossback
 _meta_:
-  sinVersion: '2026-12-05T17:38:00Z'
+  sinVersion: '2026-12-07T21:20:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -300,6 +300,13 @@ reputation:
 nuyen:
   current: 3100
   loans: []
+  ledger:
+    - id: 9f0cf12a-237b-45a9-8909-fe4d3f65de48
+      timestamp: '2026-12-07T21:28:14.029Z'
+      action: set
+      change: 3100
+      balance: 3100
+      memo: Opening balance
 items:
   parentId: null
   childIds: []

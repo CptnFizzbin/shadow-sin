@@ -38,3 +38,39 @@ describe("NuyenSelectors.selectLoans", () => {
     expect(NuyenSelectors.selectLoans(stateFor(runner))).toBe(runner.nuyen.loans)
   })
 })
+
+describe("NuyenSelectors.selectLedger", () => {
+  it("returns the runner's nuyen ledger", () => {
+    // Arrange
+    const runner = runnerDataFactory()
+
+    // Act / Assert
+    expect(NuyenSelectors.selectLedger(stateFor(runner))).toBe(runner.nuyen.ledger)
+  })
+})
+
+describe("NuyenSelectors.selectLoansTotal", () => {
+  it("sums the balance owed on every loan", () => {
+    // Arrange
+    const runner = runnerDataFactory({ afterBuild: (s) => {
+      s.nuyen.loans = [
+        { id: crypto.randomUUID(), lender: "Fixer", amount: 5_000, interestRate: 5, ledger: [] },
+        { id: crypto.randomUUID(), lender: "Loan shark", amount: 2_500, interestRate: 20, ledger: [] },
+      ]
+    } })
+
+    // Act
+    const total = NuyenSelectors.selectLoansTotal(stateFor(runner))
+
+    // Assert
+    expect(total).toBe(7_500)
+  })
+
+  it("is zero without loans", () => {
+    // Arrange
+    const runner = runnerDataFactory()
+
+    // Act / Assert
+    expect(NuyenSelectors.selectLoansTotal(stateFor(runner))).toBe(0)
+  })
+})

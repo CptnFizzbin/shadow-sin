@@ -119,6 +119,7 @@ export function runnerDataFactory(options?: {
     nuyen: {
       current: 0,
       loans: [],
+      ledger: [],
     },
 
     items: { parentId: null, childIds: [] },

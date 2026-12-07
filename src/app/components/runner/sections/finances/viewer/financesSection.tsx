@@ -1,5 +1,4 @@
 import Button from "@mui/material/Button"
-import Grid from "@mui/material/Grid"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
 import type { FC } from "react"
@@ -10,20 +9,16 @@ import { LifestyleSelectors } from "#state/runner/lifestyle/lifestyle.selector.t
 import { NuyenSelectors } from "#state/runner/nuyen/nuyen.selector.ts"
 import { selectNetWorth } from "#state/runner/nuyen/useNetWorth.tsx"
 import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
-import { Label } from "#ui/text/label.tsx"
 
 import { useEndOfMonthDialog } from "./endOfMonth/endOfMonthDialog.tsx"
+import { FinancesSummary } from "./financesSummary.tsx"
 import { LifestyleSection } from "./lifestyle/lifestyleSection.tsx"
-import { LoansSection } from "./loans/loansSection.tsx"
-import { NuyenSection } from "./nuyen/nuyenSection.tsx"
 
 export const FinancesSection: FC = () => {
   const endOfMonthDialog = useEndOfMonthDialog()
 
   const netWorth = useRunnerSelector(selectNetWorth)
-  const nuyenBalance = useRunnerSelector(NuyenSelectors.selectAmount)
   const loans = useRunnerSelector(NuyenSelectors.selectLoans)
-  const loansBalance = loans.reduce((sum, loan) => sum + loan.amount, 0)
 
   const lifestyleMonthsPaid = useRunnerSelector(LifestyleSelectors.selectMonthsPaid)
   const lifestyleUpkeep = useRunnerSelector(LifestyleSelectors.selectUpkeep)
@@ -47,38 +42,14 @@ export const FinancesSection: FC = () => {
         </Button>
       </Stack>
 
-      <Grid container columns={3} spacing={1}>
-        <Grid size={1}>
-          <Stack sx={{ alignItems: "center", flexGrow: 1 }}>
-            <Label label="Nuyen" />
-            <Typography color={nuyenBalance < 0 ? "error.main" : "text.primary"}>
-              <Nuyen amount={nuyenBalance} />
-            </Typography>
-          </Stack>
-        </Grid>
+      <FinancesSummary />
 
-        <Grid size={1}>
-          <Stack sx={{ alignItems: "center", flexGrow: 1 }}>
-            <Label label="Loans" />
-            <Typography color={loansBalance > 0 ? "error.main" : "text.primary"}>
-              <Nuyen amount={loansBalance} />
-            </Typography>
-          </Stack>
-        </Grid>
-
-        <Grid size={1}>
-          <Stack sx={{ alignItems: "center", flexGrow: 1 }}>
-            <Label label="Net Worth" />
-            <Typography color={netWorth < 0 ? "error.main" : "text.primary"}>
-              <Nuyen amount={netWorth} />
-            </Typography>
-          </Stack>
-        </Grid>
-      </Grid>
-
-      <NuyenSection />
-
-      <LoansSection />
+      <Typography variant="body2" sx={{ color: "text.secondary", textAlign: "right" }}>
+        {"Net worth: "}
+        <Typography component="span" variant="body2" sx={{ color: netWorth < 0 ? "error.main" : "text.primary" }}>
+          <Nuyen amount={netWorth} />
+        </Typography>
+      </Typography>
 
       <LifestyleSection />
 

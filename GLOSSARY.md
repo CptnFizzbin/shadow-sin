@@ -169,6 +169,13 @@ consequences of unpaid loans are the GM's business.
 A Player-triggered action that settles every Loan's interest for the month.
 _Avoid_: monthly tick, interest sweep
 
+**Ledger**:
+The history of every change to the Runner's Nuyen, or to one Loan's balance. Each entry is a
+Deposit or Withdraw (Nuyen), a Borrow, Repay or Interest (a Loan), or a Set balance correction, with
+an optional memo and the balance it left behind. Entries are only ever added. A Borrow or Repay can
+also move the same amount on the Runner's Nuyen, with an entry on each ledger.
+_Avoid_: transaction log, history, statement
+
 ### Biology & Awakening
 
 **Metatype**:

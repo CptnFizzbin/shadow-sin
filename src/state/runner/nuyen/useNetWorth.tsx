@@ -17,9 +17,9 @@ type NetWorthState = { runner: RunnerData } & { items: ItemCatalog }
  */
 export const selectNetWorth: Selector<NetWorthState, number> = createMemoizedSelector(
   NuyenSelectors.selectAmount,
-  NuyenSelectors.selectLoans,
+  NuyenSelectors.selectLoansTotal,
   ItemSelectors.selectAll,
-  (currentNuyen, loans, items) => {
+  (currentNuyen, loansTotal, items) => {
     const allGear = Object.values(items)
 
     const credstickTotal = allGear
@@ -29,8 +29,6 @@ export const selectNetWorth: Selector<NetWorthState, number> = createMemoizedSel
     const gearTotal = allGear
       .filter((item) => !isCredstickData(item))
       .reduce((sum, item) => sum + (item.cost ?? 0) * (item.quantity ?? 1), 0)
-
-    const loansTotal = loans.reduce((sum, loan) => sum + loan.amount, 0)
 
     return currentNuyen + gearTotal + credstickTotal - loansTotal
   },

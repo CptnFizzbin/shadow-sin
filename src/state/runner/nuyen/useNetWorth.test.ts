@@ -13,7 +13,7 @@ describe("selectNetWorth", () => {
   it("is just the current nuyen when there's no gear or loans", () => {
     // Arrange
     const sheet = runnerDataFactory({ afterBuild: (s) => {
-      s.nuyen = { current: 5_000, loans: [] }
+      s.nuyen = { current: 5_000, loans: [], ledger: [] }
     } })
 
     // Act
@@ -35,7 +35,7 @@ describe("selectNetWorth", () => {
     const sheet = runnerDataFactory({
       items: createItemMap(credstick),
       afterBuild: (s) => {
-        s.nuyen = { current: 1_000, loans: [] }
+        s.nuyen = { current: 1_000, loans: [], ledger: [] }
       },
     })
 
@@ -58,7 +58,7 @@ describe("selectNetWorth", () => {
     const sheet = runnerDataFactory({
       items: createItemMap(item),
       afterBuild: (s) => {
-        s.nuyen = { current: 1_000, loans: [] }
+        s.nuyen = { current: 1_000, loans: [], ledger: [] }
       },
     })
 
@@ -74,7 +74,8 @@ describe("selectNetWorth", () => {
     const sheet = runnerDataFactory({ afterBuild: (s) => {
       s.nuyen = {
         current: 5_000,
-        loans: [{ id: crypto.randomUUID(), lender: "Ares Macrotechnology", amount: 1_500, interestRate: 5 }],
+        loans: [{ id: crypto.randomUUID(), lender: "Ares Macrotechnology", amount: 1_500, interestRate: 5, ledger: [] }],
+        ledger: [],
       }
     } })
 
