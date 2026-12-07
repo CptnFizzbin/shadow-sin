@@ -23,7 +23,7 @@ export const withdrawNuyen = createAction("nuyen/withdraw", nuyenEntryPayload)
 /** The ledger actions a Player can record against an existing Loan. */
 export type LoanEntryAction = NuyenLedgerAction.borrow | NuyenLedgerAction.repay | NuyenLedgerAction.set
 
-/** A Player's entry against a Loan, as the Loans ledger records it. */
+/** A Player's entry against a Loan, as the Loan's ledger records it. */
 interface LoanEntry {
   action: LoanEntryAction
   /** The amount borrowed or repaid, or the new balance for `set`. */

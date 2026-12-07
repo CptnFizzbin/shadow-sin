@@ -14,7 +14,7 @@ interface LoanCardProps {
   onClick: (loan: LoanData) => void
 }
 
-/** A Loan in the Loans list: lender, balance owed, rate and monthly interest; opens the Loan's ledger. */
+/** A Loan in the Loans list: lender, balance owed, rate and monthly interest. */
 export const LoanCard: FC<LoanCardProps> = ({ loan, onClick }) => (
   <Paper sx={{ borderColor: "rgba(var(--mui-palette-warning-mainChannel) / 0.5)" }}>
     <ButtonBase onClick={() => onClick(loan)} sx={{ width: "100%", padding: 1.5, textAlign: "left" }}>

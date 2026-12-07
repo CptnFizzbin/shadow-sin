@@ -16,7 +16,7 @@ interface MigratingLoan {
   ledger?: MigratingLedgerEntry[]
 }
 
-/** The entry that explains a balance the Runner already had, so a ledger always adds up to its balance. */
+/** The ledger for a balance the Runner already had: one entry explaining it, or none for a zero balance. */
 const openingLedger = (balance: number): MigratingLedgerEntry[] => {
   if (balance === 0) return []
   return [{

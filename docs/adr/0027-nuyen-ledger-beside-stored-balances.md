@@ -26,4 +26,4 @@ explains the balance it sits beside. A zero balance starts with an empty ledger.
   reducer case that records its own entry.
 - A linked Loan borrow or repay is one action, so the Loan and the Runner's Nuyen change together with an entry on
   each ledger.
-- Ledgers grow without bound, like the karma log.
+- Ledgers grow without bound, like the karma ledger.

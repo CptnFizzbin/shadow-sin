@@ -26,7 +26,10 @@ export interface LedgerEntryDraft {
 export const isNewLoanScreen = (screen: FinancesLedgerScreen) =>
   screen.kind === "loan" && screen.loanId === NEW_LOAN_ID
 
-/** @returns the actions a Player can pick on `screen`, the first being the default */
+/**
+ * @param screen - the screen the Player is on
+ * @returns the actions a Player can pick on `screen`, the first being the default
+ */
 export function ledgerActionsFor(screen: FinancesLedgerScreen): NuyenLedgerAction[] {
   if (screen.kind === "nuyen") return [NuyenLedgerAction.deposit, NuyenLedgerAction.withdraw, NuyenLedgerAction.set]
   if (isNewLoanScreen(screen)) return [NuyenLedgerAction.borrow]
@@ -40,6 +43,7 @@ export function ledgerActionsFor(screen: FinancesLedgerScreen): NuyenLedgerActio
  * @param screen - the screen the draft is for
  * @param balance - the balance of the account `screen` shows; Set balance starts from it
  * @param previous - the draft from the screen the Player just left, if any
+ * @returns the empty draft for `screen`
  */
 export function initialLedgerEntryDraft(
   screen: FinancesLedgerScreen,
@@ -58,7 +62,11 @@ export function initialLedgerEntryDraft(
   }
 }
 
-/** @returns whether `draft` can be saved on `screen` */
+/**
+ * @param screen - the screen the draft is on
+ * @param draft - the entry the Player is filling in
+ * @returns whether `draft` can be saved on `screen`
+ */
 export function isLedgerEntryDraftValid(screen: FinancesLedgerScreen, draft: LedgerEntryDraft): boolean {
   if (draft.amount === undefined) return false
   if (draft.action !== NuyenLedgerAction.set && draft.amount <= 0) return false

@@ -39,7 +39,7 @@ export interface NuyenLedgerEntry extends NuyenLedgerStamp {
   memo?: string
 }
 
-/** @returns a fresh id and the current time, for the ledger entries one action writes */
+/** @returns a fresh id and the current time, for one ledger entry */
 export const createNuyenLedgerStamp = (): NuyenLedgerStamp => ({
   id: uuid.v7(),
   timestamp: new Date().toISOString(),
