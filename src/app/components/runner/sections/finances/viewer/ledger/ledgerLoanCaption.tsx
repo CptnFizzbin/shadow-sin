@@ -9,7 +9,7 @@ interface LedgerLoanCaptionProps {
   onEdit?: () => void
 }
 
-/** The line under a Loan's balance: its rate and monthly interest, and a button to edit the Loan. */
+/** The line under a Loan's balance, with a button to edit the Loan when there is one. */
 export const LedgerLoanCaption: FC<LedgerLoanCaptionProps> = ({ description, onEdit }) => (
   <Stack component="span" direction="row" sx={{ alignItems: "center", gap: 0.5 }}>
     {description}

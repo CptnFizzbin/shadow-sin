@@ -43,7 +43,7 @@ export function ledgerActionsFor(screen: FinancesLedgerScreen): NuyenLedgerActio
  * @param screen - the screen the draft is for
  * @param balance - the balance of the account `screen` shows; Set balance starts from it
  * @param previous - the draft from the screen the Player just left, if any
- * @returns the empty draft for `screen`
+ * @returns the starting draft for `screen`
  */
 export function initialLedgerEntryDraft(
   screen: FinancesLedgerScreen,

@@ -15,7 +15,7 @@ export const setLifestyleMonthsPaid = createAction<number>("lifestyle/setMonthsP
 
 /**
  * Prepays `months` more months of upkeep, withdrawing `nuyenCost` from the Runner's nuyen in the same write, with a
- * Withdraw entry on its ledger. See `lifestylePrepayCost` for the cost of a prepayment.
+ * Withdraw entry on the Runner's Nuyen ledger. See `lifestylePrepayCost` for the cost of a prepayment.
  */
 export const prepayLifestyle = createAction(
   "lifestyle/prepay",

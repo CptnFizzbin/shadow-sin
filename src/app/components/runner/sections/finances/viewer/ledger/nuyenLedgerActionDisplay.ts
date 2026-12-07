@@ -9,7 +9,6 @@ export const nuyenLedgerActionLabel: Record<NuyenLedgerAction, string> = {
   [NuyenLedgerAction.set]: "Set balance",
 }
 
-/** The palette colour each action is shown in: green for money gained or debt cleared, red for money lost. */
 export const nuyenLedgerActionColor: Record<NuyenLedgerAction, "success" | "error" | "warning" | "primary"> = {
   [NuyenLedgerAction.deposit]: "success",
   [NuyenLedgerAction.withdraw]: "error",
