@@ -164,4 +164,101 @@ describe("RouterDialogHistoryProvider with useCloseOnBrowserBack", () => {
     expect(screen.getByText("second open")).toBeTruthy()
     expect(history.length).toBe(2)
   })
+  describe("with a dialog nested inside another", () => {
+    function NestedDialogs() {
+      const [outer, setOuter] = useState(true)
+      const [inner, setInner] = useState(false)
+      useCloseOnBrowserBack(outer, () => setOuter(false))
+      useCloseOnBrowserBack(inner, () => setInner(false))
+      return (
+        <div>
+          <span>{outer ? "outer open" : "outer closed"}</span>
+          <span>{inner ? "inner open" : "inner closed"}</span>
+          <button onClick={() => setInner(true)}>open inner</button>
+          <button onClick={() => setInner(false)}>close inner</button>
+        </div>
+      )
+    }
+
+    const renderNestedDialogs = async (history: RouterHistory) => {
+      const router = createTestRouter(NestedDialogs, history)
+      render(<RouterProvider router={router} />)
+      await act(async () => {})
+      await act(() => {
+        fireEvent.click(screen.getByRole("button", { name: "open inner" }))
+      })
+      return router
+    }
+
+    it("closing the inner dialog leaves the outer one open", async () => {
+      // Arrange
+      const history = createMemoryHistory({ initialEntries: ["/"] })
+      await renderNestedDialogs(history)
+
+      // Act
+      await act(() => {
+        fireEvent.click(screen.getByRole("button", { name: "close inner" }))
+      })
+      await act(() => new Promise((resolve) => setTimeout(resolve, 0)))
+
+      // Assert
+      expect(screen.getByText("inner closed")).toBeTruthy()
+      expect(screen.getByText("outer open")).toBeTruthy()
+      expect(history.location.state).toMatchObject({ dialogBackGuard: true })
+    })
+
+    it("closing the inner dialog leaves the outer one open on a browser history", async () => {
+      // Arrange — a browser history reports back navigations asynchronously, from `popstate`.
+      window.history.pushState(null, "", "/nested")
+      const history = createBrowserHistory({ window })
+      await renderNestedDialogs(history)
+
+      // Act
+      await act(() => {
+        fireEvent.click(screen.getByRole("button", { name: "close inner" }))
+      })
+      await act(() => new Promise((resolve) => setTimeout(resolve, 0)))
+      await act(() => new Promise((resolve) => setTimeout(resolve, 10)))
+
+      // Assert
+      expect(screen.getByText("inner closed")).toBeTruthy()
+      expect(screen.getByText("outer open")).toBeTruthy()
+      expect(history.location.state).toMatchObject({ dialogBackGuard: true })
+    })
+
+    it("the back button closes only the inner dialog", async () => {
+      // Arrange
+      const history = createMemoryHistory({ initialEntries: ["/"] })
+      const router = await renderNestedDialogs(history)
+
+      // Act
+      await act(() => {
+        router.history.back()
+      })
+      await act(() => new Promise((resolve) => setTimeout(resolve, 0)))
+
+      // Assert
+      expect(screen.getByText("inner closed")).toBeTruthy()
+      expect(screen.getByText("outer open")).toBeTruthy()
+    })
+
+    it("a second back press closes the outer dialog", async () => {
+      // Arrange
+      const history = createMemoryHistory({ initialEntries: ["/"] })
+      const router = await renderNestedDialogs(history)
+      await act(() => {
+        router.history.back()
+      })
+
+      // Act
+      await act(() => {
+        router.history.back()
+      })
+      await act(() => new Promise((resolve) => setTimeout(resolve, 0)))
+
+      // Assert
+      expect(screen.getByText("outer closed")).toBeTruthy()
+      expect(history.location.state).not.toMatchObject({ dialogBackGuard: true })
+    })
+  })
 })

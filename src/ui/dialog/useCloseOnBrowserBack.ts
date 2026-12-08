@@ -1,27 +1,115 @@
 import { useEffect, useRef } from "react"
 
 import { dialogBackGuardState } from "./dialogBackGuard.ts"
+import type { DialogHistory } from "./dialogHistory.tsx"
 import { useDialogHistory } from "./dialogHistory.tsx"
 
-interface GuardState {
-  /** Whether a guard entry is currently believed to be on top of history. */
-  pushed: boolean
-  /** Pending, cancelable pop scheduled by the most recent cleanup. */
+/** One back-button guard entry an open dialog pushed onto history. */
+interface GuardEntry {
+  /** Closes the owning dialog; unset once that dialog has closed and the entry waits to be popped. */
+  onBack: (() => void) | undefined
+  /** The deferred pop scheduled when the owning dialog closed, until it runs. */
   popTimer: ReturnType<typeof setTimeout> | undefined
+  /** Whether the entry's own pop has stepped back and that back navigation is still to arrive. */
+  popping: boolean
 }
 
 /**
- * The guard entry a just-closed dialog is about to pop, if any. A dialog that opens before the pop
- * lands takes over that entry instead of pushing its own: the pop would otherwise remove the new
- * dialog's entry (the one on top) and read as the back button, closing it the moment it opened.
+ * The guard entries on one history, oldest first, mirroring the guard entries on top of the
+ * browser's history. Every back navigation removes one of them: a pop a dialog made itself is just
+ * forgotten, and otherwise the topmost dialog closes. A single listener per history makes that
+ * decision, so a nested dialog's own pop never reads as the back button to the dialogs beneath it.
  */
-let pendingPop: { guard: GuardState } | undefined
+class GuardStack {
+  private readonly entries: GuardEntry[] = []
+  private unsubscribe: (() => void) | undefined
+
+  constructor(private readonly history: DialogHistory) {}
+
+  /**
+   * Gives a dialog that just opened a guard entry, taking over one a just-closed dialog hasn't
+   * popped yet rather than pushing another: that pop would otherwise remove the new entry (the
+   * one on top) and close the new dialog the moment it opened.
+   *
+   * @param previous - the entry the same dialog held before, preferred when it is still unpopped
+   * @param onBack - closes the dialog when the back button pops its entry
+   * @returns the dialog's entry, to hand back to `release` when the dialog closes
+   */
+  acquire(previous: GuardEntry | undefined, onBack: () => void): GuardEntry {
+    const reused = previous && this.isAwaitingPop(previous)
+      ? previous
+      : this.entries.findLast((entry) => this.isAwaitingPop(entry))
+
+    const entry = reused ?? { onBack: undefined, popTimer: undefined, popping: false }
+    if (reused) {
+      clearTimeout(reused.popTimer)
+      reused.popTimer = undefined
+    } else {
+      this.history.push(dialogBackGuardState)
+      this.entries.push(entry)
+      this.unsubscribe ??= this.history.subscribeToBack(this.handleBack)
+    }
+    entry.onBack = onBack
+    return entry
+  }
+
+  /**
+   * Pops a closed dialog's entry, unless a back navigation already removed it.
+   *
+   * @param entry - the entry `acquire` returned
+   */
+  release(entry: GuardEntry): void {
+    entry.onBack = undefined
+    if (!this.entries.includes(entry)) return
+
+    // Unlike `push()`, `back()` triggers a real (asynchronously observed) browser navigation that
+    // can't be forced to land synchronously. Popping right away would race a same-tick remount
+    // (React StrictMode's dev-only double-invoke) or a dialog opened as this one closes, which
+    // pushes its own entry before this pop has landed and leaves an orphaned entry behind. Deferring
+    // the pop one tick lets `acquire` take the entry over instead.
+    entry.popTimer = setTimeout(() => {
+      entry.popTimer = undefined
+      entry.popping = true
+      this.history.back()
+    }, 0)
+  }
+
+  private isAwaitingPop(entry: GuardEntry): boolean {
+    return entry.popTimer !== undefined && this.entries.includes(entry)
+  }
+
+  private readonly handleBack = (): void => {
+    const poppingIndex = this.entries.findLastIndex((entry) => entry.popping)
+    const [entry] = this.entries.splice(poppingIndex === -1 ? -1 : poppingIndex, 1)
+    if (!entry) return
+
+    clearTimeout(entry.popTimer)
+    entry.popTimer = undefined
+    if (this.entries.length === 0) {
+      this.unsubscribe?.()
+      this.unsubscribe = undefined
+    }
+    if (!entry.popping) entry.onBack?.()
+  }
+}
+
+const guardStacks = new WeakMap<DialogHistory, GuardStack>()
+
+const guardStackFor = (history: DialogHistory): GuardStack => {
+  let stack = guardStacks.get(history)
+  if (!stack) {
+    stack = new GuardStack(history)
+    guardStacks.set(history, stack)
+  }
+  return stack
+}
 
 /**
  * Pushes a history entry while the dialog is open so that pressing the
  * browser's back button closes it instead of navigating away. The entry is
  * popped again as soon as the dialog closes by any other means (backdrop,
- * Escape, an action button, ...), so it never lingers in history.
+ * Escape, an action button, ...), so it never lingers in history. With dialogs
+ * nested inside each other, the back button closes only the topmost one.
  *
  * No-ops when `onClose` is undefined — those dialogs already opt out of
  * backdrop/Escape dismissal, so back-button dismissal is skipped too. Also
@@ -31,7 +119,7 @@ let pendingPop: { guard: GuardState } | undefined
 export function useCloseOnBrowserBack(open: boolean, onClose: (() => void) | undefined): void {
   const history = useDialogHistory()
   const onCloseRef = useRef(onClose)
-  const guardRef = useRef<GuardState>({ pushed: false, popTimer: undefined })
+  const entryRef = useRef<GuardEntry | undefined>(undefined)
 
   useEffect(() => {
     onCloseRef.current = onClose
@@ -40,59 +128,10 @@ export function useCloseOnBrowserBack(open: boolean, onClose: (() => void) | und
   useEffect(() => {
     if (!open || !onCloseRef.current || !history) return
 
-    const guard = guardRef.current
+    const stack = guardStackFor(history)
+    const entry = stack.acquire(entryRef.current, () => onCloseRef.current?.())
+    entryRef.current = entry
 
-    // A pop scheduled by a just-prior cleanup (see below) is still pending —
-    // this setup is the "remount" half of a same-tick unmount/remount (React
-    // StrictMode's dev-only double-invoke, or a fast remount elsewhere), not
-    // a real close followed by a real reopen. Cancel it instead of letting
-    // both run: the guard entry it would pop is still the one already on top
-    // of history, so popping it now would be a leftover of the previous
-    // instance, not this one.
-    if (guard.popTimer !== undefined) {
-      clearTimeout(guard.popTimer)
-      guard.popTimer = undefined
-      if (pendingPop?.guard === guard) pendingPop = undefined
-    }
-
-    if (!guard.pushed && pendingPop) {
-      clearTimeout(pendingPop.guard.popTimer)
-      pendingPop.guard.popTimer = undefined
-      pendingPop.guard.pushed = false
-      pendingPop = undefined
-      guard.pushed = true
-    }
-
-    if (!guard.pushed) {
-      history.push(dialogBackGuardState)
-      guard.pushed = true
-    }
-
-    const unsubscribe = history.subscribeToBack(() => {
-      if (guard.pushed) {
-        guard.pushed = false
-        onCloseRef.current?.()
-      }
-    })
-
-    return () => {
-      unsubscribe()
-      // Unlike `push()`, `back()` triggers a real (asynchronously observed)
-      // browser navigation that can't be forced to land synchronously.
-      // Popping right here would race a same-tick remount's setup, which
-      // pushes its own entry before this pop's navigation has actually
-      // happened — leaving an orphaned entry behind. Defer the pop one tick
-      // so a same-tick setup (above) can cancel it instead.
-      const pop = { guard }
-      pendingPop = pop
-      guard.popTimer = setTimeout(() => {
-        guard.popTimer = undefined
-        if (pendingPop === pop) pendingPop = undefined
-        if (guard.pushed) {
-          guard.pushed = false
-          history.back()
-        }
-      }, 0)
-    }
+    return () => stack.release(entry)
   }, [open, history])
 }
