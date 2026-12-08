@@ -93,7 +93,7 @@ export const CredstickDialog: FC<CredstickDialogProps> = ({
     const [newCredstick] = createItem<CredstickData>(credstickItemData)
     dispatch(Actions.item.setItem(newCredstick))
     if (isCertified) {
-      dispatch(Actions.nuyen.withdrawNuyen(CredstickPurchaseCost + clampedBalance))
+      dispatch(Actions.nuyen.withdrawNuyen(CredstickPurchaseCost + clampedBalance, `Bought ${credstickName}`))
     }
 
     ctrl.close()
@@ -102,7 +102,7 @@ export const CredstickDialog: FC<CredstickDialogProps> = ({
   /** Withdraws the full balance from the credstick and deletes it. */
   const handleWithdraw = () => {
     if (!credstick) return
-    dispatch(Actions.nuyen.depositNuyen(credstick.balance))
+    dispatch(Actions.nuyen.depositNuyen(credstick.balance, `Withdrew ${credstick.name}`))
     dispatch(Actions.item.removeItem({ id: credstick.id }))
     setShowWithdrawConfirm(false)
     ctrl.close()

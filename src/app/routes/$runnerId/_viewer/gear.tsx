@@ -18,7 +18,7 @@ import type { GearListFilter } from "#app/components/entities/items/viewer/gearL
 import { GearListFilterContext } from "#app/components/entities/items/viewer/gearListFilter.ts"
 import { GearSection } from "#app/components/entities/items/viewer/gearSectionTypes.ts"
 import { GearViewSection } from "#app/components/entities/items/viewer/gearViewSection.tsx"
-import { NuyenSection } from "#app/components/runner/sections/finances/viewer/nuyen/nuyenSection.tsx"
+import { FinancesSummary } from "#app/components/runner/sections/finances/viewer/financesSummary.tsx"
 import { useAvailabilityTestDialog } from "#app/components/system/availabilityTest/availabilityTestDialog.tsx"
 import { useEndItemSelectionOnUnmount } from "#app/hooks/items/selection/useItemSelection.ts"
 import type { ItemData } from "#data/items/itemData.ts"
@@ -68,7 +68,7 @@ function RouteComponent() {
 
       <AlertsList alerts={fociAlerts} />
 
-      <NuyenSection />
+      <FinancesSummary />
 
       <Divider />
 

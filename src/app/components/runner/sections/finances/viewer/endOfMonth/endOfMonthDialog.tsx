@@ -124,11 +124,11 @@ const EndOfMonthDialog: FC<Props> = ({ ctrl }) => {
 
     if (lifestyleItem && checkedIds.has(lifestyleItem.id)) {
       if (lifestyleItem.nuyenIncome > 0) {
-        dispatch(Actions.nuyen.depositNuyen(lifestyleItem.nuyenIncome))
+        dispatch(Actions.nuyen.depositNuyen(lifestyleItem.nuyenIncome, lifestyleItem.label))
       } else if (monthsPaid > 0) {
         dispatch(Actions.lifestyle.setLifestyleMonthsPaid(monthsPaid - 1))
       } else {
-        dispatch(Actions.nuyen.withdrawNuyen(upkeep))
+        dispatch(Actions.nuyen.withdrawNuyen(upkeep, lifestyleItem.label))
       }
     }
 

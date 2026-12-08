@@ -1,6 +1,7 @@
 import { createAction } from "@reduxjs/toolkit"
 
 import type { UUID } from "#common/uuid/uuidUtils.ts"
+import { createNuyenLedgerStamp } from "#data/finances/nuyenLedgerEntry.ts"
 import type { KarmaLedgerEntry, KarmaLedgerSource } from "#data/karma/karmaLedgerEntry.ts"
 
 const createLedgerEntry = (amount: number, description: string, source: KarmaLedgerSource): KarmaLedgerEntry => ({
@@ -39,7 +40,7 @@ export const buyKarma = createAction("karma/buyKarma", (amount: number, nuyenPer
   requirePositiveAmount("buyKarma", amount)
   const nuyenCost = amount * nuyenPerKarma
   const entry = createLedgerEntry(amount, `Bought ${amount} karma for ${formatNuyenAmount(nuyenCost)}`, "buyKarma")
-  return { payload: { amount, nuyenCost, entry } }
+  return { payload: { amount, nuyenCost, entry, nuyenStamp: createNuyenLedgerStamp() } }
 })
 
 /**
@@ -50,7 +51,7 @@ export const sellKarma = createAction("karma/sellKarma", (amount: number, nuyenP
   requirePositiveAmount("sellKarma", amount)
   const nuyenGain = amount * nuyenPerKarma
   const entry = createLedgerEntry(-amount, `Sold ${amount} karma for ${formatNuyenAmount(nuyenGain)}`, "sellKarma")
-  return { payload: { amount, nuyenGain, entry } }
+  return { payload: { amount, nuyenGain, entry, nuyenStamp: createNuyenLedgerStamp() } }
 })
 
 /** A manual correction to a Runner's karma, outside the earn/spend rules. */
