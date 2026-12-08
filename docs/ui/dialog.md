@@ -256,7 +256,7 @@ automatically on every `open()` call (the outlet always renders fresh).
   given an `onClose`) closes when the user presses back, as long as it renders below
   a `DialogHistoryProvider` (`src/ui/dialog/dialogHistory.tsx`). The dialog never touches the router itself; the app
   supplies a router-backed history at its root. Outside a provider, such as in a bare component test, the back
-  button is ignored.
+  button is ignored. With dialogs open on top of each other, back closes only the topmost one.
 - **`onClosed` vs `onClose`**: `onClose` triggers the close animation; `onClosed` fires after it finishes. Reset form
   state in `onClosed` to avoid a flash of empty fields while the animation runs.
 - **`maxWidth`**: default is `"sm"`. Use `"xs"` for simple confirmation prompts and `"md"` / `"lg"` for complex forms
