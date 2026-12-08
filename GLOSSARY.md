@@ -186,8 +186,8 @@ A Runner's relationship to magic or the matrix: Mundane, Adept, Magician, Mystic
 Technomancer, or None. Decides whether Magic or Resonance is available. **None** belongs to the AI
 metatype alone — an AI can never Awaken, which is a different statement from a metahuman being
 Mundane, even though both rule out Magic and Resonance. None is assigned automatically when a
-Runner becomes an AI and is never a choice for anyone else. A **Knack** is a limited Awakening: Magic
-is fixed at 1, and the Runner casts a single Spell or summons a single type of Spirit.
+Runner becomes an AI and is never a choice for anyone else. A **Knack** is a limited Awakening with Magic
+fixed at 1.
 _Avoid_: class, archetype (archetype is a separate freeform profile detail)
 
 **AI Rating**:
@@ -230,7 +230,7 @@ A positive or negative trait (e.g. High Pain Tolerance, Uneducated). Bought at c
 innate to the metatype.
 
 **Spirit**:
-A magical being summoned and bound by a Magician or Mystic Adept. Has a spirit type, its own stat
+A magical being summoned and bound by a Magician, Mystic Adept, or Knack. Has a spirit type, its own stat
 block, **Force**, **Critter Powers**, and a number of Services owed. Needs a **StatusSheet**.
 _Avoid_: creature, critter (critter is a specific Shadowrun term for paranatural animals, though a
 Spirit's abilities are still called **Critter Powers**)
@@ -244,7 +244,7 @@ _Avoid_: creature, critter
 ### Magic
 
 **Spell**:
-A magical effect cast by a Magician or Mystic Adept, costing **Drain**.
+A magical effect cast by a Magician, Mystic Adept, or Knack, costing **Drain**.
 
 **Drain**:
 The Stun damage a caster takes after casting, resisted with a Drain resistance test.
@@ -692,7 +692,7 @@ run.
   among the Runner's Items.
 - **Karma** and **Build Points** are separate economies: BP is creation-only, Karma is
   post-creation.
-- An **Awakening** of Adept, Magician, or Mystic Adept unlocks Magic; Technomancer unlocks
+- An **Awakening** of Adept, Magician, Mystic Adept, or Knack unlocks Magic; Technomancer unlocks
   Resonance; Mundane and None lock both to 0.
 
 ## Example dialogue

@@ -60,10 +60,7 @@ export const awakenings: Record<AwakeningType, AwakeningData> = {
       resonance: { min: 0, max: 0 },
     }),
   },
-  /**
-   * Casts a single spell or summons a single type of spirit. Magic is fixed at 1 and can't be
-   * improved; Sorcery or Conjuring skill group access is as appropriate to the chosen focus.
-   */
+  /** Magic is fixed at 1 and can't be improved. */
   "Knack": {
     name: AwakeningType.Knack,
     cost: 5,
