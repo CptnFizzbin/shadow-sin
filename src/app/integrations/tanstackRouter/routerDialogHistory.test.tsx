@@ -218,7 +218,6 @@ describe("RouterDialogHistoryProvider with useCloseOnBrowserBack", () => {
         fireEvent.click(screen.getByRole("button", { name: "close inner" }))
       })
       await act(() => new Promise((resolve) => setTimeout(resolve, 0)))
-      await act(() => new Promise((resolve) => setTimeout(resolve, 10)))
 
       // Assert
       expect(screen.getByText("inner closed")).toBeTruthy()

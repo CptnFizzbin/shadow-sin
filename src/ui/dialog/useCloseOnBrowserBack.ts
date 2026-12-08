@@ -4,7 +4,7 @@ import { dialogBackGuardState } from "./dialogBackGuard.ts"
 import type { DialogHistory } from "./dialogHistory.tsx"
 import { useDialogHistory } from "./dialogHistory.tsx"
 
-/** One back-button guard entry an open dialog pushed onto history. */
+/** One back-button guard entry on history, owned by at most one open dialog. */
 interface GuardEntry {
   /** Closes the owning dialog; unset once that dialog has closed and the entry waits to be popped. */
   onBack: (() => void) | undefined
@@ -17,8 +17,8 @@ interface GuardEntry {
 /**
  * The guard entries on one history, oldest first, mirroring the guard entries on top of the
  * browser's history. Every back navigation removes one of them: a pop a dialog made itself is just
- * forgotten, and otherwise the topmost dialog closes. A single listener per history makes that
- * decision, so a nested dialog's own pop never reads as the back button to the dialogs beneath it.
+ * forgotten, and otherwise the topmost entry goes, closing its dialog if still open. A nested
+ * dialog's own pop never reads as the back button to the dialogs beneath it.
  */
 class GuardStack {
   private readonly entries: GuardEntry[] = []
@@ -28,8 +28,8 @@ class GuardStack {
 
   /**
    * Gives a dialog that just opened a guard entry, taking over one a just-closed dialog hasn't
-   * popped yet rather than pushing another: that pop would otherwise remove the new entry (the
-   * one on top) and close the new dialog the moment it opened.
+   * popped yet rather than pushing another, so closing one dialog and opening the next in the same
+   * tick leaves history as it was instead of adding an entry and stepping back off it.
    *
    * @param previous - the entry the same dialog held before, preferred when it is still unpopped
    * @param onBack - closes the dialog when the back button pops its entry
@@ -62,11 +62,9 @@ class GuardStack {
     entry.onBack = undefined
     if (!this.entries.includes(entry)) return
 
-    // Unlike `push()`, `back()` triggers a real (asynchronously observed) browser navigation that
-    // can't be forced to land synchronously. Popping right away would race a same-tick remount
-    // (React StrictMode's dev-only double-invoke) or a dialog opened as this one closes, which
-    // pushes its own entry before this pop has landed and leaves an orphaned entry behind. Deferring
-    // the pop one tick lets `acquire` take the entry over instead.
+    // Deferred one tick so a dialog that opens in the same tick — this one remounting under React
+    // StrictMode's dev-only double-invoke, or the next dialog in a chain — can take the entry over
+    // in `acquire` instead of the pop and its push churning history.
     entry.popTimer = setTimeout(() => {
       entry.popTimer = undefined
       entry.popping = true
