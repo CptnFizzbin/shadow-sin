@@ -119,6 +119,11 @@ const FinancesLedgerDialog: FC<FinancesLedgerDialogProps> = ({ ctrl, view }) => 
     }
   }
 
+  const handleEditLoan = async () => {
+    if (!loan) return
+    if (await loanDialog.open({ loan }) === "removed") goTo({ kind: "loanList" })
+  }
+
   const isOnNuyen = screen.kind === "nuyen"
   const switchButton = (
     <LedgerSwitchButton
@@ -180,7 +185,7 @@ const FinancesLedgerDialog: FC<FinancesLedgerDialogProps> = ({ ctrl, view }) => 
                   onChange={(changes) => setDraft({ ...draft, ...changes })}
                   onSubmit={handleSubmit}
                   loanPicker={screen.kind === "loan"
-                    ? { loans, onPick: (loanId: UUID) => goTo({ kind: "loan", loanId }) }
+                    ? { loans, onPick: (loanId: UUID) => goTo({ kind: "loan", loanId }), onEdit: handleEditLoan }
                     : undefined}
                 />
 

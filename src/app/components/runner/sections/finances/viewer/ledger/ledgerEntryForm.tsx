@@ -29,10 +29,11 @@ interface LedgerEntryFormProps {
   balance: number
   onChange: (changes: Partial<LedgerEntryDraft>) => void
   onSubmit: () => void
-  /** Loan screens only: the Loans to pick between, and what picking one does. */
+  /** Loan screens only: the Loans to pick between, what picking one does, and how to edit the picked Loan. */
   loanPicker?: {
     loans: LoanData[]
     onPick: (loanId: UUID) => void
+    onEdit: () => void
   }
 }
 
@@ -83,7 +84,12 @@ export const LedgerEntryForm: FC<LedgerEntryFormProps> = ({
             </TextField>
 
             {!isNewLoanScreen(screen) && (
-              <Button variant="outlined" sx={{ aspectRatio: "1 / 1", minWidth: "unset", padding: 1 }}>
+              <Button
+                variant="outlined"
+                aria-label="Edit loan"
+                onClick={loanPicker.onEdit}
+                sx={{ aspectRatio: "1 / 1", minWidth: "unset", padding: 1 }}
+              >
                 <RiEditLine size={18} />
               </Button>
             )}

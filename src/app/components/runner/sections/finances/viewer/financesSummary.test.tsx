@@ -69,8 +69,8 @@ describe("FinancesSummary", () => {
 
     // Assert
     expect(screen.getByRole("button", { name: /nuyen/i }).textContent).toContain("1,000¥")
-    expect(screen.getByRole("button", { name: /loans/i }).textContent).toContain("7,500¥")
-    expect(screen.getByRole("button", { name: /loans/i }).textContent).toContain("2 loans")
+    expect(screen.getByRole("button", { name: /\d+ loans? ›/i }).textContent).toContain("7,500¥")
+    expect(screen.getByRole("button", { name: /\d+ loans? ›/i }).textContent).toContain("2 loans")
   })
 
   it("deposits nuyen from the Nuyen ledger and lists the entry", async () => {
@@ -111,7 +111,7 @@ describe("FinancesSummary", () => {
   it("opens a Loan from the list and repays it from Nuyen in one write", async () => {
     // Arrange
     const store = renderSummary({ nuyen: 1_000, loans: [fixerLoan] })
-    fireEvent.click(screen.getByRole("button", { name: /loans/i }))
+    fireEvent.click(screen.getByRole("button", { name: /\d+ loans? ›/i }))
     const dialog = await screen.findByRole("dialog")
 
     // Act
@@ -131,7 +131,7 @@ describe("FinancesSummary", () => {
   it("switches the ledger when another Loan is picked", async () => {
     // Arrange
     renderSummary({ loans: [fixerLoan, sharkLoan] })
-    fireEvent.click(screen.getByRole("button", { name: /loans/i }))
+    fireEvent.click(screen.getByRole("button", { name: /\d+ loans? ›/i }))
     const dialog = await screen.findByRole("dialog")
     fireEvent.click(within(dialog).getByRole("button", { name: /fixer/i }))
     expect(within(dialog).getByText("Cyberdeck advance")).toBeDefined()
@@ -147,7 +147,7 @@ describe("FinancesSummary", () => {
   it("opens a new Loan, depositing the amount borrowed on Nuyen", async () => {
     // Arrange
     const store = renderSummary({ nuyen: 1_000 })
-    fireEvent.click(screen.getByRole("button", { name: /loans/i }))
+    fireEvent.click(screen.getByRole("button", { name: /\d+ loans? ›/i }))
     const dialog = await screen.findByRole("dialog")
 
     // Act
@@ -168,10 +168,28 @@ describe("FinancesSummary", () => {
     expect(store.getState().runner.nuyen.current).toBe(3_000)
   })
 
+  it("edits the picked Loan's details from its ledger", async () => {
+    // Arrange
+    const store = renderSummary({ loans: [fixerLoan] })
+    fireEvent.click(screen.getByRole("button", { name: /\d+ loans? ›/i }))
+    const ledgerDialog = await screen.findByRole("dialog")
+    fireEvent.click(within(ledgerDialog).getByRole("button", { name: /fixer/i }))
+
+    // Act
+    fireEvent.click(within(ledgerDialog).getByRole("button", { name: "Edit loan" }))
+    const editDialog = await screen.findByRole("dialog", { name: "Edit Loan" })
+    fireEvent.change(within(editDialog).getByLabelText(/^lender/i), { target: { value: "Fence" } })
+    fireEvent.click(within(editDialog).getByRole("button", { name: "Save" }))
+
+    // Assert
+    await waitFor(() => expect(store.getState().runner.nuyen.loans[0].lender).toBe("Fence"))
+    expect(store.getState().runner.nuyen.loans[0].amount).toBe(5_000)
+  })
+
   it("jumps between the Loans list and the Nuyen ledger, and backs out of a Loan to the list", async () => {
     // Arrange
     renderSummary({ nuyen: 1_000, loans: [fixerLoan] })
-    fireEvent.click(screen.getByRole("button", { name: /loans/i }))
+    fireEvent.click(screen.getByRole("button", { name: /\d+ loans? ›/i }))
     const dialog = await screen.findByRole("dialog")
 
     // Act
