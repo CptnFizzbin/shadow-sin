@@ -7,6 +7,7 @@ export enum AwakeningType {
   Adept = "Adept",
   Magician = "Magician",
   MysticAdept = "Mystic Adept",
+  Knack = "Knack",
   Technomancer = "Technomancer",
   /**
    * Reserved exclusively for the AI metatype — AIs may never have a Magic or Resonance
@@ -21,11 +22,12 @@ export const MagicAwakeningTypes: AwakeningType[] = [
   AwakeningType.Adept,
   AwakeningType.Magician,
   AwakeningType.MysticAdept,
+  AwakeningType.Knack,
 ]
 
 export const TechAwakeningTypes: AwakeningType[] = [AwakeningType.Technomancer]
 
-/** True for Adept, Magician, and Mystic Adept — the Awakened types with a Magic attribute. */
+/** True for Adept, Magician, Mystic Adept, and Knack — the Awakened types with a Magic attribute. */
 export const isMagical = (awakeningType: AwakeningType): boolean => {
   return MagicAwakeningTypes.includes(awakeningType)
 }
@@ -55,6 +57,16 @@ export const awakenings: Record<AwakeningType, AwakeningData> = {
     qualities: [],
     attributes: createAttrInfoCatalog({
       magic: { min: 1, max: 6 },
+      resonance: { min: 0, max: 0 },
+    }),
+  },
+  /** Magic is fixed at 1 and can't be improved. */
+  "Knack": {
+    name: AwakeningType.Knack,
+    cost: 5,
+    qualities: [],
+    attributes: createAttrInfoCatalog({
+      magic: { min: 1, max: 1 },
       resonance: { min: 0, max: 0 },
     }),
   },

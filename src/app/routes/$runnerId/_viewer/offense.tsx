@@ -7,7 +7,7 @@ import { AvailableGearFilter } from "#app/components/entities/items/viewer/avail
 import { SpellsViewerSection } from "#app/components/runner/awakenings/magician/viewer/spells/spellsViewerSection.tsx"
 import { CombatActionsCheatSheetButton } from "#app/components/system/combat/combatActionsCheatSheetButton.tsx"
 import { InitiativeSection } from "#app/components/system/initiative/initiativeSection.tsx"
-import { AwakeningType } from "#data/magic/awakeningType.ts"
+import { isMagician } from "#data/magic/magicianUtils.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
 import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
 import { SectionHeader } from "#ui/text/sectionHeader.tsx"
@@ -18,8 +18,7 @@ export const Route = createFileRoute("/$runnerId/_viewer/offense")({
 
 function RouteComponent() {
   const awakening = useRunnerSelector(BiologySelectors.selectAwakening)
-  const canCastSpells =
-    awakening === AwakeningType.Magician || awakening === AwakeningType.MysticAdept
+  const canCastSpells = isMagician(awakening)
 
   return (
     <Stack>
