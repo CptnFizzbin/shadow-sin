@@ -9,7 +9,7 @@ import { useState } from "react"
 import { SpellsViewerSection } from "#app/components/runner/awakenings/magician/viewer/spells/spellsViewerSection.tsx"
 import { SpiritList } from "#app/components/runner/awakenings/magician/viewer/spirits/spiritList.tsx"
 import { TraditionDisplay } from "#app/components/runner/awakenings/magician/viewer/traditionDisplay.tsx"
-import { AwakeningType } from "#data/magic/awakeningType.ts"
+import { isMagician } from "#data/magic/magicianUtils.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
 import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
 import { SectionHeader } from "#ui/text/sectionHeader.tsx"
@@ -23,10 +23,9 @@ export const Route = createFileRoute("/$runnerId/_viewer/magic")({
 function RouteComponent() {
   const [activeTab, setActiveTab] = useState<MagicTabValue>("spells")
   const awakening = useRunnerSelector(BiologySelectors.selectAwakening)
-  const isMagician =
-    awakening === AwakeningType.Magician || awakening === AwakeningType.MysticAdept
+  const isMagicianRunner = isMagician(awakening)
 
-  if (!isMagician) {
+  if (!isMagicianRunner) {
     return (
       <Paper sx={{ padding: 2 }}>
         <Typography color="text.secondary" sx={{ textAlign: "center" }}>

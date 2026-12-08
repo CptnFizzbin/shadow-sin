@@ -87,7 +87,7 @@ export const runnerSections: Readonly<Record<SectionKey, SectionInfo>> = {
     id: SectionKey.magic,
     label: "Magic",
     route: MagicRoute,
-    visibleFor: [AwakeningType.Magician, AwakeningType.MysticAdept],
+    visibleFor: [AwakeningType.Magician, AwakeningType.MysticAdept, AwakeningType.Knack],
   },
   [SectionKey.adeptPowers]: {
     id: SectionKey.adeptPowers,

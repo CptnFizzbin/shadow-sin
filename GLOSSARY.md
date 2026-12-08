@@ -182,11 +182,12 @@ innate qualities or powers.
 _Avoid_: race, species
 
 **Awakening**:
-A Runner's relationship to magic or the matrix: Mundane, Adept, Magician, Mystic Adept,
+A Runner's relationship to magic or the matrix: Mundane, Adept, Magician, Mystic Adept, Knack,
 Technomancer, or None. Decides whether Magic or Resonance is available. **None** belongs to the AI
 metatype alone — an AI can never Awaken, which is a different statement from a metahuman being
 Mundane, even though both rule out Magic and Resonance. None is assigned automatically when a
-Runner becomes an AI and is never a choice for anyone else.
+Runner becomes an AI and is never a choice for anyone else. A **Knack** is a limited Awakening: Magic
+is fixed at 1, and the Runner casts a single Spell or summons a single type of Spirit.
 _Avoid_: class, archetype (archetype is a separate freeform profile detail)
 
 **AI Rating**:
