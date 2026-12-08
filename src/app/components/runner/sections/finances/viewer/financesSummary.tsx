@@ -24,10 +24,9 @@ export const FinancesSummary: FC = () => {
         onClick={() => ledgerDialog.open({ view: "nuyen" })}
       />
       <FinancesSummaryTile
-        label="Loans"
+        label={loanCount === 1 ? "1 loan" : `${loanCount} loans`}
         amount={loansTotal}
         color={loansTotal > 0 ? "warning.main" : "text.primary"}
-        caption={loanCount === 1 ? "1 loan" : `${loanCount} loans`}
         onClick={() => ledgerDialog.open({ view: "loans" })}
       />
       {ledgerDialog.outlet}

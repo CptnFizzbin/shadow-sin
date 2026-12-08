@@ -1,10 +1,12 @@
+import Box from "@mui/material/Box"
+import Button from "@mui/material/Button"
 import Checkbox from "@mui/material/Checkbox"
 import FormControlLabel from "@mui/material/FormControlLabel"
 import MenuItem from "@mui/material/MenuItem"
-import Paper from "@mui/material/Paper"
 import Stack from "@mui/material/Stack"
 import TextField from "@mui/material/TextField"
 import Typography from "@mui/material/Typography"
+import { RiEditLine } from "@remixicon/react"
 import type { FC } from "react"
 
 import type { UUID } from "#common/uuid/uuidUtils.ts"
@@ -54,7 +56,7 @@ export const LedgerEntryForm: FC<LedgerEntryFormProps> = ({
   }
 
   return (
-    <Paper
+    <Box
       component="form"
       id={formId}
       noValidate
@@ -62,21 +64,30 @@ export const LedgerEntryForm: FC<LedgerEntryFormProps> = ({
         event.preventDefault()
         if (isValid) onSubmit()
       }}
-      sx={{ padding: 1, borderBottomColor: accentColor }}
+      sx={{ borderBottomStyle: "solid", borderBottomColor: accentColor }}
     >
       <Stack>
         {loanPicker && screen.kind === "loan" && (
-          <TextField
-            select
-            label="Loan"
-            value={screen.loanId}
-            onChange={(event) => loanPicker.onPick(event.target.value)}
-          >
-            {loanPicker.loans.map((loan) => (
-              <MenuItem key={loan.id} value={loan.id}>{`${loan.lender} · ${formatNuyen(loan.amount)}`}</MenuItem>
-            ))}
-            <MenuItem value={NEW_LOAN_ID}>+ New loan…</MenuItem>
-          </TextField>
+          <Stack direction="row">
+            <TextField
+              select
+              label="Loan"
+              value={screen.loanId}
+              onChange={(event) => loanPicker.onPick(event.target.value)}
+              sx={{ flexGrow: 1 }}
+            >
+              {loanPicker.loans.map((loan) => (
+                <MenuItem key={loan.id} value={loan.id}>{`${loan.lender} · ${formatNuyen(loan.amount)}`}</MenuItem>
+              ))}
+              <MenuItem value={NEW_LOAN_ID}>+ New loan…</MenuItem>
+            </TextField>
+
+            {!isNewLoanScreen(screen) && (
+              <Button variant="outlined" sx={{ aspectRatio: "1 / 1", minWidth: "unset", padding: 1 }}>
+                <RiEditLine size={18} />
+              </Button>
+            )}
+          </Stack>
         )}
 
         {isNewLoanScreen(screen) && (
@@ -151,6 +162,6 @@ export const LedgerEntryForm: FC<LedgerEntryFormProps> = ({
           </Typography>
         </Stack>
       </Stack>
-    </Paper>
+    </Box>
   )
 }

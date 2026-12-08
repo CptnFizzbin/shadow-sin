@@ -1,3 +1,5 @@
+import Box from "@mui/material/Box"
+import Divider from "@mui/material/Divider"
 import Stack from "@mui/material/Stack"
 import { useTheme } from "@mui/material/styles"
 import useMediaQuery from "@mui/material/useMediaQuery"
@@ -8,9 +10,7 @@ import { useId, useState } from "react"
 import { useLoanDialog } from "#app/components/runner/sections/finances/viewer/loans/loanDialog.tsx"
 import type { UUID } from "#common/uuid/uuidUtils.ts"
 import type { LoanData } from "#data/finances/loanData.ts"
-import { calculateMonthlyInterest } from "#data/finances/loanData.ts"
 import { NuyenLedgerAction } from "#data/finances/nuyenLedgerEntry.ts"
-import { formatNuyen } from "#forms/nuyen/nuyen.tsx"
 import type { LoanEntryAction } from "#state/runner/nuyen/nuyen.actions.ts"
 import { NuyenSelectors } from "#state/runner/nuyen/nuyen.selector.ts"
 import { balanceAfterLedgerAction } from "#state/runner/nuyen/nuyenLedger.ts"
@@ -26,7 +26,6 @@ import { initialLedgerEntryDraft, isLedgerEntryDraftValid, NEW_LOAN_ID } from ".
 import { FinancesLedgerTitleBar } from "./financesLedgerTitleBar.tsx"
 import { LedgerBalance } from "./ledgerBalance.tsx"
 import { LedgerEntryForm } from "./ledgerEntryForm.tsx"
-import { LedgerLoanCaption } from "./ledgerLoanCaption.tsx"
 import { LedgerSwitchButton } from "./ledgerSwitchButton.tsx"
 import { LedgerTable } from "./ledgerTable.tsx"
 import { LoanListContent } from "./loanListContent.tsx"
@@ -120,11 +119,6 @@ const FinancesLedgerDialog: FC<FinancesLedgerDialogProps> = ({ ctrl, view }) => 
     }
   }
 
-  const handleEditLoan = async () => {
-    if (!loan) return
-    if (await loanDialog.open({ loan }) === "removed") goTo({ kind: "loanList" })
-  }
-
   const isOnNuyen = screen.kind === "nuyen"
   const switchButton = (
     <LedgerSwitchButton
@@ -164,23 +158,19 @@ const FinancesLedgerDialog: FC<FinancesLedgerDialogProps> = ({ ctrl, view }) => 
           : (
               <Stack>
                 <Stack direction="row" sx={{ alignItems: "flex-end", justifyContent: "space-between" }}>
-                  <LedgerBalance
-                    label="Balance"
-                    amount={balance}
-                    color={screen.kind === "nuyen"
-                      ? (balance < 0 ? "error.main" : "text.primary")
-                      : (balance > 0 ? "warning.main" : "text.primary")}
-                    caption={screen.kind === "loan" && (
-                      <LedgerLoanCaption
-                        description={loan
-                          ? `${loan.interestRate}% / month · ${formatNuyen(calculateMonthlyInterest(loan))} interest / month`
-                          : "Name the lender to open a new loan"}
-                        onEdit={loan && handleEditLoan}
-                      />
-                    )}
-                  />
+                  <Box sx={{ flexGrow: 1, paddingX: 1 }}>
+                    <LedgerBalance
+                      label="Balance"
+                      amount={balance}
+                      color={screen.kind === "nuyen"
+                        ? (balance < 0 ? "error.main" : "text.primary")
+                        : (balance > 0 ? "warning.main" : "text.primary")}
+                    />
+                  </Box>
                   {switchButton}
                 </Stack>
+
+                <Divider />
 
                 <LedgerEntryForm
                   formId={formId}

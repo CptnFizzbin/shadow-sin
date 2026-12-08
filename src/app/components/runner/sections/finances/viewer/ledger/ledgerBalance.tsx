@@ -16,7 +16,7 @@ interface LedgerBalanceProps {
 /** The big balance at the top of a ledger screen. */
 export const LedgerBalance: FC<LedgerBalanceProps> = ({ label, amount, color, caption }) => (
   <Stack sx={{ gap: 0, minWidth: 0 }}>
-    <Typography variant="overline" sx={{ color: "text.secondary" }}>{label}</Typography>
+    <Typography variant="overline" sx={{ color: "text.secondary", lineHeight: 1 }}>{label}</Typography>
     <Typography variant="h1" component="p" sx={{ color, lineHeight: 1 }}>{formatNuyen(amount)}</Typography>
     {caption && <Typography variant="body2" sx={{ color: "text.secondary" }}>{caption}</Typography>}
   </Stack>

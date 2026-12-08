@@ -1,4 +1,5 @@
 import Button from "@mui/material/Button"
+import Divider from "@mui/material/Divider"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
 import { RiAddLine } from "@remixicon/react"
@@ -19,12 +20,20 @@ interface LoanListContentProps {
 }
 
 /** Every Loan, with the total owed; picking one opens its ledger. */
-export const LoanListContent: FC<LoanListContentProps> = ({ loans, loansTotal, switchButton, onPickLoan, onNewLoan }) => (
+export const LoanListContent: FC<LoanListContentProps> = ({
+  loans,
+  loansTotal,
+  switchButton,
+  onPickLoan,
+  onNewLoan,
+}) => (
   <Stack>
     <Stack direction="row" sx={{ alignItems: "flex-end", justifyContent: "space-between" }}>
       <LedgerBalance label="Total owed" amount={loansTotal} color={loansTotal > 0 ? "warning.main" : "text.primary"} />
       {switchButton}
     </Stack>
+
+    <Divider />
 
     {loans.length === 0 && (
       <Typography sx={{ color: "text.secondary", fontStyle: "italic" }}>No active loans</Typography>
