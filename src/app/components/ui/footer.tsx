@@ -1,6 +1,7 @@
 import Typography from "@mui/material/Typography"
+import type { FC } from "react"
 
-export default function Footer() {
+export const Footer: FC = () => {
   return (
     <footer>
       <Typography
