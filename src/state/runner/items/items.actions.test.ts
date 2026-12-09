@@ -15,7 +15,6 @@ import {
   credsticks,
   devices,
   firearmAccessories,
-  firearms,
   implants,
   licenses,
   other,
@@ -156,7 +155,6 @@ describe.concurrent("licenses.clearLicenseForItem", () => {
 describe.each([
   { name: "armor", namespace: armor, itemType: ItemType.armor },
   { name: "implants", namespace: implants, itemType: ItemType.implant },
-  { name: "firearms", namespace: firearms, itemType: ItemType.firearm },
   { name: "software", namespace: software, itemType: ItemType.software },
   { name: "vehicles", namespace: vehicles, itemType: ItemType.vehicle },
   { name: "weapons", namespace: weapons, itemType: ItemType.weapon },

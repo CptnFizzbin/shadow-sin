@@ -15,7 +15,7 @@ export enum GearSection {
 
 export const sectionGearTypes: Record<GearSection, ItemType[]> = {
   [GearSection.Cyberware]: [ItemType.implant],
-  [GearSection.Weapons]: [ItemType.weapon, ItemType.firearm, ItemType.firearmAccessory],
+  [GearSection.Weapons]: [ItemType.weapon, ItemType.firearmAccessory],
   [GearSection.Armor]: [ItemType.armor],
   [GearSection.Vehicles]: [ItemType.vehicle],
   [GearSection.Devices]: [ItemType.device, ItemType.program, ItemType.software],

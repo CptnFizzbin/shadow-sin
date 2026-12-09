@@ -37,7 +37,7 @@ export type ConsumableState = typeof consumable[number]
 /** The states of an Item that can only be carried or Stashed. */
 export type CarryOnlyState = typeof carryOnly[number]
 
-// An `ItemType` with no Item type of its own (`ItemType.firearm`) may be in any state.
+// An `ItemType` with no Item type of its own may be in any state.
 type StatesAllowedBy<T extends ItemType> = [ItemDataFor<T>] extends [never]
   ? ItemState
   : NonNullable<ItemDataFor<T>["state"]>
@@ -45,7 +45,6 @@ type StatesAllowedBy<T extends ItemType> = [ItemDataFor<T>] extends [never]
 // Keeps each list from holding a state that its type's `state` field doesn't allow.
 const statesByType = {
   [ItemType.weapon]: equippable,
-  [ItemType.firearm]: equippable,
   [ItemType.armor]: equippable,
   [ItemType.device]: equippable,
   [ItemType.other]: equippable,

@@ -1,7 +1,6 @@
 export enum ItemType {
   armor = "armor",
   implant = "implant",
-  firearm = "firearm",
   software = "software",
   vehicle = "vehicle",
   weapon = "weapon",

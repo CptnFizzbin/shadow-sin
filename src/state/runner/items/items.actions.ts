@@ -146,7 +146,6 @@ function makeTypeActions<TItem extends ItemData>() {
 
 export const armor = makeTypeActions<ArmorData>()
 export const implants = makeTypeActions<ImplantData>()
-export const firearms = makeTypeActions<ItemData>()
 export const software = makeTypeActions<SoftwareData>()
 export const vehicles = makeTypeActions<VehicleData>()
 export const weapons = makeTypeActions<WeaponData>()
@@ -176,7 +175,6 @@ export const ItemActions = {
   licenses,
   armor,
   implants,
-  firearms,
   software,
   vehicles,
   weapons,
