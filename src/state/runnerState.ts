@@ -8,8 +8,6 @@ import { getItemCatalog } from "#data/runner/runnerData.ts"
 import type { BuilderState } from "./builder/builderState.ts"
 import { builderStateFactory } from "./builder/builderState.ts"
 import { builderStoreReducer } from "./builder/builderStore.reducer.ts"
-import type { EditorState } from "./editor/editor.state.ts"
-import { editorStateFactory } from "./editor/editor.state.ts"
 import { itemsRootReducer } from "./items/items.reducer.ts"
 import { runnerRootReducer } from "./runner/runnerStore.reducer.ts"
 
@@ -28,7 +26,6 @@ export interface RunnerState {
   items: ItemCatalog
 
   builder: null | BuilderState
-  editor: null | EditorState
 }
 
 export const createRunnerStateStore = (config: {
@@ -40,8 +37,7 @@ export const createRunnerStateStore = (config: {
     mode: config.mode,
     runner: config.runner,
     items: getItemCatalog(config.runner),
-    builder: builderStateFactory(),
-    editor: editorStateFactory(config.runner),
+    builder: config.mode === "builder" ? builderStateFactory() : null,
   }
 
   const store = configureStore<RunnerState>({
@@ -54,13 +50,8 @@ export const createRunnerStateStore = (config: {
       items: itemsRootReducer,
 
       builder: (state = null, action) => {
-        if (preloadedState.mode !== "builder") return state
-        return builderStoreReducer(state ?? preloadedState.builder!, action)
-      },
-
-      editor: (state = null) => {
-        if (preloadedState.mode !== "editor") return state
-        return state ?? preloadedState.editor!
+        if (state === null) return null
+        return builderStoreReducer(state, action)
       },
     },
   })
