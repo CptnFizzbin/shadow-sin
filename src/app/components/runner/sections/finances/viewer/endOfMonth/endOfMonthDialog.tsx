@@ -15,7 +15,6 @@ import { NuyenSelectors } from "#state/runner/nuyen/nuyen.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
 import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
-import { useRunnerStateStore } from "#state/runnerState.ts"
 import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
 import { useDialog } from "#ui/dialog/useDialog.tsx"
@@ -60,7 +59,6 @@ function lifestyleLineItem(name: string, upkeep: number, monthsPaid: number): En
 }
 
 const EndOfMonthDialog: FC<Props> = ({ ctrl }) => {
-  const store = useRunnerStateStore()
   const dispatch = useRunnerStoreDispatch()
 
   const loans = useRunnerSelector(NuyenSelectors.selectLoans)
@@ -135,21 +133,8 @@ const EndOfMonthDialog: FC<Props> = ({ ctrl }) => {
     ctrl.close()
   }
 
-  const handleTransitionExited = () => {
-    const runner = store.getState().runner
-
-    // Read fresh state directly from stores so the reset always matches current data
-    const freshLoans = runner.nuyen.loans
-    const freshUpkeep = runner.lifestyle.upkeep
-
-    setCheckedIds(new Set([
-      ...freshLoans.filter((l) => l.interestRate > 0).map((l) => l.id),
-      ...(freshUpkeep !== 0 ? ["lifestyle"] : []),
-    ]))
-  }
-
   return (
-    <ControlledDialog ctrl={ctrl} onClose={false} onClosed={handleTransitionExited}>
+    <ControlledDialog ctrl={ctrl} onClose={false}>
       <Dialog.Title>End of Month</Dialog.Title>
       <Dialog.Content>
         <Stack sx={{ gap: 0.5, padding: 1 }}>
