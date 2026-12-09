@@ -40,7 +40,7 @@ describe.concurrent("ActiveCommlinkFormulas.getCandidates", () => {
       makeItem("commlink"),
       makeItem("stashed", { state: ItemState.stashed }),
       makeItem("offline", { matrix: false }),
-      makeItem("gun", { itemType: ItemType.firearm }),
+      makeItem("gun", { itemType: ItemType.weapon }),
       makeItem("nested", { items: { parentId: "commlink", childIds: [] } }),
     )
 

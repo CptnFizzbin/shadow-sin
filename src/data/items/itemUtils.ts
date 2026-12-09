@@ -50,7 +50,7 @@ export function itemIsType<
   return item.itemType === type
 }
 
-export function filterRecordBy<TInput extends ItemData = ItemData, TOutput extends TInput = TInput>(
+function filterRecordBy<TInput extends ItemData = ItemData, TOutput extends TInput = TInput>(
   items: ItemCatalog<TInput>,
   filterFn: (item: TInput) => item is TOutput,
 ): ItemCatalog<TOutput> {
@@ -70,9 +70,4 @@ export function filterRecordByType<
   return filterRecordBy(items, (item) => {
     return itemIsType(item, type)
   })
-}
-
-export const ItemUtils = {
-  filterRecordBy,
-  filterRecordByType,
 }

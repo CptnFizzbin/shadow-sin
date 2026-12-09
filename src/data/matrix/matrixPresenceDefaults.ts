@@ -23,7 +23,6 @@ const matrixOffByDefaultKinds: ReadonlySet<EntityKind> = new Set([
 const itemTypeMatrixDefaults: Record<ItemType, EntityMatrixPresence> = {
   [ItemType.armor]: false,
   [ItemType.implant]: true,
-  [ItemType.firearm]: true,
   [ItemType.software]: false,
   [ItemType.vehicle]: true,
   [ItemType.weapon]: true,
