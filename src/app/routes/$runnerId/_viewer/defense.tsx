@@ -6,25 +6,14 @@ import { DefenseCalculatorButton } from "#app/components/entities/items/defenseC
 import { AvailableArmorSection } from "#app/components/entities/items/types/armor/availableArmorSection.tsx"
 import { AvailableGearFilter } from "#app/components/entities/items/viewer/availableGearFilter.tsx"
 import DamageTrack from "#app/components/system/damage/damageTrack.tsx"
-import {
-  ManaSpellDefenseDicePool,
-  MeleeBlockDicePool,
-  MeleeDodgeDicePool,
-  MeleeFullBlockDicePool,
-  MeleeFullDodgeDicePool,
-  MeleeFullParryDicePool,
-  MeleeParryDicePool,
-  PhysicalSpellDefenseDicePool,
-  RangedDefenseDicePool,
-  RangedFullDefenseDicePool,
-  ResistDamageDicePool,
-} from "#app/components/system/damage/resistanceDicePools.tsx"
 import { WoundModLabel } from "#app/components/system/damage/woundModLabel.tsx"
 import { DicePoolList } from "#app/components/system/dicePool/dicePoolList.tsx"
+import { SelectorDicePool } from "#app/components/system/dicePool/selectorDicePool.tsx"
 import { DamageTrackKey } from "#data/entities/damageTrackKey.ts"
 import { ArmorRatingType } from "#data/items/armorData.ts"
 import { SkillKey } from "#data/skills/skillKey.ts"
 import { DamageSelectors } from "#state/runner/damage/damage.selector.ts"
+import { CombatPoolSelectors } from "#state/runner/dicePool/combatPools.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
 import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
@@ -84,8 +73,8 @@ function RouteComponent() {
             <Label label="Ranged Defense" variant="outlined" />
 
             <DicePoolList>
-              <RangedDefenseDicePool />
-              <RangedFullDefenseDicePool />
+              <SelectorDicePool selector={CombatPoolSelectors.selectRangedDefenseTest} />
+              <SelectorDicePool selector={CombatPoolSelectors.selectRangedFullDefenseTest} />
             </DicePoolList>
           </Stack>
         </Grid>
@@ -95,8 +84,8 @@ function RouteComponent() {
             <Label label="Spell Defense" variant="outlined" />
 
             <DicePoolList>
-              <PhysicalSpellDefenseDicePool />
-              <ManaSpellDefenseDicePool />
+              <SelectorDicePool selector={CombatPoolSelectors.selectPhysicalSpellDefenseTest} />
+              <SelectorDicePool selector={CombatPoolSelectors.selectManaSpellDefenseTest} />
             </DicePoolList>
           </Stack>
         </Grid>
@@ -107,13 +96,13 @@ function RouteComponent() {
           <Label label="Melee Defense" variant="outlined" />
 
           <DicePoolList>
-            <MeleeDodgeDicePool />
-            <MeleeFullDodgeDicePool />
+            <SelectorDicePool selector={CombatPoolSelectors.selectMeleeDodgeTest} />
+            <SelectorDicePool selector={CombatPoolSelectors.selectMeleeFullDodgeTest} />
           </DicePoolList>
 
           <DicePoolList>
-            <MeleeBlockDicePool />
-            <MeleeFullBlockDicePool />
+            <SelectorDicePool selector={CombatPoolSelectors.selectMeleeBlockTest} />
+            <SelectorDicePool selector={CombatPoolSelectors.selectMeleeFullBlockTest} />
           </DicePoolList>
         </Stack>
       </Grid>
@@ -128,8 +117,16 @@ function RouteComponent() {
             { skill: SkillKey.unarmedCombat },
           ].map(({ skill }) => (
             <DicePoolList key={skill}>
-              <MeleeParryDicePool weaponSkill={skill} />
-              <MeleeFullParryDicePool weaponSkill={skill} />
+              <SelectorDicePool
+                selector={CombatPoolSelectors.selectMeleeParryTest}
+                options={{ skill }}
+                label={`${skill} Parry`}
+              />
+              <SelectorDicePool
+                selector={CombatPoolSelectors.selectMeleeFullParryTest}
+                options={{ skill }}
+                label={`${skill} Full Parry`}
+              />
             </DicePoolList>
           ))}
         </Stack>
@@ -140,13 +137,29 @@ function RouteComponent() {
           <Label label="Resist" variant="outlined" />
 
           <DicePoolList>
-            <ResistDamageDicePool type="P" armor={ArmorRatingType.ballistic} />
-            <ResistDamageDicePool type="P" armor={ArmorRatingType.impact} />
+            <SelectorDicePool
+              selector={CombatPoolSelectors.selectResistDamageTest}
+              options={{ damageType: "P", armor: ArmorRatingType.ballistic }}
+              label="Resist ballistic (P)"
+            />
+            <SelectorDicePool
+              selector={CombatPoolSelectors.selectResistDamageTest}
+              options={{ damageType: "P", armor: ArmorRatingType.impact }}
+              label="Resist impact (P)"
+            />
           </DicePoolList>
 
           <DicePoolList>
-            <ResistDamageDicePool type="S" armor={ArmorRatingType.ballistic} />
-            <ResistDamageDicePool type="S" armor={ArmorRatingType.impact} />
+            <SelectorDicePool
+              selector={CombatPoolSelectors.selectResistDamageTest}
+              options={{ damageType: "S", armor: ArmorRatingType.ballistic }}
+              label="Resist ballistic (S)"
+            />
+            <SelectorDicePool
+              selector={CombatPoolSelectors.selectResistDamageTest}
+              options={{ damageType: "S", armor: ArmorRatingType.impact }}
+              label="Resist impact (S)"
+            />
           </DicePoolList>
         </Stack>
       </Grid>

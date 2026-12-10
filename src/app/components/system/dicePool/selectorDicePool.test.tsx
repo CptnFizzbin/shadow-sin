@@ -6,17 +6,12 @@ import { describe, expect, it } from "vitest"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
 import { SkillKey } from "#data/skills/skillKey.ts"
+import { CombatPoolSelectors } from "#state/runner/dicePool/combatPools.selector.ts"
 import { RunnerStoreProvider } from "#state/runner/runnerStoreProvider.tsx"
 import { createRunnerStateStore } from "#state/runnerState.ts"
 import { theme } from "#ui/theme/theme.ts"
 
-import {
-  MeleeDodgeDicePool,
-  MeleeFullBlockDicePool,
-  MeleeFullDodgeDicePool,
-  MeleeFullParryDicePool,
-  RangedFullDefenseDicePool,
-} from "./resistanceDicePools.tsx"
+import { SelectorDicePool } from "./selectorDicePool.tsx"
 
 interface TestProvidersProps extends PropsWithChildren {
   runnerData: RunnerData
@@ -48,10 +43,10 @@ function renderWithRunner(
   return within(container)
 }
 
-describe("MeleeDodgeDicePool", () => {
+describe("SelectorDicePool — MeleeDodge", () => {
   it("shows a single defaulting entry when dodge rating is 0", () => {
     // Arrange / Act
-    const view = renderWithRunner(<MeleeDodgeDicePool />)
+    const view = renderWithRunner(<SelectorDicePool selector={CombatPoolSelectors.selectMeleeDodgeTest} />)
 
     // Assert: one "Dodge - Defaulting" group, and DicePool renders each
     // penalty group twice — once as an always-visible chip, once as its own
@@ -62,7 +57,7 @@ describe("MeleeDodgeDicePool", () => {
 
   it("shows no defaulting entry when dodge is trained", () => {
     // Arrange / Act
-    const view = renderWithRunner(<MeleeDodgeDicePool />, (sheet) => {
+    const view = renderWithRunner(<SelectorDicePool selector={CombatPoolSelectors.selectMeleeDodgeTest} />, (sheet) => {
       sheet.skills.activeSkills = [{ name: SkillKey.dodge, rating: 3 }]
     })
 
@@ -71,10 +66,10 @@ describe("MeleeDodgeDicePool", () => {
   })
 })
 
-describe("MeleeFullDodgeDicePool", () => {
+describe("SelectorDicePool — MeleeFullDodge", () => {
   it("shows a separate defaulting entry for each use of dodge when dodge rating is 0", () => {
     // Arrange / Act
-    const view = renderWithRunner(<MeleeFullDodgeDicePool />)
+    const view = renderWithRunner(<SelectorDicePool selector={CombatPoolSelectors.selectMeleeFullDodgeTest} />)
 
     // Assert: two separate "Dodge - Defaulting" groups (dodge is included
     // twice), each shown twice (chip + ledger line).
@@ -84,7 +79,7 @@ describe("MeleeFullDodgeDicePool", () => {
 
   it("shows no defaulting entry when dodge is trained", () => {
     // Arrange / Act
-    const view = renderWithRunner(<MeleeFullDodgeDicePool />, (sheet) => {
+    const view = renderWithRunner(<SelectorDicePool selector={CombatPoolSelectors.selectMeleeFullDodgeTest} />, (sheet) => {
       sheet.skills.activeSkills = [{ name: SkillKey.dodge, rating: 4 }]
     })
 
@@ -93,10 +88,10 @@ describe("MeleeFullDodgeDicePool", () => {
   })
 })
 
-describe("RangedFullDefenseDicePool", () => {
+describe("SelectorDicePool — RangedFullDefense", () => {
   it("shows a single defaulting entry when dodge rating is 0", () => {
     // Arrange / Act
-    const view = renderWithRunner(<RangedFullDefenseDicePool />)
+    const view = renderWithRunner(<SelectorDicePool selector={CombatPoolSelectors.selectRangedFullDefenseTest} />)
 
     // Assert: one defaulting group, shown twice (chip + ledger line).
     expect(view.getAllByText(/Defaulting/)).toHaveLength(2)
@@ -104,7 +99,7 @@ describe("RangedFullDefenseDicePool", () => {
 
   it("shows no defaulting entry when dodge is trained", () => {
     // Arrange / Act
-    const view = renderWithRunner(<RangedFullDefenseDicePool />, (sheet) => {
+    const view = renderWithRunner(<SelectorDicePool selector={CombatPoolSelectors.selectRangedFullDefenseTest} />, (sheet) => {
       sheet.skills.activeSkills = [{ name: SkillKey.dodge, rating: 2 }]
     })
 
@@ -113,10 +108,10 @@ describe("RangedFullDefenseDicePool", () => {
   })
 })
 
-describe("MeleeFullParryDicePool", () => {
+describe("SelectorDicePool — MeleeFullParry", () => {
   it("shows two defaulting entries when both weapon skill and dodge are untrained", () => {
     // Arrange / Act
-    const view = renderWithRunner(<MeleeFullParryDicePool weaponSkill={SkillKey.blades} />)
+    const view = renderWithRunner(<SelectorDicePool selector={CombatPoolSelectors.selectMeleeFullParryTest} options={{ skill: SkillKey.blades }} />)
 
     // Assert: two defaulting groups (weapon skill + dodge), each shown twice
     // (chip + ledger line).
@@ -126,7 +121,7 @@ describe("MeleeFullParryDicePool", () => {
   it("shows one defaulting entry when only dodge is untrained", () => {
     // Arrange / Act
     const view = renderWithRunner(
-      <MeleeFullParryDicePool weaponSkill={SkillKey.blades} />,
+      <SelectorDicePool selector={CombatPoolSelectors.selectMeleeFullParryTest} options={{ skill: SkillKey.blades }} />,
       (sheet) => {
         sheet.skills.activeSkills = [{ name: SkillKey.blades, rating: 3 }]
       },
@@ -139,7 +134,7 @@ describe("MeleeFullParryDicePool", () => {
   it("shows no defaulting entries when both weapon skill and dodge are trained", () => {
     // Arrange / Act
     const view = renderWithRunner(
-      <MeleeFullParryDicePool weaponSkill={SkillKey.blades} />,
+      <SelectorDicePool selector={CombatPoolSelectors.selectMeleeFullParryTest} options={{ skill: SkillKey.blades }} />,
       (sheet) => {
         sheet.skills.activeSkills = [
           { name: SkillKey.blades, rating: 3 },
@@ -153,10 +148,10 @@ describe("MeleeFullParryDicePool", () => {
   })
 })
 
-describe("MeleeFullBlockDicePool", () => {
+describe("SelectorDicePool — MeleeFullBlock", () => {
   it("shows two defaulting entries when both unarmed combat and dodge are untrained", () => {
     // Arrange / Act
-    const view = renderWithRunner(<MeleeFullBlockDicePool />)
+    const view = renderWithRunner(<SelectorDicePool selector={CombatPoolSelectors.selectMeleeFullBlockTest} />)
 
     // Assert: two defaulting groups (unarmed combat + dodge), each shown
     // twice (chip + ledger line).
@@ -165,7 +160,7 @@ describe("MeleeFullBlockDicePool", () => {
 
   it("shows no defaulting entries when both skills are trained", () => {
     // Arrange / Act
-    const view = renderWithRunner(<MeleeFullBlockDicePool />, (sheet) => {
+    const view = renderWithRunner(<SelectorDicePool selector={CombatPoolSelectors.selectMeleeFullBlockTest} />, (sheet) => {
       sheet.skills.activeSkills = [
         { name: SkillKey.unarmedCombat, rating: 2 },
         { name: SkillKey.dodge, rating: 2 },
