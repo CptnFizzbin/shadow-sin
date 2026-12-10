@@ -16,6 +16,7 @@ import Paper from "@mui/material/Paper"
 import Tooltip from "@mui/material/Tooltip"
 import Typography from "@mui/material/Typography"
 import { useNavigate, useRouter } from "@tanstack/react-router"
+import type { FC } from "react"
 import { useState } from "react"
 
 import { downloadTextFile } from "#data/exportImport/exportUtils.ts"
@@ -30,10 +31,10 @@ interface RunnerRosterListProps {
   errors?: RunnerLoadError[]
 }
 
-export default function RunnerRosterList({
+export const RunnerRosterList: FC<RunnerRosterListProps> = ({
   runners,
   errors = [],
-}: RunnerRosterListProps) {
+}) => {
   const navigate = useNavigate()
   const router = useRouter()
   const confirmDialog = useConfirmDialog()
