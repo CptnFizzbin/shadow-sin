@@ -1,5 +1,5 @@
 import type { Reducer } from "@reduxjs/toolkit"
-import { combineReducers, createSlice } from "@reduxjs/toolkit"
+import { combineReducers } from "@reduxjs/toolkit"
 
 import { NullUuid } from "#common/uuid/uuidUtils.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
@@ -35,58 +35,22 @@ import { spiritsReducer } from "./spirits/spirits.state.ts"
 import { spritesReducer } from "./sprites/sprites.state.ts"
 import { traditionReducer } from "./tradition/tradition.state.ts"
 
-const idSlice = createSlice({
-  name: "id",
-  initialState: NullUuid as RunnerData["id"],
-  reducers: {},
-})
+/**
+ * Builds a reducer for a `RunnerData` key that no action ever changes, so `combineReducers` has a
+ * leaf for the key.
+ *
+ * @param initialState - the value the key holds until the whole state is replaced
+ * @returns a reducer that returns its state unchanged
+ */
+const constantReducer = <State>(initialState: State): Reducer<State> => (state = initialState) => state
 
-// `kind` is a fixed constant for every RunnerData — never dispatched, mirrors idSlice above.
-const kindSlice = createSlice({
-  name: "kind",
-  initialState: EntityKind.runner as RunnerData["kind"],
-  reducers: {},
-})
-
-// `RunnerData` implements `EntityWithItems` with an always-degenerate value (Runner is never a
-// child and never attaches to anything) — never dispatched, mirrors idSlice above.
-const itemsSlice = createSlice({
-  name: "items",
-  initialState: { parentId: null, childIds: [] } as RunnerData["items"],
-  reducers: {},
-})
-
-// Magic-advancement grades are only ever written by the karma-improvement
-// apply flow (a direct `setState(produce(...))`, like spells/qualities), so
-// no dispatched actions are needed — mirrors idSlice above.
-const initiateGradeSlice = createSlice({
-  name: "initiateGrade",
-  initialState: 0 as RunnerData["initiateGrade"],
-  reducers: {},
-})
-
-const submersionGradeSlice = createSlice({
-  name: "submersionGrade",
-  initialState: 0 as RunnerData["submersionGrade"],
-  reducers: {},
-})
-
-// `combineReducers` warns ("Unexpected key...") about any state key it doesn't have a matching
-// reducer for — since `name` is a real `RunnerData` key, it needs a leaf here even though
-// `nameReducer` below (not this one) is what actually computes its value on every dispatch. This
-// leaf's own output is irrelevant — `runnerRootReducer` overwrites it right after.
-const namePassthroughSlice = createSlice({
-  name: "name",
-  initialState: "" as RunnerData["name"],
-  reducers: {},
-})
-
+// `name` is derived from `profile` by `nameReducer` below, which overwrites this leaf's output; the leaf only stops `combineReducers` warning about an unexpected `name` key.
 const domainReducer = combineReducers({
-  kind: kindSlice.reducer,
-  id: idSlice.reducer,
-  name: namePassthroughSlice.reducer,
+  kind: constantReducer<RunnerData["kind"]>(EntityKind.runner),
+  id: constantReducer<RunnerData["id"]>(NullUuid),
+  name: constantReducer<RunnerData["name"]>(""),
   _meta_: metaReducer,
-  items: itemsSlice.reducer,
+  items: constantReducer<RunnerData["items"]>({ parentId: null, childIds: [] }),
   attributes: attributesReducer,
   qualities: qualitiesReducer,
   karma: karmaReducer,
@@ -109,8 +73,8 @@ const domainReducer = combineReducers({
   damage: damageReducer,
   gameState: combineReducers({ matrix: matrixReducer }),
   initiative: initiativeReducer,
-  initiateGrade: initiateGradeSlice.reducer,
-  submersionGrade: submersionGradeSlice.reducer,
+  initiateGrade: constantReducer<RunnerData["initiateGrade"]>(0),
+  submersionGrade: constantReducer<RunnerData["submersionGrade"]>(0),
   _data_: combineReducers({
     featureFlags: featureFlagsReducer,
     items: gearReducer,
@@ -119,11 +83,8 @@ const domainReducer = combineReducers({
 
 /**
  * Mirrors `RunnerData.name` (the `EntityBase.name` field) from `profile.alias || profile.name`.
- * `namePassthroughSlice` above satisfies `combineReducers`'s key-shape check but can't compute
- * the actual mirror: a leaf only ever sees its own previous slice value, not whichever of
- * `profile.alias`/`profile.name` *didn't* just change. So `runnerRootReducer` calls this directly
- * against `domainReducer`'s already-updated output instead, overwriting whatever the passthrough
- * leaf produced.
+ * Runs against `domainReducer`'s already-updated output, because a leaf only sees its own slice
+ * and so can't read both `profile.alias` and `profile.name`.
  */
 const nameReducer = (profile: RunnerData["profile"]): RunnerData["name"] => profile.alias || profile.name
 
