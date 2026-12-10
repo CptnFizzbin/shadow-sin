@@ -41,7 +41,7 @@ import { BuilderSectionId } from "#state/builder/builderSectionId.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
 import { RunnerActions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { UnderConstruction } from "#ui/alerts/underConstruction.tsx"
 import { SwipeSurface } from "#ui/gestures/swipeSurface.tsx"
 

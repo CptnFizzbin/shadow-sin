@@ -34,7 +34,7 @@ import { getImprovementCost } from "#rules/karma/improvements/improvementUtils.t
 import { ImprovementsConfig } from "#rules/karma/improvements/improvementsConfig.ts"
 import { selectAllImprovements, selectImprovementsTotalCost } from "#state/improvements/improvementSelectors.ts"
 import { KarmaSelectors } from "#state/runner/karma/karma.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { SkillsSelectors } from "#state/runner/skills/skills.selector.ts"
 
 export const ImprovementKnowledgeSkillList: FC = () => {

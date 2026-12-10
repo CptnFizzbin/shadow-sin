@@ -11,7 +11,7 @@ import { SpiritList } from "#app/components/runner/awakenings/magician/viewer/sp
 import { TraditionDisplay } from "#app/components/runner/awakenings/magician/viewer/traditionDisplay.tsx"
 import { isMagician } from "#data/magic/magicianUtils.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { SectionHeader } from "#ui/text/sectionHeader.tsx"
 
 type MagicTabValue = "spells" | "spirits"

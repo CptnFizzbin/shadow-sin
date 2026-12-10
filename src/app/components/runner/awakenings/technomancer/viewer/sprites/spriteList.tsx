@@ -7,7 +7,7 @@ import { useSpriteDialog } from "#app/components/runner/awakenings/technomancer/
 import type { SpriteData } from "#data/magic/spriteData.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { SpriteSelectors } from "#state/runner/sprites/sprites.selector.ts"
 import { useConfirmDialog } from "#ui/dialog/confirmDialog.tsx"
 

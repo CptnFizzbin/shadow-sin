@@ -7,7 +7,7 @@ import {
   useComplexFormsAlerts,
 } from "#state/builder/sections/resources/technomancer/complexForms/useComplexFormsAlerts.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import { ComplexFormsList } from "./complexFormsList.tsx"
 

@@ -17,7 +17,7 @@ import { AttrSelectors } from "#state/runner/attributes/attributes.selector.ts"
 import { ComplexFormsSelectors } from "#state/runner/complexForms/complexForms.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import { ComplexFormsListItem } from "./complexFormsListItem.tsx"
 

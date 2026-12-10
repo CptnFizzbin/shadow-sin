@@ -64,9 +64,9 @@ Rules that only apply to one part of the tree live in an `AGENTS.md` next to tha
 - **All local imports include the file extension** (`.ts` or `.tsx`):
   ```ts
   // ✅
-  import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+  import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
   // ❌
-  import { useRunnerSelector } from "#state/runner/runnerStore.selectors"
+  import { useRunnerSelector } from "#state/runner/runnerStore.selector"
   ```
 - New client-side environment variables go in `src/env.ts` via `@t3-oss/env-core` with a `VITE_` prefix; import as
   `import { env } from "#/env.ts"`. `env.node.ts` at the repo root covers Node-side tooling env vars.

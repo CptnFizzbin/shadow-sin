@@ -8,7 +8,7 @@ import type { ExtendedTestEntry } from "#data/checks/extendedTestData.ts"
 import { TestTrackerActions } from "#state/runner/extendedTests/extendedTests.actions.ts"
 import { ExtendedTestsSelectors } from "#state/runner/extendedTests/extendedTests.selector.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { useConfirmDialog } from "#ui/dialog/confirmDialog.tsx"
 import { Label } from "#ui/text/label.tsx"
 

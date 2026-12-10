@@ -10,7 +10,7 @@ import { AiAttrFormulas } from "#rules/attributes/aiAttrFormulas.ts"
 import { createAttrInfo } from "#rules/attributes/attributeInfo.ts"
 import { AttrSelectors } from "#state/runner/attributes/attributes.selector.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { Label } from "#ui/text/label.tsx"
 
 interface AttributeListProps {

@@ -7,7 +7,7 @@ import { useFociAlerts } from "#state/builder/items/useFociAlerts.ts"
 import { useEditorMode } from "#state/editor/editorMode.tsx"
 import { useEncumbrance } from "#state/encumbrance/useEncumbrance.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import { useGearAvailabilityIssues } from "./useGearAvailabilityIssues.ts"
 

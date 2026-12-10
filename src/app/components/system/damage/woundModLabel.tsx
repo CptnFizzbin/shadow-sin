@@ -1,7 +1,7 @@
 import type { FC } from "react"
 
 import { DamageSelectors } from "#state/runner/damage/damage.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { Label } from "#ui/text/label.tsx"
 
 export const WoundModLabel: FC = () => {

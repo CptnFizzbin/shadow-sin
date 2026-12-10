@@ -12,7 +12,7 @@ import { RunnerNav } from "#app/components/ui/nav/viewer/runnerNav.tsx"
 import { QuickAccessButton } from "#app/components/ui/quickPanel/quickAccessButton.tsx"
 import { useRunnerNav } from "#app/hooks/runner/nav/useRunnerNav.ts"
 import { ProfileSelectors } from "#state/runner/profile/profile.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { useDocumentTitle } from "#ui/documentTitle/useDocumentTitle.ts"
 import { SwipeSurface } from "#ui/gestures/swipeSurface.tsx"
 

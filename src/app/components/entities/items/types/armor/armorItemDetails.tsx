@@ -9,7 +9,7 @@ import { isNewItem } from "#state/runner/items/items.actions.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import { useArmorFormDialog } from "./dialogs/armorFormDialog.tsx"
 

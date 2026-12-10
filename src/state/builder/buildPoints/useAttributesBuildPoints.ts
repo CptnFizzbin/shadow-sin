@@ -2,7 +2,7 @@ import { MentalAttributes, PhysicalAttributes, SpecialAttributes } from "#data/a
 import { BuilderConfig } from "#rules/buildPoints/builderConfig.ts"
 import { BuilderSectionId } from "#state/builder/builderSectionId.ts"
 import { AttrSelectors } from "#state/runner/attributes/attributes.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import type { BpLineItem } from "./bpLineItem.ts"
 

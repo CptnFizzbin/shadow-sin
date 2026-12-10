@@ -8,7 +8,7 @@ import { skillList } from "#data/skills/skillList.ts"
 import type { DicePoolData } from "#rules/dicePool/dicePoolData.tsx"
 import { DicePoolModSelectors } from "#state/runner/gameEffects/dicePoolMods.selector.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import { SkillPoolSelectors } from "./skillPools.selector.ts"
 

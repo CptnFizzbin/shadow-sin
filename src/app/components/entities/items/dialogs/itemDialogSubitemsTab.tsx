@@ -7,7 +7,7 @@ import { useAddItemDialogContext } from "#app/components/entities/items/addItemD
 import { AnyItemCard } from "#app/components/ui/cards/itemCard/anyItemCard.tsx"
 import type { UUID } from "#common/uuid/uuidUtils.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { Icons } from "#ui/icons/icons.ts"
 
 interface ItemDialogSubitemsTabProps {

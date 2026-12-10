@@ -2,7 +2,7 @@ import type { FC } from "react"
 
 import type { SpellCategory } from "#data/magic/spellData.ts"
 import { MagicPoolSelectors } from "#state/runner/dicePool/magicPools.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import { SpellCard } from "./spellCard.tsx"
 

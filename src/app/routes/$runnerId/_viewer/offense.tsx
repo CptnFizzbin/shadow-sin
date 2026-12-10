@@ -9,7 +9,7 @@ import { CombatActionsCheatSheetButton } from "#app/components/system/combat/com
 import { InitiativeSection } from "#app/components/system/initiative/initiativeSection.tsx"
 import { isMagician } from "#data/magic/magicianUtils.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { SectionHeader } from "#ui/text/sectionHeader.tsx"
 
 export const Route = createFileRoute("/$runnerId/_viewer/offense")({

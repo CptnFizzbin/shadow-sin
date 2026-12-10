@@ -1,7 +1,7 @@
 import type { AlertInfo } from "#common/alerts/alertInfo.ts"
 import { isTechnomancer } from "#data/magic/technomancerUtils.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { SpriteSelectors } from "#state/runner/sprites/sprites.selector.ts"
 
 export const useSpritesAlerts = (): AlertInfo[] => {

@@ -4,7 +4,7 @@ import type { FC } from "react"
 import { WeaponCard } from "#app/components/entities/items/types/weapons/weaponCard.tsx"
 import type { DiceGroup } from "#rules/dicePool/diceGroup.tsx"
 import { CombatPoolSelectors } from "#state/runner/dicePool/combatPools.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { SkillsSelectors } from "#state/runner/skills/skills.selector.ts"
 
 import { AttackTestResolution } from "./attackTestResolution.tsx"

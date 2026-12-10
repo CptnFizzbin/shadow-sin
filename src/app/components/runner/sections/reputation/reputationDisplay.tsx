@@ -9,7 +9,7 @@ import type { FC } from "react"
 import { useState } from "react"
 
 import { ReputationSelectors } from "#state/runner/reputation/reputation.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { Label } from "#ui/text/label.tsx"
 
 interface ReputationDisplayProps {

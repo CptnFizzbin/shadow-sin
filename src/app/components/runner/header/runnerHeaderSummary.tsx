@@ -11,7 +11,7 @@ import { DamageSelectors } from "#state/runner/damage/damage.selector.ts"
 import { KarmaSelectors } from "#state/runner/karma/karma.selector.ts"
 import { ProfileSelectors } from "#state/runner/profile/profile.selector.ts"
 import { ReputationSelectors } from "#state/runner/reputation/reputation.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 /**
  * Compact, always-visible summary of the Runner currently being viewed, rendered as a second

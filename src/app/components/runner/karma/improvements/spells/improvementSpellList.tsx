@@ -19,7 +19,7 @@ import { ImprovementType } from "#data/karma/improvements/improvementType.ts"
 import { getImprovementCost } from "#rules/karma/improvements/improvementUtils.ts"
 import { ImprovementsConfig } from "#rules/karma/improvements/improvementsConfig.ts"
 import { selectAllImprovements } from "#state/improvements/improvementSelectors.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { SpellsSelectors } from "#state/runner/spells/spells.selector.ts"
 
 export const ImprovementSpellList: FC = () => {

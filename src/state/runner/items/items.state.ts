@@ -199,7 +199,7 @@ export const ItemStateUtils = {
 export const gearReducer = createReducer(initialState, (builder) => {
   builder
     // Copy `action.payload` rather than storing it by reference: the same action also reaches
-    // the normalized `items` catalog's `itemsRootReducer` (`src/state/items/items.reducer.ts`),
+    // the normalized `items` catalog's `itemsRootReducer` (`src/state/items/items.state.ts`),
     // and Immer freezes whatever a produce call incorporates by reference into its output —
     // so without the copy, the second reducer to run would be handed an already-frozen payload
     // and throw the moment `reconcileState`/`relinkItem` tried to write to it.

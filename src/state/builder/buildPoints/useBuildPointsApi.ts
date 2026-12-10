@@ -2,7 +2,7 @@ import { BuilderConfig } from "#rules/buildPoints/builderConfig.ts"
 import { calculateActiveSkillsBp } from "#rules/buildPoints/skillsBuilderUtils.ts"
 import { BuilderSectionId } from "#state/builder/builderSectionId.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { SkillsSelectors } from "#state/runner/skills/skills.selector.ts"
 
 import type { BpLineItem } from "./bpLineItem.ts"

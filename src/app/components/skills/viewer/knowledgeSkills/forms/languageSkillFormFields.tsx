@@ -5,7 +5,7 @@ import { z } from "zod"
 
 import { SkillRatingMax } from "#data/skills/skillUtils.ts"
 import type { LanguageSkillForm } from "#forms/skills/knowledgeSkills/useLanguageSkillForm.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { SkillsSelectors } from "#state/runner/skills/skills.selector.ts"
 
 interface LanguageSkillFormFieldsProps {

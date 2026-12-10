@@ -5,7 +5,7 @@ import { GearMaxAvailability } from "#rules/items/gearUtils.ts"
 import { getLicenseAvailability } from "#rules/items/licenseUtils.ts"
 import { getSinAvailability } from "#rules/items/sinUtils.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import { SectionHeader } from "./sectionHeader.ts"
 
