@@ -30,10 +30,11 @@ function getAncestorIds(items: ItemCatalog, itemId: UUID): UUID[] {
   return ancestorIds
 }
 
-/** The Item's descendants, depth first. `visited` guards against a corrupt tree whose child links loop. */
+/** The Item's descendants, depth first. */
 function getDescendantIds(items: ItemCatalog, itemId: UUID, visited = new Set<UUID>([itemId])): UUID[] {
   const descendantIds: UUID[] = []
   for (const childId of getChildIds(items, itemId)) {
+    // `visited` guards against a corrupt tree whose child links loop back on themselves.
     if (visited.has(childId)) continue
     visited.add(childId)
     descendantIds.push(childId, ...getDescendantIds(items, childId, visited))
@@ -54,7 +55,7 @@ function getRelativeItemIds(items: ItemCatalog, sourceId: UUID, relativeTo: Excl
     case "children":
       return getChildIds(items, sourceId)
     case "siblings":
-      // A top-level Item has no parent to share, so it has no siblings.
+      // Top-level Items share only the Runner, and an effect reaches the Runner through `relativeTo: "runner"`.
       return parentId === undefined ? [] : getChildIds(items, parentId).filter((childId) => childId !== sourceId)
   }
 }
