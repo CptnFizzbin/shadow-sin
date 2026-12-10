@@ -128,46 +128,6 @@ describe("AttrSelectors.selectValue", () => {
   })
 })
 
-describe("AttrSelectors.forAttr", () => {
-  it("pins selectBase to the given attribute, needing no options", () => {
-    // Arrange
-    const runner = runnerDataFactory({
-      afterBuild: (s) => {
-        s.attributes[AttributeKey.strength] = 5
-      },
-    })
-
-    // Act / Assert
-    expect(AttrSelectors.forAttr(AttributeKey.strength).selectBase(stateFor(runner))).toBe(5)
-  })
-
-  it("pins selectValue to the given attribute, needing no options", () => {
-    // Arrange
-    const runner = runnerDataFactory({
-      afterBuild: (s) => {
-        s.attributes[AttributeKey.charisma] = 7
-      },
-    })
-
-    // Act / Assert
-    expect(AttrSelectors.forAttr(AttributeKey.charisma).selectValue(stateFor(runner))).toBe(7)
-  })
-
-  it("doesn't leak values between attributes", () => {
-    // Arrange
-    const runner = runnerDataFactory({
-      afterBuild: (s) => {
-        s.attributes[AttributeKey.body] = 2
-        s.attributes[AttributeKey.reaction] = 9
-      },
-    })
-
-    // Act / Assert
-    expect(AttrSelectors.forAttr(AttributeKey.body).selectBase(stateFor(runner))).toBe(2)
-    expect(AttrSelectors.forAttr(AttributeKey.reaction).selectBase(stateFor(runner))).toBe(9)
-  })
-})
-
 describe("AttrSelectors.selectBounds", () => {
   it("uses the runner's metatype bounds for a physical attribute", () => {
     // Arrange

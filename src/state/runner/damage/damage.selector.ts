@@ -116,18 +116,18 @@ export namespace DamageSelectors {
 
   /** Matrix damage-track capacity for the System-rated entity in scope (e.g. an Agent). */
   export const selectMatrixMax = createMemoizedSelector(
-    AttrSelectors.forAttr(AttributeKey.system).selectValue,
+    injectOption(AttrSelectors.selectRawValue, { attr: AttributeKey.system }),
     (system) => DamageFormulas.matrixMax({ system }),
   )
 
   export const track = {
     physical: createDamageTrackSelector(
       DamageTrackKey.physical,
-      AttrSelectors.forAttr(AttributeKey.body).selectValue,
+      injectOption(AttrSelectors.selectRawValue, { attr: AttributeKey.body }),
     ),
     stun: createDamageTrackSelector(
       DamageTrackKey.stun,
-      AttrSelectors.forAttr(AttributeKey.willpower).selectValue,
+      injectOption(AttrSelectors.selectRawValue, { attr: AttributeKey.willpower }),
     ),
     matrix: createDamageTrackSelector(
       DamageTrackKey.matrix,
