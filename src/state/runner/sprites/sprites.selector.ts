@@ -25,13 +25,13 @@ export namespace SpriteSelectors {
   )
 
   /** Max sprites a technomancer can have registered at once — their Charisma. */
-  export const selectMaxRegistered = AttrSelectors.forAttr(AttributeKey.charisma).selectValue
+  export const selectMaxRegistered = injectOption(AttrSelectors.selectRawValue, { attr: AttributeKey.charisma })
 
   /** Max tasks a newly compiled sprite can be assigned — the technomancer's Compiling total
    *  (rating + Resonance + mods), same computation as `useActiveSkill(SkillKey.compiling)`. */
   export const selectMaxTasks = createMemoizedSelector(
     injectOption(SkillsSelectors.selectValue, { skillName: SkillKey.compiling }),
-    AttrSelectors.forAttr(AttributeKey.resonance).selectValue,
+    injectOption(AttrSelectors.selectRawValue, { attr: AttributeKey.resonance }),
     (state: GameEffectsState) => GameEffectSelectors.selectByType(state, { gameEffectType: GameEffectType.skillMod }),
     (skillRating, resonance, skillMods) => {
       const totalMod = skillMods
