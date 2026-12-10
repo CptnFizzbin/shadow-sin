@@ -28,7 +28,7 @@ export const selectImprovementsTotalCost: ImprovementsSelector<number> = createS
     .reduce((sum, cost) => sum + cost, 0)
 })
 
-// eslint-disable-next-line @typescript-eslint/no-namespace -- TODO: rename file to improvements.selectors.ts
+// eslint-disable-next-line @typescript-eslint/no-namespace -- TODO: rename file to improvements.selector.ts
 export namespace ImprovementsSelectors {
   export const selectImprovableAttrs = createMemoizedSelector(
     AttrSelectors.selectAllInfo,
