@@ -58,6 +58,7 @@ const sharedTabComponents = {
 } satisfies Partial<Record<EditorTabId, FC>>
 
 export const runnerWorkbenchConfigs: Record<RunnerWorkbenchMode, RunnerWorkbenchConfig> = {
+  // Reputation, Karma and Finances aren't in builderTabOrder, so the Builder has no component for them.
   builder: {
     tabOrder: builderTabOrder,
     tabComponents: sharedTabComponents,

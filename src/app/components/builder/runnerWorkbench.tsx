@@ -14,7 +14,12 @@ interface RunnerWorkbenchProps {
   store: RunnerStateStore
 }
 
-/** The shared Builder/Editor shell: wires the Runner store and dialog providers around the mode's tabbed UI. */
+/**
+ * Hosts the tabbed Builder or Editor UI for a Runner store.
+ *
+ * @param mode - which of the Builder or Editor to present
+ * @param store - the Runner store the UI reads and writes
+ */
 export const RunnerWorkbench: FC<RunnerWorkbenchProps> = ({ mode, store }) => (
   <RunnerStateProvider store={store}>
     <RunnerEntityProvider>
