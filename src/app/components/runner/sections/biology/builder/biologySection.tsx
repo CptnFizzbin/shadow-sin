@@ -15,7 +15,7 @@ import { getAttributesValues } from "#rules/attributes/getAttributesValues.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
 import { RunnerActions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import { BiologyAttributes } from "./biologyAttributes.tsx"
 

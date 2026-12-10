@@ -3,7 +3,7 @@ import { isFocusData } from "#data/items/magicalData.ts"
 import { calculateBondedFociBp } from "#rules/buildPoints/fociUtils.ts"
 import { BuilderSectionId } from "#state/builder/builderSectionId.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import type { BpLineItem } from "./bpLineItem.ts"
 

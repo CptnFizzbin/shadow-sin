@@ -3,7 +3,7 @@ import { runnerSectionOrder, runnerSections } from "#app/components/runner/secti
 import { isVehicleData, VehicleCategory } from "#data/items/vehicleData.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 export function useRunnerTabs(): RunnerSection[] {
   const awakening = useRunnerSelector(BiologySelectors.selectAwakening)

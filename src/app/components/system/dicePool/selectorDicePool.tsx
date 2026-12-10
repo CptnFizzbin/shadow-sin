@@ -1,6 +1,6 @@
 import type { DicePoolData } from "#rules/dicePool/dicePoolData.tsx"
 import type { EntityScope } from "#state/entityScope.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import { DicePool } from "./dicePool.tsx"
 

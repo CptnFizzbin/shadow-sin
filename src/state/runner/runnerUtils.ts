@@ -11,7 +11,7 @@ import { useEntitySelector } from "#state/entity/useEntitySelector.ts"
 import { AttrSelectors } from "./attributes/attributes.selector.ts"
 import { GameEffectSelectors } from "./gameEffects/useGameEffects.ts"
 import { useGearByType } from "./items/gearHooks.ts"
-import { useRunnerSelector } from "./runnerStore.selectors.ts"
+import { useRunnerSelector } from "./runnerStore.selector.ts"
 import { SkillsSelectors } from "./skills/skills.selector.ts"
 
 /**

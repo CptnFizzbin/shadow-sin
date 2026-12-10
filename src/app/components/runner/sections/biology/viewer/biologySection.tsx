@@ -4,7 +4,7 @@ import type { FC } from "react"
 
 import { metatypes } from "#data/biology/metatypeData.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { Label } from "#ui/text/label.tsx"
 
 import { InnatePowersDisplay } from "./innatePowersDisplay.tsx"

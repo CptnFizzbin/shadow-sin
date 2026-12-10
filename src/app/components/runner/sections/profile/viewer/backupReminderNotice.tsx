@@ -3,7 +3,7 @@ import { differenceInCalendarDays } from "date-fns"
 import type { FC } from "react"
 
 import { MetaSelectors } from "#state/runner/meta/meta.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 const BACKUP_REMINDER_THRESHOLD_DAYS = 7
 

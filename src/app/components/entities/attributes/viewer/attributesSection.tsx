@@ -12,7 +12,7 @@ import {
 } from "#data/attributes/attributeKey.ts"
 import { attrAugmentedMax, attrMin, attrNaturalMax } from "#rules/attributes/attributeFormulas.ts"
 import { AttrSelectors } from "#state/runner/attributes/attributes.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { Label } from "#ui/text/label.tsx"
 
 import { AttributeValueRow } from "./attributeValueRow.tsx"

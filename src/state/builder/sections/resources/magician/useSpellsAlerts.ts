@@ -7,7 +7,7 @@ import { useEditorMode } from "#state/editor/editorMode.tsx"
 import { useEntitySelector } from "#state/entity/useEntitySelector.ts"
 import { AttrSelectors } from "#state/runner/attributes/attributes.selector.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { useActiveSkill } from "#state/runner/runnerUtils.ts"
 import { SpellsSelectors } from "#state/runner/spells/spells.selector.ts"
 

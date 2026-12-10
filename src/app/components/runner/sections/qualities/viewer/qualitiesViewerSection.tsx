@@ -6,7 +6,7 @@ import type { FC } from "react"
 
 import type { QualityData } from "#data/qualities/qualityData.ts"
 import { QualitiesSelectors } from "#state/runner/qualities/qualities.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { Label } from "#ui/text/label.tsx"
 
 import { useQualityInfoDialog } from "./dialogs/qualityInfoDialog.tsx"

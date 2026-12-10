@@ -5,7 +5,7 @@ import { isTechnomancer } from "#data/magic/technomancerUtils.ts"
 import { BuilderSectionId } from "#state/builder/builderSectionId.ts"
 import { useSpritesAlerts } from "#state/builder/sections/resources/technomancer/sprites/useSpritesAlerts.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import { SpritesList } from "./spritesList.tsx"
 

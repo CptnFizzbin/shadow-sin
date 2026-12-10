@@ -1,8 +1,20 @@
 import { createReducer } from "@reduxjs/toolkit"
 
-import type { BuilderState } from "./builderState.ts"
-import { builderStateFactory } from "./builderState.ts"
 import { BuilderActions } from "./builderStore.actions.ts"
+
+export interface BuilderState {
+  nuyen: {
+    starting: null | number
+  }
+}
+
+export const builderStateFactory = (): BuilderState => {
+  return {
+    nuyen: {
+      starting: null,
+    },
+  }
+}
 
 export const builderStoreReducer = createReducer<BuilderState>(builderStateFactory(), (builder) => {
   builder

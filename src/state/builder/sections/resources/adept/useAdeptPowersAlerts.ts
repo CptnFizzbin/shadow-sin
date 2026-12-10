@@ -5,7 +5,7 @@ import { useEntitySelector } from "#state/entity/useEntitySelector.ts"
 import { AdeptPowersSelectors } from "#state/runner/adeptPowers/adeptPowers.selector.ts"
 import { AttrSelectors } from "#state/runner/attributes/attributes.selector.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 export const useAdeptPowersAlerts = (): AlertInfo[] => {
   const awakeningType = useRunnerSelector(BiologySelectors.selectAwakening)

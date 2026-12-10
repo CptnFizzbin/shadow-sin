@@ -4,7 +4,7 @@ import type { FC } from "react"
 
 import { SpendKarmaDialogProvider } from "#app/components/runner/karma/spendKarmaDialogContext.tsx"
 import { KarmaSelectors } from "#state/runner/karma/karma.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
 import { useDialog } from "#ui/dialog/useDialog.tsx"

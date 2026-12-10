@@ -40,7 +40,7 @@ import { BuilderActions } from "#state/builder/builderStore.actions.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
 import { RunnerActions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { SwipeSurface } from "#ui/gestures/swipeSurface.tsx"
 
 import { BuildPointsSummary } from "./buildPoints/summary/buildPointsSummary.tsx"

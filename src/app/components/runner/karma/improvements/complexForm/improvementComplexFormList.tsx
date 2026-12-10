@@ -32,7 +32,7 @@ import { selectAllImprovements, selectImprovementsTotalCost } from "#state/impro
 import { AttrSelectors } from "#state/runner/attributes/attributes.selector.ts"
 import { ComplexFormsSelectors } from "#state/runner/complexForms/complexForms.selector.ts"
 import { KarmaSelectors } from "#state/runner/karma/karma.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 export const ImprovementComplexFormList: FC = () => {
   const { improvementStore } = useSpendKarmaDialogContext()

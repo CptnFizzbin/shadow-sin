@@ -8,7 +8,7 @@ import { getContactBpCost } from "#rules/buildPoints/contactsBuilderUtils.ts"
 import { useContactsAlerts } from "#state/builder/alerts/useContactsAlerts.ts"
 import { BuilderSectionId } from "#state/builder/builderSectionId.ts"
 import { ContactsSelectors } from "#state/runner/contacts/contacts.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 export const ContactsBuilderSection: FC = () => {
   const allContacts = useRunnerSelector(ContactsSelectors.selectAll)

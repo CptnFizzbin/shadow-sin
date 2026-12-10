@@ -23,7 +23,7 @@ import { ImprovementsConfig } from "#rules/karma/improvements/improvementsConfig
 import { selectAllImprovements, selectImprovementsTotalCost } from "#state/improvements/improvementSelectors.ts"
 import { KarmaSelectors } from "#state/runner/karma/karma.selector.ts"
 import { QualitiesSelectors } from "#state/runner/qualities/qualities.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 export const ImprovementQualityList: FC = () => {
   const { improvementStore } = useSpendKarmaDialogContext()

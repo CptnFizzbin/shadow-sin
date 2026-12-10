@@ -4,7 +4,7 @@ import { selectHasImprovements, selectImprovementsTotalCost } from "#state/impro
 import { KarmaSelectors } from "#state/runner/karma/karma.selector.ts"
 import { RunnerActions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import { useImprovementSelector } from "./useImprovementSelector.ts"
 

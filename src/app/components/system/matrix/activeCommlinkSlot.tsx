@@ -12,7 +12,7 @@ import { MatrixNodeFormulas } from "#rules/matrix/matrixNodeFormulas.ts"
 import { MatrixSelectors } from "#state/runner/gameState/matrix/matrix.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { StatChip } from "#ui/chips/statChip.tsx"
 
 const MATRIX_STAT_LABELS: { key: MatrixAttributeKey, label: string }[] = [

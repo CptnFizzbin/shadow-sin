@@ -3,7 +3,7 @@ import { SkillKey } from "#data/skills/skillKey.ts"
 import { BuilderConfig } from "#rules/buildPoints/builderConfig.ts"
 import { BuilderSectionId } from "#state/builder/builderSectionId.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { useActiveSkill } from "#state/runner/runnerUtils.ts"
 import { SpellsSelectors } from "#state/runner/spells/spells.selector.ts"
 

@@ -9,7 +9,7 @@ import {
 import { AttributeLabels } from "#data/attributes/attributeKey.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { TraditionSelectors } from "#state/runner/tradition/tradition.selector.ts"
 
 export const TraditionCard: FC = () => {

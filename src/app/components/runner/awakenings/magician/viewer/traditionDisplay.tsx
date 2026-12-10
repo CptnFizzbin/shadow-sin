@@ -7,7 +7,7 @@ import type { FC } from "react"
 import { AttributeLabels } from "#data/attributes/attributeKey.ts"
 import type { SpiritType } from "#data/magic/spiritData.ts"
 import { SpiritTypeLabels } from "#data/magic/spiritData.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { TraditionSelectors } from "#state/runner/tradition/tradition.selector.ts"
 
 interface TraditionDisplayProps {

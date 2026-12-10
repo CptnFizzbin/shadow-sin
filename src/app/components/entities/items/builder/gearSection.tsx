@@ -38,7 +38,7 @@ import { useGearAvailabilityIssues } from "#state/builder/sections/gear/useGearA
 import { EditorMode } from "#state/editor/editorMode.tsx"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
 import { LifestyleSelectors } from "#state/runner/lifestyle/lifestyle.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import { ImplantsPanel } from "./implants/implantsPanel.tsx"
 import { LifestylePanel } from "./lifestyle/lifestylePanel.tsx"
