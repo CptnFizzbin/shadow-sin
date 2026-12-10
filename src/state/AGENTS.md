@@ -20,5 +20,11 @@ store's shape, how it's created, and its selector/dispatch hooks are defined in 
   each gets its own `src/state/<feature>/` folder and wraps `configureStore` via the compat-store helper in
   `src/state/reduxToolkit/`. The dialog stack is the exception: `ui` may not use Redux, so it keeps its open state
   in a plain store in `src/ui/dialog/`.
+- A new ad hoc store's folder uses feature-prefixed camelCase file names and has a `<feature>Store.ts` entry point
+  holding the store (or its class) and its dispatch/selector hooks. Split out slice, actions, selectors and data
+  files (`<feature>Slice.ts`, `<feature>Slice.actions.ts`, ...) only when the store is backed by a Redux Toolkit
+  slice, and keep tests beside the file they cover. Non-store logic gets its own file in the same folder. See
+  `src/state/initiativeTracker/` for a slice-backed reference; move an existing store that differs toward this
+  layout when you touch it.
 - The root domain type is `RunnerData`. The older `character` naming deliberately survives only in the migration
   subsystem and localStorage key literals — see `docs/adr/0001-runner-data-not-character-sheet.md`.
