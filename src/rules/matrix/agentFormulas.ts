@@ -12,7 +12,7 @@ export interface AgentHostedAttributes {
 
 /**
  * The node an Agent is Running on. When it's Running on several nodes, the one it was started on
- * most recently counts, the way an Agent moved to a new node takes its stats from there.
+ * most recently counts.
  *
  * @param agentId - the Agent's Item id
  * @param activePrograms - everything Running on any node, oldest first
@@ -36,8 +36,8 @@ export const AgentFormulas = {
   findHostNode,
 
   /**
-   * An Agent's Response and Signal: its host node's Response, slowed by everything Running there,
-   * and its host node's Signal. Both are 0 when the Agent isn't Running anywhere, as for any
+   * An Agent's Response and Signal: its host node's Response, slowed by that node's Processor
+   * Limit, and its host node's Signal. Both are 0 when the Agent isn't Running anywhere, as for any
    * attribute that doesn't apply.
    *
    * @param hostNode - the node the Agent is Running on, from {@link findHostNode}

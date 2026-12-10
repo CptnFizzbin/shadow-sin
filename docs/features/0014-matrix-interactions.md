@@ -48,8 +48,9 @@ on the Matrix tab (`knownNodesList.tsx`). The store slice includes `startActiveP
 - [ ] **Agent stat block contents** — Agent now exists (`rating`, an `attributes` bag with
       `system`/`firewall`, and a Matrix damage track). Still open: does it need anything else in
       its stat block, and does it ever act independently of being an `ActiveProgram`?
-      `ActiveProgram.sourceId` still only ever references a `Program` (Agent isn't wired into
-      that model — see the "Slices" note above on Agent using Attachment instead).
+      An Agent runs on a node as an `ActiveProgram`, like any Program, and takes its Response and
+      Signal from that node; the Programs running *on* the Agent use Attachment instead (see the
+      "Slices" note above).
 
 ## Constraints
 

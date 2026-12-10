@@ -4,7 +4,7 @@
  * the same source can run on several different Nodes at once, but not twice on the same Node.
  */
 export interface ActiveProgram {
-  /** Id of the owned Program (or, later, Agent) `Item` this is a running copy of. */
+  /** Id of the owned Program or Agent `Item` this is a running copy of. */
   sourceId: string
   /** Id of the node hosting this running copy: a Known Node's id, or the id of a node an Item presents. */
   nodeId: string
