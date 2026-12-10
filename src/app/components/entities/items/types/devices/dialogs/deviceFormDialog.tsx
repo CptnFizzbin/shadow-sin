@@ -31,7 +31,6 @@ export const DeviceFormDialog: FC<DeviceFormDialogProps> = ({ ctrl, device, wiza
       title={title}
       ctrl={ctrl}
       wizard={wizard}
-      onClosed={() => form.reset()}
       options={{
         isSubItem: Boolean(parentId),
       }}

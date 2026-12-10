@@ -53,16 +53,10 @@ const ActiveSkillGroupFormDialog: FC<ActiveSkillGroupFormDialogProps> = ({
     })
   }
 
-  const handleClosed = () => {
-    setGroupName(group?.name ?? "")
-    setRating(group?.rating ?? 1)
-    setGroupNameError(false)
-  }
-
   const memberSkills = groupName ? getSkillsInGroup(groupName) : []
 
   return (
-    <ControlledDialog ctrl={ctrl} maxWidth="sm" onClose={false} onClosed={handleClosed}>
+    <ControlledDialog ctrl={ctrl} maxWidth="sm" onClose={false}>
       <Dialog.Title>
         {isEditMode ? "Edit Skill Group" : "Add Skill Group"}
       </Dialog.Title>

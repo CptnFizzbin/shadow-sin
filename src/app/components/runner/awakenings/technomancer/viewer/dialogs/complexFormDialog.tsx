@@ -45,7 +45,6 @@ const ComplexFormDialog: FC<ComplexFormDialogProps> = ({
     <FormDialog
       ctrl={ctrl}
       title={isEditMode ? "Edit Complex Form" : "Add Complex Form"}
-      onClosed={() => appForm.reset()}
       onDelete={onDelete}
       onSubmit={() => appForm.handleSubmit()}
       color="secondary"

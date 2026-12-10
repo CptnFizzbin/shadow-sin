@@ -31,7 +31,6 @@ export const ProgramFormDialog: FC<ProgramFormDialogProps> = ({ ctrl, program, p
       form={form}
       title={title}
       ctrl={ctrl}
-      onClosed={() => form.reset()}
       parentItemFilter={(item) => item.itemType === ItemType.device || isAgentData(item)}
       parentItemLabel="Device / Agent"
       options={{
