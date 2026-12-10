@@ -11,6 +11,7 @@ import type { SpiritType } from "#data/magic/spiritData.ts"
 import type { ReputationStatType } from "#data/reputation/reputationLedgerEntry.ts"
 import type { SkillKey } from "#data/skills/skillKey.ts"
 import type { DiceGroup } from "#rules/dicePool/diceGroup.tsx"
+import type { EffectRecipient } from "#rules/gameEffects/effectScopeRules.ts"
 import { selectorOption } from "#state/reselect/selectorUtils.ts"
 
 /**
@@ -29,6 +30,7 @@ import { selectorOption } from "#state/reselect/selectorUtils.ts"
  */
 export const SelectorOptions = {
   aid: selectorOption<{ aid?: AidSource[] }>("aid"),
+  appliedTo: selectorOption<{ appliedTo: EffectRecipient }>("appliedTo"),
   armor: selectorOption<{ armor: ArmorRatingType }>("armor"),
   attr: selectorOption<{ attr: AttributeKey }>("attr"),
   connection: selectorOption<{ connection: number }>("connection"),
@@ -54,6 +56,7 @@ export const SelectorOptions = {
   rating: selectorOption<{ rating: number }>("rating"),
   repType: selectorOption<{ repType: ReputationStatType }>("repType"),
   skill: selectorOption<{ skill: SkillKey }>("skill"),
+  sourceId: selectorOption<{ sourceId: string }>("sourceId"),
   specialization: selectorOption<{ specialization?: string }>("specialization"),
   spellId: selectorOption<{ spellId: string }>("spellId"),
   spiritType: selectorOption<{ spiritType: SpiritType }>("spiritType"),
