@@ -5,7 +5,7 @@ import { createFileRoute, useRouter } from "@tanstack/react-router"
 
 import { env } from "#/env.ts"
 import { LandingModeSwitch } from "#app/components/gmToolbox/landing/landingModeSwitch.tsx"
-import RunnerRosterList from "#app/components/runner/runnerRosterList.tsx"
+import { RunnerRosterList } from "#app/components/runner/runnerRosterList.tsx"
 import { ImportRunnerButton } from "#app/components/system/exportImport/importRunnerButton.tsx"
 import { loadFixtureRunners } from "#data/fixtures/fixtureRunners.ts"
 import { RunnerManager } from "#state/persistence/runnerManager.ts"
