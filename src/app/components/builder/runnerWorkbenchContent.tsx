@@ -7,31 +7,10 @@ import { useNavigate } from "@tanstack/react-router"
 import type { FC } from "react"
 import { useMemo, useState } from "react"
 
-import { AttributesBuilderSection } from "#app/components/entities/attributes/builder/attributesBuilderSection.tsx"
-import { GearBuilderSection } from "#app/components/entities/items/builder/gearBuilderSection.tsx"
-import {
-  AdeptPowersBuilderSection,
-} from "#app/components/runner/awakenings/adept/adeptPowers/builder/adeptPowersBuilderSection.tsx"
-import { SpellsBuilderSection } from "#app/components/runner/awakenings/magician/builder/spellsBuilderSection.tsx"
-import {
-  ComplexFormsBuilderSection,
-} from "#app/components/runner/awakenings/technomancer/builder/complexForms/complexFormsBuilderSection.tsx"
-import {
-  SpritesBuilderSection,
-} from "#app/components/runner/awakenings/technomancer/builder/sprites/spritesBuilderSection.tsx"
-import { BiologyBuilderSection } from "#app/components/runner/sections/biology/builder/biologyBuilderSection.tsx"
-import { ContactsBuilderSection } from "#app/components/runner/sections/contacts/builder/contactsBuilderSection.tsx"
-import { ProfileBuilderSection } from "#app/components/runner/sections/profile/builder/profileBuilderSection.tsx"
-import { QualitiesBuilderSection } from "#app/components/runner/sections/qualities/builder/qualitiesBuilderSection.tsx"
-import { ActiveSkillsBuilderSection } from "#app/components/skills/builder/activeSkills/activeSkillsBuilderSection.tsx"
-import {
-  KnowledgeSkillsBuilderSection,
-} from "#app/components/skills/builder/knowledgeSkills/knowledgeSkillsBuilderSection.tsx"
 import { ExportRunnerButton } from "#app/components/system/exportImport/exportRunnerButton.tsx"
 import { EditorNavDrawer } from "#app/components/ui/nav/builder/editorNavDrawer.tsx"
 import { EditorPageNav } from "#app/components/ui/nav/builder/editorPageNav.tsx"
-import type { EditorTabId } from "#app/components/ui/nav/builder/editorTabId.ts"
-import { builderTabOrder, FINALIZE_TAB_ID, getVisibleTabOrder } from "#app/components/ui/nav/builder/editorTabId.ts"
+import { getVisibleTabOrder } from "#app/components/ui/nav/builder/editorTabId.ts"
 import { EditorTabs } from "#app/components/ui/nav/builder/editorTabs.tsx"
 import { useEditorTabNavigation } from "#app/hooks/builder/nav/useEditorTabNavigation.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
@@ -45,41 +24,31 @@ import { SwipeSurface } from "#ui/gestures/swipeSurface.tsx"
 
 import { BuildPointsSummary } from "./buildPoints/summary/buildPointsSummary.tsx"
 import { BuilderImportButton } from "./builderImportButton.tsx"
-import { FinalizeSection } from "./finalizeSection.tsx"
+import type { RunnerWorkbenchMode } from "./runnerWorkbenchConfig.ts"
+import { runnerWorkbenchConfigs } from "./runnerWorkbenchConfig.ts"
 
-// Reputation, Karma, and Finances aren't in builderTabOrder (see editorTabId.ts), so they're
-// omitted here too — this only needs an entry for every tab the Builder actually navigates to.
-const tabComponents: Partial<Record<EditorTabId, FC>> = {
-  [BuilderSectionId.profile]: ProfileBuilderSection,
-  [BuilderSectionId.biology]: BiologyBuilderSection,
-  [BuilderSectionId.attributes]: AttributesBuilderSection,
-  [BuilderSectionId.qualities]: QualitiesBuilderSection,
-  [BuilderSectionId.activeSkills]: ActiveSkillsBuilderSection,
-  [BuilderSectionId.knowledgeSkills]: KnowledgeSkillsBuilderSection,
-  [BuilderSectionId.spells]: SpellsBuilderSection,
-  [BuilderSectionId.adeptPowers]: AdeptPowersBuilderSection,
-  [BuilderSectionId.complexForms]: ComplexFormsBuilderSection,
-  [BuilderSectionId.sprites]: SpritesBuilderSection,
-  [BuilderSectionId.gear]: GearBuilderSection,
-  [BuilderSectionId.contacts]: ContactsBuilderSection,
-  [FINALIZE_TAB_ID]: FinalizeSection,
+interface RunnerWorkbenchContentProps {
+  mode: RunnerWorkbenchMode
 }
 
-export const RunnerBuilderContent: FC = () => {
+export const RunnerWorkbenchContent: FC<RunnerWorkbenchContentProps> = ({ mode }) => {
+  const { tabOrder: modeTabOrder, tabComponents, resetLabel, showBuildPoints } = runnerWorkbenchConfigs[mode]
+
   const [navDrawerOpen, setNavDrawerOpen] = useState(false)
 
   const dispatch = useRunnerStoreDispatch()
   const navigate = useNavigate()
 
   const awakening = useRunnerSelector(BiologySelectors.selectAwakening)
-  const tabOrder = useMemo(() => getVisibleTabOrder(builderTabOrder, awakening), [awakening])
+  const tabOrder = useMemo(() => getVisibleTabOrder(modeTabOrder, awakening), [modeTabOrder, awakening])
 
   const onCancel = () => {
     navigate({ to: "/" })
   }
 
-  const reset = () => {
-    dispatch(BuilderActions.reset())
+  // TODO: Revert does nothing in the Editor yet; it should restore the Runner as it was when the Editor opened.
+  const onReset = () => {
+    if (mode === "builder") dispatch(BuilderActions.reset())
   }
 
   const loadRunner = (runner: RunnerData) => {
@@ -117,9 +86,9 @@ export const RunnerBuilderContent: FC = () => {
             variant="outlined"
             color="warning"
             size="small"
-            onClick={() => reset()}
+            onClick={onReset}
           >
-            Reset
+            {resetLabel}
           </Button>
         </Stack>
       </Stack>
@@ -144,7 +113,7 @@ export const RunnerBuilderContent: FC = () => {
         onSelect={setActiveTab}
       />
 
-      <BuildPointsSummary />
+      {showBuildPoints && <BuildPointsSummary />}
 
       <SwipeSurface onSwipeRightToLeft={nextTab} onSwipeLeftToRight={prevTab}>
         <Stack>

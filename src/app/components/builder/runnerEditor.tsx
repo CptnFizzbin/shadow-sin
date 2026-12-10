@@ -1,16 +1,13 @@
 import type { FC } from "react"
 import { useMemo } from "react"
 
-import { ItemActionsDialogProvider } from "#app/components/entities/items/actions/itemActionsDialogProvider.tsx"
-import { AddItemDialogProvider } from "#app/components/entities/items/dialogs/addItemDialogProvider.tsx"
 import { toJsonValue } from "#common/json/jsonUtils.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
-import { RunnerEntityProvider } from "#state/runner/runnerEntityProvider.tsx"
-import { RunnerStateProvider, createRunnerStateStore } from "#state/runnerState.ts"
+import { createRunnerStateStore } from "#state/runnerState.ts"
 import { LocalStorageProvider } from "#state/storage/providers/localStorageProvider.ts"
 import { toRunnerData } from "#state/toRunnerData.ts"
 
-import { RunnerEditorContent } from "./runnerEditorContent.tsx"
+import { RunnerWorkbench } from "./runnerWorkbench.tsx"
 
 const runnerStorage = LocalStorageProvider.getStorage()
 
@@ -34,15 +31,5 @@ export const RunnerEditor: FC<RunnerEditorProps> = ({ runner }) => {
     })
   }, [runner])
 
-  return (
-    <RunnerStateProvider store={store}>
-      <RunnerEntityProvider>
-        <AddItemDialogProvider>
-          <ItemActionsDialogProvider>
-            <RunnerEditorContent />
-          </ItemActionsDialogProvider>
-        </AddItemDialogProvider>
-      </RunnerEntityProvider>
-    </RunnerStateProvider>
-  )
+  return <RunnerWorkbench mode="editor" store={store} />
 }
