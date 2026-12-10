@@ -25,19 +25,11 @@ export class ItemCardSlotManager extends EntityCardSlotManager {
     return this.find(ItemCardElements.Quantity)
   }
 
-  get damageTrack() {
-    return this.find(ItemCardElements.DamageTrack)
-  }
-
   get subitems() {
     return this.filter(ItemCardElements.Subitem)
   }
 
   get subType() {
     return this.find(ItemCardElements.SubType)
-  }
-
-  get statusIcons() {
-    return this.filter(ItemCardElements.StatusIcon)
   }
 }
