@@ -9,7 +9,7 @@ import type { RunnerData } from "#data/runner/runnerData.ts"
 import { RunnerStoreProvider } from "#state/runner/runnerStoreProvider.tsx"
 import { createRunnerStateStore } from "#state/runnerState.ts"
 
-import { useEditReputationEntryForm } from "./useEditReputationEntryForm.tsx"
+import { useEditReputationEntryDialog } from "./useEditReputationEntryDialog.tsx"
 
 // Fixed so it can be both the ledger entry seeded into the store and the entry the dialog is
 // opened with — the dialog dispatches `editReputationEntry(entry.id, ...)`, so the two must
@@ -22,11 +22,11 @@ const testEntry: ReputationLedgerEntry = {
   timestamp: "2026-01-01T00:00:00Z",
 }
 
-// `useEditReputationEntryForm` only exposes `{ open, outlet }` — this harness stands in for a
+// `useEditReputationEntryDialog` only exposes `{ open, outlet }` — this harness stands in for a
 // real trigger (a row's Edit button) so the dialog it renders can be exercised through the
 // public hook API, same as a consumer would use it.
 const Harness: FC = () => {
-  const dialog = useEditReputationEntryForm()
+  const dialog = useEditReputationEntryDialog()
   return (
     <>
       <button type="button" onClick={() => dialog.open({ entry: testEntry })}>
@@ -53,7 +53,7 @@ function seedLedger(sheet: RunnerData) {
   sheet.reputation.ledger = [testEntry]
 }
 
-describe("EditReputationEntryForm", () => {
+describe("useEditReputationEntryDialog", () => {
   it("pre-fills the form with the entry's current stat, amount, and description", () => {
     // Arrange / Act
     renderHarness(seedLedger)

@@ -17,15 +17,15 @@ import { ReputationDisplay } from "./reputationDisplay.tsx"
 import type { ReputationFilter } from "./reputationLedgerFilters.tsx"
 import { ReputationLedgerFilters } from "./reputationLedgerFilters.tsx"
 import { ReputationLedgerList } from "./reputationLedgerList.tsx"
-import { useAddReputationEntryForm } from "./useAddReputationEntryForm.tsx"
-import { useEditReputationEntryForm } from "./useEditReputationEntryForm.tsx"
+import { useAddReputationEntryDialog } from "./useAddReputationEntryDialog.tsx"
+import { useEditReputationEntryDialog } from "./useEditReputationEntryDialog.tsx"
 
 type AdjustReputationDialogProps = ControlledDialogProps<void>
 
 const AdjustReputationDialog: FC<AdjustReputationDialogProps> = ({ ctrl }) => {
   const dispatch = useRunnerStoreDispatch()
-  const addEntryForm = useAddReputationEntryForm()
-  const editEntryForm = useEditReputationEntryForm()
+  const addEntryDialog = useAddReputationEntryDialog()
+  const editEntryDialog = useEditReputationEntryDialog()
   const confirmDialog = useConfirmDialog()
 
   const [ledgerFilters, setLedgerFilters] = useState<ReputationFilter>({ statTypes: Object.values(ReputationStatType) })
@@ -60,7 +60,7 @@ const AdjustReputationDialog: FC<AdjustReputationDialogProps> = ({ ctrl }) => {
                 <Button
                   size="small"
                   variant="outlined"
-                  onClick={() => addEntryForm.open()}
+                  onClick={() => addEntryDialog.open()}
                 >
                   Add Entry
                 </Button>
@@ -68,7 +68,7 @@ const AdjustReputationDialog: FC<AdjustReputationDialogProps> = ({ ctrl }) => {
 
               <ReputationLedgerList
                 filters={ledgerFilters}
-                onEdit={(entry) => editEntryForm.open({ entry })}
+                onEdit={(entry) => editEntryDialog.open({ entry })}
                 onDelete={(entry) => handleDelete(entry)}
               />
             </Stack>
@@ -82,8 +82,8 @@ const AdjustReputationDialog: FC<AdjustReputationDialogProps> = ({ ctrl }) => {
         </Dialog.Actions>
       </ControlledDialog>
 
-      {addEntryForm.outlet}
-      {editEntryForm.outlet}
+      {addEntryDialog.outlet}
+      {editEntryDialog.outlet}
       {confirmDialog.outlet}
     </>
   )
