@@ -1,43 +1,13 @@
-import ButtonBase from "@mui/material/ButtonBase"
-import Paper from "@mui/material/Paper"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
 import type { FC } from "react"
 
-import type { QualityData } from "#data/qualities/qualityData.ts"
 import { QualitiesSelectors } from "#state/runner/qualities/qualities.selector.ts"
 import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { Label } from "#ui/text/label.tsx"
 
 import { useQualityInfoDialog } from "./dialogs/qualityInfoDialog.tsx"
-
-interface QualityViewerRowProps {
-  quality: QualityData
-  onClick: () => void
-}
-
-const QualityViewerRow: FC<QualityViewerRowProps> = ({ quality, onClick }) => {
-  const { rating } = quality
-  return (
-    <ButtonBase
-      component={Paper}
-      onClick={onClick}
-      aria-label={`View ${quality.name}`}
-      sx={{
-        "paddingX": 1,
-        "paddingY": 0.5,
-        "width": "100%",
-        "textAlign": "left",
-        "&:hover": { bgcolor: "action.hover" },
-      }}
-    >
-      <Typography>
-        {quality.name}
-        {rating !== undefined && ` (Rating ${rating})`}
-      </Typography>
-    </ButtonBase>
-  )
-}
+import { QualityViewerRow } from "./qualityViewerRow.tsx"
 
 export const QualitiesViewerSection: FC = () => {
   const qualities = useRunnerSelector(QualitiesSelectors.selectAll)
