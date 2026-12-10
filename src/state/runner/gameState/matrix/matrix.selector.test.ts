@@ -4,6 +4,7 @@ import { EntityKind } from "#data/entities/entityKind.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import { AccessLevel } from "#data/matrix/accessLevel.ts"
+import type { ActiveProgram } from "#data/matrix/activeProgram.ts"
 import type { KnownNode } from "#data/matrix/knownNode.ts"
 import { NodeType } from "#data/matrix/nodeType.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
@@ -194,5 +195,57 @@ describe.concurrent("MatrixSelectors.selectNodeById", () => {
 
     // Assert
     expect(found).toBeUndefined()
+  })
+})
+
+describe.concurrent("MatrixSelectors.selectAgentHostedAttributes", () => {
+  const hostNode: KnownNode = {
+    kind: EntityKind.matrixNode,
+    id: "host-node",
+    name: "Ares Sales Node",
+    attributes: { system: 4, firewall: 4, response: 5, signal: 3 },
+    nodeType: NodeType.general,
+    accessLevel: AccessLevel.user,
+  }
+
+  const hostedState = (activePrograms: ActiveProgram[], items: ItemData[] = []) => ({
+    runner: runnerDataFactory({ afterBuild: (data) => {
+      data.gameState.matrix = { knownNodes: [hostNode], activePrograms }
+    } }),
+    items: Object.fromEntries(items.map((item) => [item.id, item])),
+  })
+
+  it("reads Response and Signal from the Known Node the Agent is Running on", () => {
+    // Arrange
+    const state = hostedState([{ sourceId: "agent", nodeId: "host-node" }])
+
+    // Act
+    const attributes = MatrixSelectors.selectAgentHostedAttributes(state, { itemId: "agent" })
+
+    // Assert
+    expect(attributes).toEqual({ response: 5, signal: 3 })
+  })
+
+  it("reads Response and Signal from a node one of the Runner's Items presents", () => {
+    // Arrange
+    const commlink = makeDevice("commlink", null, { rating: 4 })
+    const state = hostedState([{ sourceId: "agent", nodeId: "commlink:matrix" }], [commlink])
+
+    // Act
+    const attributes = MatrixSelectors.selectAgentHostedAttributes(state, { itemId: "agent" })
+
+    // Assert
+    expect(attributes).toEqual({ response: 4, signal: 4 })
+  })
+
+  it("is 0 Response and 0 Signal when the Agent isn't Running anywhere", () => {
+    // Arrange
+    const state = hostedState([{ sourceId: "other-program", nodeId: "host-node" }])
+
+    // Act
+    const attributes = MatrixSelectors.selectAgentHostedAttributes(state, { itemId: "agent" })
+
+    // Assert
+    expect(attributes).toEqual({ response: 0, signal: 0 })
   })
 })

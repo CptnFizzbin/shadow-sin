@@ -3,7 +3,7 @@
 > **Status:** In Progress
 >
 > **GitHub Issues / PRs:**
-> #438, #439, #440, #441, #445
+> #438, #439, #440, #441, #443, #445
 
 Player-facing helper tools for managing Matrix presence during a run: an active `MatrixNode`,
 a roster of Known Nodes, running Programs/Agents, and a Matrix Actions cheatsheet — on the
@@ -69,9 +69,9 @@ on the Matrix tab (`knownNodesList.tsx`). The store slice includes `startActiveP
   Agent composes `EntityWithAttrs`/`EntityWithDamage` directly onto the base Item shape, giving it
   its own attribute ratings and Matrix damage track. Agent's `rating` serves as the Skill side of
   its dice pool; System/Firewall are tracked as their own `attributes` values (not derived from
-  `rating`). Its Response/Signal are meant to resolve live from whichever `MatrixNode` currently
-  hosts it as an `ActiveProgram` — that resolver is not yet implemented (see the Open Questions
-  above).
+  `rating`). Its Response/Signal resolve live from whichever `MatrixNode` currently hosts it as an
+  `ActiveProgram` — the node it was started on most recently, when it runs on several — and are 0
+  while it runs nowhere.
 - `RunnerData.gameState` is a brand-new top-level namespace; `gameState.matrix` is its only
   member so far. The migration that adds it also retires the old flat `RunnerData.matrix` node:
   its `{name, system, firewall, response, signal}` become `knownNodes[0]` (Access Level `public`,
@@ -195,6 +195,6 @@ interface AgentData extends ProgramData, EntityWithAttrs, EntityWithDamage {
   tab), ahead of and slightly diverging from the shape sketched above/in #443: it carries a real
   `attributes` bag (`system`/`firewall`) rather than overloading `rating` for every stat, and
   "running Programs on it" is expressed via the existing Attachment mechanism (a Program's
-  `items.parentId` pointing at the Agent) rather than the `ActiveProgram`/Node hosting model. The
-  live Response/Signal-from-hosting-`MatrixNode` resolver described above is **not yet
-  implemented** — still open, tracked by #443.
+  `items.parentId` pointing at the Agent) rather than the `ActiveProgram`/Node hosting model.
+- #443 adds the live Response/Signal resolver: an Agent's card and details show the Response
+  (slowed by the host's Processor Limit) and Signal of the node it's Running on.
