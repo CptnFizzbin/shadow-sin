@@ -27,13 +27,13 @@ export const DiceTrayEdgeControls: FC = () => {
   if (physicalMode) return null
 
   const handleRerollMisses = () => {
-    if (diceTrayApi.store.getState().edgeSpent) return
+    if (edgeSpent) return
     diceTrayApi.rerollMisses()
     dispatch(Actions.edge.setCurrentEdge(currentEdge - 1))
   }
 
   const handleEdge = () => {
-    if (diceTrayApi.store.getState().edgeSpent) return
+    if (edgeSpent) return
     diceTrayApi.rollEdge(maxEdge)
     dispatch(Actions.edge.setCurrentEdge(currentEdge - 1))
   }
