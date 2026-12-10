@@ -37,15 +37,14 @@ import { traditionReducer } from "./tradition/tradition.state.ts"
 
 /**
  * Builds a reducer for a `RunnerData` key that no action ever changes, so `combineReducers` has a
- * leaf for the key without a slice that has no reducers.
+ * leaf for the key.
  *
- * @param initialState - the value the key holds until `RunnerActions.load` replaces the whole state
+ * @param initialState - the value the key holds until the whole state is replaced
  * @returns a reducer that returns its state unchanged
  */
 const constantReducer = <State>(initialState: State): Reducer<State> => (state = initialState) => state
 
-// `name` is derived from `profile` by `nameReducer` below, which overwrites this leaf's output on
-// every dispatch; the leaf only stops `combineReducers` warning about an unexpected `name` key.
+// `name` is derived from `profile` by `nameReducer` below, which overwrites this leaf's output; the leaf only stops `combineReducers` warning about an unexpected `name` key.
 const domainReducer = combineReducers({
   kind: constantReducer<RunnerData["kind"]>(EntityKind.runner),
   id: constantReducer<RunnerData["id"]>(NullUuid),
