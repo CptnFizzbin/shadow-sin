@@ -4,8 +4,7 @@ import Button from "@mui/material/Button"
 import Stack from "@mui/material/Stack"
 import type { ReactNode } from "react"
 
-import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
-
+import type { ControlledDialogProps } from "./controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "./dialog.tsx"
 
 export interface FormDialogProps<TReturn> extends ControlledDialogProps<TReturn> {

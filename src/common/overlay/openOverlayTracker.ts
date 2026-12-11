@@ -1,6 +1,6 @@
 /**
- * App-wide count of currently-open overlays (dialogs, the dice
- * tray, ...). Lets gesture handlers like `SwipeSurface` check "is
+ * App-wide count of currently-open dialogs/overlays (`DialogCtrl`-backed dialogs,
+ * the dice tray, ...). Lets gesture handlers like `SwipeSurface` check "is
  * anything open right now" without needing a dedicated context wired through
  * every route.
  */

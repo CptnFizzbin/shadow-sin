@@ -1,8 +1,7 @@
 import Button from "@mui/material/Button"
 import type { ReactNode } from "react"
 
-import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
-
+import type { ControlledDialogProps } from "./controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "./dialog.tsx"
 
 export interface DetailDialogProps extends ControlledDialogProps<void> {
