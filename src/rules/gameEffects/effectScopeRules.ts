@@ -1,10 +1,20 @@
 import { toArray } from "#common/array/arrayUtils.ts"
 import type { UUID } from "#common/uuid/uuidUtils.ts"
 import type { EffectScope, ScopeRelativeTo } from "#data/gameEffects/effectScope.ts"
+import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import type { ItemCatalog } from "#data/items/itemUtils.ts"
 
 /** Where a GameEffect can land: one of the Runner's Items, by id, or the Runner itself. */
 export type EffectRecipient = UUID | "runner"
+
+/**
+ * The Scope an effect has when it carries none. A `dicePoolMod` modifies a test rolled for an Item instance, so it
+ * defaults to the granting Item itself; every other effect type modifies the Runner's own ratings, so it defaults to
+ * the Runner.
+ */
+export function getDefaultScope(effectType: string): EffectScope | undefined {
+  return effectType === GameEffectType.dicePoolMod ? undefined : { relativeTo: "runner" }
+}
 
 /** The Item's parent, when it has one in `items`. A parent missing from `items` makes the Item a root. */
 function getParentId(items: ItemCatalog, itemId: UUID): UUID | undefined {

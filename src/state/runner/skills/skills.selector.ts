@@ -8,12 +8,12 @@ import type { DiceGroup } from "#rules/dicePool/diceGroup.tsx"
 import { ratingDiceGroup } from "#rules/dicePool/diceGroup.tsx"
 import { DicePoolFormulas } from "#rules/dicePool/dicePoolFormulas.ts"
 import { specializationCoversPoolSubTarget } from "#rules/magic/poolSubTargetSpecialization.ts"
-import type { RatingBreakdown, RatingModifier } from "#rules/ratings/ratingFormulas.ts"
+import type { RatingBreakdown, RatingModifier, SourcedGameEffect } from "#rules/ratings/ratingFormulas.ts"
 import { RatingFormulas } from "#rules/ratings/ratingFormulas.ts"
 import { SRC } from "#rules/systemValues/systemValues.ts"
 import { createMemoizedSelector } from "#state/reselect/selectorUtils.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
-import { SourcedGameEffectSelectors } from "#state/runner/gameEffects/gameEffects.selector.ts"
+import { GameEffectSelectors } from "#state/runner/gameEffects/useGameEffects.ts"
 import { SelectorOptions } from "#state/runner/selectorOptions.ts"
 import { ViewerStateSelectors } from "#state/runner/viewerSelector.ts"
 
@@ -77,9 +77,17 @@ export namespace SkillsSelectors {
   export const selectValue = (state: { entity: object }, { skillName }: { skillName: SkillKey }): number =>
     selectRawValue(state, { skill: skillName })
 
+  /** The GameEffects reaching the Runner, named after their sources — the Runner is what skills belong to. */
+  const selectRunnerSourcedEffects = createMemoizedSelector(
+    (state: Parameters<typeof GameEffectSelectors.selectAppliedTo>[0]) =>
+      GameEffectSelectors.selectAppliedTo(state, { appliedTo: "runner" }),
+    (appliedEffects): SourcedGameEffect[] =>
+      appliedEffects.map((effect) => ({ sourceName: effect.sourceName, effect })),
+  )
+
   const selectModifiers = createMemoizedSelector(
     ViewerStateSelectors.selectEntity,
-    SourcedGameEffectSelectors.selectAll,
+    selectRunnerSourcedEffects,
     SelectorOptions.skill,
     (entity, sourcedEffects, skill): RatingModifier[] =>
       // GameEffects belong to the Runner, so they only modify the Runner's own skills.
@@ -107,7 +115,7 @@ export namespace SkillsSelectors {
    */
   export const selectSpecializationBreakdown = createMemoizedSelector(
     ViewerStateSelectors.selectEntity,
-    SourcedGameEffectSelectors.selectAll,
+    selectRunnerSourcedEffects,
     SelectorOptions.skill,
     SelectorOptions.specialization,
     (entity, sourcedEffects, skill, specialization): RatingBreakdown | undefined => {

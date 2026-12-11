@@ -498,7 +498,7 @@ describe("GameEffectSelectors.selectGrantedBy", () => {
     )
 
     // Assert
-    expect(effects).toEqual([{ type: GameEffectType.initiativeBonus, value: 1, sourceId: booster.id }])
+    expect(effects).toEqual([{ type: GameEffectType.initiativeBonus, value: 1, sourceId: booster.id, sourceName: "Synaptic Booster" }])
   })
 
   it("returns only the effects of the source asked for", () => {
@@ -532,7 +532,7 @@ describe("GameEffectSelectors.selectGrantedBy", () => {
     )
 
     // Assert
-    expect(effects).toEqual([{ type: GameEffectType.attrMod, target: AttributeKey.logic, value: 1, sourceId: qualityId }])
+    expect(effects).toEqual([{ type: GameEffectType.attrMod, target: AttributeKey.logic, value: 1, sourceId: qualityId, sourceName: "Analytical Mind" }])
   })
 
   it("returns nothing for an id no source has", () => {
@@ -601,8 +601,28 @@ describe("GameEffectSelectors.selectAppliedTo", () => {
     const onRunner = GameEffectSelectors.selectAppliedTo(state, { appliedTo: "runner" })
 
     // Assert
-    expect(onPistol).toEqual([{ ...smartLinkBonus, sourceId: pistol.id }])
+    expect(onPistol).toEqual([{ ...smartLinkBonus, sourceId: pistol.id, sourceName: "Pistol" }])
     expect(onRunner).toEqual([])
+  })
+
+  it("lands an Item's non-dicePoolMod effect with no Scope on the Runner", () => {
+    // Arrange
+    const [skillwire] = createItem({
+      name: "Skillwire",
+      itemType: ItemType.implant,
+      state: ItemState.implanted,
+      effects: [{ type: GameEffectType.skillMod, target: "pistols", value: 1 }],
+    })
+    const sheet = runnerDataFactory({ items: createItemMap([skillwire]) })
+    const state = { runner: sheet, items: getItemCatalog(sheet) }
+
+    // Act
+    const onRunner = GameEffectSelectors.selectAppliedTo(state, { appliedTo: "runner" })
+    const onSkillwire = GameEffectSelectors.selectAppliedTo(state, { appliedTo: skillwire.id })
+
+    // Assert
+    expect(onRunner).toEqual([expect.objectContaining({ type: GameEffectType.skillMod, sourceId: skillwire.id })])
+    expect(onSkillwire).toEqual([])
   })
 
   it("lands an Item's effect scoped to the Runner on the Runner", () => {
