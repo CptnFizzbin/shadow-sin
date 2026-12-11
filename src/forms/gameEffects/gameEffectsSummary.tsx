@@ -29,13 +29,15 @@ export function getEffectLabel(effect: GameEffectData): string {
 interface GameEffectsSummaryProps {
   effects: GameEffectData[]
   onChange: (effects: GameEffectData[]) => void
+  /** Whether the effects belong to an Item; any other source can only reach the whole Runner. */
+  attachedToItem?: boolean
 }
 
-export const GameEffectsSummary: FC<GameEffectsSummaryProps> = ({ effects, onChange }) => {
+export const GameEffectsSummary: FC<GameEffectsSummaryProps> = ({ effects, onChange, attachedToItem = false }) => {
   const gameEffectsDialog = useGameEffectsDialog()
 
   const handleOpenDialog = async () => {
-    const result = await gameEffectsDialog.open({ initialEffects: effects })
+    const result = await gameEffectsDialog.open({ initialEffects: effects, attachedToItem })
 
     if (result) {
       onChange(result)

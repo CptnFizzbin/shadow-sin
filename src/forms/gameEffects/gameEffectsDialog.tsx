@@ -5,36 +5,36 @@ import { RiAddLine } from "@remixicon/react"
 import type { FC } from "react"
 import { Fragment, useState } from "react"
 
-import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import type { GameEffectData } from "#data/gameEffects/gameEffectData.ts"
-import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
-import { getDefaultTarget } from "#data/gameEffects/gameEffectUtils.ts"
 import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
 import { useDialog } from "#ui/dialog/useDialog.tsx"
 
 import { GameEffectRow } from "./gameEffectRow.tsx"
+import { useGameEffectWizardDialog } from "./gameEffectWizard.tsx"
 
 interface GameEffectsDialogProps extends ControlledDialogProps<GameEffectData[]> {
   initialEffects: GameEffectData[]
+  /** Whether the effects belong to an Item; any other source can only reach the whole Runner. */
+  attachedToItem: boolean
 }
 
 const GameEffectsDialog: FC<GameEffectsDialogProps> = ({
   ctrl,
   initialEffects,
+  attachedToItem,
 }) => {
   const [effects, setEffects] = useState<GameEffectData[]>(initialEffects)
+  const wizardDialog = useGameEffectWizardDialog()
 
-  const handleAdd = () => {
-    const defaultTarget = getDefaultTarget(GameEffectType.attrMod) ?? AttributeKey.body
-    setEffects([
-      ...effects,
-      {
-        type: GameEffectType.attrMod,
-        target: defaultTarget,
-        value: 0,
-      },
-    ])
+  const handleAdd = async () => {
+    const created = await wizardDialog.open({ initialEffect: null, attachedToItem })
+    if (created) setEffects((current) => [...current, created])
+  }
+
+  const handleEdit = async (index: number) => {
+    const edited = await wizardDialog.open({ initialEffect: effects[index], attachedToItem })
+    if (edited) setEffects((current) => current.map((existing, i) => (i === index ? edited : existing)))
   }
 
   const handleChange = (index: number, updated: GameEffectData) => {
@@ -62,6 +62,7 @@ const GameEffectsDialog: FC<GameEffectsDialogProps> = ({
             {index > 0 && <Divider />}
             <GameEffectRow
               effect={effect}
+              onEdit={() => handleEdit(index)}
               onChange={(updated) => handleChange(index, updated)}
               onRemove={() => handleRemove(index)}
             />
@@ -76,6 +77,8 @@ const GameEffectsDialog: FC<GameEffectsDialogProps> = ({
         >
           Add Effect
         </Button>
+
+        {wizardDialog.outlet}
       </Dialog.Content>
       <Dialog.Actions>
         <Button onClick={() => ctrl.close()}>Cancel</Button>
