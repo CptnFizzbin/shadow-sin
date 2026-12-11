@@ -2,8 +2,8 @@ import { useTheme } from "@mui/material/styles"
 import useMediaQuery from "@mui/material/useMediaQuery"
 import type { FC } from "react"
 
+import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
-import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
 
 import { ManageKarmaActions } from "./manageKarmaActions.tsx"
 import { ManageKarmaMenu } from "./manageKarmaMenu.tsx"

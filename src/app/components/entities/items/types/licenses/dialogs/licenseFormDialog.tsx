@@ -8,8 +8,8 @@ import type { SinData } from "#data/items/sinData.ts"
 import { isSinData } from "#data/items/sinData.ts"
 import { useLicenseForm } from "#forms/items/types/licenses/useLicenseForm.tsx"
 import { getLicenseCost } from "#rules/items/licenseUtils.ts"
-import type { AnyDialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
-import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
+import type { AnyDialogCtrl } from "#ui/dialog/dialogCtrl.ts"
+import { useDialog } from "#ui/dialog/useDialog.tsx"
 
 interface LicenseFormDialogProps {
   ctrl: AnyDialogCtrl

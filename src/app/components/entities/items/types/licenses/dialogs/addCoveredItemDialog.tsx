@@ -15,9 +15,9 @@ import { isItemLicensed, isLicenseQuickBuyEligible } from "#rules/items/licenseU
 import { useGearFilter } from "#state/runner/items/gearHooks.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
+import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
-import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
-import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "#ui/dialog/useDialog.tsx"
 
 interface AddCoveredItemDialogProps extends ControlledDialogProps<boolean> {
   license: LicenseData

@@ -1,5 +1,5 @@
 import type { ReputationLedgerEntry } from "#data/reputation/reputationLedgerEntry.ts"
-import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "#ui/dialog/useDialog.tsx"
 
 import { ReputationEntryForm } from "./reputationEntryForm.tsx"
 

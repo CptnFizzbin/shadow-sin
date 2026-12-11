@@ -7,7 +7,7 @@ import type { ItemData } from "#data/items/itemData.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import { itemDefaults, useItemForm } from "#forms/items/useItemForm.tsx"
 import { renderInBuilder } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
+import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 
 import type { ItemDialogProps } from "./itemDialog.tsx"
 import { ItemDialog } from "./itemDialog.tsx"

@@ -6,7 +6,7 @@ import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import type { ActiveSkillData } from "#data/skills/activeSkillData.ts"
 import { SkillKey } from "#data/skills/skillKey.ts"
 import { renderWithProviders } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
+import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 
 import { ActiveSkillFormDialog } from "./activeSkillFormDialog.tsx"
 

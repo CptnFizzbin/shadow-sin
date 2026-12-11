@@ -10,9 +10,9 @@ import type { FocusData } from "#data/items/magicalData.ts"
 import type { SpellData } from "#data/magic/spellData.ts"
 import { SpellSustainTarget } from "#data/magic/spellData.ts"
 import { hasSpellEffects } from "#rules/magic/spellSustaining.ts"
+import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
-import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
-import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "#ui/dialog/useDialog.tsx"
 
 /** How a Spell is to be sustained: who it's on, and the Sustaining Focus holding it (`null` for the caster). */
 interface SustainSpellChoice {

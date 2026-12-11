@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest"
 import { ItemType } from "#data/items/itemType.ts"
 import type { ProgramData } from "#data/items/programData.ts"
 import { fillNameAndClickSave, renderInBuilder } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
+import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 
 import { ProgramFormDialog } from "./programFormDialog.tsx"
 

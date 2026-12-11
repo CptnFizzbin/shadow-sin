@@ -1,7 +1,7 @@
 import type { ParsedLocation } from "@tanstack/react-router"
 import { describe, expect, it } from "vitest"
 
-import { dialogBackGuardState } from "@cptn-fizzbin/dialog-ctrl"
+import { dialogBackGuardState } from "#ui/dialog/dialogBackGuard.ts"
 
 import { createDialogAwareScrollRestoration } from "./dialogAwareScrollRestoration.ts"
 

@@ -5,8 +5,8 @@ import { SinRatingField } from "#app/components/entities/items/types/licenses/si
 import type { SinData } from "#data/items/sinData.ts"
 import { useSinForm } from "#forms/items/types/licenses/useSinForm.tsx"
 import { getRandomSinName, getSinCost } from "#rules/items/sinUtils.ts"
-import type { AnyDialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
-import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
+import type { AnyDialogCtrl } from "#ui/dialog/dialogCtrl.ts"
+import { useDialog } from "#ui/dialog/useDialog.tsx"
 
 interface SinFormDialogProps {
   ctrl: AnyDialogCtrl

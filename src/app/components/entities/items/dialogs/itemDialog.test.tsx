@@ -10,7 +10,7 @@ import { ItemType } from "#data/items/itemType.ts"
 import { itemDefaults, useItemForm } from "#forms/items/useItemForm.tsx"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { fillNameAndClickSave, renderInBuilder, renderWithProviders } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
+import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 
 import type { ItemDialogProps } from "./itemDialog.tsx"
 import { ItemDialog } from "./itemDialog.tsx"

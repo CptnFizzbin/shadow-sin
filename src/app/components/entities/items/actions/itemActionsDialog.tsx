@@ -22,10 +22,10 @@ import { getItemState } from "#rules/items/itemStateRules.ts"
 import { useEditorMode } from "#state/editor/editorMode.tsx"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
 import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
+import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
+import { useDialog } from "#ui/dialog/useDialog.tsx"
 import { Icons } from "#ui/icons/icons.ts"
-import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
-import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 
 import { getItemActions, getItemStateDisplayLabel, ItemAction } from "./itemActions.ts"
 

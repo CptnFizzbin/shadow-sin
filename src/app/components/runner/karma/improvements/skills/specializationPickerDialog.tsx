@@ -9,9 +9,9 @@ import MuiTextField from "@mui/material/TextField"
 import type { FC } from "react"
 import { useState } from "react"
 
+import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
-import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
-import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "#ui/dialog/useDialog.tsx"
 
 const CUSTOM_SENTINEL = "__custom__"
 

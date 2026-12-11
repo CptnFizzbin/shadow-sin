@@ -1,7 +1,7 @@
 import type { FC } from "react"
 
-import type { AnyDialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
-import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
+import type { AnyDialogCtrl } from "#ui/dialog/dialogCtrl.ts"
+import { useDialog } from "#ui/dialog/useDialog.tsx"
 
 import type { AddItemSelection } from "./addItemSelection.ts"
 import { AddItemTypeDialogContent } from "./addItemTypeDialogContent.tsx"

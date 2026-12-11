@@ -8,9 +8,9 @@ import type { LoanData } from "#data/finances/loanData.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
 import { useConfirmDialog } from "#ui/dialog/confirmDialog.tsx"
+import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
-import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
-import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "#ui/dialog/useDialog.tsx"
 
 /** How the Loan dialog closed: `"removed"` when the Player deleted the Loan. */
 type LoanDialogResult = "saved" | "removed"

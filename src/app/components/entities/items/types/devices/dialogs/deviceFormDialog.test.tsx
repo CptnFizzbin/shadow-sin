@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest"
 import type { AnyDeviceData } from "#data/items/deviceData.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import { fillNameAndClickSave, renderInBuilder } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
+import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 
 import { DeviceFormDialog } from "./deviceFormDialog.tsx"
 

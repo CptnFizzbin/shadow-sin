@@ -9,7 +9,7 @@ import type { LicenseData } from "#data/items/licenseData.ts"
 import type { SinData } from "#data/items/sinData.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import { renderInBuilder, renderWithProviders } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
+import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 
 const restrictedArmor: ArmorData = {
   kind: EntityKind.item,

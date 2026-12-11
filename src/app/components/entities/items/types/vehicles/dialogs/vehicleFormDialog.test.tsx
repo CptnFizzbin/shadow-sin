@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import type { VehicleData } from "#data/items/vehicleData.ts"
 import { renderInBuilder } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
+import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 
 import { VehicleFormDialog } from "./vehicleFormDialog.tsx"
 

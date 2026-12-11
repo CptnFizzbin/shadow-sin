@@ -3,9 +3,9 @@ import type { FC } from "react"
 import { QualityFormFields } from "#app/components/runner/sections/qualities/viewer/form/qualityFormFields.tsx"
 import type { QualityData } from "#data/qualities/qualityData.ts"
 import { useQualityForm } from "#forms/qualities/useQualityForm.ts"
+import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { FormDialog } from "#ui/dialog/formDialog.tsx"
-import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
-import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "#ui/dialog/useDialog.tsx"
 
 interface QualityFormDialogProps extends ControlledDialogProps<QualityData> {
   quality?: QualityData

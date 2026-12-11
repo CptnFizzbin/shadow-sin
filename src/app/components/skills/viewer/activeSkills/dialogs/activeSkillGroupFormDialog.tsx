@@ -13,10 +13,10 @@ import type { SkillGroupData } from "#data/skills/skillGroupData.ts"
 import { SkillGroupKey } from "#data/skills/skillGroupKey.ts"
 import { getSkillsInGroup } from "#data/skills/skillGroupUtils.ts"
 import { SkillGroupRatingMax } from "#data/skills/skillUtils.ts"
+import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
+import { useDialog } from "#ui/dialog/useDialog.tsx"
 import { CounterInput } from "#ui/form/inputs/counter/counterInput.tsx"
-import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
-import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 
 interface ActiveSkillGroupFormDialogProps extends ControlledDialogProps<SkillGroupData> {
   group?: SkillGroupData

@@ -9,7 +9,7 @@ import { ItemType } from "#data/items/itemType.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import { getItemCatalog } from "#data/runner/runnerData.ts"
 import { renderWithProviders } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
+import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 
 import { CredstickDialog } from "./credstickDialog.tsx"
 
