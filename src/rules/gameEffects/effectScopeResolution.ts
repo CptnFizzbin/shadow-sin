@@ -47,10 +47,6 @@ function resolvePositionIds(items: ItemCatalog, sourceId: string, relativeTo: No
   }
 }
 
-/**
- * The Item ids a Scope reaches, measured from the granting Item. `relation` widens the position
- * to its ancestors or descendants, keeping the position itself.
- */
 function resolveItemIds(items: ItemCatalog, sourceId: string, scope: EffectScope): Set<string> {
   const relativeTo = scope.relativeTo ?? "self"
   const reachedIds = new Set(resolvePositionIds(items, sourceId, relativeTo))
@@ -69,14 +65,15 @@ function resolveItemIds(items: ItemCatalog, sourceId: string, scope: EffectScope
  * Whether a GameEffect granted by `sourceId` lands on `target`.
  *
  * With no `scope`, an effect reaches only its granting Item. A source that isn't an Item in
- * `items` (a Quality, Spell, Complex Form, or Power) has no place in the Item tree, so its effects
- * always start from the Runner whatever its `scope` says. The Runner is reached by
+ * `items` (a Quality, Spell, Complex Form, or Power) always has its `relativeTo` treated as
+ * `"runner"`; its `relation` and `itemType` still apply. The Runner is reached by
  * `relativeTo: "runner"` and never by an effect narrowed with `itemType`.
  *
  * @param items - every Item the Runner owns, keyed by id
  * @param sourceId - id of the Quality, Item, Spell, Complex Form, or Power granting the effect
  * @param scope - the effect's own Scope, if it has one
  * @param target - an Item id, or `"runner"`
+ * @returns whether the effect applies to `target`
  */
 export function effectScopeReaches(
   items: ItemCatalog,
@@ -99,7 +96,14 @@ export function effectScopeReaches(
   return matchesItemType && resolveItemIds(items, sourceId, effectiveScope).has(target)
 }
 
-/** The effects that land on `target` once each one's Scope is resolved against `items`. */
+/**
+ * Keeps the effects whose Scope reaches `target`.
+ *
+ * @param items - every Item the Runner owns, keyed by id
+ * @param effects - effects tagged with the id of the source granting each
+ * @param target - an Item id, or `"runner"`
+ * @returns the effects that apply to `target`, in their original order
+ */
 export function filterEffectsAppliedTo<TEffect extends TaggedGameEffect>(
   items: ItemCatalog,
   effects: TEffect[],

@@ -60,7 +60,6 @@ describe("effectScopeReaches", () => {
     // Arrange
     const { reached } = makeTree()
 
-    // Act / Assert
     expect(reached(undefined)).toEqual(["self"])
     expect(reached({})).toEqual(["self"])
   })
@@ -161,7 +160,7 @@ describe("effectScopeReaches", () => {
     expect(result.toSorted()).toEqual(["grandchild", "other", "self", "uncle"])
   })
 
-  it("restricts a non-Item source to the Runner whatever its relativeTo says", () => {
+  it("treats a non-Item source as relative to the Runner whatever its relativeTo says", () => {
     // Arrange
     const { items, ids } = makeTree()
 
@@ -178,7 +177,6 @@ describe("effectScopeReaches", () => {
     // Arrange
     const { items, ids } = makeTree()
 
-    // Act / Assert
     expect(effectScopeReaches(items, "spell-id", undefined, "runner")).toBe(true)
     expect(effectScopeReaches(items, "spell-id", undefined, ids.self)).toBe(false)
   })
