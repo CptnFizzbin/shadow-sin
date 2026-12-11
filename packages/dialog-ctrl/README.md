@@ -9,7 +9,8 @@ if (confirmed) deleteItem()
 ```
 
 The package is headless. It manages open state, results, remounting and browser-back handling, and leaves the dialog
-UI to you: any modal component that takes an `open` flag and an `onClose` callback works.
+UI to you: any modal component that takes an `open` flag and an `onClose` callback works. There is no provider to
+mount and nothing to configure; install it and call the hooks.
 
 **Requires:** React 19.
 
@@ -127,12 +128,11 @@ Escape dismissal, or a function to replace the default `ctrl.close()`. The packa
 
 ## Browser back button
 
-Make the back button close the topmost open dialog instead of leaving the page:
+Dialogs opened through `useDialogProps` close on the browser's back button with no setup. The hook adds a history
+entry while the dialog is open and removes it again however the dialog closes. With nested dialogs, back closes only
+the topmost.
 
-1. Wrap your app in `DialogHistoryProvider`, passing a `DialogHistory` adapter for your router. The package doesn't
-   ship one. An adapter implements `push(state)`, `back()` and `subscribeToBack(listener)`, and its identity must stay
-   stable between renders.
-2. Call `useCloseOnBrowserBack(open, onClose)` in your dialog component.
+A modal component of your own gets the same behavior from one line:
 
 ```tsx
 function Modal({ open, onClose, children }: ModalProps) {
@@ -141,12 +141,17 @@ function Modal({ open, onClose, children }: ModalProps) {
 }
 ```
 
-The hook adds a history entry while the dialog is open and removes it again however the dialog closes. With nested
-dialogs, back closes only the topmost. Outside a `DialogHistoryProvider`, or when `onClose` is `undefined`, the hook
-does nothing.
+Passing `undefined` as `onClose` opts that dialog out.
 
-If your router restores scroll position on navigation, use `isDialogBackGuardState(state)` to recognise the
-dialog entries and skip restoring for them. `dialogBackGuardState` is the state those entries carry.
+### With a router
+
+By default the dialogs use `window.history` directly. If a router owns your history, give the library an adapter so
+the router sees the dialog entries as its own: wrap your app in `DialogHistoryProvider` with a `DialogHistory`
+(`push(state)`, `back()` and `subscribeToBack(listener)`). The package ships no router adapters, and the adapter's
+identity must stay stable between renders.
+
+If your router restores scroll position on navigation, use `isDialogBackGuardState(state)` to recognise the dialog
+entries and skip restoring for them. `dialogBackGuardState` is the state those entries carry.
 
 ## Open-dialog notifications
 

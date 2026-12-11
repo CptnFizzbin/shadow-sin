@@ -1,0 +1,44 @@
+import type { DialogHistory } from "./dialogHistory.tsx"
+
+const positionKey = "dialogHistoryPosition"
+
+const positionOf = (state: unknown): number => {
+  if (typeof state === "object" && state !== null && positionKey in state && typeof state[positionKey] === "number") {
+    return state[positionKey]
+  }
+  return 0
+}
+
+/**
+ * Builds a `DialogHistory` on the browser's own `window.history`, for apps with no router that
+ * owns the history.
+ *
+ * @returns a history adapter; every call yields an independent adapter
+ */
+export function createBrowserHistory(): DialogHistory {
+  const listeners = new Set<() => void>()
+  let knownPosition = positionOf(window.history.state)
+
+  const handlePopState = () => {
+    const position = positionOf(window.history.state)
+    const steppedBackOne = position === knownPosition - 1
+    knownPosition = position
+    if (steppedBackOne) for (const listener of listeners) listener()
+  }
+
+  return {
+    push: (state) => {
+      knownPosition = positionOf(window.history.state) + 1
+      window.history.pushState({ ...state, [positionKey]: knownPosition }, "")
+    },
+    back: () => window.history.back(),
+    subscribeToBack: (listener) => {
+      if (listeners.size === 0) window.addEventListener("popstate", handlePopState)
+      listeners.add(listener)
+      return () => {
+        listeners.delete(listener)
+        if (listeners.size === 0) window.removeEventListener("popstate", handlePopState)
+      }
+    },
+  }
+}

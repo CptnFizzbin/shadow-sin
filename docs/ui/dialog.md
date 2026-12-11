@@ -254,10 +254,9 @@ automatically on every `open()` call (the outlet always renders fresh).
 - Every dialog renders at its caller's real position in the tree — React context (`CharacterSheetProvider`, etc.)
   propagates normally with no provider or scoping to set up.
 - **Browser back button**: any dismissable dialog (a `ControlledDialog` without `onClose={false}`, or a raw `Dialog`
-  given an `onClose`) closes when the user presses back, as long as it renders below
-  a `DialogHistoryProvider` (`@cptn-fizzbin/dialog-ctrl`). The dialog never touches the router itself; the app
-  supplies a router-backed history at its root. Outside a provider, such as in a bare component test, the back
-  button is ignored. With dialogs open on top of each other, back closes only the topmost one.
+  given an `onClose`) closes when the user presses back, The dialog never
+  touches the router itself; the app supplies a router-backed history at its root through a `DialogHistoryProvider`
+  (`@cptn-fizzbin/dialog-ctrl`). Without a provider, such as in a bare component test, dialogs use `window.history`. With dialogs open on top of each other, back closes only the topmost one.
 - **`onClosed` vs `onClose`**: `onClose` triggers the close animation; `onClosed` fires after it finishes. Dialogs from
   `useDialog` remount on every `open()`, so they never reset their own form state in `onClosed`; use it only for
   cleanup outside the dialog (e.g. navigating back to a hub).

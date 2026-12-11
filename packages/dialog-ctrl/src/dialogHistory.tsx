@@ -1,6 +1,8 @@
 import type { FC, PropsWithChildren } from "react"
 import { createContext, useContext } from "react"
 
+import { createBrowserHistory } from "./browserHistory.ts"
+
 /**
  * The slice of the browser history that dialogs use to close on the browser's back button.
  * The app supplies an implementation through `DialogHistoryProvider`.
@@ -28,8 +30,8 @@ export interface DialogHistory {
 const DialogHistoryContext = createContext<DialogHistory | undefined>(undefined)
 
 /**
- * Supplies the history that dialogs below it use to close on the browser's back button. Without
- * one, dialogs don't react to the back button.
+ * Supplies the history that dialogs below it use to close on the browser's back button. Needed
+ * only when a router owns the browser history; without one, dialogs use `window.history`.
  *
  * @param history - the history adapter; keep its identity stable, since every open dialog
  *   re-registers when it changes
@@ -41,5 +43,15 @@ export const DialogHistoryProvider: FC<PropsWithChildren<{ history: DialogHistor
   <DialogHistoryContext value={history}>{children}</DialogHistoryContext>
 )
 
-/** The nearest `DialogHistoryProvider`'s history, or `undefined` outside one. */
-export const useDialogHistory = (): DialogHistory | undefined => useContext(DialogHistoryContext)
+let browserHistory: DialogHistory | undefined
+
+/**
+ * The nearest `DialogHistoryProvider`'s history, or one on `window.history` outside a provider.
+ * `undefined` where there is no `window`.
+ */
+export const useDialogHistory = (): DialogHistory | undefined => {
+  const provided = useContext(DialogHistoryContext)
+  if (provided) return provided
+  if (typeof window === "undefined") return undefined
+  return (browserHistory ??= createBrowserHistory())
+}

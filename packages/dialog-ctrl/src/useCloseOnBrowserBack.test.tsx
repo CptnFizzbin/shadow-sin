@@ -69,7 +69,7 @@ describe("useCloseOnBrowserBack", () => {
     expect(history.back).not.toHaveBeenCalled()
   })
 
-  it("does nothing outside a DialogHistoryProvider", () => {
+  it("guards on window.history outside a DialogHistoryProvider", () => {
     // Arrange
     const historyLength = window.history.length
 
@@ -78,6 +78,6 @@ describe("useCloseOnBrowserBack", () => {
 
     // Assert
     expect(screen.getByText("open")).toBeTruthy()
-    expect(window.history.length).toBe(historyLength)
+    expect(window.history.length).toBe(historyLength + 1)
   })
 })

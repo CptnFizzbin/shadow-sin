@@ -110,9 +110,8 @@ const guardStackFor = (history: DialogHistory): GuardStack => {
  * nested inside each other, the back button closes only the topmost one.
  *
  * No-ops when `onClose` is undefined — those dialogs already opt out of
- * backdrop/Escape dismissal, so back-button dismissal is skipped too. Also
- * no-ops outside a `DialogHistoryProvider` (e.g. in component tests rendered
- * without one).
+ * backdrop/Escape dismissal, so back-button dismissal is skipped too. Uses
+ * `window.history` unless a `DialogHistoryProvider` supplies another history.
  */
 export function useCloseOnBrowserBack(open: boolean, onClose: (() => void) | undefined): void {
   const history = useDialogHistory()
