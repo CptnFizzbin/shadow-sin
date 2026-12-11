@@ -180,3 +180,105 @@ describe("DialogCtrl reporting to a DialogManager", () => {
     expect(events).toEqual(["opened", "closed"])
   })
 })
+
+describe.concurrent("DialogCtrl opened twice", () => {
+  it("resolves the first open() with undefined and the second with the close value", async () => {
+    // Arrange
+    const ctrl = new DialogCtrl<string>()
+    const first = ctrl.open()
+    const second = ctrl.open()
+
+    // Act
+    ctrl.close("answer")
+
+    // Assert
+    await expect(first).resolves.toBeUndefined()
+    await expect(second).resolves.toBe("answer")
+  })
+
+  it("resolves the first open() immediately, without waiting for close()", async () => {
+    // Arrange
+    const ctrl = new DialogCtrl<string>()
+    const first = ctrl.open()
+
+    // Act
+    ctrl.open()
+
+    // Assert
+    await expect(first).resolves.toBeUndefined()
+  })
+
+  it("keeps the dialog open, with no change notification, when open() repeats", () => {
+    // Arrange
+    const ctrl = new DialogCtrl<void>()
+    ctrl.open()
+    let notifications = 0
+    ctrl.store.subscribe(() => notifications++)
+
+    // Act
+    ctrl.open()
+
+    // Assert
+    expect(ctrl.store.getState().open).toBe(true)
+    expect(notifications).toBe(0)
+  })
+
+  it("discards a value saved for the first open() when the second open() starts", async () => {
+    // Arrange
+    const ctrl = new DialogCtrl<string>()
+    ctrl.open()
+    ctrl.save("stale")
+
+    // Act
+    const second = ctrl.open()
+    ctrl.close()
+
+    // Assert
+    await expect(second).resolves.toBeUndefined()
+  })
+
+  it("counts the dialog once, and releases it with a single close()", () => {
+    // Arrange
+    const manager = new DialogManager()
+    const ctrl = new DialogCtrl<void>(manager)
+
+    // Act
+    ctrl.open()
+    ctrl.open()
+    const countWhileOpen = manager.getOpenCount()
+    ctrl.close()
+
+    // Assert
+    expect(countWhileOpen).toBe(1)
+    expect(manager.getOpenCount()).toBe(0)
+  })
+
+  it("can be opened again after closing, with a fresh result each time", async () => {
+    // Arrange
+    const ctrl = new DialogCtrl<string>()
+    const firstRound = ctrl.open()
+    ctrl.close("one")
+
+    // Act
+    const secondRound = ctrl.open()
+    ctrl.close("two")
+
+    // Assert
+    await expect(firstRound).resolves.toBe("one")
+    await expect(secondRound).resolves.toBe("two")
+  })
+
+  it("result() follows the latest open()", async () => {
+    // Arrange
+    const ctrl = new DialogCtrl<string>()
+    ctrl.open()
+    const second = ctrl.open()
+
+    // Act
+    ctrl.close("latest")
+
+    // Assert
+    expect(ctrl.result()).toBe(second)
+    await expect(ctrl.result()).resolves.toBe("latest")
+  })
+})
