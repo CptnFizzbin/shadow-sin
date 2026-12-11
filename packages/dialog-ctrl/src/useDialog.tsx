@@ -1,35 +1,36 @@
-import type { FC, ReactNode } from "react"
-import { Fragment, useEffect, useId, useRef, useState } from "react"
+import type { ReactNode } from "react"
+import { useEffect, useId, useRef, useState, Fragment } from "react"
 
-import type { AnyDialogCtrl, DialogCtrl } from "./dialogCtrl.ts"
-import { useCtrlInstance } from "./useDialogCtrl.ts"
+import { DialogCtrl } from "./dialogCtrl.ts"
+import { useDialogManager } from "./dialogManager.tsx"
 
-interface DialogInstance<TProps> {
+interface DialogInstance<TReturn, TProps> {
   key: number
+  ctrl: DialogCtrl<TReturn>
   props: TProps
 }
 
 /**
  * Rendered by `useDialog` as its `outlet`. Because it sits in the opener's own JSX, it unmounts
- * with the opener, which is when a dialog left open stops counting as open.
+ * with the opener, which is when dialogs left open stop counting as open.
  */
-const DialogOutlet: FC<{ ctrl: AnyDialogCtrl, children: ReactNode }> = ({ ctrl, children }) => {
-  useEffect(() => () => ctrl.dispose(), [ctrl])
+function DialogOutlet<TReturn>({ ctrls, children }: { ctrls: ReadonlySet<DialogCtrl<TReturn>>, children: ReactNode }) {
+  useEffect(() => () => {
+    for (const ctrl of ctrls) ctrl.dispose()
+  }, [ctrls])
   return children
 }
 
 /**
- * Foundation for reusable `use*Dialog()` hooks. Creates one `ctrl` (reused across
- * every `open()` call) and returns `{ open, outlet }` — `outlet` is a node the
- * caller renders once, anywhere in its own JSX, alongside whatever triggers
- * `open(props)`. When the caller unmounts, `outlet` unmounts with it and a dialog still open
- * stops counting as open.
+ * Foundation for reusable `use*Dialog()` hooks. Returns `{ open, outlet }` — `outlet` is a node the
+ * caller renders once, anywhere in its own JSX, alongside whatever triggers `open(props)`. When
+ * the caller unmounts, `outlet` unmounts with it and dialogs still open stop counting as open.
  *
- * `open()` throws `DialogAlreadyOpenError` while the dialog is open, and leaves it untouched.
- *
- * `outlet`'s rendered content remounts fresh on every `open()` call, so components with state
- * initialised at first mount (e.g. a form's default values) never go stale across repeated
- * opens with different props.
+ * Every `open(props)` call creates and mounts a new instance, with its own controller and its
+ * own result, so components with state initialised at first mount (e.g. a form's default values)
+ * never go stale across repeated opens with different props. Calling `open` while an instance is
+ * still open mounts another one beside it; the open one is left untouched. An instance that has
+ * closed is unmounted when the next one opens.
  *
  * @example
  * ```tsx
@@ -43,23 +44,35 @@ const DialogOutlet: FC<{ ctrl: AnyDialogCtrl, children: ReactNode }> = ({ ctrl, 
 export function useDialog<TReturn, TProps = void>(
   render: (ctrl: DialogCtrl<TReturn>, props: TProps) => ReactNode,
 ): { open: (props?: TProps) => Promise<TReturn | undefined>, outlet: ReactNode } {
-  const ctrl = useCtrlInstance<TReturn>()
-  const [instance, setInstance] = useState<DialogInstance<TProps> | null>(null)
+  const manager = useDialogManager()
+  const [instances, setInstances] = useState<DialogInstance<TReturn, TProps>[]>([])
+  const [liveCtrls] = useState(() => new Set<DialogCtrl<TReturn>>())
   const instanceId = useId()
   const nextKey = useRef(0)
 
   const open = (props?: TProps) => {
-    // Opened first so an already-open dialog throws before its content is replaced.
+    const ctrl = new DialogCtrl<TReturn>(manager)
     const result = ctrl.open()
-    setInstance({ key: nextKey.current++, props: props as TProps })
+    const instance = { key: nextKey.current++, ctrl, props: props as TProps }
+    liveCtrls.add(ctrl)
+    setInstances((current) => [
+      ...current.filter((existing) => {
+        const stillOpen = existing.ctrl.store.getState().open
+        if (!stillOpen) liveCtrls.delete(existing.ctrl)
+        return stillOpen
+      }),
+      instance,
+    ])
     return result
   }
 
   return {
     open,
     outlet: (
-      <DialogOutlet ctrl={ctrl}>
-        {instance ? <Fragment key={`${instanceId}-${instance.key}`}>{render(ctrl, instance.props)}</Fragment> : null}
+      <DialogOutlet ctrls={liveCtrls}>
+        {instances.map((instance) => (
+          <Fragment key={`${instanceId}-${instance.key}`}>{render(instance.ctrl, instance.props)}</Fragment>
+        ))}
       </DialogOutlet>
     ),
   }

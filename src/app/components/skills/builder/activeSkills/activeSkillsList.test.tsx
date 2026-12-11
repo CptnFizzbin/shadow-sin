@@ -39,9 +39,7 @@ describe("ActiveSkillsList", () => {
       fireEvent.click(within(firstDialog!).getByRole("button", { name: /save/i }))
     })
 
-    // Let the asynchronous form submit finish, so the dialog is closed (a second open() while it is
-    // still open is rejected) but its exit transition is still running, then open Pistols.
-    await act(async () => {})
+    // Immediately open Pistols before the dialog transition completes
     fireEvent.click(screen.getByText(SkillKey.pistols))
 
     // Assert — the newly opened dialog must show Pistols, not the previously-saved Automatics

@@ -56,7 +56,7 @@ function DeleteButton({ onConfirmed }: { onConfirmed: () => void }) {
 
 | Method | Behavior |
 |---|---|
-| `open()` | Opens the dialog and returns a promise of its result. Throws `DialogAlreadyOpenError` if the dialog is already open; that call is ignored and the open dialog is left as it was. |
+| `open()` | Opens the dialog and returns a promise of its result. Throws `DialogAlreadyOpenError` if this controller's dialog is already open; that call is ignored and the open dialog is left as it was. (`useDialog` creates a controller per `open`, so it never throws.) |
 | `close(value?)` | Closes the dialog and resolves the promise with `value`, or with a value staged by `save`. Safe to call repeatedly; the promise resolves once. |
 | `save(value)` | Stages a result without closing, for a later `close()` with no argument. |
 | `result()` | The current promise, for code that didn't call `open()`. |
@@ -119,8 +119,10 @@ function Profile({ name, onRenamed }: { name: string, onRenamed: (name: string) 
 }
 ```
 
-`open(props)` throws `DialogAlreadyOpenError` while the dialog is open, without touching it. The dialog's content mounts fresh on every `open()`, so state initialized on first render (such as a form's default
-values) never carries over from a previous open.
+Each `open(props)` creates and mounts a new instance with its own controller and result, so state initialized on first
+render (such as a form's default values) never carries over from a previous open. Calling `open` while an instance is
+still open mounts another beside it and leaves the open one untouched; an instance that has closed is unmounted when
+the next one opens.
 
 `ControlledDialogProps<TReturn>` is a ready-made props base for dialog components that take a controller. It carries
 the `ctrl` and an optional `onClose` convention for your dialog component to honour: `false` to disable backdrop and
