@@ -18,10 +18,6 @@ const selectComplexForms = createMemoizedSelector(
 )
 
 export namespace SourcedGameEffectSelectors {
-  /**
-   * Every active GameEffect — from Qualities, Items whose effects apply, Spells whose effects apply, Complex Forms, and Powers —
-   * paired with the name of its source, so a rating can show where each modifier came from.
-   */
   const selectSources = createMemoizedSelector(
     QualitiesSelectors.selectAll,
     ItemSelectors.selectAll,
@@ -53,8 +49,7 @@ export namespace SourcedGameEffectSelectors {
   )
 
   /**
-   * Like {@link selectAll}, but only the effects whose Scope, worked out from where their source sits in the Runner's
-   * Item tree, reaches the Runner itself.
+   * Like {@link selectAll}, but only the effects whose Scope reaches the Runner.
    */
   export const selectAppliedToRunner = createMemoizedSelector(
     selectSources,
