@@ -1,18 +1,17 @@
 import { toArray } from "#common/array/arrayUtils.ts"
 import { AttributeKey } from "#data/attributes/attributeKey.ts"
 import { DamageTrackKey } from "#data/entities/damageTrackKey.ts"
-import { isEntityWithDamage, isEntityWithQualities } from "#data/entities/entityTraits.ts"
+import { isEntityWithDamage } from "#data/entities/entityTraits.ts"
 import type { GameEffectData } from "#data/gameEffects/gameEffectData.ts"
 import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
-import type { RunnerData } from "#data/runner/runnerData.ts"
-import { getItemCatalog } from "#data/runner/runnerData.ts"
 import { DamageFormulas } from "#rules/damage/damageFormulas.ts"
 import type { DiceGroup } from "#rules/dicePool/diceGroup.tsx"
 import { keepHighestPerTag } from "#rules/gameEffects/effectTagStacking.ts"
-import { getItemGameEffects, itemEffectsApply } from "#rules/gameEffects/gameEffectUtils.ts"
 import type { Selector } from "#state/reselect/selectorUtils.ts"
 import { createMemoizedSelector, injectOption } from "#state/reselect/selectorUtils.ts"
 import { AttrSelectors } from "#state/runner/attributes/attributes.selector.ts"
+import type { GameEffectsState } from "#state/runner/gameEffects/useGameEffects.ts"
+import { GameEffectSelectors } from "#state/runner/gameEffects/useGameEffects.ts"
 import { SelectorOptions } from "#state/runner/selectorOptions.ts"
 import { ViewerStateSelectors } from "#state/runner/viewerSelector.ts"
 
@@ -24,18 +23,15 @@ interface DamageTrackInfo {
 }
 
 /**
- * The total of the `type` pain tolerance effects on `track` (or on every track) from the Runner's
- * `qualities` and Items whose effects apply. Of the effects sharing a stacking tag, only the
- * highest counts.
+ * The total of the `type` pain tolerance effects on `track` (or on every track) among the GameEffects reaching the
+ * Runner. Of the effects sharing a stacking tag, only the highest counts.
  */
 function sumPainToleranceEffects(
-  runner: RunnerData,
-  qualities: { effects?: GameEffectData[] }[],
+  appliedEffects: GameEffectData[],
   type: GameEffectType.lowPainTolerance | GameEffectType.highPainTolerance,
   track: DamageTrackKey,
 ): number {
-  const itemEffects = Object.values(getItemCatalog(runner)).filter(itemEffectsApply).flatMap(getItemGameEffects)
-  const effects = [...qualities.flatMap((quality) => quality.effects ?? []), ...itemEffects]
+  const effects = appliedEffects
     .filter((effect) => effect.type === type && toArray<string>(effect.target).some((target) => target === track || target === "all"))
 
   return keepHighestPerTag(effects, {
@@ -44,13 +40,14 @@ function sumPainToleranceEffects(
   }).reduce((sum, effect) => sum + effect.value, 0)
 }
 
+const selectRunnerEffects = (state: GameEffectsState) =>
+  GameEffectSelectors.selectAppliedTo(state, { appliedTo: "runner" })
+
 export namespace DamageSelectors {
   export const selectWoundIntervalModifier = createMemoizedSelector(
-    ViewerStateSelectors.selectRunner,
-    ViewerStateSelectors.selectEntity.withTrait(isEntityWithQualities),
+    selectRunnerEffects,
     SelectorOptions.damageTrack,
-    (runner: RunnerData, entity, track) =>
-      sumPainToleranceEffects(runner, entity.qualities, GameEffectType.lowPainTolerance, track),
+    (appliedEffects, track) => sumPainToleranceEffects(appliedEffects, GameEffectType.lowPainTolerance, track),
   )
 
   export const selectWoundInterval = createMemoizedSelector(
@@ -59,15 +56,13 @@ export namespace DamageSelectors {
   )
 
   export const selectWoundIntervalOffset = createMemoizedSelector(
-    ViewerStateSelectors.selectRunner,
-    ViewerStateSelectors.selectEntity.withTrait(isEntityWithQualities),
+    selectRunnerEffects,
     SelectorOptions.damageTrack,
-    (runner: RunnerData, entity, track) =>
-      sumPainToleranceEffects(runner, entity.qualities, GameEffectType.highPainTolerance, track),
+    (appliedEffects, track) => sumPainToleranceEffects(appliedEffects, GameEffectType.highPainTolerance, track),
   )
 
   export const selectWoundModForTrack: Selector<
-    { runner: RunnerData, entity: object },
+    GameEffectsState & { entity: object },
     number,
     { track: DamageTrackKey }
   > = createMemoizedSelector(

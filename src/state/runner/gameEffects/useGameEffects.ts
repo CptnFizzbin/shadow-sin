@@ -5,7 +5,7 @@ import type { EffectByType, GameEffectData } from "#data/gameEffects/gameEffectD
 import type { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import type { ItemCatalog } from "#data/items/itemUtils.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
-import { getScopeRecipients } from "#rules/gameEffects/effectScopeRules.ts"
+import { getDefaultScope, getScopeRecipients } from "#rules/gameEffects/effectScopeRules.ts"
 import { keepHighestPerTag } from "#rules/gameEffects/effectTagStacking.ts"
 import { filterByEffectType, getItemGameEffects, itemEffectsApply } from "#rules/gameEffects/gameEffectUtils.ts"
 import { spellEffectsApply } from "#rules/magic/spellSustaining.ts"
@@ -18,11 +18,11 @@ import { QualitiesSelectors } from "#state/runner/qualities/qualities.selector.t
 import { SelectorOptions } from "#state/runner/selectorOptions.ts"
 import { SpellsSelectors } from "#state/runner/spells/spells.selector.ts"
 
-/** A GameEffect tagged with the id of the Quality, Item, Spell, Complex Form, or Power that grants it. */
-type TaggedGameEffect = GameEffectData & { sourceId: string }
+/** A GameEffect tagged with the id and name of the Quality, Item, Spell, Complex Form, or Power that grants it. */
+type TaggedGameEffect = GameEffectData & { sourceId: string, sourceName: string }
 
-function getGameEffects(source: { id: string, effects?: GameEffectData[] }): TaggedGameEffect[] {
-  return (source.effects ?? []).map((effect) => ({ ...effect, sourceId: source.id }))
+function getGameEffects(source: { id: string, name: string, effects?: GameEffectData[] }): TaggedGameEffect[] {
+  return (source.effects ?? []).map((effect) => ({ ...effect, sourceId: source.id, sourceName: source.name }))
 }
 
 /** `items` is only pulled in for `ItemSelectors.selectAll` — see docs/adr/0014-selector-input-decomposition.md
@@ -40,7 +40,7 @@ const selectAll: Selector<GameEffectsState, TaggedGameEffect[]> = createSelector
   (qualities, items, spells, complexForms, powers): TaggedGameEffect[] => {
     return [
       ...qualities,
-      ...Object.values(items).filter(itemEffectsApply).map((item) => ({ id: item.id, effects: getItemGameEffects(item) })),
+      ...Object.values(items).filter(itemEffectsApply).map((item) => ({ id: item.id, name: item.name, effects: getItemGameEffects(item) })),
       ...spells.filter(spellEffectsApply),
       ...complexForms,
       ...powers,
@@ -61,7 +61,7 @@ const selectGrantedBy = createMemoizedSelector(
   SelectorOptions.sourceId,
   (qualities, items, spells, complexForms, powers, sourceId): TaggedGameEffect[] => {
     const item = items[sourceId]
-    if (item) return getGameEffects({ id: item.id, effects: getItemGameEffects(item) })
+    if (item) return getGameEffects({ id: item.id, name: item.name, effects: getItemGameEffects(item) })
 
     const source = [...qualities, ...spells, ...complexForms, ...powers].find((candidate) => candidate.id === sourceId)
     return source ? getGameEffects(source) : []
@@ -71,13 +71,14 @@ const selectGrantedBy = createMemoizedSelector(
 /**
  * The Applied Effects of `appliedTo` — an Item's id, or `"runner"`: every currently applying GameEffect whose Scope,
  * worked out from where its source sits in the Runner's Item tree, reaches it. Stacking tags aren't applied here.
+ * An effect with no Scope takes the default for its type.
  */
 const selectAppliedTo = createMemoizedSelector(
   selectAll,
   ItemSelectors.selectAll,
   SelectorOptions.appliedTo,
   (allEffects, items, appliedTo): TaggedGameEffect[] => allEffects.filter((effect) =>
-    getScopeRecipients({ sourceId: effect.sourceId, scope: effect.scope, items }).includes(appliedTo)),
+    getScopeRecipients({ sourceId: effect.sourceId, scope: effect.scope ?? getDefaultScope(effect.type), items }).includes(appliedTo)),
 )
 
 interface GameEffectsByTypeSelector {
