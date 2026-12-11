@@ -3,8 +3,8 @@ import { DialogOpenStore } from "./dialogOpenStore.ts"
 
 /**
  * Controls the lifecycle of a single dialog. Created locally via `useDialogCtrl()`
- * (or internally by `useDialog()`) and handed to `ControlledDialog`, or spread via
- * `useDialogProps(ctrl)` onto a raw `Dialog` for manual control.
+ * (or internally by `useDialog()`) and handed to the dialog component, which reads its open
+ * state with `useIsDialogOpen(ctrl)` or `useDialogProps(ctrl)`.
  */
 export class DialogCtrl<TReturn> {
   /** Reactive store tracking whether the dialog is currently open. */

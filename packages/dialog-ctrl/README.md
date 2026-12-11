@@ -15,7 +15,7 @@ UI to you: any modal component that takes an `open` flag and an `onClose` callba
 
 ## Concepts
 
-- **Controller** (`DialogCtrl<TResult>`): one dialog's state. `open()` shows it and returns a promise; `close(value?)`
+- **Controller** (`DialogCtrl<TReturn>`): one dialog's state. `open()` shows it and returns a promise; `close(value?)`
   hides it and resolves that promise with the value. The promise resolves with `undefined` when the dialog is
   dismissed without a value.
 - **Declared locally, rendered inline.** There is no global registry or provider to mount. The dialog renders where
@@ -64,10 +64,10 @@ function DeleteButton({ onConfirmed }: { onConfirmed: () => void }) {
 
 ## Hooks
 
-- **`useDialogCtrl<TResult>()`** returns a controller that stays the same across renders and is disposed on unmount.
+- **`useDialogCtrl<TReturn>()`** returns a controller that stays the same across renders and is disposed on unmount.
 - **`useIsDialogOpen(ctrl)`** returns whether the dialog is open and re-renders when that changes.
 - **`useDialogProps(ctrl)`** returns `{ open, onClose }`, ready to spread onto a modal component:
-  `<Modal {...useDialogProps(ctrl)}>`.
+  `const dialogProps = useDialogProps(ctrl)`, then `<Modal {...dialogProps}>`.
 
 ### `useDialog`: reusable dialogs
 
@@ -75,7 +75,9 @@ For a dialog used from several places, or whose content depends on arguments, wr
 returns `{ open, outlet }`: call `open(props)` to show the dialog, and render `outlet` once in the component.
 
 ```tsx
-import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
+import { useState } from "react"
+
+import { useDialog, useIsDialogOpen } from "@cptn-fizzbin/dialog-ctrl"
 import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
 
 interface RenameDialogProps extends ControlledDialogProps<string> {
@@ -99,12 +101,12 @@ export const useRenameDialog = () =>
     <RenameDialog ctrl={ctrl} currentName={props.currentName} />
   ))
 
-function Profile({ name }: { name: string }) {
+function Profile({ name, onRenamed }: { name: string, onRenamed: (name: string) => void }) {
   const renameDialog = useRenameDialog()
 
   const handleRename = async () => {
     const newName = await renameDialog.open({ currentName: name })
-    if (newName) save(newName)
+    if (newName) onRenamed(newName)
   }
 
   return (
@@ -117,19 +119,19 @@ function Profile({ name }: { name: string }) {
 ```
 
 The dialog's content mounts fresh on every `open()`, so state initialized on first render (such as a form's default
-values) never carries over from a previous open. Keep the returned object whole, rather than destructuring it, so
-call sites read `renameDialog.open()` and `renameDialog.outlet`.
+values) never carries over from a previous open.
 
-`ControlledDialogProps<TResult>` is a ready-made props base for dialog components that take a controller. Its optional
-`onClose` lets a dialog opt out of backdrop and Escape dismissal (`false`) or replace the default close behavior with
-a function.
+`ControlledDialogProps<TReturn>` is a ready-made props base for dialog components that take a controller. It carries
+the `ctrl` and an optional `onClose` convention for your dialog component to honour: `false` to disable backdrop and
+Escape dismissal, or a function to replace the default `ctrl.close()`. The package doesn't act on it itself.
 
 ## Browser back button
 
 Make the back button close the topmost open dialog instead of leaving the page:
 
-1. Wrap your app in `DialogHistoryProvider`, passing a `DialogHistory` adapter for your router (or `window.history`):
-   `push(state)`, `back()`, and `subscribeToBack(listener)`.
+1. Wrap your app in `DialogHistoryProvider`, passing a `DialogHistory` adapter for your router. The package doesn't
+   ship one. An adapter implements `push(state)`, `back()` and `subscribeToBack(listener)`, and its identity must stay
+   stable between renders.
 2. Call `useCloseOnBrowserBack(open, onClose)` in your dialog component.
 
 ```tsx
@@ -148,8 +150,9 @@ dialog entries and skip restoring for them. `dialogBackGuardState` is the state 
 
 ## Open-dialog notifications
 
-`addDialogLifecycleListener({ onOpened, onClosed })` is called whenever any dialog goes from closed to open or from open to closed,
-and returns a function that stops the notifications. Use it to keep an app-wide "is anything open" count, for example
+`addDialogLifecycleListener({ onOpened, onClosed })` registers a listener across all controllers: `onOpened` is
+called each time a dialog goes from closed to open, and `onClosed` each time one goes from open to closed (including a
+dialog disposed while open). It returns a function that unregisters the listener. Use it to keep an app-wide "is anything open" count, for example
 to pause swipe gestures behind a dialog. Register it once at startup, outside the React tree.
 
 ## Testing
@@ -162,5 +165,3 @@ const result = ctrl.open()
 ctrl.close(true)
 await expect(result).resolves.toBe(true)
 ```
-
-To exercise a dialog component, render it with a controller and call `ctrl.open()` inside `act`.

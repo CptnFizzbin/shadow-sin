@@ -2,7 +2,7 @@ import type { DialogCtrl } from "./dialogCtrl.ts"
 
 /**
  * Props shared by all controlled dialog components.
- * Extend this instead of declaring your own `open / onClose / onClosed` props.
+ * Extend this instead of declaring your own `ctrl` and `onClose` props.
  *
  * @example
  * ```tsx

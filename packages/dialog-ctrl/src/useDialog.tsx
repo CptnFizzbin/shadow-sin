@@ -16,15 +16,15 @@ interface DialogInstance<TProps> {
  * `open(props)`.
  *
  * `outlet`'s rendered content remounts fresh on every `open()` call, so components with state
- * frozen at first mount (e.g. TanStack Form's `defaultValues`) never go stale across repeated
+ * initialised at first mount (e.g. a form's default values) never go stale across repeated
  * opens with different props.
  *
  * @example
  * ```tsx
- * export const useAddKarmaDialog = () => useDialog<void>((ctrl) => <AddKarmaDialog ctrl={ctrl} />)
+ * export const useAboutDialog = () => useDialog<void>((ctrl) => <AboutDialog ctrl={ctrl} />)
  *
- * export const useWeaponFormDialog = () => useDialog<WeaponData, { weapon?: WeaponData }>(
- *   (ctrl, props) => <WeaponFormDialog ctrl={ctrl} {...props} />,
+ * export const useRenameDialog = () => useDialog<string, { currentName: string }>(
+ *   (ctrl, props) => <RenameDialog ctrl={ctrl} {...props} />,
  * )
  * ```
  */
