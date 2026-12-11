@@ -1,6 +1,5 @@
 import Box from "@mui/material/Box"
 import Button from "@mui/material/Button"
-import InputAdornment from "@mui/material/InputAdornment"
 import Stack from "@mui/material/Stack"
 import type { FC } from "react"
 import { useState } from "react"
@@ -8,11 +7,10 @@ import { useState } from "react"
 import { Nuyen } from "#forms/nuyen/nuyen.tsx"
 import { NuyenField } from "#forms/nuyen/nuyenField.tsx"
 import { NuyenSelectors } from "#state/runner/nuyen/nuyen.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
 import { useDialog } from "#ui/dialog/useDialog.tsx"
-import { NumberField } from "#ui/form/fields/numberField.tsx"
 import { CounterInput } from "#ui/form/inputs/counter/counterInput.tsx"
 
 interface BuyQuantityDialogProps extends ControlledDialogProps<void> {
@@ -61,18 +59,14 @@ const BuyQuantityDialog: FC<BuyQuantityDialogProps> = ({
             />
           </Stack>
 
-          <NumberField
-            label="Discount"
+          <CounterInput
+            label="Discount (%)"
             size="small"
             value={discount}
             onChange={(value) => setDiscount(value ?? 0)}
             min={0}
             max={100}
-            slotProps={{
-              input: {
-                endAdornment: <InputAdornment position="end">%</InputAdornment>,
-              },
-            }}
+            step={1}
           />
         </Stack>
       </Dialog.Content>

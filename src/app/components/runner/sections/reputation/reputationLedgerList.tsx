@@ -14,7 +14,7 @@ import type { FC } from "react"
 
 import type { ReputationLedgerEntry } from "#data/reputation/reputationLedgerEntry.ts"
 import { ReputationSelectors } from "#state/runner/reputation/reputation.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { Icons } from "#ui/icons/icons.ts"
 
 import type { ReputationFilter } from "./reputationLedgerFilters.tsx"

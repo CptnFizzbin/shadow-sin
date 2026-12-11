@@ -4,7 +4,7 @@ import type { FC } from "react"
 import type { AttributeKey } from "#data/attributes/attributeKey.ts"
 import type { SkillKey } from "#data/skills/skillKey.ts"
 import { skillList } from "#data/skills/skillList.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { SkillsSelectors } from "#state/runner/skills/skills.selector.ts"
 
 import { SkillListItem } from "./skillListItem.tsx"

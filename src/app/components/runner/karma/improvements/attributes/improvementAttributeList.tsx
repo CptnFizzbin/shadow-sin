@@ -23,7 +23,7 @@ import {
   selectImprovementsTotalCost,
 } from "#state/improvements/improvementSelectors.ts"
 import { KarmaSelectors } from "#state/runner/karma/karma.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { ViewerStateSelectors } from "#state/runner/viewerSelector.ts"
 
 export const ImprovementAttributeList: FC = () => {

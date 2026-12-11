@@ -28,7 +28,6 @@ const QualityFormDialog: FC<QualityFormDialogProps> = ({
     <FormDialog
       ctrl={ctrl}
       title={editMode ? "Edit Quality" : "Add Quality"}
-      onClosed={() => form.reset()}
       onDelete={onDelete}
       onSubmit={() => form.handleSubmit()}
     >

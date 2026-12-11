@@ -6,7 +6,7 @@ import { EntityKind } from "#data/entities/entityKind.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { renderWithRunner } from "#testUtils/renderUtils.tsx"
 
 import { OtherDataCard } from "./otherDataCard.tsx"

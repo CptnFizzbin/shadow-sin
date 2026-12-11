@@ -2,7 +2,7 @@ import Stack from "@mui/material/Stack"
 import type { FC } from "react"
 
 import { NuyenSelectors } from "#state/runner/nuyen/nuyen.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import { useFinancesLedgerDialog } from "./ledger/financesLedgerDialog.tsx"
 import { FinancesSummaryTile } from "./ledger/financesSummaryTile.tsx"

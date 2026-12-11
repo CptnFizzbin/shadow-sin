@@ -7,7 +7,7 @@ import {
 } from "#rules/buildPoints/skillsBuilderUtils.ts"
 import { useEntitySelector } from "#state/entity/useEntitySelector.ts"
 import { AttrSelectors } from "#state/runner/attributes/attributes.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { SkillsSelectors } from "#state/runner/skills/skills.selector.ts"
 
 export const useKnowledgeSkillPoints = () => {

@@ -57,6 +57,8 @@ describe("AnyItemDetails", () => {
     expect(screen.getByText("Griffin")).toBeDefined()
     expect(screen.getByText("System")).toBeDefined()
     expect(screen.getByText("Firewall")).toBeDefined()
+    expect(screen.getByText("Response")).toBeDefined()
+    expect(screen.getByText("Signal")).toBeDefined()
   })
 
   it("falls back to ItemDetailsRoot for item types without a typed details view", () => {

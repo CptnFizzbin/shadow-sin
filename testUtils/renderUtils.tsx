@@ -5,7 +5,7 @@ import type { FC, PropsWithChildren, ReactElement } from "react"
 import { useMemo } from "react"
 import { afterEach } from "vitest"
 
-import type { BuilderState } from "#state/builder/builderState.ts"
+import type { BuilderState } from "#state/builder/builderStore.state.ts"
 import { AddItemDialogProvider } from "#app/components/entities/items/dialogs/addItemDialogProvider.tsx"
 import { RouterDialogHistoryProvider } from "#app/integrations/tanstackRouter/routerDialogHistory.tsx"
 import { RunnerEntityProvider } from "#state/runner/runnerEntityProvider.tsx"

@@ -6,7 +6,7 @@ import { isAdept } from "#rules/buildPoints/adeptPowersUtils.ts"
 import { BuilderSectionId } from "#state/builder/builderSectionId.ts"
 import { useAdeptPowersAlerts } from "#state/builder/sections/resources/adept/useAdeptPowersAlerts.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 export const AdeptPowersBuilderSection: FC = () => {
   const awakeningType = useRunnerSelector(BiologySelectors.selectAwakening)

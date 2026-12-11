@@ -8,10 +8,11 @@ import type { AgentData } from "#data/items/agentData.ts"
 import { useEntitySelector } from "#state/entity/useEntitySelector.ts"
 import { AttrSelectors } from "#state/runner/attributes/attributes.selector.ts"
 import { DamageSelectors } from "#state/runner/damage/damage.selector.ts"
+import { MatrixSelectors } from "#state/runner/gameState/matrix/matrix.selector.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 interface AgentDataCardBodyProps {
   agent: AgentData
@@ -25,6 +26,7 @@ export const AgentDataCardBody: FC<AgentDataCardBodyProps> = ({ agent, onOpen, o
   const dispatch = useRunnerStoreDispatch()
   const system = useEntitySelector(AttrSelectors.selectValue, { key: AttributeKey.system })
   const firewall = useEntitySelector(AttrSelectors.selectValue, { key: AttributeKey.firewall })
+  const { response, signal } = useRunnerSelector(MatrixSelectors.selectAgentHostedAttributes, { itemId: agent.id })
   const damageMax = useEntitySelector(DamageSelectors.selectMatrixMax)
   const runningPrograms = useRunnerSelector(ItemSelectors.selectChildListOf, { itemId: agent.id })
 
@@ -37,6 +39,8 @@ export const AgentDataCardBody: FC<AgentDataCardBodyProps> = ({ agent, onOpen, o
     <ItemCard item={agent} onOpen={onOpen} onEdit={onEdit} onRemove={removeAgent} leftAction={leftAction}>
       <ItemCard.Stat label="System" value={system} type="rating" />
       <ItemCard.Stat label="Firewall" value={firewall} type="rating" />
+      <ItemCard.Stat label="Response" value={response} type="rating" />
+      <ItemCard.Stat label="Signal" value={signal} type="rating" />
 
       <ItemCard.Layout.BodyRow>
         <ItemCard.DamageTrack

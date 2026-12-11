@@ -9,7 +9,7 @@ import type { FocusData } from "#data/items/magicalData.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { Icons } from "#ui/icons/icons.ts"
 
 import { getFocusBonusDescription, getFocusLinkLabel } from "./focusDescriptions.ts"

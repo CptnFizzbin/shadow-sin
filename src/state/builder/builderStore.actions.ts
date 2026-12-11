@@ -1,6 +1,6 @@
 import { createAction } from "@reduxjs/toolkit"
 
-import type { BuilderState } from "./builderState.ts"
+import type { BuilderState } from "./builderStore.state.ts"
 
 export const BuilderActions = {
   reset: createAction("builder/reset"),

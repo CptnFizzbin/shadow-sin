@@ -5,7 +5,7 @@ import { useState } from "react"
 
 import { ContactsList } from "#app/components/runner/sections/contacts/viewer/contactsList.tsx"
 import { ContactsSelectors } from "#state/runner/contacts/contacts.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { filterBySearch, SearchField } from "#ui/search/searchField.tsx"
 import { SectionHeader } from "#ui/text/sectionHeader.tsx"
 

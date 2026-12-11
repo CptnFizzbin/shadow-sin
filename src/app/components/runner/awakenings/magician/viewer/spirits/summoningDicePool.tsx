@@ -4,7 +4,7 @@ import { DicePool } from "#app/components/system/dicePool/dicePool.tsx"
 import type { SpiritType } from "#data/magic/spiritData.ts"
 import { SkillKey } from "#data/skills/skillKey.ts"
 import { MagicPoolSelectors } from "#state/runner/dicePool/magicPools.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 interface SummoningDicePoolProps {
   spiritType: SpiritType

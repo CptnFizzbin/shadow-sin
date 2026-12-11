@@ -28,7 +28,6 @@ const SpellFormDialog: FC<SpellFormDialogProps> = ({
     <FormDialog
       ctrl={ctrl}
       title={title}
-      onClosed={() => form.reset()}
       onDelete={onDelete}
       onSubmit={() => form.handleSubmit()}
     >

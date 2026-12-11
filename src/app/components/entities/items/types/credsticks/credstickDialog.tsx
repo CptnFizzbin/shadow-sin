@@ -24,7 +24,7 @@ import { formatNuyen } from "#forms/nuyen/nuyen.tsx"
 import { NuyenSelectors } from "#state/runner/nuyen/nuyen.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
 import { useDialog } from "#ui/dialog/useDialog.tsx"
@@ -115,14 +115,6 @@ export const CredstickDialog: FC<CredstickDialogProps> = ({
     ctrl.close()
   }
 
-  const handleClosed = () => {
-    setCredstickName(credstick?.name ?? "")
-    setCredstickType(credstick?.credstickType ?? CredstickType.standard)
-    setBalance(credstick?.balance ?? CredstickMaxBalance[CredstickType.standard])
-    setShowWithdrawConfirm(false)
-    setShowRemoveConfirm(false)
-  }
-
   const title = isEditMode
     ? "Edit Credstick"
     : isCertified
@@ -130,7 +122,7 @@ export const CredstickDialog: FC<CredstickDialogProps> = ({
       : "Add Credstick"
 
   return (
-    <ControlledDialog ctrl={ctrl} onClose={false} onClosed={handleClosed}>
+    <ControlledDialog ctrl={ctrl} onClose={false}>
       <Dialog.Title>{title}</Dialog.Title>
       <Dialog.Content>
         <Stack sx={{ gap: 2, padding: 1 }}>

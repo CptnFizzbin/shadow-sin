@@ -3,7 +3,7 @@ import { getTotalCost } from "#rules/items/gearUtils.ts"
 import { BuilderSectionId } from "#state/builder/builderSectionId.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
 import { LifestyleSelectors } from "#state/runner/lifestyle/lifestyle.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import type { BpLineItem } from "./bpLineItem.ts"
 

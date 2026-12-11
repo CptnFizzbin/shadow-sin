@@ -16,7 +16,7 @@ import { DamageSelectors } from "./damage.selector.ts"
 
 /** `DamageSelectors`' `TState` — `{ runner, entity: EntityWithDamage & EntityWithQualities }` — is
  *  what `useRunnerSelector` assembles from a `RunnerData` alone (see `RunnerSelectorState` in
- *  `runnerStore.selectors.ts`); a `RunnerData` structurally satisfies both traits, so tests
+ *  `runnerStore.selector.ts`); a `RunnerData` structurally satisfies both traits, so tests
  *  assemble it the same way. */
 const stateFor = (runner: RunnerData) => ({ runner, entity: runner, items: getItemCatalog(runner) })
 

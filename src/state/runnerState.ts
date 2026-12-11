@@ -5,10 +5,9 @@ import type { ItemCatalog } from "#data/items/itemUtils.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
 import { getItemCatalog } from "#data/runner/runnerData.ts"
 
-import type { BuilderState } from "./builder/builderState.ts"
-import { builderStateFactory } from "./builder/builderState.ts"
-import { builderStoreReducer } from "./builder/builderStore.reducer.ts"
-import { itemsRootReducer } from "./items/items.reducer.ts"
+import type { BuilderState } from "./builder/builderStore.state.ts"
+import { builderStateFactory, builderStoreReducer } from "./builder/builderStore.state.ts"
+import { itemsRootReducer } from "./items/items.state.ts"
 import { runnerRootReducer } from "./runner/runnerStore.reducer.ts"
 
 /**

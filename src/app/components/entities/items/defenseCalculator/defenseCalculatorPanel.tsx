@@ -29,7 +29,7 @@ import { CombatPoolSelectors } from "#state/runner/dicePool/combatPools.selector
 import { DicePoolModSelectors } from "#state/runner/gameEffects/dicePoolMods.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { SkillsSelectors } from "#state/runner/skills/skills.selector.ts"
 import { CounterInput } from "#ui/form/inputs/counter/counterInput.tsx"
 import { Label } from "#ui/text/label.tsx"

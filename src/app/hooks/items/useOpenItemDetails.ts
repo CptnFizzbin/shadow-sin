@@ -2,7 +2,7 @@ import { useNavigate } from "@tanstack/react-router"
 
 import type { UUID } from "#common/uuid/uuidUtils.ts"
 import { useEditorMode } from "#state/editor/editorMode.tsx"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { ViewerStateSelectors } from "#state/runner/viewerSelector.ts"
 
 /**

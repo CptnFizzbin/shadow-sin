@@ -9,7 +9,7 @@ import { useEditorMode } from "#state/editor/editorMode.tsx"
 import { AttrSelectors } from "#state/runner/attributes/attributes.selector.ts"
 import { RunnerActions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 interface AttrIncrementButtonProps {
   attr: AttributeKey

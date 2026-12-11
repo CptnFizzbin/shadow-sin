@@ -5,6 +5,8 @@ import type { KnownNode } from "#data/matrix/knownNode.ts"
 import type { MatrixNodeData } from "#data/matrix/matrixNodeData.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
 import { ActiveCommlinkFormulas } from "#rules/matrix/activeCommlinkFormulas.ts"
+import type { AgentHostedAttributes } from "#rules/matrix/agentFormulas.ts"
+import { AgentFormulas } from "#rules/matrix/agentFormulas.ts"
 import { MatrixNodeFormulas } from "#rules/matrix/matrixNodeFormulas.ts"
 import type { Selector } from "#state/reselect/selectorUtils.ts"
 import { createMemoizedSelector } from "#state/reselect/selectorUtils.ts"
@@ -100,5 +102,30 @@ export namespace MatrixSelectors {
     selectAllNodes,
     SelectorOptions.nodeId,
     (nodes, nodeId) => nodes.find((node) => node.id === nodeId),
+  )
+
+  const selectAgentHostNode: Selector<
+    { runner: RunnerData, items: ItemCatalog },
+    MatrixNodeData | undefined,
+    { itemId: UUID }
+  > = createMemoizedSelector(
+    selectActivePrograms,
+    selectAllNodes,
+    SelectorOptions.itemId,
+    (activePrograms, nodes, itemId) => AgentFormulas.findHostNode(itemId, activePrograms, nodes),
+  )
+
+  /**
+   * The Response and Signal of the Agent at `itemId`, read live from the node it's Running on — see
+   * `AgentFormulas.findHostNode` and `AgentFormulas.getHostedAttributes`.
+   */
+  export const selectAgentHostedAttributes: Selector<
+    { runner: RunnerData, items: ItemCatalog },
+    AgentHostedAttributes,
+    { itemId: UUID }
+  > = createMemoizedSelector(
+    selectAgentHostNode,
+    selectActivePrograms,
+    AgentFormulas.getHostedAttributes,
   )
 }

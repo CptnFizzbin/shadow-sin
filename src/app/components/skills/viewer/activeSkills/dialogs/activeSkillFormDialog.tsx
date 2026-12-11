@@ -88,12 +88,6 @@ export const ActiveSkillFormDialog: FC<ActiveSkillFormDialogProps> = ({
       ctrl={ctrl}
       maxWidth="sm"
       onClose={false}
-      onClosed={() => {
-        form.reset()
-        setCustomModeActive(
-          !!skill?.name && !!skill?.specialization && isCustomSpec(skill.name, skill.specialization),
-        )
-      }}
     >
       <Dialog.Title>{isEditMode ? "Edit Active Skill" : "Add Active Skill"}</Dialog.Title>
 

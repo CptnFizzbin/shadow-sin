@@ -10,7 +10,7 @@ import type { UUID } from "#common/uuid/uuidUtils.ts"
 import { isCredential } from "#data/entities/entityTraits.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import { ItemAttachmentSelectCheckbox } from "./itemAttachmentSelectCheckbox.tsx"
 

@@ -27,7 +27,7 @@ where it's used. See `docs/adr/0004-dialog-api-goes-local-only.md` for why this 
 |--------------|--------------------------------------------------|---------|--------------------------------------------------------------------------------------|
 | `open`       | `boolean`                                       | —       | Whether the dialog is visible                                                            |
 | `onClose`    | `() => void`                                    | —       | Called when the dialog should close (backdrop click, Escape key, or explicit button)     |
-| `onClosed`   | `() => void`                                    | —       | Called after the exit animation finishes — use this to reset form state or run cleanup   |
+| `onClosed`   | `() => void`                                    | —       | Called after the exit animation finishes — use this for cleanup that outlives the dialog |
 | `maxWidth`   | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| false` | `"sm"`  | Maximum width breakpoint                                                                 |
 | `fullScreen` | `boolean`                                        | —       | Render the dialog full-screen (useful on narrow viewports)                               |
 
@@ -37,7 +37,7 @@ where it's used. See `docs/adr/0004-dialog-api-goes-local-only.md` for why this 
 |--------------|---------------------------------------------|---------|-----------------------------------------------------------------------------|
 | `ctrl`       | `DialogCtrl<TReturn>`                      | —       | The control object driving `open`/`close`                                       |
 | `onClose`    | `false \| ((value?: TReturn) => void)`     | —       | Omit to call `ctrl.close()`; `false` disables backdrop/Escape close; a function overrides the default (e.g. to close with a specific value) |
-| `onClosed`   | `() => void`                               | —       | Called after the exit animation finishes — reset form state here                |
+| `onClosed`   | `() => void`                               | —       | Called after the exit animation finishes — for cleanup that outlives the dialog |
 | ...          | `DialogRootProps` (minus `open`/`onClose`) | —       | `maxWidth`, `fullScreen`, etc.                                                   |
 
 ### `Dialog.Content`
@@ -257,8 +257,9 @@ automatically on every `open()` call (the outlet always renders fresh).
   a `DialogHistoryProvider` (`src/ui/dialog/dialogHistory.tsx`). The dialog never touches the router itself; the app
   supplies a router-backed history at its root. Outside a provider, such as in a bare component test, the back
   button is ignored. With dialogs open on top of each other, back closes only the topmost one.
-- **`onClosed` vs `onClose`**: `onClose` triggers the close animation; `onClosed` fires after it finishes. Reset form
-  state in `onClosed` to avoid a flash of empty fields while the animation runs.
+- **`onClosed` vs `onClose`**: `onClose` triggers the close animation; `onClosed` fires after it finishes. Dialogs from
+  `useDialog` remount on every `open()`, so they never reset their own form state in `onClosed`; use it only for
+  cleanup outside the dialog (e.g. navigating back to a hub).
 - **`maxWidth`**: default is `"sm"`. Use `"xs"` for simple confirmation prompts and `"md"` / `"lg"` for complex forms
   with many fields.
 - **Do not** pass `sx`, `className`, `slotProps`, or other MUI styling props — they are intentionally not forwarded so

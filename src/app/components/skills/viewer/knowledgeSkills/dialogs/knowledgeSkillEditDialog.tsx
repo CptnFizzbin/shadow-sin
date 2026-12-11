@@ -45,15 +45,8 @@ const KnowledgeSkillEditDialog: FC<KnowledgeSkillEditDialogProps> = ({
     })
   }
 
-  const handleClosed = () => {
-    setName(skill?.name ?? "")
-    setRating(skill?.rating ?? 1)
-    setSpecialization(skill?.specialization ?? "")
-    setNameError(false)
-  }
-
   return (
-    <ControlledDialog ctrl={ctrl} maxWidth="sm" onClose={false} onClosed={handleClosed}>
+    <ControlledDialog ctrl={ctrl} maxWidth="sm" onClose={false}>
       <Dialog.Title>
         {isEditMode ? "Edit Knowledge Skill" : "Add Knowledge Skill"}
       </Dialog.Title>

@@ -5,7 +5,7 @@ import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import { useEntitySelector } from "#state/entity/useEntitySelector.ts"
 import { AttrSelectors } from "#state/runner/attributes/attributes.selector.ts"
 import { GameEffectSelectors } from "#state/runner/gameEffects/useGameEffects.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 interface InitiativeInfo {
   dicePool: number

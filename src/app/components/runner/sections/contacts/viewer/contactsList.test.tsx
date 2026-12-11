@@ -8,7 +8,7 @@ import { FavourDirection } from "#data/contacts/favourData.ts"
 import { EntityKind } from "#data/entities/entityKind.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import { ContactsSelectors } from "#state/runner/contacts/contacts.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { RunnerStoreProvider } from "#state/runner/runnerStoreProvider.tsx"
 import { createRunnerStateStore } from "#state/runnerState.ts"
 

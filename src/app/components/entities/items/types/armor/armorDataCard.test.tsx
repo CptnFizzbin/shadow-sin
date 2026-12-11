@@ -8,7 +8,7 @@ import type { ItemData } from "#data/items/itemData.ts"
 import { ItemState } from "#data/items/itemState.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { renderWithRunner } from "#testUtils/renderUtils.tsx"
 
 import { ArmorDataCard } from "./armorDataCard.tsx"

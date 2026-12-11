@@ -5,7 +5,7 @@ import { useEditorMode } from "#state/editor/editorMode.tsx"
 import { KarmaSelectors } from "#state/runner/karma/karma.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { useAlertDialog } from "#ui/dialog/alertDialog.tsx"
 import { useConfirmDialog } from "#ui/dialog/confirmDialog.tsx"
 

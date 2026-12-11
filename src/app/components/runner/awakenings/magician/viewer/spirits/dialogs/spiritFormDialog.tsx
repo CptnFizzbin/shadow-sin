@@ -7,7 +7,7 @@ import { SpiritFormFields } from "#app/components/runner/awakenings/magician/vie
 import { SummoningSection } from "#app/components/runner/awakenings/magician/viewer/spirits/summoningSection.tsx"
 import type { SpiritData, SpiritType } from "#data/magic/spiritData.ts"
 import { useSpiritForm } from "#forms/magician/spirits/useSpiritForm.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { TraditionSelectors } from "#state/runner/tradition/tradition.selector.ts"
 import { Dialog } from "#ui/dialog/dialog.tsx"
 
