@@ -51,6 +51,8 @@ export namespace SourcedGameEffectSelectors {
   /**
    * Like {@link selectAll}, but only the effects whose Scope reaches the Runner.
    */
+  // Not `GameEffectSelectors.selectAppliedTo("runner")`: that selector can't be imported here without an import cycle, and
+  // its effects carry no source name for the modifier breakdown.
   export const selectAppliedToRunner = createMemoizedSelector(
     selectSources,
     ItemSelectors.selectAll,
