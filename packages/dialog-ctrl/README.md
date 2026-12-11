@@ -8,9 +8,9 @@ const confirmed = await deleteDialog.open()
 if (confirmed) deleteItem()
 ```
 
-The package is headless. It manages open state, results, remounting and browser-back handling, and leaves the dialog
-UI to you: any modal component that takes an `open` flag and an `onClose` callback works. There is no provider to mount; unless a router owns your history (see "With a router"), install it and call the
-hooks.
+The package is headless. It manages open state, results, remounting, a count of open dialogs and browser-back handling,
+and leaves the dialog UI to you: any modal component that takes an `open` flag and an `onClose` callback works. Dialogs
+work with no setup; render one `DialogCtrlProvider` near the root to configure them all in one place.
 
 **Requires:** React 19.
 
@@ -61,7 +61,7 @@ function DeleteButton({ onConfirmed }: { onConfirmed: () => void }) {
 | `save(value)` | Stages a result without closing, for a later `close()` with no argument. |
 | `result()` | The current promise, for code that didn't call `open()`. |
 | `store` | Observable open state (`getState()`, `subscribe()`), shaped for `useSyncExternalStore`. |
-| `dispose()` | Reports a still-open dialog as closed without resolving its promise. `useDialogCtrl` calls this on unmount. |
+| `dispose()` | Stops counting a still-open dialog as open, without resolving its promise. `useDialogCtrl` and the `useDialog` outlet call this on unmount. |
 
 ## Hooks
 
@@ -140,24 +140,45 @@ function Modal({ open, onClose, children }: ModalProps) {
 ```
 
 Call it once per dialog, in the modal component itself, not again in code that wraps it. Passing `undefined` as
-`onClose` opts that dialog out.
+`onClose` opts that dialog out. With a router that owns the history, give the provider a `history` (see
+"Configuration").
 
-### With a router
+## Configuration: `DialogCtrlProvider`
 
-By default the dialogs use `window.history` directly. If a router owns your history, give the library an adapter so
-the router sees the dialog entries as its own: wrap your app in `DialogHistoryProvider` with a `DialogHistory`
-(`push(state)`, `back()` and `subscribeToBack(listener)`). The package ships no router adapters, and the adapter's
-identity must stay stable between renders.
+Everything configurable lives on one provider, rendered once near the root. It renders no dialogs itself.
 
-If your router restores scroll position on navigation, use `isDialogBackGuardState(state)` to recognise the dialog
-entries and skip restoring for them. `dialogBackGuardState` is the state those entries carry.
+```tsx
+<DialogCtrlProvider
+  history={routerDialogHistory}
+  onDialogOpened={() => pauseGestures()}
+  onDialogClosed={() => resumeGestures()}
+>
+  <App />
+</DialogCtrlProvider>
+```
 
-## Open-dialog notifications
+| Prop | Purpose |
+|---|---|
+| `history` | The `DialogHistory` dialogs use for the back button. Needed only when a router owns the browser history. Keep its identity stable. |
+| `onDialogOpened` | Called each time a dialog goes from closed to open. |
+| `onDialogClosed` | Called each time a dialog goes from open to closed, including one disposed while open. |
 
-`addDialogLifecycleListener({ onOpened, onClosed })` registers a listener across all controllers: `onOpened` is
-called each time a dialog goes from closed to open, and `onClosed` each time one goes from open to closed (including a
-dialog disposed while open). It returns a function that unregisters the listener. Use it to keep an app-wide "is anything open" count, for example
-to pause swipe gestures behind a dialog. Register it once at startup, outside the React tree.
+All props are optional. Dialogs rendered outside a provider use `window.history` and a shared default count.
+
+A `DialogHistory` is `push(state)`, `back()` and `subscribeToBack(listener)`. The package ships no router adapters. If
+your router restores scroll position on navigation, use `isDialogBackGuardState(state)` to recognise the dialog
+entries and skip restoring for them.
+
+## Knowing what is open
+
+The provider counts the dialogs open under it, so there is no need to track them yourself:
+
+- `useOpenDialogCount()` returns how many dialogs are open.
+- `useIsAnyDialogOpen()` returns whether at least one is.
+
+A dialog stops counting as open when it closes, or when its owner unmounts. A controller from `useDialogCtrl` is
+released when the component that created it unmounts, and the `outlet` that `useDialog` returns is released when the
+component that renders it unmounts, so a dialog left open by a page that navigates away never keeps the count up.
 
 ## Testing
 

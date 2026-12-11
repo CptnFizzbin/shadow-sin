@@ -255,7 +255,7 @@ automatically on every `open()` call (the outlet always renders fresh).
   propagates normally with no provider or scoping to set up.
 - **Browser back button**: any dismissable dialog (a `ControlledDialog` without `onClose={false}`, or a raw `Dialog`
   given an `onClose`) closes when the user presses back. The dialog never touches the router itself; the app supplies
-  a router-backed history at its root through a `DialogHistoryProvider` (`@cptn-fizzbin/dialog-ctrl`). Without a
+  a router-backed history at its root through a `DialogCtrlProvider` (`@cptn-fizzbin/dialog-ctrl`). Without a
   provider, such as in a bare component test, dialogs use `window.history`. With dialogs open on top of each other,
   back closes only the topmost one.
 - **`onClosed` vs `onClose`**: `onClose` triggers the close animation; `onClosed` fires after it finishes. Dialogs from

@@ -1,4 +1,5 @@
-import { notifyDialogClosed, notifyDialogOpened } from "./dialogLifecycle.ts"
+import type { DialogManager } from "./dialogManager.tsx"
+import { getFallbackManager } from "./dialogManager.tsx"
 import { DialogOpenStore } from "./dialogOpenStore.ts"
 
 /**
@@ -14,7 +15,11 @@ export class DialogCtrl<TReturn> {
   private resolve: (value: TReturn | undefined) => void
   private savedValue: TReturn | undefined = undefined
 
-  constructor() {
+  /**
+   * @param manager - the manager this dialog reports opening and closing to; defaults to the shared
+   *   one used outside a `DialogCtrlProvider`
+   */
+  constructor(private readonly manager: DialogManager = getFallbackManager()) {
     const { promise, resolve } = Promise.withResolvers<TReturn | undefined>()
     this.promise = promise
     this.resolve = resolve
@@ -34,7 +39,7 @@ export class DialogCtrl<TReturn> {
     this.resolve = resolve
     this.savedValue = undefined
     if (!this.store.getState().open) {
-      notifyDialogOpened()
+      this.manager.reportOpened()
     }
     this.store.setOpen(true)
     return this.promise
@@ -60,7 +65,7 @@ export class DialogCtrl<TReturn> {
     }
     this.resolve(this.savedValue)
     if (this.store.getState().open) {
-      notifyDialogClosed()
+      this.manager.reportClosed()
     }
     this.store.setOpen(false)
   }
@@ -78,7 +83,7 @@ export class DialogCtrl<TReturn> {
    */
   dispose(): void {
     if (this.store.getState().open) {
-      notifyDialogClosed()
+      this.manager.reportClosed()
     }
   }
 }

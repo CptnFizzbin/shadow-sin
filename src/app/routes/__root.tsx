@@ -11,7 +11,7 @@ import { TanStackPacerDevtools } from "#app/integrations/tanstackPacer/devtools.
 import { TanStackQueryDevtools } from "#app/integrations/tanstackQuery/devtools.tsx"
 import TanStackQueryProvider from "#app/integrations/tanstackQuery/rootProvider.tsx"
 import { TanStackRouterDevtools } from "#app/integrations/tanstackRouter/devtools.tsx"
-import { RouterDialogHistoryProvider } from "#app/integrations/tanstackRouter/routerDialogHistory.tsx"
+import { RouterDialogCtrlProvider } from "#app/integrations/tanstackRouter/routerDialogCtrlProvider.tsx"
 
 type RouterContext = object
 
@@ -27,7 +27,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 function RootLayout() {
   return (
     <TanStackQueryProvider>
-      <RouterDialogHistoryProvider>
+      <RouterDialogCtrlProvider>
         <Stack direction="column" sx={{ minHeight: "100vh", gap: 0 }}>
           <Header />
 
@@ -50,7 +50,7 @@ function RootLayout() {
             <Footer />
           </Stack>
         </Stack>
-      </RouterDialogHistoryProvider>
+      </RouterDialogCtrlProvider>
 
       <TanStackDevtools
         plugins={[

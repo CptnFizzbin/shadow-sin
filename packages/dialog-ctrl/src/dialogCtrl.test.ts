@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { DialogCtrl } from "./dialogCtrl.ts"
-import { addDialogLifecycleListener } from "./dialogLifecycle.ts"
+import { DialogManager } from "./dialogManager.tsx"
 
 describe.concurrent("DialogCtrl", () => {
   it("result() resolves with the value passed to close()", async () => {
@@ -96,84 +96,87 @@ describe.concurrent("DialogCtrl", () => {
   })
 })
 
-describe("DialogCtrl lifecycle notifications", () => {
-  const listenForEvents = () => {
+describe("DialogCtrl reporting to a DialogManager", () => {
+  const trackedManager = () => {
     const events: string[] = []
-    const unsubscribe = addDialogLifecycleListener({
-      onOpened: () => events.push("opened"),
-      onClosed: () => events.push("closed"),
+    const manager = new DialogManager({
+      onDialogOpened: () => events.push("opened"),
+      onDialogClosed: () => events.push("closed"),
     })
-    return { events, unsubscribe }
+    return { manager, events }
   }
 
-  it("notifies listeners when a dialog opens and again when it closes", () => {
+  it("counts a dialog as open from open() until close(), calling the configured callbacks", () => {
     // Arrange
-    const { events, unsubscribe } = listenForEvents()
-    const ctrl = new DialogCtrl<void>()
+    const { manager, events } = trackedManager()
+    const ctrl = new DialogCtrl<void>(manager)
 
     // Act
     ctrl.open()
+    const countWhileOpen = manager.getOpenCount()
     ctrl.close()
-    unsubscribe()
+
+    // Assert
+    expect(countWhileOpen).toBe(1)
+    expect(manager.getOpenCount()).toBe(0)
+    expect(events).toEqual(["opened", "closed"])
+  })
+
+  it("counts several open dialogs separately", () => {
+    // Arrange
+    const { manager } = trackedManager()
+    const first = new DialogCtrl<void>(manager)
+    const second = new DialogCtrl<void>(manager)
+
+    // Act
+    first.open()
+    second.open()
+    first.close()
+
+    // Assert
+    expect(manager.getOpenCount()).toBe(1)
+  })
+
+  it("does not report again when open() or close() repeats without a state change", () => {
+    // Arrange
+    const { manager, events } = trackedManager()
+    const ctrl = new DialogCtrl<void>(manager)
+
+    // Act
+    ctrl.open()
+    ctrl.open()
+    ctrl.close()
+    ctrl.close()
 
     // Assert
     expect(events).toEqual(["opened", "closed"])
   })
 
-  it("does not notify again when open() or close() repeats without a state change", () => {
+  it("dispose() stops counting a dialog left open", () => {
     // Arrange
-    const { events, unsubscribe } = listenForEvents()
-    const ctrl = new DialogCtrl<void>()
-
-    // Act
-    ctrl.open()
-    ctrl.open()
-    ctrl.close()
-    ctrl.close()
-    unsubscribe()
-
-    // Assert
-    expect(events).toEqual(["opened", "closed"])
-  })
-
-  it("dispose() reports a dialog left open as closed", () => {
-    // Arrange
-    const { events, unsubscribe } = listenForEvents()
-    const ctrl = new DialogCtrl<void>()
+    const { manager, events } = trackedManager()
+    const ctrl = new DialogCtrl<void>(manager)
     ctrl.open()
 
     // Act
     ctrl.dispose()
-    unsubscribe()
 
     // Assert
+    expect(manager.getOpenCount()).toBe(0)
     expect(events).toEqual(["opened", "closed"])
   })
 
   it("dispose() reports nothing for a dialog that is already closed", () => {
     // Arrange
-    const { events, unsubscribe } = listenForEvents()
-    const ctrl = new DialogCtrl<void>()
+    const { manager, events } = trackedManager()
+    const ctrl = new DialogCtrl<void>(manager)
     ctrl.open()
     ctrl.close()
 
     // Act
     ctrl.dispose()
-    unsubscribe()
 
     // Assert
     expect(events).toEqual(["opened", "closed"])
-  })
-
-  it("stops notifying a listener once it unsubscribes", () => {
-    // Arrange
-    const { events, unsubscribe } = listenForEvents()
-    unsubscribe()
-
-    // Act
-    new DialogCtrl<void>().open()
-
-    // Assert
-    expect(events).toEqual([])
   })
 })

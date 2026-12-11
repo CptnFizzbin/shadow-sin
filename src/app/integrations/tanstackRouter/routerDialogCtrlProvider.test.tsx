@@ -11,9 +11,10 @@ import type { FC } from "react"
 import { StrictMode, useState } from "react"
 import { describe, expect, it } from "vitest"
 
-import { useCloseOnBrowserBack } from "@cptn-fizzbin/dialog-ctrl"
+import { isAnyOverlayOpen } from "#common/overlay/openOverlayTracker.ts"
+import { useCloseOnBrowserBack, useDialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 
-import { RouterDialogHistoryProvider } from "./routerDialogHistory.tsx"
+import { RouterDialogCtrlProvider } from "./routerDialogCtrlProvider.tsx"
 
 function TestDialog() {
   const [open, setOpen] = useState(true)
@@ -28,9 +29,9 @@ function TestDialog() {
 
 function createTestRouter(Component: FC, history: RouterHistory) {
   const RootComponent = () => (
-    <RouterDialogHistoryProvider>
+    <RouterDialogCtrlProvider>
       <Component />
-    </RouterDialogHistoryProvider>
+    </RouterDialogCtrlProvider>
   )
   return createRouter({ routeTree: createRootRoute({ component: RootComponent }), history })
 }
@@ -42,7 +43,7 @@ function renderTestDialog() {
   return { router, history }
 }
 
-describe("RouterDialogHistoryProvider with useCloseOnBrowserBack", () => {
+describe("RouterDialogCtrlProvider with useCloseOnBrowserBack", () => {
   it("pushes a history entry while open and pops it again on normal close", async () => {
     const { history } = renderTestDialog()
     await act(async () => {})
@@ -259,5 +260,32 @@ describe("RouterDialogHistoryProvider with useCloseOnBrowserBack", () => {
       expect(screen.getByText("outer closed")).toBeTruthy()
       expect(history.location.state).not.toMatchObject({ dialogBackGuard: true })
     })
+  })
+})
+
+describe("RouterDialogCtrlProvider overlay tracking", () => {
+  it("counts an open dialog in the app-wide overlay tracker until it closes", async () => {
+    // Arrange
+    const Opener: FC = () => {
+      const ctrl = useDialogCtrl<void>()
+      return (
+        <>
+          <button onClick={() => void ctrl.open()}>open dialog</button>
+          <button onClick={() => ctrl.close()}>close dialog</button>
+        </>
+      )
+    }
+    const router = createTestRouter(Opener, createMemoryHistory({ initialEntries: ["/"] }))
+    render(<RouterProvider router={router} />)
+    await act(async () => {})
+
+    // Act
+    fireEvent.click(screen.getByRole("button", { name: "open dialog" }))
+    const openWhileDialogOpen = isAnyOverlayOpen()
+    fireEvent.click(screen.getByRole("button", { name: "close dialog" }))
+
+    // Assert
+    expect(openWhileDialogOpen).toBe(true)
+    expect(isAnyOverlayOpen()).toBe(false)
   })
 })

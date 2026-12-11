@@ -3,8 +3,9 @@ import { useRouter } from "@tanstack/react-router"
 import type { FC, PropsWithChildren } from "react"
 import { useMemo } from "react"
 
+import { markOverlayClosed, markOverlayOpened } from "#common/overlay/openOverlayTracker.ts"
 import type { DialogHistory } from "@cptn-fizzbin/dialog-ctrl"
-import { DialogHistoryProvider } from "@cptn-fizzbin/dialog-ctrl"
+import { DialogCtrlProvider } from "@cptn-fizzbin/dialog-ctrl"
 
 /**
  * Adapts a TanStack Router history to the `DialogHistory` that dialogs use to close on the
@@ -28,14 +29,23 @@ const createRouterDialogHistory = (history: RouterHistory): DialogHistory => ({
 })
 
 /**
- * Lets the dialogs below it close on the browser's back button, through the surrounding
- * router's history. Render it inside a `RouterProvider` (or `RouterContextProvider`).
+ * Configures every dialog below it: they close on the browser's back button through the
+ * surrounding router's history, and each open dialog counts in the app-wide overlay tracker.
+ * Render it inside a `RouterProvider` (or `RouterContextProvider`).
  */
-export const RouterDialogHistoryProvider: FC<PropsWithChildren> = ({ children }) => {
+export const RouterDialogCtrlProvider: FC<PropsWithChildren> = ({ children }) => {
   const router = useRouter()
   // Every open dialog's back-button guard re-registers when the adapter's identity changes, so
   // keep it tied to the router's history rather than to each render.
   const dialogHistory = useMemo(() => createRouterDialogHistory(router.history), [router.history])
 
-  return <DialogHistoryProvider history={dialogHistory}>{children}</DialogHistoryProvider>
+  return (
+    <DialogCtrlProvider
+      history={dialogHistory}
+      onDialogOpened={markOverlayOpened}
+      onDialogClosed={markOverlayClosed}
+    >
+      {children}
+    </DialogCtrlProvider>
+  )
 }

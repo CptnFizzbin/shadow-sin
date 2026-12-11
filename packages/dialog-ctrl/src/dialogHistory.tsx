@@ -1,12 +1,10 @@
-import type { FC, PropsWithChildren } from "react"
-import { createContext, useContext } from "react"
-
 import { createBrowserHistory } from "./browserHistory.ts"
+import { useDialogManager } from "./dialogManager.tsx"
 
 /**
  * The slice of the browser history that dialogs use to close on the browser's back button.
  * Dialogs use `window.history` unless an app supplies a router-backed implementation through
- * `DialogHistoryProvider`.
+ * `DialogCtrlProvider`.
  */
 export interface DialogHistory {
   /**
@@ -28,32 +26,16 @@ export interface DialogHistory {
   subscribeToBack: (listener: () => void) => () => void
 }
 
-const DialogHistoryContext = createContext<DialogHistory | undefined>(undefined)
-
-/**
- * Supplies the history that dialogs below it use to close on the browser's back button. Needed
- * only when a router owns the browser history; without one, dialogs use `window.history`.
- *
- * @param history - the history adapter; keep its identity stable, since every open dialog
- *   re-registers when it changes
- */
-export const DialogHistoryProvider: FC<PropsWithChildren<{ history: DialogHistory }>> = ({
-  history,
-  children,
-}) => (
-  <DialogHistoryContext value={history}>{children}</DialogHistoryContext>
-)
-
 // Shared so every dialog guards through one adapter, and so one guard stack, on `window.history`.
 let browserHistory: DialogHistory | undefined
 
 /**
- * The nearest `DialogHistoryProvider`'s history, or one on `window.history` outside a provider.
+ * The history the surrounding `DialogCtrlProvider` configures, or one on `window.history`.
  * `undefined` where there is no `window`.
  */
 export const useDialogHistory = (): DialogHistory | undefined => {
-  const provided = useContext(DialogHistoryContext)
-  if (provided) return provided
+  const configured = useDialogManager().history
+  if (configured) return configured
   if (typeof window === "undefined") return undefined
   return (browserHistory ??= createBrowserHistory())
 }

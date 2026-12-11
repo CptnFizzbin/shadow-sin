@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest"
 
 import { dialogBackGuardState } from "./dialogBackGuard.ts"
 import type { DialogHistory } from "./dialogHistory.tsx"
-import { DialogHistoryProvider } from "./dialogHistory.tsx"
+import { DialogCtrlProvider } from "./dialogManager.tsx"
 import { useCloseOnBrowserBack } from "./useCloseOnBrowserBack.ts"
 
 function TestDialog() {
@@ -36,7 +36,7 @@ function createFakeHistory() {
 }
 
 const renderWithHistory = (history: DialogHistory, element: ReactNode) =>
-  render(<DialogHistoryProvider history={history}>{element}</DialogHistoryProvider>)
+  render(<DialogCtrlProvider history={history}>{element}</DialogCtrlProvider>)
 
 describe("useCloseOnBrowserBack", () => {
   it("pushes a guard entry while open and steps back off it on a normal close", async () => {
@@ -69,7 +69,7 @@ describe("useCloseOnBrowserBack", () => {
     expect(history.back).not.toHaveBeenCalled()
   })
 
-  it("guards on window.history outside a DialogHistoryProvider", () => {
+  it("guards on window.history outside a DialogCtrlProvider", () => {
     // Arrange
     const historyLength = window.history.length
 
