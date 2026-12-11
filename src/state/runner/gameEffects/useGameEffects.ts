@@ -5,6 +5,7 @@ import type { EffectByType, GameEffectData } from "#data/gameEffects/gameEffectD
 import type { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import type { ItemCatalog } from "#data/items/itemUtils.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
+import { getScopeRecipients } from "#rules/gameEffects/effectScopeRules.ts"
 import { keepHighestPerTag } from "#rules/gameEffects/effectTagStacking.ts"
 import { filterByEffectType, getItemGameEffects, itemEffectsApply } from "#rules/gameEffects/gameEffectUtils.ts"
 import { spellEffectsApply } from "#rules/magic/spellSustaining.ts"
@@ -47,6 +48,38 @@ const selectAll: Selector<GameEffectsState, TaggedGameEffect[]> = createSelector
   },
 )
 
+/**
+ * The Granted Effects of one source — the Quality, Item, Spell, Complex Form, or Power with id `sourceId` — whether or
+ * not they currently apply (an Item that isn't Equipped, Implanted, or Active, a Spell that isn't sustained).
+ */
+const selectGrantedBy = createMemoizedSelector(
+  QualitiesSelectors.selectAll,
+  ItemSelectors.selectAll,
+  SpellsSelectors.selectAll,
+  ComplexFormsSelectors.selectAll,
+  AdeptPowersSelectors.selectAll,
+  SelectorOptions.sourceId,
+  (qualities, items, spells, complexForms, powers, sourceId): TaggedGameEffect[] => {
+    const item = items[sourceId]
+    if (item) return getGameEffects({ id: item.id, effects: getItemGameEffects(item) })
+
+    const source = [...qualities, ...spells, ...complexForms, ...powers].find((candidate) => candidate.id === sourceId)
+    return source ? getGameEffects(source) : []
+  },
+)
+
+/**
+ * The Applied Effects of `appliedTo` — an Item's id, or `"runner"`: every currently applying GameEffect whose Scope,
+ * worked out from where its source sits in the Runner's Item tree, reaches it. Stacking tags aren't applied here.
+ */
+const selectAppliedTo = createMemoizedSelector(
+  selectAll,
+  ItemSelectors.selectAll,
+  SelectorOptions.appliedTo,
+  (allEffects, items, appliedTo): TaggedGameEffect[] => allEffects.filter((effect) =>
+    getScopeRecipients({ sourceId: effect.sourceId, scope: effect.scope, items }).includes(appliedTo)),
+)
+
 interface GameEffectsByTypeSelector {
   <TType extends GameEffectType>(
     state: GameEffectsState,
@@ -56,6 +89,8 @@ interface GameEffectsByTypeSelector {
 
 export const GameEffectSelectors = {
   selectAll,
+  selectGrantedBy,
+  selectAppliedTo,
 
   /**
    * `createMemoizedSelector` infers `options.gameEffectType` as the full `GameEffectType` union,

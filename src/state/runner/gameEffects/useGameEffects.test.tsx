@@ -475,3 +475,197 @@ describe("GameEffectSelectors.selectByType", () => {
     expect(initiativeEffects.map((e) => e.value)).toEqual(expect.arrayContaining([1, 2]))
   })
 })
+
+// ---------------------------------------------------------------------------
+// GameEffectSelectors.selectGrantedBy
+// ---------------------------------------------------------------------------
+
+describe("GameEffectSelectors.selectGrantedBy", () => {
+  it("returns an Item's effects, tagged with its id, even while the Item isn't applying them", () => {
+    // Arrange
+    const [booster] = createItem({
+      name: "Synaptic Booster",
+      itemType: ItemType.implant,
+      state: ItemState.available,
+      effects: [{ type: GameEffectType.initiativeBonus, value: 1 }],
+    })
+    const sheet = runnerDataFactory({ items: createItemMap([booster]) })
+
+    // Act
+    const effects = GameEffectSelectors.selectGrantedBy(
+      { runner: sheet, items: getItemCatalog(sheet) },
+      { sourceId: booster.id },
+    )
+
+    // Assert
+    expect(effects).toEqual([{ type: GameEffectType.initiativeBonus, value: 1, sourceId: booster.id }])
+  })
+
+  it("returns only the effects of the source asked for", () => {
+    // Arrange
+    const qualityId = "00000000-0000-4000-8000-000000000001"
+    const [booster] = createItem({
+      name: "Synaptic Booster",
+      itemType: ItemType.implant,
+      state: ItemState.implanted,
+      effects: [{ type: GameEffectType.initiativeBonus, value: 1 }],
+    })
+    const sheet = runnerDataFactory({
+      items: createItemMap([booster]),
+      afterBuild: (s) => {
+        s.qualities = [
+          {
+            kind: EntityKind.quality,
+            id: qualityId,
+            name: "Analytical Mind",
+            polarity: "positive",
+            effects: [{ type: GameEffectType.attrMod, target: AttributeKey.logic, value: 1 }],
+          },
+        ]
+      },
+    })
+
+    // Act
+    const effects = GameEffectSelectors.selectGrantedBy(
+      { runner: sheet, items: getItemCatalog(sheet) },
+      { sourceId: qualityId },
+    )
+
+    // Assert
+    expect(effects).toEqual([{ type: GameEffectType.attrMod, target: AttributeKey.logic, value: 1, sourceId: qualityId }])
+  })
+
+  it("returns nothing for an id no source has", () => {
+    // Arrange
+    const sheet = runnerDataFactory()
+
+    // Act
+    const effects = GameEffectSelectors.selectGrantedBy(
+      { runner: sheet, items: getItemCatalog(sheet) },
+      { sourceId: "00000000-0000-4000-8000-000000000099" },
+    )
+
+    // Assert
+    expect(effects).toEqual([])
+  })
+})
+
+// ---------------------------------------------------------------------------
+// GameEffectSelectors.selectAppliedTo
+// ---------------------------------------------------------------------------
+
+describe("GameEffectSelectors.selectAppliedTo", () => {
+  const smartLinkBonus = { type: GameEffectType.dicePoolMod, target: "combat.attack", value: 2 } as const
+
+  it("lands a Quality's effect on the Runner, never on an Item, whatever its Scope says", () => {
+    // Arrange
+    const [pistol] = createItem({ name: "Pistol", itemType: ItemType.weapon, state: ItemState.equipped })
+    const sheet = runnerDataFactory({
+      items: createItemMap([pistol]),
+      afterBuild: (s) => {
+        s.qualities = [
+          {
+            kind: EntityKind.quality,
+            id: NullUuid,
+            name: "Analytical Mind",
+            polarity: "positive",
+            effects: [{ type: GameEffectType.attrMod, target: AttributeKey.logic, value: 1, scope: { relativeTo: "self" } }],
+          },
+        ]
+      },
+    })
+    const state = { runner: sheet, items: getItemCatalog(sheet) }
+
+    // Act
+    const onRunner = GameEffectSelectors.selectAppliedTo(state, { appliedTo: "runner" })
+    const onPistol = GameEffectSelectors.selectAppliedTo(state, { appliedTo: pistol.id })
+
+    // Assert
+    expect(onRunner).toEqual([expect.objectContaining({ type: GameEffectType.attrMod, sourceId: NullUuid })])
+    expect(onPistol).toEqual([])
+  })
+
+  it("lands an Item's effect with no Scope on that Item only", () => {
+    // Arrange
+    const [pistol] = createItem({
+      name: "Pistol",
+      itemType: ItemType.weapon,
+      state: ItemState.equipped,
+      effects: [smartLinkBonus],
+    })
+    const sheet = runnerDataFactory({ items: createItemMap([pistol]) })
+    const state = { runner: sheet, items: getItemCatalog(sheet) }
+
+    // Act
+    const onPistol = GameEffectSelectors.selectAppliedTo(state, { appliedTo: pistol.id })
+    const onRunner = GameEffectSelectors.selectAppliedTo(state, { appliedTo: "runner" })
+
+    // Assert
+    expect(onPistol).toEqual([{ ...smartLinkBonus, sourceId: pistol.id }])
+    expect(onRunner).toEqual([])
+  })
+
+  it("lands an Item's effect scoped to the Runner on the Runner", () => {
+    // Arrange
+    const [reflexes] = createItem({
+      name: "Wired Reflexes",
+      itemType: ItemType.implant,
+      state: ItemState.implanted,
+      effects: [{ type: GameEffectType.initiativeBonus, value: 1, scope: { relativeTo: "runner" } }],
+    })
+    const sheet = runnerDataFactory({ items: createItemMap([reflexes]) })
+
+    // Act
+    const onRunner = GameEffectSelectors.selectAppliedTo(
+      { runner: sheet, items: getItemCatalog(sheet) },
+      { appliedTo: "runner" },
+    )
+
+    // Assert
+    expect(onRunner).toEqual([expect.objectContaining({ type: GameEffectType.initiativeBonus, sourceId: reflexes.id })])
+  })
+
+  it("lands an attached Item's effect scoped to its parent on that parent only", () => {
+    // Arrange
+    const [smartgunSystem] = createItem({
+      name: "Smartgun System",
+      itemType: ItemType.other,
+      state: ItemState.equipped,
+      effects: [{ ...smartLinkBonus, scope: { relativeTo: "parent" } }],
+    })
+    const pistolAndSmartgun = createItem({ name: "Pistol", itemType: ItemType.weapon, state: ItemState.equipped }, [smartgunSystem])
+    const [rifle] = createItem({ name: "Rifle", itemType: ItemType.weapon, state: ItemState.equipped })
+    const sheet = runnerDataFactory({ items: createItemMap(pistolAndSmartgun, [rifle]) })
+    const state = { runner: sheet, items: getItemCatalog(sheet) }
+
+    // Act
+    const onPistol = GameEffectSelectors.selectAppliedTo(state, { appliedTo: pistolAndSmartgun[0].id })
+    const onRifle = GameEffectSelectors.selectAppliedTo(state, { appliedTo: rifle.id })
+    const onSmartgun = GameEffectSelectors.selectAppliedTo(state, { appliedTo: smartgunSystem.id })
+
+    // Assert
+    expect(onPistol).toEqual([expect.objectContaining({ sourceId: smartgunSystem.id, value: 2 })])
+    expect(onRifle).toEqual([])
+    expect(onSmartgun).toEqual([])
+  })
+
+  it("lands nothing from an Item that isn't applying its effects", () => {
+    // Arrange
+    const [pistol] = createItem({
+      name: "Pistol",
+      itemType: ItemType.weapon,
+      state: ItemState.available,
+      effects: [smartLinkBonus],
+    })
+    const sheet = runnerDataFactory({ items: createItemMap([pistol]) })
+
+    // Act
+    const onPistol = GameEffectSelectors.selectAppliedTo(
+      { runner: sheet, items: getItemCatalog(sheet) },
+      { appliedTo: pistol.id },
+    )
+
+    // Assert
+    expect(onPistol).toEqual([])
+  })
+})
