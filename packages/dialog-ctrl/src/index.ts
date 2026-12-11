@@ -1,6 +1,7 @@
 export type { ControlledDialogProps } from "./controlledDialogProps.ts"
 export { dialogBackGuardState, isDialogBackGuardState } from "./dialogBackGuard.ts"
 export type { AnyDialogCtrl } from "./dialogCtrl.ts"
+export { DialogAlreadyOpenError } from "./dialogAlreadyOpenError.ts"
 export { DialogCtrl } from "./dialogCtrl.ts"
 export type { DialogHistory } from "./dialogHistory.tsx"
 export type { DialogCtrlConfig } from "./dialogManager.tsx"

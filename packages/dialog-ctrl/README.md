@@ -56,7 +56,7 @@ function DeleteButton({ onConfirmed }: { onConfirmed: () => void }) {
 
 | Method | Behavior |
 |---|---|
-| `open()` | Opens the dialog and returns a promise of its result. Calling it again while open resolves the earlier promise with `undefined` first, so no promise is left hanging. |
+| `open()` | Opens the dialog and returns a promise of its result. Throws `DialogAlreadyOpenError` if the dialog is already open; that call is ignored and the open dialog is left as it was. |
 | `close(value?)` | Closes the dialog and resolves the promise with `value`, or with a value staged by `save`. Safe to call repeatedly; the promise resolves once. |
 | `save(value)` | Stages a result without closing, for a later `close()` with no argument. |
 | `result()` | The current promise, for code that didn't call `open()`. |
@@ -119,7 +119,7 @@ function Profile({ name, onRenamed }: { name: string, onRenamed: (name: string) 
 }
 ```
 
-The dialog's content mounts fresh on every `open()`, so state initialized on first render (such as a form's default
+`open(props)` throws `DialogAlreadyOpenError` while the dialog is open, without touching it. The dialog's content mounts fresh on every `open()`, so state initialized on first render (such as a form's default
 values) never carries over from a previous open.
 
 `ControlledDialogProps<TReturn>` is a ready-made props base for dialog components that take a controller. It carries

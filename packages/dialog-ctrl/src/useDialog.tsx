@@ -25,6 +25,8 @@ const DialogOutlet: FC<{ ctrl: AnyDialogCtrl, children: ReactNode }> = ({ ctrl, 
  * `open(props)`. When the caller unmounts, `outlet` unmounts with it and a dialog still open
  * stops counting as open.
  *
+ * `open()` throws `DialogAlreadyOpenError` while the dialog is open, and leaves it untouched.
+ *
  * `outlet`'s rendered content remounts fresh on every `open()` call, so components with state
  * initialised at first mount (e.g. a form's default values) never go stale across repeated
  * opens with different props.
@@ -47,8 +49,10 @@ export function useDialog<TReturn, TProps = void>(
   const nextKey = useRef(0)
 
   const open = (props?: TProps) => {
+    // Opened first so an already-open dialog throws before its content is replaced.
+    const result = ctrl.open()
     setInstance({ key: nextKey.current++, props: props as TProps })
-    return ctrl.open()
+    return result
   }
 
   return {

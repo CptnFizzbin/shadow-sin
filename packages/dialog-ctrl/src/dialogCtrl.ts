@@ -1,3 +1,4 @@
+import { DialogAlreadyOpenError } from "./dialogAlreadyOpenError.ts"
 import type { DialogManager } from "./dialogManager.tsx"
 import { getFallbackManager } from "./dialogManager.tsx"
 import { DialogOpenStore } from "./dialogOpenStore.ts"
@@ -29,18 +30,18 @@ export class DialogCtrl<TReturn> {
    * Open the dialog. Resets the result promise and transitions `store.open` to `true`.
    * Returns a promise that resolves when the dialog is closed.
    *
-   * Safe to call again before a previous `open()` has resolved — any pending
-   * previous promise resolves to `undefined` first, rather than hanging forever.
+   * @throws DialogAlreadyOpenError if the dialog is already open. The call is ignored: the open
+   *   dialog and its pending result are left as they were.
    */
   open(): Promise<TReturn | undefined> {
-    this.resolve(undefined)
+    if (this.store.getState().open) {
+      throw new DialogAlreadyOpenError()
+    }
     const { promise, resolve } = Promise.withResolvers<TReturn | undefined>()
     this.promise = promise
     this.resolve = resolve
     this.savedValue = undefined
-    if (!this.store.getState().open) {
-      this.manager.reportOpened()
-    }
+    this.manager.reportOpened()
     this.store.setOpen(true)
     return this.promise
   }
