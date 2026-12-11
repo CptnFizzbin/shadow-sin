@@ -11,7 +11,11 @@ export const GameEffectsFieldGroup = withFieldGroup({
   defaultValues: {
     effects: [],
   } as FormFields,
-  render: ({ group }) => {
+  props: {
+    /** Whether the effects belong to an Item; any other source can only reach the whole Runner. */
+    attachedToItem: false,
+  },
+  render: ({ group, attachedToItem }) => {
     return (
       <group.AppField name="effects">
         {(field) => {
@@ -20,6 +24,7 @@ export const GameEffectsFieldGroup = withFieldGroup({
           return (
             <GameEffectsSummary
               effects={effects}
+              attachedToItem={attachedToItem}
               onChange={(updated) => field.handleChange(updated)}
             />
           )

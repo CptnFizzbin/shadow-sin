@@ -187,7 +187,7 @@ export const SpellFormFields: FC<SpellFormFieldsProps> = ({ form }) => {
 
         <SourceFieldGroup form={form} fields={{ source: "source" }} />
 
-        <GameEffectsFieldGroup form={form} fields={{ effects: "effects" }} />
+        <GameEffectsFieldGroup form={form} fields={{ effects: "effects" }} attachedToItem={false} />
       </Stack>
     </form.AppForm>
   )

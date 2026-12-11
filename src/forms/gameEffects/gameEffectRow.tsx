@@ -1,4 +1,5 @@
 import Autocomplete from "@mui/material/Autocomplete"
+import Button from "@mui/material/Button"
 import FormControl from "@mui/material/FormControl"
 import IconButton from "@mui/material/IconButton"
 import InputLabel from "@mui/material/InputLabel"
@@ -13,7 +14,6 @@ import { toArray } from "#common/array/arrayUtils.ts"
 import type { GameEffectData } from "#data/gameEffects/gameEffectData.ts"
 import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import { GameEffectTypeOptions } from "#data/gameEffects/gameEffectTypeOptions.ts"
-import { getDefaultTarget, getTargetOptions } from "#data/gameEffects/gameEffectUtils.ts"
 import { focusEffectTag } from "#data/magic/focusData.ts"
 import { SkillKey } from "#data/skills/skillKey.ts"
 import { skillList } from "#data/skills/skillList.ts"
@@ -29,15 +29,25 @@ function isCustomSpec(skillName: SkillKey, specialization: string): boolean {
   return specialization !== "" && !fixedSpecs.includes(specialization)
 }
 
+/** The effect's type and Target(s) as one line, e.g. "Skill Modifier → Pistols, Longarms". */
+const effectHeading = (effect: GameEffectData): string => {
+  const typeOption = GameEffectTypeOptions.find((option) => option.value === effect.type)
+  const targets = toArray(effect.target).map(
+    (target) => typeOption?.targets?.find((option) => option.value === target)?.label ?? target.slice(target.lastIndexOf(".") + 1),
+  )
+  return [typeOption?.label ?? effect.type, targets.join(", ")].filter(Boolean).join(" → ")
+}
+
 interface GameEffectRowProps {
   effect: GameEffectData
+  /** Opens the wizard to change the effect's type, Target(s) and Scope. */
+  onEdit: () => void
   onChange: (updated: GameEffectData) => void
   onRemove: () => void
 }
 
-export const GameEffectRow: FC<GameEffectRowProps> = ({ effect, onChange, onRemove }) => {
-  const targetOptions = getTargetOptions(effect.type)
-  // The Target select is single-valued, so an effect carrying several targets shows only its first.
+export const GameEffectRow: FC<GameEffectRowProps> = ({ effect, onEdit, onChange, onRemove }) => {
+  // A specialization belongs to one skill, so the wizard only ever stores a single target for it.
   const selectedTarget = toArray(effect.target)[0]
 
   const customModeActive =
@@ -71,25 +81,16 @@ export const GameEffectRow: FC<GameEffectRowProps> = ({ effect, onChange, onRemo
 
   return (
     <Stack>
-      {/* Top Row: Type and Delete Button */}
+      {/* Top Row: Heading (opens the wizard) and Delete Button */}
       <Stack direction="row" sx={{ alignItems: "flex-start" }}>
-        <FormControl size="small" sx={{ flexGrow: 1 }}>
-          <InputLabel>Type</InputLabel>
-          <Select
-            value={effect.type}
-            label="Type"
-            onChange={(e) => {
-              const newType = e.target.value
-              onChange({ ...effect, type: newType, target: getDefaultTarget(newType), subTarget: undefined })
-            }}
-          >
-            {GameEffectTypeOptions.map((option) => (
-              <MenuItem key={option.value} value={option.value}>
-                {option.label}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
+        <Button
+          variant="outlined"
+          color="inherit"
+          onClick={onEdit}
+          sx={{ flexGrow: 1, justifyContent: "flex-start", textAlign: "left" }}
+        >
+          {effectHeading(effect)}
+        </Button>
 
         <IconButton
           size="small"
@@ -102,7 +103,7 @@ export const GameEffectRow: FC<GameEffectRowProps> = ({ effect, onChange, onRemo
         </IconButton>
       </Stack>
 
-      {/* Second Row: Extra Fields (Target, Specialization) and Value */}
+      {/* Second Row: Specialization, Value and Tags */}
       <Stack
         sx={{
           alignItems: "stretch",
@@ -113,25 +114,6 @@ export const GameEffectRow: FC<GameEffectRowProps> = ({ effect, onChange, onRemo
         }}
       >
         <Stack direction="row" sx={{ flexWrap: "wrap", alignItems: "flex-start" }}>
-          {targetOptions !== null && (
-            <FormControl size="small" sx={{ flex: "1 1 120px" }}>
-              <InputLabel>Target</InputLabel>
-              <Select
-                value={selectedTarget ?? ""}
-                label="Target"
-                onChange={(e) => {
-                  onChange({ ...effect, target: e.target.value, subTarget: undefined })
-                }}
-              >
-                {targetOptions.map((option) => (
-                  <MenuItem key={option.value} value={option.value}>
-                    {option.label}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          )}
-
           {effect.type === GameEffectType.skillSpecializationMod && (
             <Stack sx={{ flex: "1 1 120px" }}>
               {hasFixed && (

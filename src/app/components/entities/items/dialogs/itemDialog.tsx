@@ -401,7 +401,7 @@ const ItemDialogBody: FC<ItemDialogProps> = ({
                         )}
 
                         {showEffects && (
-                          <GameEffectsFieldGroup form={form} fields={{ effects: "effects" }} />
+                          <GameEffectsFieldGroup form={form} fields={{ effects: "effects" }} attachedToItem />
                         )}
                       </>
                     )}
