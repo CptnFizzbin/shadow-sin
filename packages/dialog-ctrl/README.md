@@ -9,8 +9,8 @@ if (confirmed) deleteItem()
 ```
 
 The package is headless. It manages open state, results, remounting and browser-back handling, and leaves the dialog
-UI to you: any modal component that takes an `open` flag and an `onClose` callback works. There is no provider to
-mount and nothing to configure; install it and call the hooks.
+UI to you: any modal component that takes an `open` flag and an `onClose` callback works. There is no provider to mount; unless a router owns your history (see "With a router"), install it and call the
+hooks.
 
 **Requires:** React 19.
 
@@ -128,11 +128,9 @@ Escape dismissal, or a function to replace the default `ctrl.close()`. The packa
 
 ## Browser back button
 
-Dialogs opened through `useDialogProps` close on the browser's back button with no setup. The hook adds a history
-entry while the dialog is open and removes it again however the dialog closes. With nested dialogs, back closes only
-the topmost.
-
-A modal component of your own gets the same behavior from one line:
+A modal component closes on the browser's back button with one line, `useCloseOnBrowserBack(open, onClose)`. The hook
+adds a history entry while the dialog is open and removes it again however the dialog closes. With nested dialogs,
+back closes only the topmost.
 
 ```tsx
 function Modal({ open, onClose, children }: ModalProps) {
@@ -141,7 +139,8 @@ function Modal({ open, onClose, children }: ModalProps) {
 }
 ```
 
-Passing `undefined` as `onClose` opts that dialog out.
+Call it once per dialog, in the modal component itself, not again in code that wraps it. Passing `undefined` as
+`onClose` opts that dialog out.
 
 ### With a router
 

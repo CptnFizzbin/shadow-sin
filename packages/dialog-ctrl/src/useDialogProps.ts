@@ -1,10 +1,9 @@
 import type { AnyDialogCtrl } from "./dialogCtrl.ts"
-import { useCloseOnBrowserBack } from "./useCloseOnBrowserBack.ts"
 import { useIsDialogOpen } from "./useIsDialogOpen.ts"
 
 /**
- * Reactive `{ open, onClose }` for spreading onto a modal component that takes those props. The
- * browser's back button closes the dialog too (see `useCloseOnBrowserBack`).
+ * Reactive `{ open, onClose }` for spreading onto a modal component that takes those props.
+ * Back-button handling belongs to the modal component (see `useCloseOnBrowserBack`).
  * Override `onClose` after the spread for a non-default close value.
  *
  * @param ctrl - the dialog's controller
@@ -12,7 +11,5 @@ import { useIsDialogOpen } from "./useIsDialogOpen.ts"
  */
 export function useDialogProps(ctrl: AnyDialogCtrl): { open: boolean, onClose: () => void } {
   const open = useIsDialogOpen(ctrl)
-  const onClose = () => ctrl.close()
-  useCloseOnBrowserBack(open, onClose)
-  return { open, onClose }
+  return { open, onClose: () => ctrl.close() }
 }

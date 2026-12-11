@@ -5,7 +5,8 @@ import { createBrowserHistory } from "./browserHistory.ts"
 
 /**
  * The slice of the browser history that dialogs use to close on the browser's back button.
- * The app supplies an implementation through `DialogHistoryProvider`.
+ * Dialogs use `window.history` unless an app supplies a router-backed implementation through
+ * `DialogHistoryProvider`.
  */
 export interface DialogHistory {
   /**
@@ -43,6 +44,7 @@ export const DialogHistoryProvider: FC<PropsWithChildren<{ history: DialogHistor
   <DialogHistoryContext value={history}>{children}</DialogHistoryContext>
 )
 
+// Shared so every dialog guards through one adapter, and so one guard stack, on `window.history`.
 let browserHistory: DialogHistory | undefined
 
 /**

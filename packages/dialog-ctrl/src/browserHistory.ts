@@ -1,5 +1,7 @@
 import type { DialogHistory } from "./dialogHistory.tsx"
 
+// Each pushed entry is stamped with its depth so a pop can be told apart from a forward or
+// multi-entry jump, which `DialogHistory.subscribeToBack` must not report.
 const positionKey = "dialogHistoryPosition"
 
 const positionOf = (state: unknown): number => {
