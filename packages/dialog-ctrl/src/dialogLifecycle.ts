@@ -22,12 +22,10 @@ export function addDialogLifecycleListener(listener: DialogLifecycleListener): (
   }
 }
 
-/** Notifies every registered listener that a dialog opened. */
 export function notifyDialogOpened(): void {
   for (const listener of listeners) listener.onOpened()
 }
 
-/** Notifies every registered listener that a dialog closed. */
 export function notifyDialogClosed(): void {
   for (const listener of listeners) listener.onClosed()
 }

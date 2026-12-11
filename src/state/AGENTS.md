@@ -18,8 +18,8 @@ store's shape, how it's created, and its selector/dispatch hooks are defined in 
 - When adding a slice, follow the layout of an existing sibling domain folder rather than inventing a new shape.
 - Small ad hoc UI stores (dice, Karma-spend staging, ...) are not part of the Runner store (`src/state/runner/`):
   each gets its own `src/state/<feature>/` folder and wraps `configureStore` via the compat-store helper in
-  `src/state/reduxToolkit/`. The dialog stack is the exception: `ui` may not use Redux, so it keeps its open state
-  in a plain store in the dialog controller package (`packages/dialog-ctrl/`).
+  `src/state/reduxToolkit/`. The dialog stack is the exception: the dialog controller package
+  (`packages/dialog-ctrl/`) is headless and Redux-free, so it keeps its open state in a plain store.
 - A new ad hoc store's folder uses feature-prefixed camelCase file names and has a `<feature>Store.ts` entry point
   holding the store (or its class) and its dispatch/selector hooks. Split out slice, actions, selectors and data
   files (`<feature>Slice.ts`, `<feature>Slice.actions.ts`, ...) only when the store is backed by a Redux Toolkit

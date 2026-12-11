@@ -240,7 +240,7 @@ export default defineConfig([
   },
   ...sectionLayeringConfigs,
   {
-    // Workspace packages are published on their own, so they may not reach back into the app's sections.
+    // Workspace packages are self-contained units: they may not reach back into the app's sections or depend on MUI.
     files: ["packages/**"],
     rules: {
       "no-restricted-imports": ["error", {
