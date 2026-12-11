@@ -19,7 +19,7 @@ work with no setup; render one `DialogCtrlProvider` near the root to configure t
 - **Controller** (`DialogCtrl<TReturn>`): one dialog's state. `open()` shows it and returns a promise; `close(value?)`
   hides it and resolves that promise with the value. The promise resolves with `undefined` when the dialog is
   dismissed without a value.
-- **Declared locally, rendered inline.** There is no global registry or provider to mount. The dialog renders where
+- **Declared locally, rendered inline.** There is no global registry, and no provider is required. The dialog renders where
   you put it, so context from the surrounding tree (themes, stores, routes) reaches it without extra wiring.
 
 ## Quick start
@@ -61,7 +61,7 @@ function DeleteButton({ onConfirmed }: { onConfirmed: () => void }) {
 | `save(value)` | Stages a result without closing, for a later `close()` with no argument. |
 | `result()` | The current promise, for code that didn't call `open()`. |
 | `store` | Observable open state (`getState()`, `subscribe()`), shaped for `useSyncExternalStore`. |
-| `dispose()` | Stops counting a still-open dialog as open, without resolving its promise. `useDialogCtrl` and the `useDialog` outlet call this on unmount. |
+| `dispose()` | Stops counting a still-open dialog as open, without resolving its promise. Called for you when the owner unmounts. |
 
 ## Hooks
 
@@ -163,7 +163,10 @@ Everything configurable lives on one provider, rendered once near the root. It r
 | `onDialogOpened` | Called each time a dialog goes from closed to open. |
 | `onDialogClosed` | Called each time a dialog goes from open to closed, including one disposed while open. |
 
-All props are optional. Dialogs rendered outside a provider use `window.history` and a shared default count.
+All props are optional, and callbacks should keep a stable identity. Dialogs rendered outside a provider use
+`window.history` and a shared default count, so they skip the provider's `history` and callbacks. Render the provider
+above every dialog you want configured. A controller made with `new DialogCtrl()` also uses the shared default unless
+you pass it a manager.
 
 A `DialogHistory` is `push(state)`, `back()` and `subscribeToBack(listener)`. The package ships no router adapters. If
 your router restores scroll position on navigation, use `isDialogBackGuardState(state)` to recognise the dialog

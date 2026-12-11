@@ -35,7 +35,7 @@ export class DialogManager {
     return this.config.history
   }
 
-  /** Replaces the configuration. */
+  /** Replaces the configuration; the provider re-applies its props here whenever they change. */
   configure(config: DialogCtrlConfig): void {
     this.config = config
   }
@@ -118,6 +118,8 @@ export const DialogCtrlProvider: FC<PropsWithChildren<DialogCtrlConfig>> = ({
   onDialogOpened,
   onDialogClosed,
 }) => {
+  // Built from the first props so children's mount effects, which run before this component's,
+  // already see the configuration; later prop changes are applied in the layout effect below.
   const [manager] = useState(() => new DialogManager({ history, onDialogOpened, onDialogClosed }))
 
   useLayoutEffect(() => {

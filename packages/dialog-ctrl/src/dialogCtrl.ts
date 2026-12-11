@@ -76,10 +76,10 @@ export class DialogCtrl<TReturn> {
   }
 
   /**
-   * Report the dialog as closed to lifecycle listeners without resolving the result promise. Call
-   * from an unmount cleanup so a dialog torn down without an explicit
-   * `close()` (e.g. its page unmounts from navigating away) doesn't
-   * stay counted as "open".
+   * Stop counting the dialog as open, without resolving the result promise: the manager's open
+   * count drops and `onDialogClosed` fires. Call from an unmount cleanup so a dialog torn down
+   * without an explicit `close()` (e.g. its page unmounts from navigating away) doesn't stay
+   * counted as "open".
    */
   dispose(): void {
     if (this.store.getState().open) {

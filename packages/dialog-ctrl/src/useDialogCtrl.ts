@@ -7,7 +7,7 @@ import { useDialogManager } from "./dialogManager.tsx"
  * Creates a controller that reports to the surrounding `DialogCtrlProvider` and stays the same
  * across renders. Disposing it is left to the caller.
  *
- * @returns a new controller
+ * @returns the controller, stable across renders
  */
 export function useCtrlInstance<TReturn>(): DialogCtrl<TReturn> {
   const manager = useDialogManager()
