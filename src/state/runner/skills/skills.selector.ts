@@ -13,6 +13,7 @@ import { RatingFormulas } from "#rules/ratings/ratingFormulas.ts"
 import { SRC } from "#rules/systemValues/systemValues.ts"
 import { createMemoizedSelector } from "#state/reselect/selectorUtils.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
+import type { GameEffectsState } from "#state/runner/gameEffects/useGameEffects.ts"
 import { GameEffectSelectors } from "#state/runner/gameEffects/useGameEffects.ts"
 import { SelectorOptions } from "#state/runner/selectorOptions.ts"
 import { ViewerStateSelectors } from "#state/runner/viewerSelector.ts"
@@ -79,7 +80,7 @@ export namespace SkillsSelectors {
 
   /** The GameEffects reaching the Runner, named after their sources — the Runner is what skills belong to. */
   const selectRunnerSourcedEffects = createMemoizedSelector(
-    (state: Parameters<typeof GameEffectSelectors.selectAppliedTo>[0]) =>
+    (state: GameEffectsState) =>
       GameEffectSelectors.selectAppliedTo(state, { appliedTo: "runner" }),
     (appliedEffects): SourcedGameEffect[] =>
       appliedEffects.map((effect) => ({ sourceName: effect.sourceName, effect })),

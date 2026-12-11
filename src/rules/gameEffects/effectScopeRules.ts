@@ -11,6 +11,10 @@ export type EffectRecipient = UUID | "runner"
  * The Scope an effect has when it carries none. A `dicePoolMod` modifies a test rolled for an Item instance, so it
  * defaults to the granting Item itself; every other effect type modifies the Runner's own ratings, so it defaults to
  * the Runner.
+ *
+ * @param effectType - the effect's `type`
+ * @returns `undefined` for an effect left to the granting Item itself (a `dicePoolMod`), otherwise a Scope relative to
+ *   the Runner
  */
 export function getDefaultScope(effectType: string): EffectScope | undefined {
   return effectType === GameEffectType.dicePoolMod ? undefined : { relativeTo: "runner" }

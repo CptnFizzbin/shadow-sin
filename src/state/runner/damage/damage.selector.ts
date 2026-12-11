@@ -40,7 +40,7 @@ function sumPainToleranceEffects(
   }).reduce((sum, effect) => sum + effect.value, 0)
 }
 
-const selectRunnerEffects = (state: Parameters<typeof GameEffectSelectors.selectAppliedTo>[0]) =>
+const selectRunnerEffects = (state: GameEffectsState) =>
   GameEffectSelectors.selectAppliedTo(state, { appliedTo: "runner" })
 
 export namespace DamageSelectors {
