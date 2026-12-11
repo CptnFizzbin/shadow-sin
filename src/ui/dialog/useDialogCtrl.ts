@@ -4,7 +4,11 @@ import { useDialogManager } from "@cptn-fizzbin/dialog-ctrl"
 
 import { DialogCtrl } from "./dialogCtrl.ts"
 
-/** @deprecated Import `useDialogCtrl` from `@cptn-fizzbin/dialog-ctrl` instead. */
+/**
+ * Creates a controller whose `open()` supersedes an earlier open instead of throwing.
+ *
+ * @deprecated Import `useDialogCtrl` from `@cptn-fizzbin/dialog-ctrl` instead.
+ */
 export function useDialogCtrl<TReturn>() {
   const manager = useDialogManager()
   const [ctrl] = useState(() => new DialogCtrl<TReturn>(manager))

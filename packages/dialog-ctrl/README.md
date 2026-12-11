@@ -180,6 +180,7 @@ The provider counts the dialogs open under it, so there is no need to track them
 
 - `useOpenDialogCount()` returns how many dialogs are open.
 - `useIsAnyDialogOpen()` returns whether at least one is.
+- `useDialogManager()` returns the manager behind them, for reading the configured `history` or the open count outside a hook of your own.
 
 A dialog stops counting as open when it closes, or when its owner unmounts. A controller from `useDialogCtrl` is
 released when the component that created it unmounts, and the `outlet` that `useDialog` returns is released when the

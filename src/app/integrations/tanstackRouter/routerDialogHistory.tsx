@@ -4,7 +4,7 @@ import type { FC, PropsWithChildren } from "react"
 import { useMemo } from "react"
 
 import { markOverlayClosed, markOverlayOpened } from "#common/overlay/openOverlayTracker.ts"
-import type { DialogHistory } from "#ui/dialog/dialogHistory.tsx"
+import type { DialogHistory } from "@cptn-fizzbin/dialog-ctrl"
 import { DialogCtrlProvider } from "@cptn-fizzbin/dialog-ctrl"
 
 /**
@@ -30,7 +30,8 @@ const createRouterDialogHistory = (history: RouterHistory): DialogHistory => ({
 
 /**
  * Lets the dialogs below it close on the browser's back button, through the surrounding
- * router's history, and counts each open dialog in the app-wide overlay tracker. Render it inside a `RouterProvider` (or `RouterContextProvider`).
+ * router's history, and counts each open dialog in the app-wide overlay tracker. Render it
+ * inside a `RouterProvider` (or `RouterContextProvider`).
  */
 export const RouterDialogHistoryProvider: FC<PropsWithChildren> = ({ children }) => {
   const router = useRouter()

@@ -22,7 +22,7 @@ theme-responsive styles. Read the full rules in `.agents/guidelines/mui.md` befo
 
 ## Dialogs and forms
 
-- New dialogs use a `use*Dialog` hook built on `useDialog`, which returns `{ open, outlet }`. There is no provider or
+- New dialogs use a `use*Dialog` hook built on `useDialog`, which returns `{ open, outlet }`. No provider is needed and there is no
   global registry — render the returned `outlet` once, next to whatever calls `open(props)`. Keep the returned object
   named rather than destructuring it:
   ```tsx

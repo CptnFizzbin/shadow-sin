@@ -12,7 +12,7 @@ their original behavior where it differs from the package (for example, calling 
 open supersedes the earlier call instead of throwing). New code imports from the package.
 
 Dialogs are controlled by a `DialogCtrl<TReturn>` — a small object with `open()`, `close(value?)`, `save(value)`, and
-`result()`. There is no provider, no global registry, and no per-scope mounting to get right: a `ctrl` is created
+`result()`. No provider is needed to open a dialog, and there is no global registry or per-scope mounting to get right: a `ctrl` is created
 locally (via `useDialogCtrl()` or the `useDialog()` hook below) and the dialog it controls is rendered inline, right
 where it's used. See `docs/adr/0004-dialog-api-goes-local-only.md` for why this replaced the old `DialogApi` pattern.
 
@@ -258,10 +258,11 @@ automatically on every `open()` call (the outlet always renders fresh).
 - Every dialog renders at its caller's real position in the tree — React context (`CharacterSheetProvider`, etc.)
   propagates normally with no provider or scoping to set up.
 - **Browser back button**: any dismissable dialog (a `ControlledDialog` without `onClose={false}`, or a raw `Dialog`
-  given an `onClose`) closes when the user presses back. The dialog never touches the router itself; the app supplies
-  a router-backed history at its root through a `DialogCtrlProvider` (`@cptn-fizzbin/dialog-ctrl`). Without a
-  provider, such as in a bare component test, dialogs use `window.history`. With dialogs open on top of each other,
-  back closes only the topmost one.
+  given an `onClose`) closes when the user presses back, provided a history is configured. The dialog never touches the
+  router itself; the app configures a router-backed history at its root through `RouterDialogHistoryProvider`, which
+  wraps the package's `DialogCtrlProvider`. Without one, such as in a bare component test, these dialogs ignore the
+  back button. (A modal built directly on the package's `useCloseOnBrowserBack` falls back to `window.history`.) With
+  dialogs open on top of each other, back closes only the topmost one.
 - **`onClosed` vs `onClose`**: `onClose` triggers the close animation; `onClosed` fires after it finishes. Dialogs from
   `useDialog` remount on every `open()`, so they never reset their own form state in `onClosed`; use it only for
   cleanup outside the dialog (e.g. navigating back to a hub).
