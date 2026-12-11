@@ -8,7 +8,7 @@ import { Nuyen } from "#forms/nuyen/nuyen.tsx"
 import { LifestyleSelectors } from "#state/runner/lifestyle/lifestyle.selector.ts"
 import { NuyenSelectors } from "#state/runner/nuyen/nuyen.selector.ts"
 import { selectNetWorth } from "#state/runner/nuyen/useNetWorth.tsx"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import { useEndOfMonthDialog } from "./endOfMonth/endOfMonthDialog.tsx"
 import { FinancesSummary } from "./financesSummary.tsx"

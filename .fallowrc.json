@@ -20,6 +20,11 @@
   "ignorePatterns": [
     "**/*.gen.ts"
   ],
+  "health": {
+    "ignore": [
+      "src/data/migrations/steps/**"
+    ]
+  },
   "rules": {
     "unused-dependencies": "warn"
   }

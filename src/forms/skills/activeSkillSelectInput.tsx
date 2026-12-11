@@ -8,7 +8,7 @@ import type { FC } from "react"
 
 import type { SkillInfo } from "#data/skills/skillInfo.ts"
 import type { SkillKey } from "#data/skills/skillKey.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { SkillsSelectors } from "#state/runner/skills/skills.selector.ts"
 
 export interface ActiveSkillSelectInputProps extends Omit<BaseSelectProps<SkillKey>, "children"> {

@@ -5,7 +5,7 @@ import type { UUID } from "#common/uuid/uuidUtils.ts"
 import { getItemDescendantIds } from "#rules/items/itemBulkActions.ts"
 import { createItemSelectionStore } from "#state/itemSelection/itemSelectionStore.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import { ItemSelectionContext } from "./itemSelectionContext.ts"
 

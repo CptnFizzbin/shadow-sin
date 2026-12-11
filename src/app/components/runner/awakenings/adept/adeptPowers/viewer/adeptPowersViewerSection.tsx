@@ -12,7 +12,7 @@ import { AdeptPowersSelectors } from "#state/runner/adeptPowers/adeptPowers.sele
 import { AttrSelectors } from "#state/runner/attributes/attributes.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import { useAdeptPowerFormDialog } from "./dialogs/adeptPowerFormDialog.tsx"
 

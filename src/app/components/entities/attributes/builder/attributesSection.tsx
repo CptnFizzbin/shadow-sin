@@ -15,7 +15,7 @@ import { useAttributesBuildPoints } from "#state/builder/buildPoints/useAttribut
 import { EditorMode } from "#state/editor/editorMode.tsx"
 import { AttrSelectors } from "#state/runner/attributes/attributes.selector.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { Label } from "#ui/text/label.tsx"
 
 import { AttributesList } from "./attributesList.tsx"

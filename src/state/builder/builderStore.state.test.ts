@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest"
 
-import { builderStateFactory } from "./builderState.ts"
 import { BuilderActions } from "./builderStore.actions.ts"
-import { builderStoreReducer } from "./builderStore.reducer.ts"
+import { builderStateFactory, builderStoreReducer } from "./builderStore.state.ts"
 
 describe.concurrent("BuilderActions.reset", () => {
   it("clears the starting nuyen", () => {

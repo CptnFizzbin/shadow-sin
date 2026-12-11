@@ -15,7 +15,7 @@ import { ReputationSection } from "#app/components/runner/sections/reputation/re
 import { ExportRunnerButton } from "#app/components/system/exportImport/exportRunnerButton.tsx"
 import { ImportCurrentRunnerButton } from "#app/components/system/exportImport/importCurrentRunnerButton.tsx"
 import { ProfileSelectors } from "#state/runner/profile/profile.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { SectionHeader } from "#ui/text/sectionHeader.tsx"
 
 export const Route = createFileRoute("/$runnerId/_viewer/about")({

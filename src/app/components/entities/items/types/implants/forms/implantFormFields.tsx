@@ -13,7 +13,7 @@ import { ImplantGrade, ImplantLocation, isImplant } from "#data/items/implantDat
 import { implantFormOpts } from "#forms/items/types/implants/useImplantForm.tsx"
 import { withFieldGroup } from "#forms/tanstackForm/useAppForm.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 const implantGradeOptions = [
   {

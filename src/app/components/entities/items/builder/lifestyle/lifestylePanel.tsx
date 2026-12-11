@@ -8,7 +8,7 @@ import { Nuyen } from "#forms/nuyen/nuyen.tsx"
 import { LifestyleSelectors } from "#state/runner/lifestyle/lifestyle.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 export const LifestylePanel: FC = () => {
   const dispatch = useRunnerStoreDispatch()

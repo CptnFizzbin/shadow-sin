@@ -27,7 +27,7 @@ import { useFociAlerts } from "#state/builder/items/useFociAlerts.ts"
 import { useEditorMode } from "#state/editor/editorMode.tsx"
 import { searchGear } from "#state/runner/items/gearHooks.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { AlertsList } from "#ui/alerts/alertsList.tsx"
 import { SectionHeader } from "#ui/text/sectionHeader.tsx"
 

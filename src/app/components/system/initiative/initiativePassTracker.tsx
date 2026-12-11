@@ -5,7 +5,7 @@ import type { FC } from "react"
 import { InitiativeSelectors } from "#state/runner/initiative/initiative.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { Label } from "#ui/text/label.tsx"
 
 interface InitiativePassTrackerProps {

@@ -5,7 +5,7 @@ import type { FC } from "react"
 
 import { useManageKarmaDialog } from "#app/components/runner/karma/manage/manageKarmaDialog.tsx"
 import { KarmaSelectors } from "#state/runner/karma/karma.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { Label } from "#ui/text/label.tsx"
 
 import { useKarmaLedgerDialog } from "./karmaLedgerDialog.tsx"

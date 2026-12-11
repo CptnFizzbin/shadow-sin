@@ -7,7 +7,7 @@ import type { LicenseData } from "#data/items/licenseData.ts"
 import type { SinData } from "#data/items/sinData.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { renderWithProviders } from "#testUtils/renderUtils.tsx"
 
 import { SinDataCard } from "./sinDataCard.tsx"

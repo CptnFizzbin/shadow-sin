@@ -6,7 +6,7 @@ import type { FC } from "react"
 import type { AttributeKey } from "#data/attributes/attributeKey.ts"
 import { AttributeLabels } from "#data/attributes/attributeKey.ts"
 import { AttrSelectors } from "#state/runner/attributes/attributes.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import { AttrDecrementButton } from "./attrDecrementButton.tsx"
 import { AttrIncrementButton } from "./attrIncrementButton.tsx"

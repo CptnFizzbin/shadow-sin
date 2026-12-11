@@ -6,7 +6,7 @@ import { useSpendKarmaSummary } from "#app/hooks/improvements/useSpendKarmaSumma
 import { KarmaSelectors } from "#state/runner/karma/karma.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import type { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 
 import { ManageKarmaStep, useManageKarmaWorkflow } from "./manageKarmaWorkflow.ts"

@@ -7,7 +7,7 @@ import { isFocusData } from "#data/items/magicalData.ts"
 import { getBondedFociLimits } from "#rules/magic/focusRules.ts"
 import { AttrSelectors } from "#state/runner/attributes/attributes.selector.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 /**
  * Warnings for a Runner whose Bonded foci break the Bonded Foci Limit (no more foci than their

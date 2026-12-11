@@ -8,7 +8,7 @@ import { ItemType } from "#data/items/itemType.ts"
 import type { ProgramData } from "#data/items/programData.ts"
 import { ProgramType } from "#data/items/programData.ts"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { renderWithRunner } from "#testUtils/renderUtils.tsx"
 
 import { DeviceDataCard } from "./deviceDataCard.tsx"

@@ -1,30 +1,14 @@
 import Stack from "@mui/material/Stack"
-import Typography from "@mui/material/Typography"
 import type { FC } from "react"
 
 import { metatypes } from "#data/biology/metatypeData.ts"
 import { BiologySelectors } from "#state/runner/biology/biology.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { Label } from "#ui/text/label.tsx"
 
+import { BiologyRow } from "./biologyRow.tsx"
 import { InnatePowersDisplay } from "./innatePowersDisplay.tsx"
 import { MovementDisplay } from "./movementDisplay.tsx"
-
-interface BiologyRowProps {
-  label: string
-  value: string | number
-}
-
-const BiologyRow: FC<BiologyRowProps> = ({ label, value }) => (
-  <Stack direction="row" sx={{ alignItems: "baseline" }}>
-    <Typography color="text.secondary" sx={{ minWidth: 100 }}>
-      {label}
-    </Typography>
-    <Typography>
-      {value}
-    </Typography>
-  </Stack>
-)
 
 export const BiologySection: FC = () => {
   const biology = useRunnerSelector(BiologySelectors.select)

@@ -196,14 +196,6 @@ export namespace AttrSelectors {
     },
   )
 
-  export const forAttr = (attr: AttributeKey) => ({
-    selectBase: injectOption(selectBase, { key: attr }),
-    /** @deprecated - use `selectRawValue` or `selectRating` instead */
-    selectValue: injectOption(selectValue, { key: attr }),
-    selectRawValue: injectOption(selectRawValue, { attr }),
-    selectRating: injectOption(selectRating, { attr }),
-  })
-
   export const selectBounds = createMemoizedSelector(
     BiologySelectors.selectMetatypeInfo,
     BiologySelectors.selectAwakeningInfo,

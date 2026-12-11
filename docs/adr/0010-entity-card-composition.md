@@ -7,7 +7,8 @@ no longer competes for the same identifier as the components namespace.
 
 ## Status
 
-accepted — supersedes ADR-0008
+accepted — supersedes ADR-0008; its rejection of child-scanning is superseded by
+[ADR-0028](./0028-card-roots-scan-children.md)
 
 ## Context
 

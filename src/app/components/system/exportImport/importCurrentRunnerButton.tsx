@@ -9,7 +9,7 @@ import { mergeContacts } from "#state/runner/contacts/contacts.actions.ts"
 import { ProfileSelectors } from "#state/runner/profile/profile.selector.ts"
 import { RunnerActions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { useAlertDialog } from "#ui/dialog/alertDialog.tsx"
 import { useConfirmDialog } from "#ui/dialog/confirmDialog.tsx"
 

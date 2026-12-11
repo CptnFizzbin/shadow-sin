@@ -5,7 +5,8 @@ We're redesigning item cards to be composable, slot-based components that balanc
 ## Status
 
 superseded by ADR-0010 (the slot mechanism specifically; the density/wrapper/tap-to-detail
-decisions below are unaffected)
+decisions below are unaffected); ADR-0010's rejection of child-scanning is in turn superseded by
+[ADR-0028](./0028-card-roots-scan-children.md), which does not revive this ADR's flat slot list
 
 ## Context
 

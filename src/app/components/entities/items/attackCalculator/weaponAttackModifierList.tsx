@@ -5,7 +5,7 @@ import type { FC } from "react"
 
 import type { WeaponAttackModifier } from "#rules/combat/weaponAttackCalculatorData.ts"
 import { DamageSelectors } from "#state/runner/damage/damage.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 import { AttackModifierChecklist } from "./attackModifierChecklist.tsx"
 import { useAttackWorkflow } from "./attackWorkflow.ts"

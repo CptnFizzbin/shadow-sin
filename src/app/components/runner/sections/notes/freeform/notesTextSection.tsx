@@ -4,7 +4,7 @@ import type { FC } from "react"
 import { NotesActions } from "#state/runner/notes/notes.actions.ts"
 import { NotesSelectors } from "#state/runner/notes/notes.selector.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 /** Free-form text box for the Runner's general notes, saved as the player types. */
 export const NotesTextSection: FC = () => {

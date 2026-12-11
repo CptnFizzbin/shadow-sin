@@ -51,10 +51,6 @@ export class EntityCardSlotManager extends SlotManager {
     return this.find(EntityCardElements.Source)
   }
 
-  get effects() {
-    return this.find(EntityCardElements.Effects)
-  }
-
   get stats() {
     return this.filter(EntityCardElements.Stat)
   }

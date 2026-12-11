@@ -63,7 +63,7 @@ describe("ActiveSkillsListItem", () => {
 
     // Assert: defaults to the skill's attribute (agility 3 + pistols 4). DicePool renders
     // its total twice — the always-visible header and the (hidden but mounted) expanded
-    // ledger — same as in resistanceDicePools.test.tsx.
+    // ledger — same as in selectorDicePool.test.tsx.
     expect(dialog.getAllByText("7")).toHaveLength(2)
 
     // Act: switch to a different attribute (logic 6 + pistols 4)

@@ -9,7 +9,7 @@ import type { KnownNode } from "#data/matrix/knownNode.ts"
 import { MatrixSelectors } from "#state/runner/gameState/matrix/matrix.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { useConfirmDialog } from "#ui/dialog/confirmDialog.tsx"
 
 import { useKnownNodeFormDialog } from "./dialogs/knownNodeFormDialog.tsx"

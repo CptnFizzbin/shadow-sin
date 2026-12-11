@@ -105,9 +105,8 @@ type MergedOptions = any // eslint-disable-line @typescript-eslint/no-explicit-a
 
 /**
  * Partially applies a subset of a selector's `TOptions`, freezing them at `injectedOptions` and
- * returning a selector that only needs whatever options weren't injected (see `forAttr` in
- * `attributesSlice.selectors.ts` for a call site that injects every option, collapsing the result
- * down to a plain `(state) => TReturn`).
+ * returning a selector that only needs whatever options weren't injected. Injecting
+ * every option collapses the result down to a plain `(state) => TReturn`.
  */
 export function injectOption<
   TState,

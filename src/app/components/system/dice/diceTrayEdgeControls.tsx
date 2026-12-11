@@ -8,7 +8,7 @@ import { useSelector } from "#state/reduxToolkit/useSelector.ts"
 import { EdgeSelectors } from "#state/runner/edge/edge.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { Label } from "#ui/text/label.tsx"
 
 import { useDiceTray } from "./diceTrayContext.ts"
@@ -27,13 +27,13 @@ export const DiceTrayEdgeControls: FC = () => {
   if (physicalMode) return null
 
   const handleRerollMisses = () => {
-    if (diceTrayApi.store.getState().edgeSpent) return
+    if (edgeSpent) return
     diceTrayApi.rerollMisses()
     dispatch(Actions.edge.setCurrentEdge(currentEdge - 1))
   }
 
   const handleEdge = () => {
-    if (diceTrayApi.store.getState().edgeSpent) return
+    if (edgeSpent) return
     diceTrayApi.rollEdge(maxEdge)
     dispatch(Actions.edge.setCurrentEdge(currentEdge - 1))
   }

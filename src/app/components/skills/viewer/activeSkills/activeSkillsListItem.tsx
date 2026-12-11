@@ -14,7 +14,7 @@ import { skillList } from "#data/skills/skillList.ts"
 import { specializationCoversPoolSubTarget } from "#rules/magic/poolSubTargetSpecialization.ts"
 import type { SkillPoolVariant } from "#state/runner/dicePool/skillDicePools.ts"
 import { useActiveSkillDicePool, useActiveSkillPoolVariants } from "#state/runner/dicePool/skillDicePools.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { SkillsSelectors } from "#state/runner/skills/skills.selector.ts"
 
 import { ActiveSkillVariantDicePool } from "./activeSkillVariantDicePool.tsx"

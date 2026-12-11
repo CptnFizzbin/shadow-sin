@@ -4,7 +4,7 @@ import type { FC } from "react"
 
 import { Nuyen } from "#forms/nuyen/nuyen.tsx"
 import { NuyenSelectors } from "#state/runner/nuyen/nuyen.selector.ts"
-import { useRunnerSelector } from "#state/runner/runnerStore.selectors.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 interface ItemDialogActionsProps {
   isAcquireMode: boolean

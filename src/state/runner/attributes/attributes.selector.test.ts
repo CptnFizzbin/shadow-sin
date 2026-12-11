@@ -35,7 +35,7 @@ import { AttrSelectors } from "./attributes.selector.ts"
 
 /** `AttrSelectors`' `TState` — `{ entity: EntityBase & EntityWithAttrs }` — is what
  *  `useRunnerSelector` assembles from a `RunnerData` alone (see `RunnerSelectorState` in
- *  `runnerStore.selectors.ts`); a `RunnerData` structurally satisfies both traits, so tests
+ *  `runnerStore.selector.ts`); a `RunnerData` structurally satisfies both traits, so tests
  *  assemble it the same way. */
 const stateFor = (runner: RunnerData) => ({
   runner: runner,
@@ -125,46 +125,6 @@ describe("AttrSelectors.selectValue", () => {
 
     // Act / Assert
     expect(AttrSelectors.selectValue(stateFor(runner), { key: AttributeKey.logic })).toBe(3)
-  })
-})
-
-describe("AttrSelectors.forAttr", () => {
-  it("pins selectBase to the given attribute, needing no options", () => {
-    // Arrange
-    const runner = runnerDataFactory({
-      afterBuild: (s) => {
-        s.attributes[AttributeKey.strength] = 5
-      },
-    })
-
-    // Act / Assert
-    expect(AttrSelectors.forAttr(AttributeKey.strength).selectBase(stateFor(runner))).toBe(5)
-  })
-
-  it("pins selectValue to the given attribute, needing no options", () => {
-    // Arrange
-    const runner = runnerDataFactory({
-      afterBuild: (s) => {
-        s.attributes[AttributeKey.charisma] = 7
-      },
-    })
-
-    // Act / Assert
-    expect(AttrSelectors.forAttr(AttributeKey.charisma).selectValue(stateFor(runner))).toBe(7)
-  })
-
-  it("doesn't leak values between attributes", () => {
-    // Arrange
-    const runner = runnerDataFactory({
-      afterBuild: (s) => {
-        s.attributes[AttributeKey.body] = 2
-        s.attributes[AttributeKey.reaction] = 9
-      },
-    })
-
-    // Act / Assert
-    expect(AttrSelectors.forAttr(AttributeKey.body).selectBase(stateFor(runner))).toBe(2)
-    expect(AttrSelectors.forAttr(AttributeKey.reaction).selectBase(stateFor(runner))).toBe(9)
   })
 })
 
