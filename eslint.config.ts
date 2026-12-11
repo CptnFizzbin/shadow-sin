@@ -240,6 +240,18 @@ export default defineConfig([
   },
   ...sectionLayeringConfigs,
   {
+    // Workspace packages are self-contained units: they may not reach back into the app's sections or depend on MUI.
+    files: ["packages/**"],
+    rules: {
+      "no-restricted-imports": ["error", {
+        patterns: [
+          { regex: "^#", message: "A workspace package may not import app code; it may use only its own files and its declared dependencies." },
+          { group: ["@mui/*"], message: "A headless package may not depend on MUI." },
+        ],
+      }],
+    },
+  },
+  {
     files: [
       "./env.node.ts",
       "./vite.config.ts",

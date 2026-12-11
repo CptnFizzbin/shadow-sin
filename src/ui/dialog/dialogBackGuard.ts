@@ -1,13 +1,10 @@
-/** History state an open dialog's back-button guard entry carries. */
-export const dialogBackGuardState = { dialogBackGuard: true }
+import {
+  dialogBackGuardState as packageDialogBackGuardState,
+  isDialogBackGuardState as packageIsDialogBackGuardState,
+} from "@cptn-fizzbin/dialog-ctrl"
 
-/**
- * Whether a history entry's `state` marks it as the entry an open dialog pushed to catch the
- * browser's back button, rather than a real navigation.
- *
- * @param state - the history entry's state object
- * @returns `true` for a dialog's back-button guard entry
- */
-export const isDialogBackGuardState = (state: object): boolean => {
-  return "dialogBackGuard" in state && state.dialogBackGuard === true
-}
+/** @deprecated Import `dialogBackGuardState` from `@cptn-fizzbin/dialog-ctrl` instead. */
+export const dialogBackGuardState = packageDialogBackGuardState
+
+/** @deprecated Import `isDialogBackGuardState` from `@cptn-fizzbin/dialog-ctrl` instead. */
+export const isDialogBackGuardState = packageIsDialogBackGuardState

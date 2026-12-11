@@ -1,88 +1,34 @@
 import { markOverlayClosed, markOverlayOpened } from "#common/overlay/openOverlayTracker.ts"
+import type { AnyDialogCtrl as PackageAnyDialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
+import { DialogCtrl as PackageDialogCtrl, DialogManager } from "@cptn-fizzbin/dialog-ctrl"
 
-import { DialogOpenStore } from "./dialogOpenStore.ts"
+// Dialogs made with `new DialogCtrl()` have no provider to report to, so they report straight to
+// the app-wide overlay tracker.
+const overlayTrackingManager = new DialogManager({
+  onDialogOpened: markOverlayOpened,
+  onDialogClosed: markOverlayClosed,
+})
 
 /**
- * Controls the lifecycle of a single dialog. Created locally via `useDialogCtrl()`
- * (or internally by `useDialog()`) and handed to `ControlledDialog`, or spread via
- * `useDialogProps(ctrl)` onto a raw `Dialog` for manual control.
+ * Controls the lifecycle of a single dialog. Opening it again while it is open supersedes the
+ * earlier `open()`, whose promise resolves with `undefined`.
+ *
+ * @deprecated Import `DialogCtrl` from `@cptn-fizzbin/dialog-ctrl` instead. Its `open()` throws
+ *   when the dialog is already open.
  */
-export class DialogCtrl<TReturn> {
-  /** Reactive store tracking whether the dialog is currently open. */
-  readonly store = new DialogOpenStore()
-
-  private promise: Promise<TReturn | undefined>
-  private resolve: (value: TReturn | undefined) => void
-  private savedValue: TReturn | undefined = undefined
-
-  constructor() {
-    const { promise, resolve } = Promise.withResolvers<TReturn | undefined>()
-    this.promise = promise
-    this.resolve = resolve
+export class DialogCtrl<TReturn> extends PackageDialogCtrl<TReturn> {
+  constructor(manager: DialogManager = overlayTrackingManager) {
+    super(manager)
   }
 
-  /**
-   * Open the dialog. Resets the result promise and transitions `store.open` to `true`.
-   * Returns a promise that resolves when the dialog is closed.
-   *
-   * Safe to call again before a previous `open()` has resolved — any pending
-   * previous promise resolves to `undefined` first, rather than hanging forever.
-   */
-  open(): Promise<TReturn | undefined> {
-    this.resolve(undefined)
-    const { promise, resolve } = Promise.withResolvers<TReturn | undefined>()
-    this.promise = promise
-    this.resolve = resolve
-    this.savedValue = undefined
-    if (!this.store.getState().open) {
-      markOverlayOpened()
-    }
-    this.store.setOpen(true)
-    return this.promise
-  }
-
-  /**
-   * Save a return value without closing the dialog. Call before `close()` to
-   * stage a result, then call `close()` to resolve it.
-   */
-  save(value: TReturn): void {
-    this.savedValue = value
-  }
-
-  /**
-   * Close the dialog. Resolves the result promise with any staged or explicit
-   * value and sets `store.open` to `false` to trigger the exit animation.
-   *
-   * Safe to call multiple times — the promise resolves only once.
-   */
-  close(value?: TReturn): void {
-    if (value !== undefined) {
-      this.savedValue = value
-    }
-    this.resolve(this.savedValue)
+  override open(): Promise<TReturn | undefined> {
     if (this.store.getState().open) {
-      markOverlayClosed()
+      this.save(undefined as TReturn)
+      this.close()
     }
-    this.store.setOpen(false)
-  }
-
-  /** Resolves when the dialog is closed. */
-  result(): Promise<TReturn | undefined> {
-    return this.promise
-  }
-
-  /**
-   * Release overlay-tracking state without resolving the result promise. Call
-   * from an unmount cleanup so a dialog torn down without an explicit
-   * `close()` (e.g. its page unmounts from navigating away) doesn't
-   * permanently count as "open".
-   */
-  dispose(): void {
-    if (this.store.getState().open) {
-      markOverlayClosed()
-    }
+    return super.open()
   }
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type AnyDialogCtrl = DialogCtrl<any>
+/** @deprecated Import `AnyDialogCtrl` from `@cptn-fizzbin/dialog-ctrl` instead. */
+export type AnyDialogCtrl = PackageAnyDialogCtrl
