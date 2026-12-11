@@ -9,7 +9,7 @@ import type { CritterPowerData, RollType } from "#data/powers/critterPowerData.t
 import { bookOptions } from "#data/source/sourceData.ts"
 import { computeSpiritPowerPool } from "#rules/magic/spiritPowerPool.ts"
 import { DetailDialog } from "#ui/dialog/detailDialog.tsx"
-import { useDialogCtrl } from "#ui/dialog/useDialogCtrl.ts"
+import { useDialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 
 const ROLL_TYPE_COLORS: Record<RollType, "warning" | "info" | "default"> = {
   Opposed: "warning",

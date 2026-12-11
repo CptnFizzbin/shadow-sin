@@ -366,6 +366,14 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@cptn-fizzbin/dialog-ctrl@workspace:*, @cptn-fizzbin/dialog-ctrl@workspace:packages/dialog-ctrl":
+  version: 0.0.0-use.local
+  resolution: "@cptn-fizzbin/dialog-ctrl@workspace:packages/dialog-ctrl"
+  peerDependencies:
+    react: ^19.0.0
+  languageName: unknown
+  linkType: soft
+
 "@dword-design/defaults@npm:^1.1.2":
   version: 1.1.9
   resolution: "@dword-design/defaults@npm:1.1.9"
@@ -7852,6 +7860,7 @@ __metadata:
   resolution: "shadow-sin@workspace:."
   dependencies:
     "@babel/core": "npm:^8.1.5"
+    "@cptn-fizzbin/dialog-ctrl": "workspace:*"
     "@dword-design/eslint-plugin-import-alias": "npm:^8.1.8"
     "@emotion/react": "npm:^11.14.0"
     "@emotion/styled": "npm:^11.14.1"

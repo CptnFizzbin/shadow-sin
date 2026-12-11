@@ -17,9 +17,9 @@ import { skillList } from "#data/skills/skillList.ts"
 import { SkillRatingMax } from "#data/skills/skillUtils.ts"
 import { ActiveSkillSelectInput } from "#forms/skills/activeSkillSelectInput.tsx"
 import { useAppForm } from "#forms/tanstackForm/useAppForm.ts"
-import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 
 const CUSTOM_SENTINEL = "__custom__"
 

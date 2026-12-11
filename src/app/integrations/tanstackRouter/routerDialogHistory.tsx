@@ -3,8 +3,8 @@ import { useRouter } from "@tanstack/react-router"
 import type { FC, PropsWithChildren } from "react"
 import { useMemo } from "react"
 
-import type { DialogHistory } from "#ui/dialog/dialogHistory.tsx"
-import { DialogHistoryProvider } from "#ui/dialog/dialogHistory.tsx"
+import type { DialogHistory } from "@cptn-fizzbin/dialog-ctrl"
+import { DialogHistoryProvider } from "@cptn-fizzbin/dialog-ctrl"
 
 /**
  * Adapts a TanStack Router history to the `DialogHistory` that dialogs use to close on the

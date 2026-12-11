@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest"
 
-import { isAnyOverlayOpen } from "#common/overlay/openOverlayTracker.ts"
-
 import { DialogCtrl } from "./dialogCtrl.ts"
+import { addDialogLifecycleListener } from "./dialogLifecycle.ts"
 
 describe.concurrent("DialogCtrl", () => {
   it("result() resolves with the value passed to close()", async () => {
@@ -95,46 +94,86 @@ describe.concurrent("DialogCtrl", () => {
     await expect(first).resolves.toBeUndefined()
     await expect(second).resolves.toBe("second-result")
   })
+})
 
-  it("open() marks the shared overlay tracker open; close() clears it", () => {
-    const baseline = isAnyOverlayOpen()
-    const ctrl = new DialogCtrl<void>()
+describe("DialogCtrl lifecycle notifications", () => {
+  const listenForEvents = () => {
+    const events: string[] = []
+    const unsubscribe = addDialogLifecycleListener({
+      onOpened: () => events.push("opened"),
+      onClosed: () => events.push("closed"),
+    })
+    return { events, unsubscribe }
+  }
 
-    ctrl.open()
-    expect(isAnyOverlayOpen()).toBe(true)
-
-    ctrl.close()
-    expect(isAnyOverlayOpen()).toBe(baseline)
-  })
-
-  it("dispose() clears overlay tracking for a dialog left open without close()", () => {
-    const baseline = isAnyOverlayOpen()
-    const ctrl = new DialogCtrl<void>()
-
-    ctrl.open()
-    expect(isAnyOverlayOpen()).toBe(true)
-
-    ctrl.dispose()
-    expect(isAnyOverlayOpen()).toBe(baseline)
-  })
-
-  it("dispose() is a safe no-op when the dialog is already closed", () => {
+  it("notifies listeners when a dialog opens and again when it closes", () => {
     // Arrange
-    const baseline = isAnyOverlayOpen()
-    // Another open dialog keeps the tracker above zero, so an erroneous
-    // decrement from the closed dialog would be observable.
-    const otherOpenCtrl = new DialogCtrl<void>()
-    otherOpenCtrl.open()
-    const closedCtrl = new DialogCtrl<void>()
-    closedCtrl.open()
-    closedCtrl.close()
+    const { events, unsubscribe } = listenForEvents()
+    const ctrl = new DialogCtrl<void>()
 
     // Act
-    closedCtrl.dispose()
+    ctrl.open()
+    ctrl.close()
+    unsubscribe()
 
     // Assert
-    expect(isAnyOverlayOpen()).toBe(true)
-    otherOpenCtrl.close()
-    expect(isAnyOverlayOpen()).toBe(baseline)
+    expect(events).toEqual(["opened", "closed"])
+  })
+
+  it("does not notify again when open() or close() repeats without a state change", () => {
+    // Arrange
+    const { events, unsubscribe } = listenForEvents()
+    const ctrl = new DialogCtrl<void>()
+
+    // Act
+    ctrl.open()
+    ctrl.open()
+    ctrl.close()
+    ctrl.close()
+    unsubscribe()
+
+    // Assert
+    expect(events).toEqual(["opened", "closed"])
+  })
+
+  it("dispose() reports a dialog left open as closed", () => {
+    // Arrange
+    const { events, unsubscribe } = listenForEvents()
+    const ctrl = new DialogCtrl<void>()
+    ctrl.open()
+
+    // Act
+    ctrl.dispose()
+    unsubscribe()
+
+    // Assert
+    expect(events).toEqual(["opened", "closed"])
+  })
+
+  it("dispose() reports nothing for a dialog that is already closed", () => {
+    // Arrange
+    const { events, unsubscribe } = listenForEvents()
+    const ctrl = new DialogCtrl<void>()
+    ctrl.open()
+    ctrl.close()
+
+    // Act
+    ctrl.dispose()
+    unsubscribe()
+
+    // Assert
+    expect(events).toEqual(["opened", "closed"])
+  })
+
+  it("stops notifying a listener once it unsubscribes", () => {
+    // Arrange
+    const { events, unsubscribe } = listenForEvents()
+    unsubscribe()
+
+    // Act
+    new DialogCtrl<void>().open()
+
+    // Assert
+    expect(events).toEqual([])
   })
 })

@@ -8,8 +8,8 @@ import { isAgentData } from "#data/items/agentData.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import type { ProgramData } from "#data/items/programData.ts"
 import { programFieldMap, useProgramForm } from "#forms/items/types/devices/useProgramForm.tsx"
-import type { AnyDialogCtrl } from "#ui/dialog/dialogCtrl.ts"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
+import type { AnyDialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 
 interface ProgramFormDialogProps {
   ctrl: AnyDialogCtrl

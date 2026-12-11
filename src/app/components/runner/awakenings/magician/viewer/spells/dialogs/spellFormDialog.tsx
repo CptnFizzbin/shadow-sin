@@ -3,9 +3,9 @@ import type { FC } from "react"
 import { SpellFormFields } from "#app/components/runner/awakenings/magician/viewer/spells/form/spellFormFields.tsx"
 import type { SpellData } from "#data/magic/spellData.ts"
 import { useSpellForm } from "#forms/magician/spells/useSpellForm.ts"
-import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { FormDialog } from "#ui/dialog/formDialog.tsx"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 
 interface SpellFormDialogProps extends ControlledDialogProps<SpellData> {
   spell?: SpellData

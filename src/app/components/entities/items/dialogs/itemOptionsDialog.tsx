@@ -10,9 +10,9 @@ import type { ItemForm } from "#forms/items/useItemForm.tsx"
 import { itemFieldMap } from "#forms/items/useItemForm.tsx"
 import type { ItemOptionKey, TypeOptionKey } from "#forms/items/useItemOptions.ts"
 import { useConfirmDialog } from "#ui/dialog/confirmDialog.tsx"
-import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 
 interface ItemOptionsDialogProps extends ControlledDialogProps<void> {
   /** The item form, for options stored on the item itself (e.g. its Matrix presence). */

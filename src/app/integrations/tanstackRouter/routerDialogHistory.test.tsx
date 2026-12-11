@@ -11,7 +11,7 @@ import type { FC } from "react"
 import { StrictMode, useState } from "react"
 import { describe, expect, it } from "vitest"
 
-import { useCloseOnBrowserBack } from "#ui/dialog/useCloseOnBrowserBack.ts"
+import { useCloseOnBrowserBack } from "@cptn-fizzbin/dialog-ctrl"
 
 import { RouterDialogHistoryProvider } from "./routerDialogHistory.tsx"
 

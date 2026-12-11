@@ -5,10 +5,11 @@ import Stack from "@mui/material/Stack"
 import type { FC, ReactElement, ReactNode } from "react"
 import { Children, isValidElement } from "react"
 
+import { useCloseOnBrowserBack } from "@cptn-fizzbin/dialog-ctrl"
+
 import { DialogActions } from "./dialogActions.tsx"
 import { DialogContent } from "./dialogContent.tsx"
 import { DialogTitle } from "./dialogTitle.tsx"
-import { useCloseOnBrowserBack } from "./useCloseOnBrowserBack.ts"
 
 function isElementType<TProps>(type: FC<TProps>) {
   return (item: ReactNode): item is ReactElement<TProps> => {

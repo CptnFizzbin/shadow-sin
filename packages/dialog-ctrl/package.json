@@ -1,0 +1,22 @@
+{
+  "name": "@cptn-fizzbin/dialog-ctrl",
+  "version": "0.0.0",
+  "description": "Promise-based, locally declared dialog controllers for React: await ctrl.open() for a result.",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CptnFizzbin/shadow-sin",
+    "directory": "packages/dialog-ctrl"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

@@ -2,9 +2,10 @@ import type { ButtonProps } from "@mui/material/Button"
 import Button from "@mui/material/Button"
 import type { FC, ReactNode } from "react"
 
-import type { ControlledDialogProps } from "./controlledDialogProps.ts"
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
+
 import { ControlledDialog, Dialog } from "./dialog.tsx"
-import { useDialog } from "./useDialog.tsx"
 
 interface ConfirmDialogProps extends ControlledDialogProps<boolean> {
   title?: ReactNode

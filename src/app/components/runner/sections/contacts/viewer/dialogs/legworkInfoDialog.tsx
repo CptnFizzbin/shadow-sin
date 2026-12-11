@@ -10,10 +10,10 @@ import { DicePool } from "#app/components/system/dicePool/dicePool.tsx"
 import type { ContactData } from "#data/contacts/contactData.ts"
 import { ContactPoolSelectors } from "#state/runner/dicePool/contactPools.selector.ts"
 import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
-import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { DetailDialog } from "#ui/dialog/detailDialog.tsx"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
 import { Label } from "#ui/text/label.tsx"
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 
 const hitLevels: [string, string][] = [
   ["0 hits", "Nothing relevant"],

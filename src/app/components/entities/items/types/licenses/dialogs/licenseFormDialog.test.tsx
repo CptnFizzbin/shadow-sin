@@ -7,7 +7,7 @@ import type { LicenseData } from "#data/items/licenseData.ts"
 import type { SinData } from "#data/items/sinData.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import { renderInBuilder } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
+import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 
 import { LicenseFormDialog } from "./licenseFormDialog.tsx"
 

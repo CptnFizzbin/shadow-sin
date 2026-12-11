@@ -1,5 +1,4 @@
-import { markOverlayClosed, markOverlayOpened } from "#common/overlay/openOverlayTracker.ts"
-
+import { notifyDialogClosed, notifyDialogOpened } from "./dialogLifecycle.ts"
 import { DialogOpenStore } from "./dialogOpenStore.ts"
 
 /**
@@ -35,7 +34,7 @@ export class DialogCtrl<TReturn> {
     this.resolve = resolve
     this.savedValue = undefined
     if (!this.store.getState().open) {
-      markOverlayOpened()
+      notifyDialogOpened()
     }
     this.store.setOpen(true)
     return this.promise
@@ -61,7 +60,7 @@ export class DialogCtrl<TReturn> {
     }
     this.resolve(this.savedValue)
     if (this.store.getState().open) {
-      markOverlayClosed()
+      notifyDialogClosed()
     }
     this.store.setOpen(false)
   }
@@ -72,14 +71,14 @@ export class DialogCtrl<TReturn> {
   }
 
   /**
-   * Release overlay-tracking state without resolving the result promise. Call
+   * Report the dialog as closed to lifecycle listeners without resolving the result promise. Call
    * from an unmount cleanup so a dialog torn down without an explicit
    * `close()` (e.g. its page unmounts from navigating away) doesn't
-   * permanently count as "open".
+   * stay counted as "open".
    */
   dispose(): void {
     if (this.store.getState().open) {
-      markOverlayClosed()
+      notifyDialogClosed()
     }
   }
 }

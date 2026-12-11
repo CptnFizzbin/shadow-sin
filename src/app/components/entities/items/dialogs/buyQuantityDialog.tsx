@@ -8,10 +8,10 @@ import { Nuyen } from "#forms/nuyen/nuyen.tsx"
 import { NuyenField } from "#forms/nuyen/nuyenField.tsx"
 import { NuyenSelectors } from "#state/runner/nuyen/nuyen.selector.ts"
 import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
-import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
 import { CounterInput } from "#ui/form/inputs/counter/counterInput.tsx"
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 
 interface BuyQuantityDialogProps extends ControlledDialogProps<void> {
   defaultCost: number

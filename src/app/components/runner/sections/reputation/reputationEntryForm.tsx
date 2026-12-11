@@ -11,8 +11,8 @@ import { ReputationStatType } from "#data/reputation/reputationLedgerEntry.ts"
 import { useAppForm } from "#forms/tanstackForm/useAppForm.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
 
 type ReputationEntryFormProps = ControlledDialogProps<void> & (
   | { mode: "create" }

@@ -8,7 +8,7 @@ import type { RunnerData } from "#data/runner/runnerData.ts"
 import { SkillKey } from "#data/skills/skillKey.ts"
 import { RunnerActions } from "#state/runner/runnerStore.actions.ts"
 import { renderWithProviders } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
+import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 
 import { ManageKarmaDialog } from "./manageKarmaDialog.tsx"
 

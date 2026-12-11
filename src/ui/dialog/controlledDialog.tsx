@@ -1,9 +1,10 @@
 import type { ReactNode } from "react"
 
-import type { ControlledDialogProps } from "./controlledDialogProps.ts"
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
+import { useIsDialogOpen } from "@cptn-fizzbin/dialog-ctrl"
+
 import type { DialogRootProps } from "./dialogRoot.tsx"
 import { DialogRoot } from "./dialogRoot.tsx"
-import { useIsDialogOpen } from "./useIsDialogOpen.ts"
 
 type ControlledDialogOwnProps<TReturn> = ControlledDialogProps<TReturn> & {
   onClosed?: () => void

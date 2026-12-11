@@ -9,7 +9,7 @@ import type { UUID } from "#common/uuid/uuidUtils.ts"
 import type { ImplantData } from "#data/items/implantData.ts"
 import { implantFieldMap, useImplantForm } from "#forms/items/types/implants/useImplantForm.tsx"
 import { getImplantEffectiveNuyenCost } from "#rules/items/implantUtils.ts"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 
 interface CyberwareFormDialogProps {
   implant?: ImplantData

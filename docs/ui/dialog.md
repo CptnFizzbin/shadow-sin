@@ -1,6 +1,7 @@
 # Dialog
 
-**Location:** `src/ui/dialog/`
+**Location:** `src/ui/dialog/` (MUI components) and `packages/dialog-ctrl/` (the headless controller package
+`@cptn-fizzbin/dialog-ctrl`)
 **Import:** `import { Dialog, ControlledDialog } from "#ui/dialog/dialog.tsx"`
 
 A compound modal dialog that wraps MUI's dialog family and enforces a consistent look across the application. Dialogs
@@ -59,7 +60,7 @@ ctrl.open()` from wherever you want to trigger it.
 import Button from "@mui/material/Button"
 
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
-import { useDialogCtrl } from "#ui/dialog/useDialogCtrl.ts"
+import { useDialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 
 export const DeleteItemButton = ({ onConfirm }: { onConfirm: () => void }) => {
   const ctrl = useDialogCtrl<boolean>()
@@ -95,9 +96,9 @@ Don't destructure the returned object at the call site — keep it named and acc
 import Button from "@mui/material/Button"
 import type { FC } from "react"
 
-import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 import { useAppForm } from "#forms/tanstackForm/useAppForm.ts"
 
 interface AddKarmaDialogProps extends ControlledDialogProps<void> {}
@@ -187,7 +188,7 @@ For cases needing more control than `ControlledDialog` offers (e.g. custom close
 `useDialogProps(ctrl)` directly onto the raw `Dialog` instead:
 
 ```tsx
-import { useDialogProps } from "#ui/dialog/useDialogProps.ts"
+import { useDialogProps } from "@cptn-fizzbin/dialog-ctrl"
 
 const ctrl = useDialogCtrl<boolean>()
 const dialogProps = useDialogProps(ctrl)
@@ -254,7 +255,7 @@ automatically on every `open()` call (the outlet always renders fresh).
   propagates normally with no provider or scoping to set up.
 - **Browser back button**: any dismissable dialog (a `ControlledDialog` without `onClose={false}`, or a raw `Dialog`
   given an `onClose`) closes when the user presses back, as long as it renders below
-  a `DialogHistoryProvider` (`src/ui/dialog/dialogHistory.tsx`). The dialog never touches the router itself; the app
+  a `DialogHistoryProvider` (`@cptn-fizzbin/dialog-ctrl`). The dialog never touches the router itself; the app
   supplies a router-backed history at its root. Outside a provider, such as in a bare component test, the back
   button is ignored. With dialogs open on top of each other, back closes only the topmost one.
 - **`onClosed` vs `onClose`**: `onClose` triggers the close animation; `onClosed` fires after it finishes. Dialogs from

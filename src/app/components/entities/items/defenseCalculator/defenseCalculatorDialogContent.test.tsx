@@ -11,7 +11,7 @@ import type { RunnerData } from "#data/runner/runnerData.ts"
 import { getItemCatalog } from "#data/runner/runnerData.ts"
 import { SkillKey } from "#data/skills/skillKey.ts"
 import { renderWithProviders } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
+import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 
 import { DefenseCalculatorDialogContent } from "./defenseCalculatorDialogContent.tsx"
 

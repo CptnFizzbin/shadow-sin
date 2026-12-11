@@ -2,7 +2,7 @@ import Button from "@mui/material/Button"
 import { RiSwordLine } from "@remixicon/react"
 import type { FC } from "react"
 
-import { useDialogCtrl } from "#ui/dialog/useDialogCtrl.ts"
+import { useDialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 
 import { CombatActionsCheatSheetDialogContent } from "./combatActionsCheatSheetDialogContent.tsx"
 

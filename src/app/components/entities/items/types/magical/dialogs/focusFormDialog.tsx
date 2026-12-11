@@ -10,8 +10,8 @@ import type { FocusData } from "#data/items/magicalData.ts"
 import { focusFieldMap, useFocusForm } from "#forms/items/types/magical/useFocusForm.tsx"
 import { ItemSelectors } from "#state/runner/items/items.selector.ts"
 import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
-import type { AnyDialogCtrl } from "#ui/dialog/dialogCtrl.ts"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
+import type { AnyDialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 
 interface FocusFormDialogProps {
   ctrl: AnyDialogCtrl

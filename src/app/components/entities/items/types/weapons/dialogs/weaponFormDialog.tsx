@@ -6,8 +6,8 @@ import { WeaponFormFields } from "#app/components/entities/items/types/weapons/f
 import type { UUID } from "#common/uuid/uuidUtils.ts"
 import type { WeaponData, WeaponType } from "#data/items/weaponData.ts"
 import { useWeaponForm, weaponFieldMap } from "#forms/items/types/weapons/useWeaponForm.tsx"
-import type { AnyDialogCtrl } from "#ui/dialog/dialogCtrl.ts"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
+import type { AnyDialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 
 interface WeaponFormDialogProps {
   ctrl: AnyDialogCtrl

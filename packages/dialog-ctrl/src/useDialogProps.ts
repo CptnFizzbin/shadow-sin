@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-file
 import type { AnyDialogCtrl } from "./dialogCtrl.ts"
 import { useIsDialogOpen } from "./useIsDialogOpen.ts"
 

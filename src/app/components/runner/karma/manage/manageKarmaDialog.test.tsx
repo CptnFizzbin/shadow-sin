@@ -5,7 +5,7 @@ import type { FeatureFlagsData } from "#data/featureFlags/featureFlagsData.ts"
 import { houseRules } from "#data/featureFlags/houseRules.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import { renderWithProviders } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
+import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 
 import { ManageKarmaDialog } from "./manageKarmaDialog.tsx"
 

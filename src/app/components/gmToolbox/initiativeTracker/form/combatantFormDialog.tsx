@@ -3,9 +3,9 @@ import type { FC } from "react"
 
 import type { CombatantInput } from "#forms/initiativeTracker/useCombatantForm.ts"
 import { useCombatantForm } from "#forms/initiativeTracker/useCombatantForm.ts"
-import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 
 import { CombatantFormFields } from "./combatantFormFields.tsx"
 

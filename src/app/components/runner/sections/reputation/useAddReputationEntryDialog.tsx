@@ -1,4 +1,4 @@
-import { useDialog } from "#ui/dialog/useDialog.tsx"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 
 import { ReputationEntryForm } from "./reputationEntryForm.tsx"
 
