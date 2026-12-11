@@ -498,6 +498,34 @@ describe("AttrSelectors.selectRatingBreakdown", () => {
     expect(breakdown).toEqual({ rawValue: 4, modifiers: [{ name: "Muscle Toner", value: 2 }], rating: 6 })
   })
 
+  it("adds attrMod GameEffects from several sources on the same attribute", () => {
+    // Arrange
+    const [implant] = createItem({
+      name: "Muscle Toner",
+      itemType: ItemType.implant,
+      state: ItemState.implanted,
+      effects: [{ type: GameEffectType.attrMod, target: AttributeKey.agility, value: 2 }],
+    })
+    const runner = runnerDataFactory({
+      items: createItemMap([implant]),
+      afterBuild: (s) => {
+        s.attributes[AttributeKey.agility] = 3
+        s.spells = [increaseAgility({ sustained: true })]
+      },
+    })
+
+    // Act
+    const breakdown = AttrSelectors.selectRatingBreakdown(ratingStateFor(runner), { attr: AttributeKey.agility })
+
+    // Assert
+    expect(breakdown.rawValue).toBe(3)
+    expect(breakdown.modifiers).toEqual(expect.arrayContaining([
+      { name: "Muscle Toner", value: 2 },
+      { name: "Increase Agility", value: 2 },
+    ]))
+    expect(breakdown.rating).toBe(7)
+  })
+
   it("adds an Adept Power's attrMod GameEffects, named after the Power", () => {
     // Arrange
     const runner = runnerDataFactory({
