@@ -114,7 +114,7 @@ describe("AttrSelectors.selectValue", () => {
       name: "Cerebral Booster",
       itemType: ItemType.implant,
       state: ItemState.implanted,
-      effects: [{ type: GameEffectType.attrMod, target: AttributeKey.logic, value: 2 }],
+      effects: [{ type: GameEffectType.attrMod, target: AttributeKey.logic, value: 2, scope: { relativeTo: "runner" } }],
     })
     const runner = runnerDataFactory({
       items: createItemMap([implant]),
@@ -482,7 +482,7 @@ describe("AttrSelectors.selectRatingBreakdown", () => {
       name: "Muscle Toner",
       itemType: ItemType.implant,
       state: ItemState.implanted,
-      effects: [{ type: GameEffectType.attrMod, target: AttributeKey.agility, value: 2 }],
+      effects: [{ type: GameEffectType.attrMod, target: AttributeKey.agility, value: 2, scope: { relativeTo: "runner" } }],
     })
     const runner = runnerDataFactory({
       items: createItemMap([implant]),
@@ -496,6 +496,28 @@ describe("AttrSelectors.selectRatingBreakdown", () => {
 
     // Assert
     expect(breakdown).toEqual({ rawValue: 4, modifiers: [{ name: "Muscle Toner", value: 2 }], rating: 6 })
+  })
+
+  it("ignores an Item's attrMod GameEffect scoped to the Item itself", () => {
+    // Arrange
+    const [implant] = createItem({
+      name: "Muscle Toner",
+      itemType: ItemType.implant,
+      state: ItemState.implanted,
+      effects: [{ type: GameEffectType.attrMod, target: AttributeKey.agility, value: 2, scope: { relativeTo: "self" } }],
+    })
+    const runner = runnerDataFactory({
+      items: createItemMap([implant]),
+      afterBuild: (s) => {
+        s.attributes[AttributeKey.agility] = 4
+      },
+    })
+
+    // Act
+    const breakdown = AttrSelectors.selectRatingBreakdown(ratingStateFor(runner), { attr: AttributeKey.agility })
+
+    // Assert
+    expect(breakdown).toEqual({ rawValue: 4, modifiers: [], rating: 4 })
   })
 
   it("adds an Adept Power's attrMod GameEffects, named after the Power", () => {
@@ -555,7 +577,7 @@ describe("AttrSelectors.selectRatingBreakdown", () => {
       name: "Muscle Toner",
       itemType: ItemType.implant,
       state: ItemState.implanted,
-      effects: [{ type: GameEffectType.attrMod, target: AttributeKey.agility, value: 6 }],
+      effects: [{ type: GameEffectType.attrMod, target: AttributeKey.agility, value: 6, scope: { relativeTo: "runner" } }],
     })
     const runner = runnerDataFactory({
       items: createItemMap([implant]),
@@ -578,7 +600,7 @@ describe("AttrSelectors.selectRatingBreakdown", () => {
       name: "Muscle Toner",
       itemType: ItemType.implant,
       state: ItemState.implanted,
-      effects: [{ type: GameEffectType.attrMod, target: AttributeKey.agility, value: 2 }],
+      effects: [{ type: GameEffectType.attrMod, target: AttributeKey.agility, value: 2, scope: { relativeTo: "runner" } }],
     })
     const runner = runnerDataFactory({ items: createItemMap([implant]) })
     const otherEntity = { kind: EntityKind.item, attributes: { [AttributeKey.agility]: 3 } }
@@ -708,7 +730,7 @@ describe("AttrSelectors.DiceGroups.selectAttr", () => {
       name: "Muscle Augmentation",
       itemType: ItemType.implant,
       state: ItemState.implanted,
-      effects: [{ type: GameEffectType.attrMod, target: AttributeKey.agility, value: 2 }],
+      effects: [{ type: GameEffectType.attrMod, target: AttributeKey.agility, value: 2, scope: { relativeTo: "runner" } }],
     })
     const runner = runnerDataFactory({
       items: createItemMap([implant]),

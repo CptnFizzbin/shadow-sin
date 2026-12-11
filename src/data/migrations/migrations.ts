@@ -68,6 +68,7 @@ import v20261205_09_renameContactSkills from "./steps/20261205_09_renameContactS
 import v20261205_10_renameAdeptPowers from "./steps/20261205_10_renameAdeptPowers.ts"
 import v20261205_11_storeSpiritCritterPowers from "./steps/20261205_11_storeSpiritCritterPowers.ts"
 import v20261207_00_addNuyenLedger from "./steps/20261207_00_addNuyenLedger.ts"
+import v20261211_00_scopeItemAttrModsToRunner from "./steps/20261211_00_scopeItemAttrModsToRunner.ts"
 
 export const migrations: AnyCharacterMigration[] = [
   v20250101_00_normalizeOldFormatCharacter,
@@ -139,6 +140,7 @@ export const migrations: AnyCharacterMigration[] = [
   v20261205_10_renameAdeptPowers,
   v20261205_11_storeSpiritCritterPowers,
   v20261207_00_addNuyenLedger,
+  v20261211_00_scopeItemAttrModsToRunner,
 ]
 
 migrations.forEach((migration, index) => {

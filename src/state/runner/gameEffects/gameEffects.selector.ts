@@ -1,4 +1,5 @@
 import type { GameEffectData } from "#data/gameEffects/gameEffectData.ts"
+import { getScopeRecipients } from "#rules/gameEffects/effectScopeRules.ts"
 import { getItemGameEffects, itemEffectsApply } from "#rules/gameEffects/gameEffectUtils.ts"
 import { spellEffectsApply } from "#rules/magic/spellSustaining.ts"
 import type { SourcedGameEffect } from "#rules/ratings/ratingFormulas.ts"
@@ -17,27 +18,47 @@ const selectComplexForms = createMemoizedSelector(
 )
 
 export namespace SourcedGameEffectSelectors {
-  /**
-   * Every active GameEffect — from Qualities, Items whose effects apply, Spells whose effects apply, Complex Forms, and Powers —
-   * paired with the name of its source, so a rating can show where each modifier came from.
-   */
-  export const selectAll = createMemoizedSelector(
+  const selectSources = createMemoizedSelector(
     QualitiesSelectors.selectAll,
     ItemSelectors.selectAll,
     SpellsSelectors.selectAll,
     selectComplexForms,
     AdeptPowersSelectors.selectAll,
-    (qualities, items, spells, complexForms, powers): SourcedGameEffect[] =>
+    (qualities, items, spells, complexForms, powers): { id: string, name: string, effects?: GameEffectData[] }[] =>
       [
         ...qualities,
-        ...Object.values(items)
-          .filter(itemEffectsApply)
-          .map((item) => ({ name: item.name, effects: getItemGameEffects(item) })),
+        ...Object.values(items).filter(itemEffectsApply).map((item) => ({
+          id: item.id,
+          name: item.name,
+          effects: getItemGameEffects(item),
+        })),
         ...spells.filter(spellEffectsApply),
         ...complexForms,
         ...powers,
-      ]
-        .flatMap((source: { name: string, effects?: GameEffectData[] }) =>
-          (source.effects ?? []).map((effect) => ({ sourceName: source.name, effect }))),
+      ],
+  )
+
+  /**
+   * Every active GameEffect — from Qualities, Items whose effects apply, Spells whose effects apply, Complex Forms, and Powers —
+   * paired with the name of its source, so a rating can show where each modifier came from.
+   */
+  export const selectAll = createMemoizedSelector(
+    selectSources,
+    (sources): SourcedGameEffect[] => sources.flatMap((source) =>
+      (source.effects ?? []).map((effect) => ({ sourceName: source.name, effect }))),
+  )
+
+  /**
+   * Like {@link selectAll}, but only the effects whose Scope reaches the Runner.
+   */
+  // Not `GameEffectSelectors.selectAppliedTo("runner")`: that selector can't be imported here without an import cycle, and
+  // its effects carry no source name for the modifier breakdown.
+  export const selectAppliedToRunner = createMemoizedSelector(
+    selectSources,
+    ItemSelectors.selectAll,
+    (sources, items): SourcedGameEffect[] => sources.flatMap((source) =>
+      (source.effects ?? [])
+        .filter((effect) => getScopeRecipients({ sourceId: source.id, scope: effect.scope, items }).includes("runner"))
+        .map((effect) => ({ sourceName: source.name, effect }))),
   )
 }
