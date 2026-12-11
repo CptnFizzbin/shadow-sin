@@ -30,7 +30,6 @@ export const AgentFormDialog: FC<AgentFormDialogProps> = ({ ctrl, agent, parentI
       form={form}
       title={title}
       ctrl={ctrl}
-      onClosed={() => form.reset()}
       parentItemFilter={(item) => item.itemType === ItemType.device}
       parentItemLabel="Device"
       options={{

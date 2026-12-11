@@ -39,12 +39,8 @@ const KnownNodeFormDialog: FC<KnownNodeFormDialogProps> = ({ ctrl, node }) => {
     onSubmit: handleSubmit,
   })
 
-  const handleClosed = () => {
-    form.reset()
-  }
-
   return (
-    <ControlledDialog ctrl={ctrl} onClose={false} onClosed={handleClosed}>
+    <ControlledDialog ctrl={ctrl} onClose={false}>
       <Dialog.Title>{title}</Dialog.Title>
       <Dialog.Content>
         <form

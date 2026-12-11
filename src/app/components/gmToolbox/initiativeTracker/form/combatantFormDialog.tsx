@@ -15,7 +15,7 @@ const CombatantFormDialog: FC<ControlledDialogProps<CombatantInput>> = ({ ctrl }
   })
 
   return (
-    <ControlledDialog ctrl={ctrl} maxWidth="sm" onClose={false} onClosed={() => form.reset()}>
+    <ControlledDialog ctrl={ctrl} maxWidth="sm" onClose={false}>
       <Dialog.Title>Add Unit</Dialog.Title>
       <Dialog.Content dividers>
         <CombatantFormFields form={form} />

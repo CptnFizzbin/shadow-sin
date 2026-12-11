@@ -50,15 +50,8 @@ const SpriteDialog: FC<SpriteDialogProps> = ({
     })
   }
 
-  const handleClosed = () => {
-    setName(sprite?.name ?? "")
-    setSpriteType(sprite?.spriteType ?? "")
-    setTasks(sprite?.services.max ?? 1)
-    setNameError(false)
-  }
-
   return (
-    <ControlledDialog ctrl={ctrl} onClose={false} onClosed={handleClosed}>
+    <ControlledDialog ctrl={ctrl} onClose={false}>
       <Dialog.Title>{isEditMode ? "Edit Sprite" : "Add Sprite"}</Dialog.Title>
 
       <Dialog.Content>
