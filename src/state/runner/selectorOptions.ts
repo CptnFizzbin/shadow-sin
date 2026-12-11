@@ -11,6 +11,7 @@ import type { SpiritType } from "#data/magic/spiritData.ts"
 import type { ReputationStatType } from "#data/reputation/reputationLedgerEntry.ts"
 import type { SkillKey } from "#data/skills/skillKey.ts"
 import type { DiceGroup } from "#rules/dicePool/diceGroup.tsx"
+import type { EffectTarget } from "#rules/gameEffects/effectScopeResolution.ts"
 import { selectorOption } from "#state/reselect/selectorUtils.ts"
 
 /**
@@ -37,6 +38,7 @@ export const SelectorOptions = {
   damageTrack: selectorOption<{ track: DamageTrackKey }>("track"),
   doubleSkill: selectorOption<{ doubleSkill?: boolean }>("doubleSkill"),
   excludeDefaulting: selectorOption<{ excludeDefaulting?: boolean }>("excludeDefaulting"),
+  effectTarget: selectorOption<{ target: EffectTarget }>("target"),
   extraGroups: selectorOption<{ extraGroups: DiceGroup[] }>("extraGroups"),
   gameEffectType: selectorOption<{ gameEffectType: GameEffectType }>("gameEffectType"),
   halveArmor: selectorOption<{ halveArmor?: boolean }>("halveArmor"),
@@ -54,6 +56,7 @@ export const SelectorOptions = {
   rating: selectorOption<{ rating: number }>("rating"),
   repType: selectorOption<{ repType: ReputationStatType }>("repType"),
   skill: selectorOption<{ skill: SkillKey }>("skill"),
+  sourceId: selectorOption<{ sourceId: string }>("sourceId"),
   specialization: selectorOption<{ specialization?: string }>("specialization"),
   spellId: selectorOption<{ spellId: string }>("spellId"),
   spiritType: selectorOption<{ spiritType: SpiritType }>("spiritType"),

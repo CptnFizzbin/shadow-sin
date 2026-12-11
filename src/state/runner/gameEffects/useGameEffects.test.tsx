@@ -475,3 +475,70 @@ describe("GameEffectSelectors.selectByType", () => {
     expect(initiativeEffects.map((e) => e.value)).toEqual(expect.arrayContaining([1, 2]))
   })
 })
+
+// ---------------------------------------------------------------------------
+// GameEffectSelectors.selectGrantedBy / selectAppliedTo
+// ---------------------------------------------------------------------------
+
+describe("GameEffectSelectors.selectGrantedBy and selectAppliedTo", () => {
+  function makeSheetWithMountedWeapon() {
+    const [weapon] = createItem({ name: "Mounted", itemType: ItemType.weapon, state: ItemState.active })
+    const [autosoft] = createItem({
+      name: "Autosoft",
+      itemType: ItemType.program,
+      state: ItemState.active,
+      effects: [{
+        type: GameEffectType.dicePoolMod,
+        target: "combat.attack",
+        value: 2,
+        scope: { relativeTo: "siblings", itemType: ItemType.weapon },
+      }],
+    })
+    const drone = { ...createItem({ name: "Drone", itemType: ItemType.vehicle, state: ItemState.active })[0] }
+    const wiredDrone = { ...drone, items: { parentId: null, childIds: [weapon.id, autosoft.id] } }
+    const wiredWeapon = { ...weapon, items: { parentId: drone.id, childIds: [] } }
+    const wiredAutosoft = { ...autosoft, items: { parentId: drone.id, childIds: [] } }
+    const sheet = runnerDataFactory({
+      items: createItemMap([wiredDrone, wiredWeapon, wiredAutosoft]),
+      afterBuild: (s) => {
+        s.qualities = [{
+          kind: EntityKind.quality,
+          id: NullUuid,
+          name: "Analytical Mind",
+          polarity: "positive",
+          effects: [{ type: GameEffectType.attrMod, target: AttributeKey.logic, value: 1 }],
+        }]
+      },
+    })
+    return { sheet, weapon: wiredWeapon, autosoft: wiredAutosoft }
+  }
+
+  it("selectGrantedBy returns only the effects a single source carries", () => {
+    // Arrange
+    const { sheet, autosoft } = makeSheetWithMountedWeapon()
+
+    // Act
+    const effects = GameEffectSelectors.selectGrantedBy(
+      { runner: sheet, items: getItemCatalog(sheet) },
+      { sourceId: autosoft.id },
+    )
+
+    // Assert
+    expect(effects).toHaveLength(1)
+    expect(effects[0]).toMatchObject({ type: GameEffectType.dicePoolMod, sourceId: autosoft.id })
+  })
+
+  it("selectAppliedTo lands a sibling-scoped effect on the sibling weapon but not the Runner", () => {
+    // Arrange
+    const { sheet, weapon } = makeSheetWithMountedWeapon()
+    const state = { runner: sheet, items: getItemCatalog(sheet) }
+
+    // Act
+    const onWeapon = GameEffectSelectors.selectAppliedTo(state, { target: weapon.id })
+    const onRunner = GameEffectSelectors.selectAppliedTo(state, { target: "runner" })
+
+    // Assert
+    expect(onWeapon.map((effect) => effect.type)).toEqual([GameEffectType.dicePoolMod])
+    expect(onRunner.map((effect) => effect.type)).toEqual([GameEffectType.attrMod])
+  })
+})

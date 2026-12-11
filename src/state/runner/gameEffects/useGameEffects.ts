@@ -5,6 +5,8 @@ import type { EffectByType, GameEffectData } from "#data/gameEffects/gameEffectD
 import type { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import type { ItemCatalog } from "#data/items/itemUtils.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
+import type { TaggedGameEffect } from "#rules/gameEffects/effectScopeResolution.ts"
+import { filterEffectsAppliedTo } from "#rules/gameEffects/effectScopeResolution.ts"
 import { keepHighestPerTag } from "#rules/gameEffects/effectTagStacking.ts"
 import { filterByEffectType, getItemGameEffects, itemEffectsApply } from "#rules/gameEffects/gameEffectUtils.ts"
 import { spellEffectsApply } from "#rules/magic/spellSustaining.ts"
@@ -16,9 +18,6 @@ import { ItemSelectors } from "#state/runner/items/items.selector.ts"
 import { QualitiesSelectors } from "#state/runner/qualities/qualities.selector.ts"
 import { SelectorOptions } from "#state/runner/selectorOptions.ts"
 import { SpellsSelectors } from "#state/runner/spells/spells.selector.ts"
-
-/** A GameEffect tagged with the id of the Quality, Item, Spell, Complex Form, or Power that grants it. */
-type TaggedGameEffect = GameEffectData & { sourceId: string }
 
 function getGameEffects(source: { id: string, effects?: GameEffectData[] }): TaggedGameEffect[] {
   return (source.effects ?? []).map((effect) => ({ ...effect, sourceId: source.id }))
@@ -54,8 +53,30 @@ interface GameEffectsByTypeSelector {
   ): (EffectByType[TType] & { sourceId: string })[]
 }
 
+const selectGrantedBy = createMemoizedSelector(
+  selectAll,
+  SelectorOptions.sourceId,
+  (allEffects, sourceId): TaggedGameEffect[] => allEffects.filter((effect) => effect.sourceId === sourceId),
+)
+
+const selectAppliedTo = createMemoizedSelector(
+  selectAll,
+  ItemSelectors.selectAll,
+  SelectorOptions.effectTarget,
+  (allEffects, items, target): TaggedGameEffect[] => filterEffectsAppliedTo(items, allEffects, target),
+)
+
 export const GameEffectSelectors = {
   selectAll,
+
+  /** The active effects granted by the source `options.sourceId` (an Item, Quality, Spell, Complex Form, or Power). */
+  selectGrantedBy,
+
+  /**
+   * The active effects that reach `options.target` (an Item id, or `"runner"`), whichever source
+   * grants them.
+   */
+  selectAppliedTo,
 
   /**
    * `createMemoizedSelector` infers `options.gameEffectType` as the full `GameEffectType` union,
