@@ -5,6 +5,7 @@ import type { EffectByType, GameEffectData } from "#data/gameEffects/gameEffectD
 import type { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import type { ItemCatalog } from "#data/items/itemUtils.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
+import { filterEffectsAppliedTo } from "#rules/gameEffects/effectScopeResolution.ts"
 import { keepHighestPerTag } from "#rules/gameEffects/effectTagStacking.ts"
 import { filterByEffectType, getItemGameEffects, itemEffectsApply } from "#rules/gameEffects/gameEffectUtils.ts"
 import { spellEffectsApply } from "#rules/magic/spellSustaining.ts"
@@ -54,8 +55,30 @@ interface GameEffectsByTypeSelector {
   ): (EffectByType[TType] & { sourceId: string })[]
 }
 
+const selectGrantedBy = createMemoizedSelector(
+  selectAll,
+  SelectorOptions.sourceId,
+  (allEffects, sourceId): TaggedGameEffect[] => allEffects.filter((effect) => effect.sourceId === sourceId),
+)
+
+const selectAppliedTo = createMemoizedSelector(
+  selectAll,
+  ItemSelectors.selectAll,
+  SelectorOptions.effectTarget,
+  (allEffects, items, target): TaggedGameEffect[] => filterEffectsAppliedTo(items, allEffects, target),
+)
+
 export const GameEffectSelectors = {
   selectAll,
+
+  /** The effects a single source (Item, Quality, Spell, Complex Form, or Power) carries as its own, while they apply. */
+  selectGrantedBy,
+
+  /**
+   * The effects that land on `target` — an Item id, or `"runner"` — once every source's Scope is
+   * resolved against the Runner's Item tree.
+   */
+  selectAppliedTo,
 
   /**
    * `createMemoizedSelector` infers `options.gameEffectType` as the full `GameEffectType` union,
