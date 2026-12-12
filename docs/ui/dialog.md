@@ -7,8 +7,8 @@
 A compound modal dialog that wraps MUI's dialog family and enforces a consistent look across the application. Dialogs
 are always full-width; use `maxWidth` to control how wide they can grow.
 
-The headless controller's old `#ui/dialog/` entry points are deprecated aliases of `@cptn-fizzbin/dialog-ctrl`. New code
-imports from the package.
+The `#ui/dialog/` re-exports of the headless controller are deprecated aliases of `@cptn-fizzbin/dialog-ctrl`; import
+from the package.
 
 Dialogs are controlled by a `DialogCtrl<TReturn>` — a small object with `open()`, `close(value?)`, `save(value)`, and
 `result()`. No provider is needed to open a dialog, and there is no global registry or per-scope mounting to get right: a `ctrl` is created
