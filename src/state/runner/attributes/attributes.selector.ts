@@ -131,7 +131,7 @@ export namespace AttrSelectors {
 
   const selectModifiers = createMemoizedSelector(
     ViewerStateSelectors.selectEntity,
-    SourcedGameEffectSelectors.selectAll,
+    SourcedGameEffectSelectors.selectAppliedToRunner,
     SelectorOptions.attr,
     (entity, sourcedEffects, attr): RatingModifier[] =>
       // GameEffects belong to the Runner, so they only modify the Runner's own attributes — not
