@@ -53,6 +53,54 @@ describe("DialogCtrlProvider", () => {
     expect(onDialogClosed).toHaveBeenCalledOnce()
   })
 
+  it("calls onAllDialogsClosed only when the last open dialog closes", () => {
+    // Arrange
+    const events: string[] = []
+    const { result } = renderHook(
+      () => ({ first: useDialogCtrl<void>(), second: useDialogCtrl<void>() }),
+      {
+        wrapper: ({ children }) => (
+          <DialogCtrlProvider
+            onDialogClosed={() => events.push("closed")}
+            onAllDialogsClosed={() => events.push("all closed")}
+          >
+            {children}
+          </DialogCtrlProvider>
+        ),
+      },
+    )
+    act(() => {
+      result.current.first.open()
+      result.current.second.open()
+    })
+
+    // Act
+    act(() => result.current.first.close())
+    const eventsAfterFirstClose = [...events]
+    act(() => result.current.second.close())
+
+    // Assert
+    expect(eventsAfterFirstClose).toEqual(["closed"])
+    expect(events).toEqual(["closed", "closed", "all closed"])
+  })
+
+  it("calls onAllDialogsClosed when the owner unmounts with a dialog still open", () => {
+    // Arrange
+    const onAllDialogsClosed = vi.fn()
+    const { result, unmount } = renderHook(() => useDialogCtrl<void>(), {
+      wrapper: ({ children }) => <DialogCtrlProvider onAllDialogsClosed={onAllDialogsClosed}>{children}</DialogCtrlProvider>,
+    })
+    act(() => {
+      result.current.open()
+    })
+
+    // Act
+    unmount()
+
+    // Assert
+    expect(onAllDialogsClosed).toHaveBeenCalledOnce()
+  })
+
   it("keeps separate providers' counts apart", () => {
     // Arrange
     const first = renderHook(() => ({ ctrl: useDialogCtrl<void>(), count: useOpenDialogCount() }), {

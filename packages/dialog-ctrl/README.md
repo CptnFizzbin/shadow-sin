@@ -154,6 +154,7 @@ Everything configurable lives on one provider, rendered once near the root. It r
   history={routerDialogHistory}
   onDialogOpened={() => pauseGestures()}
   onDialogClosed={() => resumeGestures()}
+  onAllDialogsClosed={() => restoreFocus()}
 >
   <App />
 </DialogCtrlProvider>
@@ -164,6 +165,7 @@ Everything configurable lives on one provider, rendered once near the root. It r
 | `history` | The `DialogHistory` dialogs use for the back button. Needed only when a router owns the browser history. Keep its identity stable. |
 | `onDialogOpened` | Called each time a dialog goes from closed to open. |
 | `onDialogClosed` | Called each time a dialog goes from open to closed, including one disposed while open. |
+| `onAllDialogsClosed` | Called each time the last open dialog closes, so none is open any more. Runs after `onDialogClosed` for that dialog. |
 
 All props are optional, and callbacks should keep a stable identity. Dialogs rendered outside a provider use
 `window.history` and a shared default count, so they skip the provider's `history` and callbacks. Render the provider

@@ -15,6 +15,11 @@ export interface DialogCtrlConfig {
   onDialogOpened?: () => void
   /** Called each time a dialog goes from open to closed, including one disposed while open. */
   onDialogClosed?: () => void
+  /**
+   * Called each time the last open dialog closes, so no dialog is open any more. Runs after
+   * `onDialogClosed` for that dialog.
+   */
+  onAllDialogsClosed?: () => void
 }
 
 /**
@@ -53,8 +58,10 @@ export class DialogManager {
 
   /** Reports that a dialog closed. Called by controllers. */
   reportClosed(): void {
+    const wasOpen = this.state.openCount > 0
     this.setOpenCount(Math.max(0, this.state.openCount - 1))
     this.config.onDialogClosed?.()
+    if (wasOpen && this.state.openCount === 0) this.config.onAllDialogsClosed?.()
   }
 
   readonly getSnapshot = (): number => this.state.openCount
@@ -117,14 +124,15 @@ export const DialogCtrlProvider: FC<PropsWithChildren<DialogCtrlConfig>> = ({
   history,
   onDialogOpened,
   onDialogClosed,
+  onAllDialogsClosed,
 }) => {
   // Built from the first props so children's mount effects, which run before this component's,
   // already see the configuration; later prop changes are applied in the layout effect below.
-  const [manager] = useState(() => new DialogManager({ history, onDialogOpened, onDialogClosed }))
+  const [manager] = useState(() => new DialogManager({ history, onDialogOpened, onDialogClosed, onAllDialogsClosed }))
 
   useLayoutEffect(() => {
-    manager.configure({ history, onDialogOpened, onDialogClosed })
-  }, [manager, history, onDialogOpened, onDialogClosed])
+    manager.configure({ history, onDialogOpened, onDialogClosed, onAllDialogsClosed })
+  }, [manager, history, onDialogOpened, onDialogClosed, onAllDialogsClosed])
 
   return <DialogManagerContext value={manager}>{children}</DialogManagerContext>
 }
