@@ -64,17 +64,22 @@ describe("GameEffectWizard", () => {
     }))
   })
 
-  it("defaults other new Item effects to the Item itself", async () => {
+  it("defaults a new Item Dice Pool Modifier to the Item itself", async () => {
     // Arrange
     const { onComplete } = renderWizard(true)
 
     // Act
-    click(/^recoil reduction$/i)
+    click(/^dice pool modifier$/i)
+    click(/^skills$/i)
+    click(/^active skills$/i)
+    fireEvent.click(screen.getByLabelText("Pistols"))
+    click(/^next$/i)
     click(/^done$/i)
 
     // Assert
     await waitFor(() => expect(onComplete).toHaveBeenCalledWith({
-      type: GameEffectType.recoilReduction,
+      type: GameEffectType.dicePoolMod,
+      target: "skill.active.Pistols",
       value: 0,
       scope: { relativeTo: "self" },
     }))

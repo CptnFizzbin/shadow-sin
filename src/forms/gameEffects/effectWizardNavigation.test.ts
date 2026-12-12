@@ -91,9 +91,9 @@ describe.concurrent("effect wizard auto-skip", () => {
 })
 
 describe.concurrent("defaultItemScope", () => {
-  it("defaults attribute modifiers to the Runner and other effects to the Item itself", () => {
+  it("defaults to the Runner, except Dice Pool Modifiers, which default to the Item itself", () => {
     // Act / Assert
     expect(defaultItemScope(GameEffectType.attrMod)).toEqual({ relativeTo: "runner" })
-    expect(defaultItemScope(GameEffectType.recoilReduction)).toEqual({ relativeTo: "self" })
+    expect(defaultItemScope(GameEffectType.dicePoolMod)).toEqual({ relativeTo: "self" })
   })
 })

@@ -2,7 +2,7 @@ kind: runner
 id: 01a1eed2-3f2c-77e2-8353-8501dfb3dbf8
 name: Silk
 _meta_:
-  sinVersion: '2026-12-07T21:20:00Z'
+  sinVersion: '2026-12-11T22:20:00Z'
   appVersion: null
   lastExportDate: null
 profile:
@@ -202,6 +202,8 @@ gear:
       - type: attrMod
         target: logic
         value: 1
+        scope:
+          relativeTo: runner
     id: f151acd8-e9d9-488b-a431-2142d0bcc88c
     kind: item
   - itemType: implant

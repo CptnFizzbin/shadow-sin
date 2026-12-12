@@ -13,6 +13,7 @@ import { SkillKey } from "#data/skills/skillKey.ts"
 import { SkillsSelectors } from "./skills.selector.ts"
 
 const stateFor = (runner: RunnerData) => ({
+  items: getItemCatalog(runner),
   runner: runner,
   entity: runner,
 })
@@ -145,6 +146,31 @@ describe("SkillsSelectors.selectRatingBreakdown", () => {
 
     // Assert
     expect(breakdown).toEqual({ rawValue: 3, modifiers: [{ name: "Skillwire", value: 1 }], rating: 4 })
+  })
+
+  it("ignores a skillMod GameEffect whose Scope doesn't reach the Runner", () => {
+    // Arrange
+    const [implant] = createItem({
+      name: "Skillwire",
+      itemType: ItemType.implant,
+      state: ItemState.implanted,
+      effects: [{ type: GameEffectType.skillMod, target: SkillKey.pistols, value: 1, scope: { relativeTo: "self" } }],
+    })
+    const runner = runnerDataFactory({
+      items: createItemMap([implant]),
+      afterBuild: (s) => {
+        s.skills.activeSkills = [{ name: SkillKey.pistols, rating: 3 }]
+      },
+    })
+
+    // Act
+    const breakdown = SkillsSelectors.selectRatingBreakdown(
+      { runner, entity: runner, items: getItemCatalog(runner) },
+      { skill: SkillKey.pistols },
+    )
+
+    // Assert
+    expect(breakdown).toEqual({ rawValue: 3, modifiers: [], rating: 3 })
   })
 })
 

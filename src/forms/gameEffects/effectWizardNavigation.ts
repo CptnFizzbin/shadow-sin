@@ -2,6 +2,7 @@ import type { EffectScope } from "#data/gameEffects/effectScope.ts"
 import type { GameEffectData } from "#data/gameEffects/gameEffectData.ts"
 import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import { getTargetOptions } from "#data/gameEffects/gameEffectUtils.ts"
+import { getDefaultScope } from "#rules/gameEffects/effectScopeRules.ts"
 
 /** One screen of the effect-authoring wizard; a Target frame can be drilled into a Pool Id group. */
 export type EffectWizardFrame =
@@ -58,9 +59,11 @@ export const resolveEffectWithoutScopeStep = (effect: GameEffectData): GameEffec
   ({ ...effect, scope: { relativeTo: "runner" } })
 
 /**
- * The Scope an Item-attached effect starts with in the Scope step. Attribute modifiers default to
- * the whole Runner, since an Item's bonus to its owner's Attribute must not depend on the Item's
- * own position in the ownership tree; everything else defaults to the Item itself.
+ * The Scope an Item-attached effect starts with in the Scope step: the one the resolver applies to
+ * an effect without a Scope, or the Item itself where the resolver leaves it to the Item.
+ *
+ * @param effectType - the effect's `type`
+ * @returns the Scope to preselect
  */
 export const defaultItemScope = (effectType: string): EffectScope =>
-  effectType === GameEffectType.attrMod ? { relativeTo: "runner" } : { relativeTo: "self" }
+  getDefaultScope(effectType) ?? { relativeTo: "self" }
