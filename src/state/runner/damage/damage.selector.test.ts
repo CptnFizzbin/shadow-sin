@@ -108,6 +108,48 @@ describe("DamageSelectors.selectWoundInterval", () => {
     expect(DamageSelectors.selectWoundInterval(stateFor(runner), { track: DamageTrackKey.physical })).toBe(2)
   })
 
+  it("ignores a gear item's Low Pain Tolerance effect whose Scope doesn't reach the Runner", () => {
+    // Arrange
+    const runner = runnerDataFactory({
+      items: {
+        [NullUuid]: {
+          kind: EntityKind.item,
+          items: { parentId: null, childIds: [] },
+          id: NullUuid,
+          name: "Trauma Damper",
+          itemType: ItemType.other,
+          state: ItemState.equipped,
+          effects: [
+            { type: GameEffectType.lowPainTolerance, target: DamageTrackKey.physical, value: -1, scope: { relativeTo: "self" } },
+          ],
+        },
+      },
+    })
+
+    // Act / Assert
+    expect(DamageSelectors.selectWoundInterval(stateFor(runner), { track: DamageTrackKey.physical })).toBe(3)
+  })
+
+  it("counts a Low Pain Tolerance effect targeting every track", () => {
+    // Arrange
+    const runner = runnerDataFactory({
+      items: {
+        [NullUuid]: {
+          kind: EntityKind.item,
+          items: { parentId: null, childIds: [] },
+          id: NullUuid,
+          name: "Trauma Damper",
+          itemType: ItemType.other,
+          state: ItemState.equipped,
+          effects: [{ type: GameEffectType.lowPainTolerance, target: "all", value: -1 }],
+        },
+      },
+    })
+
+    // Act / Assert
+    expect(DamageSelectors.selectWoundInterval(stateFor(runner), { track: DamageTrackKey.stun })).toBe(2)
+  })
+
   it("ignores a gear item's Low Pain Tolerance effect when it has no stored state", () => {
     // Arrange
     const runner = runnerDataFactory({
