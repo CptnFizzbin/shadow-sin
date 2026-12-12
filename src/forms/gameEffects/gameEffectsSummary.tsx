@@ -29,7 +29,7 @@ export function getEffectLabel(effect: GameEffectData): string {
 interface GameEffectsSummaryProps {
   effects: GameEffectData[]
   onChange: (effects: GameEffectData[]) => void
-  /** Whether the effects belong to an Item; any other source can only reach the whole Runner. */
+  /** Whether the effects belong to an Item; any other source can only reach the whole Runner. Defaults to `false`. */
   attachedToItem?: boolean
 }
 

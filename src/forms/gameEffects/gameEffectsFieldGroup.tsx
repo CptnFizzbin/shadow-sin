@@ -11,11 +11,11 @@ export const GameEffectsFieldGroup = withFieldGroup({
   defaultValues: {
     effects: [],
   } as FormFields,
-  props: {
-    /** Whether the effects belong to an Item; any other source can only reach the whole Runner. */
-    attachedToItem: false,
+  props: {} as {
+    /** Whether the effects belong to an Item; any other source can only reach the whole Runner. Defaults to `false`. */
+    attachedToItem?: boolean
   },
-  render: ({ group, attachedToItem }) => {
+  render: ({ group, attachedToItem = false }) => {
     return (
       <group.AppField name="effects">
         {(field) => {

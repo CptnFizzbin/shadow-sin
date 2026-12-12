@@ -51,7 +51,7 @@ export const AdeptPowerFormFields: FC<AdeptPowerFormFieldsProps> = ({
 
         <SourceFieldGroup form={form} fields={{ source: "source" }} />
 
-        <GameEffectsFieldGroup form={form} fields={{ effects: "effects" }} attachedToItem={false} />
+        <GameEffectsFieldGroup form={form} fields={{ effects: "effects" }} />
       </Stack>
     </form.AppForm>
   )

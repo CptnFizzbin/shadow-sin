@@ -85,7 +85,7 @@ const ComplexFormDialog: FC<ComplexFormDialogProps> = ({
             )}
           </appForm.AppField>
 
-          <GameEffectsFieldGroup form={appForm} fields={{ effects: "effects" }} attachedToItem={false} />
+          <GameEffectsFieldGroup form={appForm} fields={{ effects: "effects" }} />
         </Stack>
       </appForm.AppForm>
     </FormDialog>

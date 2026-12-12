@@ -15,14 +15,14 @@ import { useGameEffectWizardDialog } from "./gameEffectWizard.tsx"
 
 interface GameEffectsDialogProps extends ControlledDialogProps<GameEffectData[]> {
   initialEffects: GameEffectData[]
-  /** Whether the effects belong to an Item; any other source can only reach the whole Runner. */
-  attachedToItem: boolean
+  /** Whether the effects belong to an Item; any other source can only reach the whole Runner. Defaults to `false`. */
+  attachedToItem?: boolean
 }
 
 const GameEffectsDialog: FC<GameEffectsDialogProps> = ({
   ctrl,
   initialEffects,
-  attachedToItem,
+  attachedToItem = false,
 }) => {
   const [effects, setEffects] = useState<GameEffectData[]>(initialEffects)
   const wizardDialog = useGameEffectWizardDialog()
