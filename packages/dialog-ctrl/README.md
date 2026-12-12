@@ -182,7 +182,21 @@ The provider counts the dialogs open under it, so there is no need to track them
 
 - `useOpenDialogCount()` returns how many dialogs are open.
 - `useIsAnyDialogOpen()` returns whether at least one is.
-- `useDialogManager()` returns the manager behind them, for reading the configured `history` or the open count outside a hook of your own.
+
+To read that state without rerendering, use `useDialogRoot()`. It returns one object for the provider's whole life, so
+holding it never causes a render, and its methods read the current state when called:
+
+```tsx
+const dialogRoot = useDialogRoot()
+
+const handleKeyDown = () => {
+  if (dialogRoot.isAnyDialogOpen()) return
+  // ...
+}
+```
+
+It offers `getOpenCount()`, `isAnyDialogOpen()`, the configured `history`, and `subscribe(listener)` for code outside
+React that wants to know when the count changes.
 
 A dialog stops counting as open when it closes, or when its owner unmounts. A controller from `useDialogCtrl` is
 released when the component that created it unmounts, and the `outlet` that `useDialog` returns is released when the

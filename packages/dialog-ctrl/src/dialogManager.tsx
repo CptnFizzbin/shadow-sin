@@ -23,10 +23,31 @@ export interface DialogCtrlConfig {
 }
 
 /**
+ * A read-only view of the dialogs under one `DialogCtrlProvider`. The object is the same for the
+ * provider's whole life, so holding or passing it never causes a rerender; its methods read the
+ * current state when called.
+ */
+export interface DialogRootHandle {
+  /** The configured history, if any. */
+  readonly history: DialogHistory | undefined
+  /** The number of dialogs open right now. */
+  getOpenCount: () => number
+  /** Whether at least one dialog is open right now. */
+  isAnyDialogOpen: () => boolean
+  /**
+   * Registers `listener` to be called after every change of the open count.
+   *
+   * @param listener - called with no arguments; read the new count with `getOpenCount`
+   * @returns a function that unregisters `listener`
+   */
+  subscribe: (listener: () => void) => () => void
+}
+
+/**
  * Tracks every dialog under one `DialogCtrlProvider`: how many are open, and the configuration
  * they share. Controllers report to it; apps read it through the hooks.
  */
-export class DialogManager {
+export class DialogManager implements DialogRootHandle {
   private config: DialogCtrlConfig
   private state = { openCount: 0 }
   private readonly listeners = new Set<() => void>()
@@ -45,9 +66,12 @@ export class DialogManager {
     this.config = config
   }
 
-  /** The number of dialogs currently open. */
   getOpenCount(): number {
     return this.state.openCount
+  }
+
+  isAnyDialogOpen(): boolean {
+    return this.state.openCount > 0
   }
 
   /** Reports that a dialog opened. Called by controllers. */
@@ -66,12 +90,6 @@ export class DialogManager {
 
   readonly getSnapshot = (): number => this.state.openCount
 
-  /**
-   * Registers `listener` to be called after every change of the open count.
-   *
-   * @param listener - called with no arguments; read the new count with `getOpenCount`
-   * @returns a function that unregisters `listener`
-   */
   readonly subscribe = (listener: () => void): (() => void) => {
     this.listeners.add(listener)
     return () => {
@@ -136,6 +154,24 @@ export const DialogCtrlProvider: FC<PropsWithChildren<DialogCtrlConfig>> = ({
 
   return <DialogManagerContext value={manager}>{children}</DialogManagerContext>
 }
+
+/**
+ * The surrounding provider's root handle, for reading dialog state without subscribing to it.
+ * The handle is stable, so reading it never rerenders the caller; use `useOpenDialogCount` or
+ * `useIsAnyDialogOpen` when the caller should rerender as dialogs open and close.
+ *
+ * @returns the provider's handle, or a shared default outside a provider
+ *
+ * @example
+ * ```tsx
+ * const dialogRoot = useDialogRoot()
+ * const handleKeyDown = () => {
+ *   if (dialogRoot.isAnyDialogOpen()) return
+ *   // ...
+ * }
+ * ```
+ */
+export const useDialogRoot = (): DialogRootHandle => useDialogManager()
 
 /**
  * Reactive count of the dialogs currently open under the surrounding provider.

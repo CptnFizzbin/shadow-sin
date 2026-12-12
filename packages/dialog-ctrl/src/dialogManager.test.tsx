@@ -1,7 +1,8 @@
 import { act, render, renderHook, screen } from "@testing-library/react"
+import type { ReactNode } from "react"
 import { describe, expect, it, vi } from "vitest"
 
-import { DialogCtrlProvider, useIsAnyDialogOpen, useOpenDialogCount } from "./dialogManager.tsx"
+import { DialogCtrlProvider, useDialogRoot, useIsAnyDialogOpen, useOpenDialogCount } from "./dialogManager.tsx"
 import { useDialog } from "./useDialog.tsx"
 import { useDialogCtrl } from "./useDialogCtrl.ts"
 
@@ -118,6 +119,91 @@ describe("DialogCtrlProvider", () => {
     // Assert
     expect(first.result.current.count).toBe(1)
     expect(second.result.current).toBe(0)
+  })
+})
+
+describe("useDialogRoot", () => {
+  const wrapper = ({ children }: { children: ReactNode }) => <DialogCtrlProvider>{children}</DialogCtrlProvider>
+
+  it("returns the same object across renders and as dialogs open and close", () => {
+    // Arrange
+    const { result, rerender } = renderHook(() => ({ root: useDialogRoot(), ctrl: useDialogCtrl<void>() }), { wrapper })
+    const initialRoot = result.current.root
+
+    // Act
+    act(() => {
+      result.current.ctrl.open()
+    })
+    rerender()
+    act(() => {
+      result.current.ctrl.close()
+    })
+
+    // Assert
+    expect(result.current.root).toBe(initialRoot)
+  })
+
+  it("does not rerender its caller when dialogs open and close, yet reads the live count", async () => {
+    // Arrange
+    let rootRenders = 0
+    let liveCount = -1
+    function RootReader() {
+      rootRenders++
+      const dialogRoot = useDialogRoot()
+      liveCount = dialogRoot.getOpenCount()
+      return <button onClick={() => (liveCount = dialogRoot.getOpenCount())}>read</button>
+    }
+    function Opener() {
+      const ctrl = useDialogCtrl<void>()
+      return <button onClick={() => void ctrl.open()}>open</button>
+    }
+    render(<DialogCtrlProvider><RootReader /><Opener /></DialogCtrlProvider>)
+    const rendersBefore = rootRenders
+
+    // Act
+    await act(() => screen.getByRole("button", { name: "open" }).click())
+    await act(() => screen.getByRole("button", { name: "read" }).click())
+
+    // Assert
+    expect(rootRenders).toBe(rendersBefore)
+    expect(liveCount).toBe(1)
+  })
+
+  it("reads the current count and any-open state when called", () => {
+    // Arrange
+    const { result } = renderHook(() => ({ root: useDialogRoot(), ctrl: useDialogCtrl<void>() }), { wrapper })
+
+    // Act
+    const before = [result.current.root.getOpenCount(), result.current.root.isAnyDialogOpen()]
+    act(() => {
+      result.current.ctrl.open()
+    })
+    const whileOpen = [result.current.root.getOpenCount(), result.current.root.isAnyDialogOpen()]
+
+    // Assert
+    expect(before).toEqual([0, false])
+    expect(whileOpen).toEqual([1, true])
+  })
+
+  it("notifies subscribers when the count changes, and exposes the configured history", () => {
+    // Arrange
+    const history = { push: vi.fn(), back: vi.fn(), subscribeToBack: vi.fn(() => () => {}) }
+    const { result } = renderHook(() => ({ root: useDialogRoot(), ctrl: useDialogCtrl<void>() }), {
+      wrapper: ({ children }) => <DialogCtrlProvider history={history}>{children}</DialogCtrlProvider>,
+    })
+    const listener = vi.fn()
+    const unsubscribe = result.current.root.subscribe(listener)
+
+    // Act
+    act(() => {
+      result.current.ctrl.open()
+      result.current.ctrl.close()
+    })
+    unsubscribe()
+
+    // Assert
+    expect(listener).toHaveBeenCalledTimes(2)
+    expect(result.current.root.history).toBe(history)
   })
 })
 
