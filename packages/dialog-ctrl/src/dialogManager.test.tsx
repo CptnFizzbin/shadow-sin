@@ -2,7 +2,7 @@ import { act, render, renderHook, screen } from "@testing-library/react"
 import type { ReactNode } from "react"
 import { describe, expect, it, vi } from "vitest"
 
-import { DialogCtrlProvider, useDialogRoot, useIsAnyDialogOpen, useOpenDialogCount } from "./dialogManager.tsx"
+import { DialogCtrlProvider, useDialogManager, useIsAnyDialogOpen, useOpenDialogCount } from "./dialogManager.tsx"
 import { useDialog } from "./useDialog.tsx"
 import { useDialogCtrl } from "./useDialogCtrl.ts"
 
@@ -122,12 +122,12 @@ describe("DialogCtrlProvider", () => {
   })
 })
 
-describe("useDialogRoot", () => {
+describe("useDialogManager", () => {
   const wrapper = ({ children }: { children: ReactNode }) => <DialogCtrlProvider>{children}</DialogCtrlProvider>
 
   it("returns the same object across renders and as dialogs open and close", () => {
     // Arrange
-    const { result, rerender } = renderHook(() => ({ root: useDialogRoot(), ctrl: useDialogCtrl<void>() }), { wrapper })
+    const { result, rerender } = renderHook(() => ({ root: useDialogManager(), ctrl: useDialogCtrl<void>() }), { wrapper })
     const initialRoot = result.current.root
 
     // Act
@@ -149,9 +149,9 @@ describe("useDialogRoot", () => {
     let liveCount = -1
     function RootReader() {
       rootRenders++
-      const dialogRoot = useDialogRoot()
-      liveCount = dialogRoot.getOpenCount()
-      return <button onClick={() => (liveCount = dialogRoot.getOpenCount())}>read</button>
+      const dialogManager = useDialogManager()
+      liveCount = dialogManager.getOpenCount()
+      return <button onClick={() => (liveCount = dialogManager.getOpenCount())}>read</button>
     }
     function Opener() {
       const ctrl = useDialogCtrl<void>()
@@ -171,7 +171,7 @@ describe("useDialogRoot", () => {
 
   it("reads the current count and any-open state when called", () => {
     // Arrange
-    const { result } = renderHook(() => ({ root: useDialogRoot(), ctrl: useDialogCtrl<void>() }), { wrapper })
+    const { result } = renderHook(() => ({ root: useDialogManager(), ctrl: useDialogCtrl<void>() }), { wrapper })
 
     // Act
     const before = [result.current.root.getOpenCount(), result.current.root.isAnyDialogOpen()]
@@ -188,7 +188,7 @@ describe("useDialogRoot", () => {
   it("notifies subscribers when the count changes, and exposes the configured history", () => {
     // Arrange
     const history = { push: vi.fn(), back: vi.fn(), subscribeToBack: vi.fn(() => () => {}) }
-    const { result } = renderHook(() => ({ root: useDialogRoot(), ctrl: useDialogCtrl<void>() }), {
+    const { result } = renderHook(() => ({ root: useDialogManager(), ctrl: useDialogCtrl<void>() }), {
       wrapper: ({ children }) => <DialogCtrlProvider history={history}>{children}</DialogCtrlProvider>,
     })
     const listener = vi.fn()

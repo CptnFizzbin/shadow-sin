@@ -27,7 +27,7 @@ export interface DialogCtrlConfig {
  * provider's whole life, so holding or passing it never causes a rerender; its methods read the
  * current state when called.
  */
-export interface DialogRootHandle {
+export interface DialogManagerHandle {
   /** The configured history, if any. */
   readonly history: DialogHistory | undefined
   /** The number of dialogs open right now. */
@@ -47,7 +47,7 @@ export interface DialogRootHandle {
  * Tracks every dialog under one `DialogCtrlProvider`: how many are open, and the configuration
  * they share. Controllers report to it; apps read it through the hooks.
  */
-export class DialogManager implements DialogRootHandle {
+export class DialogManager implements DialogManagerHandle {
   private config: DialogCtrlConfig
   private state = { openCount: 0 }
   private readonly listeners = new Set<() => void>()
@@ -109,11 +109,11 @@ const DialogManagerContext = createContext<DialogManager | undefined>(undefined)
 let fallbackManager: DialogManager | undefined
 
 /**
- * The manager of the surrounding `DialogCtrlProvider`, or a shared default outside one.
+ * The surrounding provider's full manager, for the library's own hooks.
  *
- * @returns the manager controllers report to
+ * @returns the manager of the surrounding provider, or a shared default outside one
  */
-export const useDialogManager = (): DialogManager => {
+export const useManagerInstance = (): DialogManager => {
   const provided = useContext(DialogManagerContext)
   return provided ?? getFallbackManager()
 }
@@ -156,7 +156,7 @@ export const DialogCtrlProvider: FC<PropsWithChildren<DialogCtrlConfig>> = ({
 }
 
 /**
- * The surrounding provider's root handle, for reading dialog state without subscribing to it.
+ * The surrounding provider's manager handle, for reading dialog state without subscribing to it.
  * The handle is stable, so reading it never rerenders the caller; use `useOpenDialogCount` or
  * `useIsAnyDialogOpen` when the caller should rerender as dialogs open and close.
  *
@@ -164,14 +164,14 @@ export const DialogCtrlProvider: FC<PropsWithChildren<DialogCtrlConfig>> = ({
  *
  * @example
  * ```tsx
- * const dialogRoot = useDialogRoot()
+ * const dialogManager = useDialogManager()
  * const handleKeyDown = () => {
- *   if (dialogRoot.isAnyDialogOpen()) return
+ *   if (dialogManager.isAnyDialogOpen()) return
  *   // ...
  * }
  * ```
  */
-export const useDialogRoot = (): DialogRootHandle => useDialogManager()
+export const useDialogManager = (): DialogManagerHandle => useManagerInstance()
 
 /**
  * Reactive count of the dialogs currently open under the surrounding provider.
@@ -179,7 +179,7 @@ export const useDialogRoot = (): DialogRootHandle => useDialogManager()
  * @returns how many dialogs are open
  */
 export function useOpenDialogCount(): number {
-  const manager = useDialogManager()
+  const manager = useManagerInstance()
   return useSyncExternalStore(manager.subscribe, manager.getSnapshot)
 }
 

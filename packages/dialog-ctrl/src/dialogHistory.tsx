@@ -1,5 +1,5 @@
 import { createBrowserHistory } from "./browserHistory.ts"
-import { useDialogManager } from "./dialogManager.tsx"
+import { useManagerInstance } from "./dialogManager.tsx"
 
 /**
  * The slice of the browser history that dialogs use to close on the browser's back button.
@@ -34,7 +34,7 @@ let browserHistory: DialogHistory | undefined
  * `undefined` where there is no `window`.
  */
 export const useDialogHistory = (): DialogHistory | undefined => {
-  const configured = useDialogManager().history
+  const configured = useManagerInstance().history
   if (configured) return configured
   if (typeof window === "undefined") return undefined
   return (browserHistory ??= createBrowserHistory())

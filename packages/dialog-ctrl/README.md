@@ -183,14 +183,14 @@ The provider counts the dialogs open under it, so there is no need to track them
 - `useOpenDialogCount()` returns how many dialogs are open.
 - `useIsAnyDialogOpen()` returns whether at least one is.
 
-To read that state without rerendering, use `useDialogRoot()`. It returns one object for the provider's whole life, so
-holding it never causes a render, and its methods read the current state when called:
+To read that state without rerendering, use `useDialogManager()`. It returns one object for the provider's whole
+life, so holding it never causes a render, and its methods read the current state when called:
 
 ```tsx
-const dialogRoot = useDialogRoot()
+const dialogManager = useDialogManager()
 
 const handleKeyDown = () => {
-  if (dialogRoot.isAnyDialogOpen()) return
+  if (dialogManager.isAnyDialogOpen()) return
   // ...
 }
 ```

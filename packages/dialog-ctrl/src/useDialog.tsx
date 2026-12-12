@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 import { useEffect, useId, useRef, useState, Fragment } from "react"
 
 import { DialogCtrl } from "./dialogCtrl.ts"
-import { useDialogManager } from "./dialogManager.tsx"
+import { useManagerInstance } from "./dialogManager.tsx"
 
 interface DialogInstance<TReturn, TProps> {
   key: number
@@ -44,7 +44,7 @@ function DialogOutlet<TReturn>({ ctrls, children }: { ctrls: ReadonlySet<DialogC
 export function useDialog<TReturn, TProps = void>(
   render: (ctrl: DialogCtrl<TReturn>, props: TProps) => ReactNode,
 ): { open: (props?: TProps) => Promise<TReturn | undefined>, outlet: ReactNode } {
-  const manager = useDialogManager()
+  const manager = useManagerInstance()
   const [instances, setInstances] = useState<DialogInstance<TReturn, TProps>[]>([])
   const [liveCtrls] = useState(() => new Set<DialogCtrl<TReturn>>())
   const instanceId = useId()
