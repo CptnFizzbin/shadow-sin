@@ -21,7 +21,7 @@ const defaultValues: LicenseData = {
   name: "",
   isReal: false,
   rating: DefaultFakeLicenseRating,
-  cost: 0,
+  cost: getLicenseCost(false, DefaultFakeLicenseRating),
   items: { parentId: NullUuid, childIds: [] },
 }
 
@@ -29,9 +29,12 @@ export const useLicenseForm = ({ parentId, license, onSubmit }: LicenseFormOptio
   return useItemForm<LicenseData>({
     item: license,
     defaultValues: { ...defaultValues, items: { ...defaultValues.items, parentId: parentId ?? null } },
+    suggestCost: {
+      drivers: ["isReal", "rating"],
+      getCost: (value) => getLicenseCost(value.isReal, value.rating ?? 0),
+    },
     onSubmit: (value, meta) => {
-      const cost = getLicenseCost(value.isReal, value.rating ?? 0)
-      onSubmit({ ...value, rating: value.isReal ? undefined : value.rating, cost }, meta)
+      onSubmit({ ...value, rating: value.isReal ? undefined : value.rating }, meta)
     },
   })
 }

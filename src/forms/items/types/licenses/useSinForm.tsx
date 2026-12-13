@@ -19,15 +19,19 @@ const defaultValues: SinData = {
   name: "",
   isReal: false,
   rating: 1,
+  cost: getSinCost(false, 1),
 }
 
 export const useSinForm = ({ sin, onSubmit }: SinFormOptions) => {
   return useItemForm<SinData>({
     item: sin,
     defaultValues,
+    suggestCost: {
+      drivers: ["isReal", "rating"],
+      getCost: (value) => getSinCost(value.isReal, value.rating ?? 0),
+    },
     onSubmit: (value, meta) => {
-      const cost = getSinCost(value.isReal, value.rating ?? 0)
-      onSubmit({ ...value, rating: value.isReal ? undefined : value.rating, cost }, meta)
+      onSubmit({ ...value, rating: value.isReal ? undefined : value.rating }, meta)
     },
   })
 }

@@ -4,7 +4,7 @@ import { ItemDialog } from "#app/components/entities/items/dialogs/itemDialog.ts
 import { SinRatingField } from "#app/components/entities/items/types/licenses/sinRatingField.tsx"
 import type { SinData } from "#data/items/sinData.ts"
 import { useSinForm } from "#forms/items/types/licenses/useSinForm.tsx"
-import { getRandomSinName, getSinCost } from "#rules/items/sinUtils.ts"
+import { getRandomSinName } from "#rules/items/sinUtils.ts"
 import type { AnyDialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 import { useDialog } from "#ui/dialog/useDialog.tsx"
 
@@ -30,10 +30,6 @@ export const SinFormDialog: FC<SinFormDialogProps> = ({ ctrl, sin, onDelete, wiz
       ctrl={ctrl}
       wizard={wizard}
       onDelete={onDelete}
-      getCost={(s) => {
-        const sinValues = s as SinData
-        return getSinCost(sinValues.isReal, sinValues.rating ?? 0)
-      }}
       ratingMax={6}
       onRandomizeName={getRandomSinName}
       slots={{
@@ -41,7 +37,7 @@ export const SinFormDialog: FC<SinFormDialogProps> = ({ ctrl, sin, onDelete, wiz
       }}
       options={{
         hasRating: true,
-        showCost: false,
+        showCost: true,
         showAvailability: false,
       }}
     />
