@@ -12,7 +12,7 @@ interface DrugDataCardProps {
   onEdit?: () => void
 }
 
-/** Card for a Drug, with Consume (or End Effect, while it's Active) as its primary action. */
+/** Card for a Drug, with Use (or End Effect, while it's Active) as its primary action. */
 export const DrugDataCard: FC<DrugDataCardProps> = ({ drug, onOpen, onEdit }) => {
   const dispatch = useRunnerStoreDispatch()
   const consumeAction = useConsumeAction(drug)

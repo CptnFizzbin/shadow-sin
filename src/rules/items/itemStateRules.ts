@@ -93,8 +93,8 @@ export enum ItemStateAction {
   extract = "extract",
   stash = "stash",
   unstash = "unstash",
-  /** Use up one unit of a Consumable, making it Active. */
-  consume = "consume",
+  /** Use up one unit of an Item's quantity. A Consumable also becomes Active. */
+  use = "use",
   /** End an Active Consumable's effects. */
   endEffect = "endEffect",
 }
@@ -107,13 +107,28 @@ export const itemStateActionTargets: Record<ItemStateAction, ItemState> = {
   [ItemStateAction.extract]: ItemState.available,
   [ItemStateAction.stash]: ItemState.stashed,
   [ItemStateAction.unstash]: ItemState.available,
-  [ItemStateAction.consume]: ItemState.active,
+  [ItemStateAction.use]: ItemState.active,
   [ItemStateAction.endEffect]: ItemState.available,
 }
 
-/** Whether `item` has a unit left to Consume. An Item with no stored quantity has one. */
-export function hasUnitsToConsume(item: Pick<ItemData, "quantity">): boolean {
+/** Whether `item` has a unit left to Use. An Item with no stored quantity has one. */
+export function hasUnitsToUse(item: Pick<ItemData, "quantity">): boolean {
   return (item.quantity ?? 1) >= 1
+}
+
+/**
+ * Whether Use is on offer for `item`: a Consumable with a unit left, or any other Item that
+ * tracks a quantity with a unit left.
+ */
+function canUseItem(item: ItemStateSubject): boolean {
+  return item.itemType === ItemType.consumable
+    ? hasUnitsToUse(item)
+    : item.quantity !== undefined && hasUnitsToUse(item)
+}
+
+/** Whether Using `item` moves it into a new state: only a Consumable does (it becomes Active). */
+export function doesUseChangeState(item: Pick<ItemData, "itemType">): boolean {
+  return getActiveItemState(item.itemType) === ItemState.active
 }
 
 /** The action that moves an Available Item of `itemType` into its active state, if it has one. */
@@ -124,27 +139,29 @@ function getActivateAction(item: ItemStateSubject): ItemStateAction[] {
       return [ItemStateAction.equip]
     case ItemState.implanted:
       return [ItemStateAction.implant]
-    case ItemState.active:
-      return hasUnitsToConsume(item) ? [ItemStateAction.consume] : []
     default:
       return []
   }
 }
 
+function getUseAction(item: ItemStateSubject): ItemStateAction[] {
+  return canUseItem(item) ? [ItemStateAction.use] : []
+}
+
 /**
- * The actions an Item's action menu offers, given its type, current state, and (for a Consumable)
- * how many units it has left. A Stashed Item only offers Unstash — the Player Unstashes before
- * Equipping, Implanting, or Consuming it. An Active Consumable only offers End Effect, since what's
+ * The actions an Item's action menu offers, given its type, current state, and how many units it
+ * has left. A Stashed Item only offers Unstash — the Player Unstashes before Equipping,
+ * Implanting, or Using it. An Active Consumable only offers End Effect, since what's
  * already been taken can't be put away. An unbonded Focus isn't offered Equip.
  */
 export function getItemStateActions(item: ItemStateSubject): ItemStateAction[] {
   switch (getItemState(item)) {
     case ItemState.available:
-      return [...getActivateAction(item), ItemStateAction.stash]
+      return [...getActivateAction(item), ...getUseAction(item), ItemStateAction.stash]
     case ItemState.equipped:
-      return [ItemStateAction.unequip, ItemStateAction.stash]
+      return [ItemStateAction.unequip, ...getUseAction(item), ItemStateAction.stash]
     case ItemState.implanted:
-      return [ItemStateAction.extract, ItemStateAction.stash]
+      return [ItemStateAction.extract, ...getUseAction(item), ItemStateAction.stash]
     case ItemState.active:
       return [ItemStateAction.endEffect]
     case ItemState.stashed:

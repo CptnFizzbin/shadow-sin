@@ -20,7 +20,7 @@ export interface DrugItemDetailsProps {
   onRemoved?: () => void
 }
 
-/** Item details view for a Drug, with Consume (or End Effect, while it's Active) as a quick action. */
+/** Item details view for a Drug, with Use (or End Effect, while it's Active) as a quick action. */
 export const DrugItemDetails: FC<DrugItemDetailsProps> = ({ drug, onRemoved }) => {
   const dispatch = useRunnerStoreDispatch()
   const drugFormDialog = useDrugFormDialog()
@@ -52,7 +52,7 @@ export const DrugItemDetails: FC<DrugItemDetailsProps> = ({ drug, onRemoved }) =
       >
         {drug.duration ? <ItemDetailsSlot.Stat label="Duration" value={drug.duration} /> : null}
 
-        {/* Without the actions dialog, the page already lists every state action — Consume included. */}
+        {/* Without the actions dialog, the page already lists every state action — Use included. */}
         {itemActionsDialog && consumeAction
           ? (
               <ItemDetailsSlot.QuickAction

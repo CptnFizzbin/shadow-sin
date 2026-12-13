@@ -44,11 +44,11 @@ export const removeItems = createAction<{ ids: UUID[] }>("gear/removeMany")
 export const setState = createAction<{ id: UUID, state: ItemState }>("gear/setState")
 
 /**
- * Consumes one unit of a Consumable: it becomes Active, so its Game Effects apply, and its
- * quantity drops by one. Ignored unless the Item is an Available Consumable with a unit left.
- * End the effect with `setState` back to Available.
+ * Uses one unit of an Item: its quantity drops by one. A Consumable also becomes Active, so its
+ * Game Effects apply; end the effect with `setState` back to Available. Ignored unless the Item
+ * currently offers Use.
  */
-export const consumeItem = createAction<{ id: UUID }>("gear/consume")
+export const spendItem = createAction<{ id: UUID }>("gear/spend")
 
 /**
  * Applies `action` to every Item in `ids` it applies to, parents before their Attachments, silently
@@ -164,7 +164,7 @@ export const ItemActions = {
   removeItems,
   setState,
   applyBulkStateAction,
-  consumeItem,
+  spendItem,
   setChargesUsed,
   bondFocus,
   bondFocusWithBuildPoints,

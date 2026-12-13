@@ -3,6 +3,7 @@ import type { ItemState } from "#data/items/itemState.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import { isFocusData } from "#data/items/magicalData.ts"
 import {
+  doesUseChangeState,
   getItemState,
   getItemStateActions,
   getItemStateLabel,
@@ -20,7 +21,7 @@ export enum ItemAction {
   extract = "extract",
   stash = "stash",
   unstash = "unstash",
-  consume = "consume",
+  use = "use",
   endEffect = "endEffect",
   bond = "bond",
   unbond = "unbond",
@@ -50,7 +51,7 @@ const itemActionForStateAction: Record<ItemStateAction, ItemAction> = {
   [ItemStateAction.extract]: ItemAction.extract,
   [ItemStateAction.stash]: ItemAction.stash,
   [ItemStateAction.unstash]: ItemAction.unstash,
-  [ItemStateAction.consume]: ItemAction.consume,
+  [ItemStateAction.use]: ItemAction.use,
   [ItemStateAction.endEffect]: ItemAction.endEffect,
 }
 
@@ -61,7 +62,7 @@ const stateActionForItemAction: Partial<Record<ItemAction, ItemStateAction>> = {
   [ItemAction.extract]: ItemStateAction.extract,
   [ItemAction.stash]: ItemStateAction.stash,
   [ItemAction.unstash]: ItemStateAction.unstash,
-  [ItemAction.consume]: ItemStateAction.consume,
+  [ItemAction.use]: ItemStateAction.use,
   [ItemAction.endEffect]: ItemStateAction.endEffect,
 }
 
@@ -71,7 +72,10 @@ export function getItemActions(
   { isAttachment, parentState, isViewer }: ItemActionContext,
 ): ItemAction[] {
   const actions: ItemAction[] = getItemStateActions(item)
-    .filter((stateAction) => isItemStateWithinParent(itemStateActionTargets[stateAction], parentState))
+    .filter((stateAction) =>
+      // Using a non-Consumable leaves its state alone, so its parent can't hold it back.
+      (stateAction === ItemStateAction.use && !doesUseChangeState(item))
+      || isItemStateWithinParent(itemStateActionTargets[stateAction], parentState))
     .map((stateAction) => itemActionForStateAction[stateAction])
 
   // A Focus has to be Bonded before it can be Equipped, so Bond takes Equip's place at the front.

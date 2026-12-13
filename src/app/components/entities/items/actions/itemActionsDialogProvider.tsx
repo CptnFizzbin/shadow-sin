@@ -49,8 +49,8 @@ export const ItemActionsDialogProvider: FC<PropsWithChildren> = ({ children }) =
         break
       }
 
-      case ItemAction.consume:
-        dispatch(Actions.item.consumeItem({ id: item.id }))
+      case ItemAction.use:
+        dispatch(Actions.item.spendItem({ id: item.id }))
         break
 
       case ItemAction.bond:

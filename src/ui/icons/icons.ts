@@ -52,7 +52,7 @@ export const Icons = {
       extract: RiCloseCircleLine,
       stash: RiInboxArchiveLine,
       unstash: RiInboxUnarchiveLine,
-      consume: RiCapsuleLine,
+      use: RiCapsuleLine,
       endEffect: RiStopLine,
     },
     fixed: RiPushpinFill,

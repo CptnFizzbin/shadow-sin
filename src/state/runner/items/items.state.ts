@@ -11,6 +11,7 @@ import type { ItemBulkStateAction } from "#rules/items/itemBulkActions.ts"
 import { canApplyBulkStateAction, canRemoveItemOnItsOwn, orderParentsFirst } from "#rules/items/itemBulkActions.ts"
 import { planItemSale } from "#rules/items/itemSale.ts"
 import {
+  doesUseChangeState,
   getItemState,
   getItemStateActions,
   ItemStateAction,
@@ -23,7 +24,7 @@ import {
   applyBulkStateAction,
   bondFocus,
   bondFocusWithBuildPoints,
-  consumeItem,
+  spendItem,
   patchItem,
   removeItem,
   removeItems,
@@ -118,12 +119,17 @@ function sellItemById(state: ItemCatalog, id: UUID, sellAttachments: boolean) {
 }
 
 /**
- * Consumes one unit of `id`: makes it Active and lowers its `quantity` by one. A no-op unless the
- * Item currently offers Consume (an Available Consumable with a unit left) and ends up Active.
+ * Uses one unit of `id`: lowers its `quantity` by one, and makes a Consumable Active. A no-op unless
+ * the Item currently offers Use, and for a Consumable unless it ends up Active.
  */
-function consumeItemById(state: ItemCatalog, id: UUID) {
+function spendItemById(state: ItemCatalog, id: UUID) {
   const item = state[id]
-  if (!item || !getItemStateActions(item).includes(ItemStateAction.consume)) return
+  if (!item || !getItemStateActions(item).includes(ItemStateAction.use)) return
+
+  if (!doesUseChangeState(item)) {
+    item.quantity = (item.quantity ?? 1) - 1
+    return
+  }
 
   const previousState = getItemState(item)
   item.state = ItemState.active
@@ -186,7 +192,7 @@ export const ItemStateUtils = {
   removeItemTree,
   removeItemTrees,
   sellItemById,
-  consumeItemById,
+  spendItemById,
   applyBulkStateActionByIds,
   bondFocusById,
   unbondFocusById,
@@ -248,8 +254,8 @@ export const gearReducer = createReducer(initialState, (builder) => {
     .addCase(sellItem, (state, action) => {
       sellItemById(state, action.payload.id, action.payload.sellAttachments)
     })
-    .addCase(consumeItem, (state, action) => {
-      consumeItemById(state, action.payload.id)
+    .addCase(spendItem, (state, action) => {
+      spendItemById(state, action.payload.id)
     })
     .addCase(bondFocus, (state, action) => {
       bondFocusById(state, action.payload.id)

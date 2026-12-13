@@ -22,6 +22,7 @@ import { Icons } from "#ui/icons/icons.ts"
 import { Label } from "#ui/text/label.tsx"
 import { MarkdownText } from "#ui/text/markdownText.tsx"
 
+import { ItemDetailsQuantityMenu } from "./itemDetails.QuantityMenu.tsx"
 import { ItemDetailsMatrixSection } from "./itemDetailsMatrixSection.tsx"
 import { ItemDetailsSlot, ItemDetailsSlotManager } from "./itemDetailsSlot.tsx"
 
@@ -73,6 +74,7 @@ export const ItemDetailsRoot: FC<ItemDetailsRootProps> = ({
   const effects = item.effects ?? []
   const itemState = getItemState(item)
   const wireless = MatrixNodeFormulas.getOwnWireless(item)
+  const hasQuantity = item.quantity !== undefined
 
   return (
     <Stack sx={{ padding: 2 }}>
@@ -84,17 +86,14 @@ export const ItemDetailsRoot: FC<ItemDetailsRootProps> = ({
           marginBottom: 0,
         }}
       >
-        <Stack
-          direction={{ xs: "column", sm: "row" }}
-          sx={{ justifyContent: "space-between", alignItems: { xs: "flex-start", sm: "center" }, flexWrap: "wrap" }}
-        >
-          <Stack direction="row" sx={{ alignItems: "center" }}>
+        <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "flex-start", gap: 1 }}>
+          <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", minWidth: 0 }}>
             {slots.title ?? <ItemDetailsSlot.Title title={item.name} />}
             {slots.quantity ?? <ItemDetailsSlot.Quantity value={item.quantity} />}
             {slots.cost ?? <ItemDetailsSlot.Cost value={item.cost} />}
           </Stack>
 
-          <Stack direction="row" sx={{ alignItems: "center" }}>
+          <Stack direction="row" sx={{ alignItems: "center", flexShrink: 0 }}>
             {itemActionsDialog
               ? (
                   <Button
@@ -157,8 +156,9 @@ export const ItemDetailsRoot: FC<ItemDetailsRootProps> = ({
           </Stack>
         </Stack>
 
-        {((onEdit && !itemActionsDialog) || slots.quickActions.length > 0) && (
+        {((onEdit && !itemActionsDialog) || hasQuantity || slots.quickActions.length > 0) && (
           <Stack direction="row" sx={{ flexWrap: "wrap", justifyContent: "flex-end" }}>
+            {hasQuantity && <ItemDetailsQuantityMenu item={item} />}
             {onEdit && !itemActionsDialog && <ItemStateQuickActions item={item} />}
             {slots.quickActions}
           </Stack>
