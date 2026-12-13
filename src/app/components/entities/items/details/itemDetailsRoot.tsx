@@ -1,13 +1,14 @@
+import Box from "@mui/material/Box"
 import Button from "@mui/material/Button"
 import ButtonGroup from "@mui/material/ButtonGroup"
 import Chip from "@mui/material/Chip"
-import Grid from "@mui/material/Grid"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
 import type { Theme } from "@mui/material/styles"
 import { alpha } from "@mui/material/styles"
 import { RiDeleteBinLine, RiEditLine, RiMore2Line } from "@remixicon/react"
 import type { FC, PropsWithChildren, ReactNode } from "react"
+import { Fragment } from "react"
 
 import { useItemActionsDialogContext } from "#app/components/entities/items/actions/itemActionsDialogContext.ts"
 import { ItemChargeTrack } from "#app/components/entities/items/charges/itemChargeTrack.tsx"
@@ -175,11 +176,11 @@ export const ItemDetailsRoot: FC<ItemDetailsRootProps> = ({
         <Stack>
           <Label>Stats</Label>
 
-          <Grid container columns={{ sm: 3, md: 6, lg: 8, xl: 12 }} spacing={1}>
+          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(3, 1fr)", sm: "repeat(5, 1fr)" }, gap: 1 }}>
             {slots.stats.map((stat, index) => (
-              <Grid key={index} size={1}>{stat}</Grid>
+              <Fragment key={index}>{stat}</Fragment>
             ))}
-          </Grid>
+          </Box>
         </Stack>
       )}
 
