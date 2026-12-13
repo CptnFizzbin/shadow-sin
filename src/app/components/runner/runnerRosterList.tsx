@@ -4,6 +4,7 @@ import DownloadIcon from "@mui/icons-material/Download"
 import EditIcon from "@mui/icons-material/Edit"
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutlined"
 import MoreVertIcon from "@mui/icons-material/MoreVert"
+import Button from "@mui/material/Button"
 import IconButton from "@mui/material/IconButton"
 import List from "@mui/material/List"
 import ListItem from "@mui/material/ListItem"
@@ -13,6 +14,7 @@ import ListItemText from "@mui/material/ListItemText"
 import Menu from "@mui/material/Menu"
 import MenuItem from "@mui/material/MenuItem"
 import Paper from "@mui/material/Paper"
+import Stack from "@mui/material/Stack"
 import Tooltip from "@mui/material/Tooltip"
 import Typography from "@mui/material/Typography"
 import { useNavigate, useRouter } from "@tanstack/react-router"
@@ -20,6 +22,7 @@ import type { FC } from "react"
 import { useState } from "react"
 
 import { downloadTextFile } from "#data/exportImport/exportUtils.ts"
+import { loadFixtureRunners } from "#data/fixtures/fixtureRunners.ts"
 import type { RunnerData } from "#data/runner/runnerData.ts"
 import type { RunnerLoadError } from "#state/persistence/runnerLoadError.ts"
 import { useRunnerManager } from "#state/persistence/useRunnerManager.ts"
@@ -78,6 +81,11 @@ export const RunnerRosterList: FC<RunnerRosterListProps> = ({
     }
   }
 
+  const loadDemoRunners = async () => {
+    await runnerManager.ensureRunners(loadFixtureRunners())
+    await router.invalidate()
+  }
+
   const closeMenu = () => setMenuState(null)
 
   const handleEditRunner = (runner: RunnerData) => {
@@ -108,6 +116,15 @@ export const RunnerRosterList: FC<RunnerRosterListProps> = ({
 
   return (
     <Paper>
+      {totalItems === 0 && (
+        <Stack sx={{ alignItems: "center", gap: 1, padding: 3 }}>
+          <Typography color="text.secondary">No Runners yet.</Typography>
+          <Button variant="outlined" onClick={() => void loadDemoRunners()}>
+            Load Demo Runners
+          </Button>
+        </Stack>
+      )}
+
       <List disablePadding>
         {sortedRunners.map((runner, index) => (
           <ListItem
