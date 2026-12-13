@@ -1,3 +1,4 @@
+import { NullUuid } from "#common/uuid/uuidUtils.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import type { ItemState } from "#data/items/itemState.ts"
 import { ItemType } from "#data/items/itemType.ts"
@@ -27,6 +28,7 @@ export enum ItemAction {
   attack = "attack",
   run = "run",
   edit = "edit",
+  duplicate = "duplicate",
   sell = "sell",
   delete = "delete",
 }
@@ -90,6 +92,8 @@ export function getItemActions(
   // A fixed Attachment is part of its parent, so it goes wherever its parent goes.
   const isRemovable = !(isAttachment && item.fixed)
   if (isRemovable) {
+    // A credstick holds money, so a copy would mint it out of nothing.
+    if (item.itemType !== ItemType.credstick) actions.push(ItemAction.duplicate)
     if (isViewer) actions.push(ItemAction.sell)
     actions.push(ItemAction.delete)
   }
@@ -106,4 +110,20 @@ export function getItemStateDisplayLabel(item: ItemData): string {
 export function getItemActionTargetState(action: ItemAction): ItemState | undefined {
   const stateAction = stateActionForItemAction[action]
   return stateAction ? itemStateActionTargets[stateAction] : undefined
+}
+
+/**
+ * An unsaved copy of an Item, named "<name> (copy)", ready to be opened in its edit form. It keeps
+ * the original's parent but none of its Attachments, and has no id until it is saved.
+ *
+ * @param item - the Item to copy
+ * @returns the copy, which `isNewItem` reports as new
+ */
+export function createItemCopy(item: ItemData): ItemData {
+  return {
+    ...item,
+    id: NullUuid,
+    name: `${item.name} (copy)`,
+    items: { parentId: item.items.parentId, childIds: [] },
+  }
 }

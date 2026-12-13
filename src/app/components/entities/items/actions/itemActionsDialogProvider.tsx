@@ -10,7 +10,7 @@ import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
 import { useConfirmDialog } from "#ui/dialog/confirmDialog.tsx"
 
-import { getItemActionTargetState, ItemAction } from "./itemActions.ts"
+import { createItemCopy, getItemActionTargetState, ItemAction } from "./itemActions.ts"
 import { useItemActionsDialog } from "./itemActionsDialog.tsx"
 import type { ItemActionsDialogOpenOptions } from "./itemActionsDialogContext.ts"
 import { ItemActionsDialogContext } from "./itemActionsDialogContext.ts"
@@ -75,6 +75,10 @@ export const ItemActionsDialogProvider: FC<PropsWithChildren> = ({ children }) =
       case ItemAction.edit:
         if (onEdit) onEdit()
         else await editItemDialog.open(item)
+        break
+
+      case ItemAction.duplicate:
+        await editItemDialog.open(createItemCopy(item))
         break
 
       case ItemAction.sell:
