@@ -114,7 +114,8 @@ export function getItemActionTargetState(action: ItemAction): ItemState | undefi
 
 /**
  * An unsaved copy of an Item, named "<name> (copy)", ready to be opened in its edit form. It keeps
- * the original's parent but none of its Attachments, and has no id until it is saved.
+ * the original's parent but none of its Attachments (those are copied once the copy is saved), and
+ * has no id until it is saved.
  *
  * @param item - the Item to copy
  * @returns the copy, which `isNewItem` reports as new
