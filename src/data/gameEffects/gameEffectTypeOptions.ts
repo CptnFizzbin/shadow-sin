@@ -43,6 +43,11 @@ export const GameEffectTypeOptions: GameEffectOption[] = [
     })),
   },
   {
+    // Its targets are Pool Ids, drilled through the Pool Id tree rather than listed here.
+    label: "Dice Pool Modifier",
+    value: GameEffectType.dicePoolMod,
+  },
+  {
     label: "Initiative Bonus",
     value: GameEffectType.initiativeBonus,
   },

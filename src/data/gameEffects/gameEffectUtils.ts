@@ -11,14 +11,3 @@ export function getTargetOptions(effectType: string): { label: string, value: st
   if (!opt?.targets) return null
   return opt.targets
 }
-
-/**
- * Determine the default target key for a given game effect type.
- *
- * @param effectType - The effect type identifier to look up
- * @returns The `value` of the first target for the matching option, or `undefined` if no target is available.
- */
-export function getDefaultTarget(effectType: string): string | undefined {
-  const opt = GameEffectTypeOptions.find((o) => o.value === effectType)
-  return opt?.targets?.[0]?.value
-}
