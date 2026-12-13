@@ -2,6 +2,7 @@ import { NullUuid } from "#common/uuid/uuidUtils.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import {
   getItemState,
+  doesUseChangeState,
   getItemStateActions,
   isItemStateWithinParent,
   ItemStateAction,
@@ -31,12 +32,12 @@ const actionLabels: Record<ItemStateAction, string> = {
   [ItemStateAction.extract]: "Extract",
   [ItemStateAction.stash]: "Stash",
   [ItemStateAction.unstash]: "Unstash",
-  [ItemStateAction.consume]: "Consume",
+  [ItemStateAction.use]: "Use",
   [ItemStateAction.endEffect]: "End Effect",
 }
 
 /**
- * The state actions (Equip, Unequip, Implant, Extract, Consume, End Effect, Stash, Unstash) valid
+ * The state actions (Equip, Unequip, Implant, Extract, Use, End Effect, Stash, Unstash) valid
  * for `item` right now, most active first.
  */
 export function useItemStateActions(item: ItemData): ItemStateActionOption[] {
@@ -50,10 +51,13 @@ export function useItemStateActions(item: ItemData): ItemStateActionOption[] {
       action,
       label: actionLabels[action],
       icon: Icons.item.state[action],
-      disabled: !isItemStateWithinParent(target, parentState),
+      // Using a non-Consumable leaves its state alone, so its parent can't hold it back.
+      disabled: action === ItemStateAction.use && !doesUseChangeState(item)
+        ? false
+        : !isItemStateWithinParent(target, parentState),
       onClick: () => dispatch(
-        action === ItemStateAction.consume
-          ? Actions.item.consumeItem({ id: item.id })
+        action === ItemStateAction.use
+          ? Actions.item.spendItem({ id: item.id })
           : Actions.item.setState({ id: item.id, state: target }),
       ),
     }

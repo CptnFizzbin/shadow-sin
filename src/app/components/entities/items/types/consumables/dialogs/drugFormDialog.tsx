@@ -33,7 +33,7 @@ export const DrugFormDialog: FC<DrugFormDialogProps> = ({ ctrl, drug, wizard, pa
       wizard={wizard}
       options={{
         hasEffects: true,
-        // Each Consume uses up one dose, so the dose count starts shown.
+        // Using a Drug spends one dose, so the dose count starts shown.
         multiple: true,
         isSubItem: Boolean(parentId),
       }}

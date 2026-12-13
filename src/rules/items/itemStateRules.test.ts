@@ -9,7 +9,7 @@ import {
   getItemState,
   getItemStateActions,
   getItemStateLabel,
-  hasUnitsToConsume,
+  hasUnitsToUse,
   isItemActive,
   isItemOnHand,
   isItemStateWithinParent,
@@ -76,15 +76,15 @@ describe.concurrent("getItemStateLabel", () => {
   })
 })
 
-describe.concurrent("hasUnitsToConsume", () => {
+describe.concurrent("hasUnitsToUse", () => {
   it.each([
     [undefined, true],
     [3, true],
     [1, true],
     [0, false],
-  ])("treats quantity %s as having units to consume: %s", (quantity, expected) => {
+  ])("treats quantity %s as having units to use: %s", (quantity, expected) => {
     // Arrange / Act / Assert
-    expect(hasUnitsToConsume({ quantity })).toBe(expected)
+    expect(hasUnitsToUse({ quantity })).toBe(expected)
   })
 })
 
@@ -114,10 +114,18 @@ describe.concurrent("getItemStateActions", () => {
       .toEqual([ItemStateAction.extract, ItemStateAction.stash])
   })
 
-  it("offers Consume and Stash for an Available Consumable with units left", () => {
+  it("offers Use and Stash for an Available Consumable with units left", () => {
     // Arrange / Act / Assert
     expect(getItemStateActions({ itemType: ItemType.consumable, state: ItemState.available, quantity: 2 }))
-      .toEqual([ItemStateAction.consume, ItemStateAction.stash])
+      .toEqual([ItemStateAction.use, ItemStateAction.stash])
+  })
+
+  it("offers Use for an Item with a quantity, but not for one without", () => {
+    // Arrange / Act / Assert
+    expect(getItemStateActions({ itemType: ItemType.other, state: ItemState.available, quantity: 3 }))
+      .toEqual([ItemStateAction.equip, ItemStateAction.use, ItemStateAction.stash])
+    expect(getItemStateActions({ itemType: ItemType.other, state: ItemState.available }))
+      .toEqual([ItemStateAction.equip, ItemStateAction.stash])
   })
 
   it("offers only Stash for an Available Consumable with no units left", () => {

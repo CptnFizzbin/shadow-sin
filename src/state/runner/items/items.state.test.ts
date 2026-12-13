@@ -7,7 +7,7 @@ import { ItemState } from "#data/items/itemState.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import { ItemStateAction } from "#rules/items/itemStateRules.ts"
 
-import { addItem, applyBulkStateAction, removeItems, consumeItem, patchItem, removeItem, sellItem, setItem, setState } from "./items.actions.ts"
+import { addItem, applyBulkStateAction, removeItems, spendItem, patchItem, removeItem, sellItem, setItem, setState } from "./items.actions.ts"
 import { gearReducer } from "./items.state.ts"
 
 const makeItem = (overrides: Partial<ItemData> = {}): ItemData => ({
@@ -230,13 +230,13 @@ describe.concurrent("gearReducer", () => {
     expect(next[sin.id].state).toBe(ItemState.available)
   })
 
-  describe("consumeItem", () => {
+  describe("spendItem", () => {
     it("makes an Available Consumable Active and uses up one unit", () => {
       // Arrange
       const drug = makeItem({ itemType: ItemType.consumable, state: ItemState.available, quantity: 3 })
 
       // Act
-      const next = gearReducer({ [drug.id]: drug }, consumeItem({ id: drug.id }))
+      const next = gearReducer({ [drug.id]: drug }, spendItem({ id: drug.id }))
 
       // Assert
       expect(next[drug.id].state).toBe(ItemState.active)
@@ -248,7 +248,7 @@ describe.concurrent("gearReducer", () => {
       const drug = makeItem({ itemType: ItemType.consumable })
 
       // Act
-      const next = gearReducer({ [drug.id]: drug }, consumeItem({ id: drug.id }))
+      const next = gearReducer({ [drug.id]: drug }, spendItem({ id: drug.id }))
 
       // Assert
       expect(next[drug.id].state).toBe(ItemState.active)
@@ -260,7 +260,7 @@ describe.concurrent("gearReducer", () => {
       const drug = makeItem({ itemType: ItemType.consumable, state: ItemState.available, quantity: 0 })
 
       // Act
-      const next = gearReducer({ [drug.id]: drug }, consumeItem({ id: drug.id }))
+      const next = gearReducer({ [drug.id]: drug }, spendItem({ id: drug.id }))
 
       // Assert
       expect(next[drug.id]).toEqual(drug)
@@ -271,18 +271,30 @@ describe.concurrent("gearReducer", () => {
       const drug = makeItem({ itemType: ItemType.consumable, state, quantity: 2 })
 
       // Act
-      const next = gearReducer({ [drug.id]: drug }, consumeItem({ id: drug.id }))
+      const next = gearReducer({ [drug.id]: drug }, spendItem({ id: drug.id }))
 
       // Assert
       expect(next[drug.id]).toEqual(drug)
     })
 
-    it("does nothing to an Item that isn't a Consumable", () => {
+    it("uses up one unit of an Item that isn't a Consumable without changing its state", () => {
       // Arrange
       const weapon = makeItem({ state: ItemState.available, quantity: 2 })
 
       // Act
-      const next = gearReducer({ [weapon.id]: weapon }, consumeItem({ id: weapon.id }))
+      const next = gearReducer({ [weapon.id]: weapon }, spendItem({ id: weapon.id }))
+
+      // Assert
+      expect(next[weapon.id].quantity).toBe(1)
+      expect(next[weapon.id].state).toBe(ItemState.available)
+    })
+
+    it("does nothing to an Item that has no stored quantity and isn't a Consumable", () => {
+      // Arrange
+      const weapon = makeItem({ state: ItemState.available })
+
+      // Act
+      const next = gearReducer({ [weapon.id]: weapon }, spendItem({ id: weapon.id }))
 
       // Assert
       expect(next[weapon.id]).toEqual(weapon)

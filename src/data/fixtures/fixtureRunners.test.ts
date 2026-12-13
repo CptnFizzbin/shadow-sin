@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import type { JsonObject } from "#common/json/jsonUtils.ts"
 import { MetatypeType } from "#data/biology/metatypeData.ts"
+import { isDrugData } from "#data/items/consumableData.ts"
 import { ImplantType, isImplant } from "#data/items/implantData.ts"
 import { isFocusData } from "#data/items/magicalData.ts"
 import { isVehicleData, VehicleCategory } from "#data/items/vehicleData.ts"
@@ -96,6 +97,15 @@ describe.concurrent("fixture Runners", () => {
     // Assert
     expect(echo.biology.metatype).toBe(MetatypeType.AI)
     expect(echo.gameState.matrix.knownNodes.map((node) => node.id)).toContain(echo.gameState.matrix.activeNodeId)
+  })
+
+  it("includes a narcotics runner stocked with drugs", () => {
+    // Arrange / Act
+    const drugs = items("mirelle").filter(isDrugData)
+
+    // Assert
+    expect(drugs.length).toBeGreaterThan(1)
+    expect(drugs.every((drug) => (drug.quantity ?? 0) > 0)).toBe(true)
   })
 
   it("includes a Pixie", () => {

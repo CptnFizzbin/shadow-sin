@@ -442,8 +442,8 @@ An implant installed in the Runner's body. Removing it again is **Extracting** i
 _Avoid_: equipped (for implants), installed
 
 **Active**:
-A Consumable that has been taken and is in effect right now. **Consuming** an Available Consumable
-uses up one unit of its quantity and makes it Active; **ending the effect** makes it Available
+A Consumable that has been taken and is in effect right now. **Using** an Available Consumable
+spends one unit of its quantity and makes it Active; **ending the effect** makes it Available
 again. An Active Consumable can't be Stashed.
 _Avoid_: equipped, in use
 
@@ -463,8 +463,13 @@ _Avoid_: unequipped (an Item can be on hand and unequipped, e.g. a spare pistol 
 
 **Consumable**:
 An Item that is used up, one unit at a time, to take effect — so far only **Drugs**. Its primary
-action is **Consume**, or **End Effect** while it is **Active**.
+action is **Use**, or **End Effect** while it is **Active**.
 _Avoid_: disposable, expendable
+
+**Use**:
+An action that spends one unit of an Item's quantity. For a Consumable it also makes the Item
+**Active**.
+_Avoid_: consume (as the action's name)
 
 **Charges**:
 A limited count an Item can spend from before it needs refilling, such as a vehicle's nitrous boosts

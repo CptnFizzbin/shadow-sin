@@ -66,8 +66,8 @@ export const itemsRootReducer = createReducer<ItemCatalog>({}, ({ addCase }) => 
     ItemStateUtils.sellItemById(state, action.payload.id, action.payload.sellAttachments)
   })
 
-  addCase(ItemActions.consumeItem, (state, action) => {
-    ItemStateUtils.consumeItemById(state, action.payload.id)
+  addCase(ItemActions.spendItem, (state, action) => {
+    ItemStateUtils.spendItemById(state, action.payload.id)
   })
 
   addCase(ItemActions.bondFocus, (state, action) => {

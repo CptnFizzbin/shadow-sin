@@ -15,7 +15,7 @@ export const ConsumableTypeLabel: Record<ConsumableType, string> = {
 }
 
 /**
- * Gear that is used up: each Consume spends one unit of `quantity` and makes the Item Active, so
+ * Gear that is used up: each Use spends one unit of `quantity` and makes the Item Active, so
  * its Game Effects apply until the Player ends them.
  */
 export type ConsumableData =

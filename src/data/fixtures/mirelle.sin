@@ -1,0 +1,412 @@
+kind: runner
+id: 13524557-1b60-4fa2-a009-14eb377a8e1d
+name: Mirelle
+_meta_:
+  sinVersion: '2026-12-11T22:20:00Z'
+  appVersion: null
+  lastExportDate: null
+profile:
+  alias: Mirelle
+  name: Mirelle Duchamp
+  archetype: Narcotics Runner
+  description: >-
+    A sharp-tongued dealer and part-time chemist who moves product between corporate parties and the barrens. Always
+    carries a little of everything.
+  personality: null
+lifestyle:
+  monthsPaid: 1
+  notes: A tidy lab apartment behind a pharmacy front.
+  name: Middle
+  upkeep: 5000
+biology:
+  metatype: Elf
+  awakening: Mundane
+  gender: null
+  age: null
+  weight: null
+  height: null
+qualities:
+  - kind: quality
+    id: 95a8eb28-0f54-44eb-ba4a-9831b661c28e
+    name: Resistance to Pathogens/Toxins
+    bpValue: 0
+    polarity: positive
+  - kind: quality
+    id: 04b1a335-5e70-4e11-8545-55318fb64327
+    name: Addiction (Mild, Jazz)
+    bpValue: 0
+    polarity: negative
+attributes:
+  body: 3
+  agility: 3
+  reaction: 4
+  strength: 2
+  charisma: 5
+  intuition: 4
+  logic: 4
+  willpower: 4
+  edge: 4
+  essence: 6
+  magic: 0
+  resonance: 0
+edge:
+  current: 4
+damage:
+  physical: 0
+  stun: 0
+  matrix: 0
+gameState:
+  matrix:
+    knownNodes: []
+    activePrograms: []
+skills:
+  activeSkills:
+    - name: Negotiation
+      rating: 5
+      specialization: Haggling
+    - name: Con
+      rating: 4
+    - name: Chemistry
+      rating: 4
+    - name: First Aid
+      rating: 3
+    - name: Medicine
+      rating: 3
+    - name: Perception
+      rating: 3
+    - name: Pistols
+      rating: 2
+    - name: Dodge
+      rating: 3
+  skillGroups:
+    - name: Stealth
+      rating: 2
+  knowledgeSkills:
+    - id: da70e2a0-413b-48c8-8468-9171e43e84de
+      name: Street Drugs
+      rating: 5
+    - id: c57b4b22-607f-4a98-9e65-1df5803dd911
+      name: Corporate Pharma
+      rating: 3
+    - id: 9ea3fce1-2c12-4738-8c40-48322fc9d5ab
+      name: Smuggling Routes
+      rating: 3
+  languageSkills:
+    - id: d00f4433-997d-4529-b6f8-323ecbcc2ada
+      name: English
+      isNative: true
+    - id: 56b01a0d-1f80-446d-9995-526575870a98
+      name: Japanese
+      isNative: false
+      rating: 2
+initiative:
+  passesCompleted: []
+spells: []
+spirits: []
+complexForms: []
+sprites: []
+contacts:
+  - id: 67e2b75c-8eee-447f-9f1e-e8b07527d24e
+    name: Doc Halloran
+    role: Street Doc
+    connection: 3
+    loyalty: 3
+    kind: contact
+    contactSkills: []
+    favours: []
+  - id: 2e347ff9-9d66-4640-a336-103b5cc47d90
+    name: Vex
+    role: Bar Owner
+    connection: 2
+    loyalty: 4
+    kind: contact
+    contactSkills: []
+    favours: []
+extendedTests: []
+notes: ''
+initiateGrade: 0
+submersionGrade: 0
+karma:
+  total: 0
+  current: 0
+  log: []
+reputation:
+  ledger: []
+nuyen:
+  current: 4200
+  loans: []
+  ledger:
+    - id: 33fd785d-9fc3-4830-bb63-e4ef382734ec
+      timestamp: '2026-12-13T12:00:00.000Z'
+      action: set
+      change: 4200
+      balance: 4200
+      memo: Opening balance
+items:
+  parentId: null
+  childIds: []
+adeptPowers: []
+tradition: null
+_data_:
+  featureFlags: {}
+gear:
+  - name: Hermes Ikon Commlink
+    itemType: device
+    deviceType: commlink
+    state: equipped
+    cost: 3500
+    id: f4d65b56-04a5-4347-8eb6-4971f36de0f6
+    kind: item
+    matrix:
+      rating: 3
+      attributes:
+        response: 3
+        system: 3
+        firewall: 4
+        signal: 3
+  - name: Armor Jacket
+    itemType: armor
+    state: equipped
+    ballistic: 5
+    impact: 3
+    cost: 900
+    id: cb9dab24-56b3-4ae6-9cad-369d5c38f566
+    kind: item
+  - name: Cheap Shocker Gloves
+    itemType: other
+    state: equipped
+    cost: 450
+    notes: Contact-discharge gloves for when a deal goes sideways.
+    id: 48e1e566-08bc-49d1-8b2c-7f319f67bb72
+    kind: item
+  - itemType: sin
+    isReal: false
+    name: Mirelle Duchamp
+    rating: 3
+    cost: 3000
+    id: 0705e782-6f85-491b-ad5f-4f2a0b70e224
+    kind: item
+  - itemType: consumable
+    consumableType: drug
+    state: available
+    name: Jazz
+    quantity: 6
+    cost: 75
+    availability:
+      rating: 4
+      forbidden: true
+    duration: (10 - Body) x 10 minutes
+    crash: Stun damage when it wears off
+    effectDescription: Boosts reflexes and speed for a short burst.
+    effects:
+      - type: attrMod
+        target: reaction
+        value: 1
+        scope:
+          relativeTo: runner
+      - type: extraInitiativePasses
+        value: 1
+        scope:
+          relativeTo: runner
+    id: d27915b0-b786-42bc-94ca-11ac6f50302f
+    kind: item
+  - itemType: consumable
+    consumableType: drug
+    state: available
+    name: Kamikaze
+    quantity: 4
+    cost: 100
+    availability:
+      rating: 5
+      forbidden: true
+    duration: (10 - Body) x 10 minutes
+    crash: Stun damage when it wears off
+    effectDescription: A reckless combat stimulant that dulls pain and sharpens aggression.
+    effects:
+      - type: attrMod
+        target: strength
+        value: 1
+        scope:
+          relativeTo: runner
+    id: f7d13430-0598-46ce-8b39-9d47e14c34ff
+    kind: item
+  - itemType: consumable
+    consumableType: drug
+    state: available
+    name: Novacoke
+    quantity: 8
+    cost: 20
+    availability:
+      rating: 3
+      forbidden: true
+    duration: Roughly an hour
+    crash: A hard comedown with fatigue and cravings
+    effectDescription: A cheap, popular stimulant.
+    effects:
+      - type: attrMod
+        target: charisma
+        value: 1
+        scope:
+          relativeTo: runner
+    id: 8e9f41dc-32a4-4477-b9ba-87001c1f32df
+    kind: item
+  - itemType: consumable
+    consumableType: drug
+    state: available
+    name: Cram
+    quantity: 6
+    cost: 10
+    availability:
+      rating: 2
+      restricted: true
+    duration: Roughly an hour
+    crash: Fatigue
+    effectDescription: A sharpening stimulant favoured by students and wagies.
+    effects:
+      - type: attrMod
+        target: logic
+        value: 1
+        scope:
+          relativeTo: runner
+    id: 1e8ffd43-2612-4842-bd93-ec1d36f953e0
+    kind: item
+  - itemType: consumable
+    consumableType: drug
+    state: available
+    name: Psyche
+    quantity: 3
+    cost: 200
+    availability:
+      rating: 6
+      forbidden: true
+    duration: Roughly an hour
+    crash: Mild disorientation
+    effectDescription: A cognitive enhancer sold to people who can afford it.
+    id: 0a5a3258-53c6-4c6b-a0b0-df2dc48613b9
+    kind: item
+  - itemType: consumable
+    consumableType: drug
+    state: available
+    name: Long Haul
+    quantity: 5
+    cost: 50
+    availability:
+      rating: 4
+      restricted: true
+    duration: Many hours
+    crash: Heavy exhaustion once it wears off
+    effectDescription: Keeps a person going far past normal limits of fatigue.
+    id: 74657c45-07eb-4bdc-b817-b943dfce0422
+    kind: item
+  - itemType: consumable
+    consumableType: drug
+    state: available
+    name: Zen
+    quantity: 5
+    cost: 5
+    availability:
+      rating: 3
+      forbidden: true
+    duration: Roughly an hour
+    crash: Lethargy
+    effectDescription: A calming drug that deadens the senses.
+    id: 494def7a-e632-4b4b-b310-13412ce3d962
+    kind: item
+  - itemType: consumable
+    consumableType: drug
+    state: available
+    name: Bliss
+    quantity: 10
+    cost: 15
+    availability:
+      rating: 3
+      forbidden: true
+    duration: Roughly an hour
+    crash: Mild depression
+    effectDescription: A euphoric street drug in blister packs.
+    id: 55d858f6-00a2-4fea-a09b-75815afa4760
+    kind: item
+  - itemType: consumable
+    consumableType: drug
+    state: available
+    name: Stim Patch
+    quantity: 3
+    cost: 50
+    availability:
+      rating: 2
+    duration: Hours
+    crash: Fatigue
+    effectDescription: A medical patch that fights off fatigue and unconsciousness.
+    id: 8e4cbce2-a471-4dbb-8393-ac53597e80f1
+    kind: item
+  - itemType: consumable
+    consumableType: drug
+    state: available
+    name: Trauma Patch
+    quantity: 2
+    cost: 500
+    availability:
+      rating: 6
+      restricted: true
+    duration: Until the patient is stable
+    effectDescription: A medical patch that stabilizes a badly injured person.
+    id: 6ed5c19b-93a9-4ca0-ad7c-285c0a41e3e9
+    kind: item
+  - itemType: consumable
+    consumableType: drug
+    state: available
+    name: Antidote Patch
+    quantity: 2
+    cost: 200
+    availability:
+      rating: 4
+    effectDescription: A medical patch that counters toxins in the bloodstream.
+    id: 7dcb971f-3fa6-470e-80a2-9b6f4bb26ad9
+    kind: item
+  - name: Chemistry Kit
+    itemType: other
+    state: available
+    quantity: 1
+    cost: 1000
+    notes: A portable bench for cutting and testing product.
+    id: 26f4eb54-3c6a-48ed-b576-c5bdad798c71
+    kind: item
+  - name: Cutting Agents (doses)
+    itemType: other
+    state: available
+    quantity: 20
+    cost: 5
+    notes: Filler used to stretch a batch.
+    id: c3a1aedf-e05d-4d69-b3f8-280aaa815485
+    kind: item
+  - name: Baggies and Vials (boxes)
+    itemType: other
+    state: available
+    quantity: 6
+    cost: 10
+    notes: Packaging for street-level sales.
+    id: f68f07d7-cd79-46b6-9361-58fedd020394
+    kind: item
+  - name: Fake Pharmacy Labels (sheets)
+    itemType: other
+    state: available
+    quantity: 10
+    cost: 15
+    notes: Makes a stash look like legitimate stock.
+    id: 1c1d0315-23bc-4aac-9509-e335e3edb297
+    kind: item
+  - name: Pocket Scale
+    itemType: other
+    state: available
+    quantity: 1
+    cost: 25
+    id: 3f25c3d2-c221-45f0-9137-babb04561944
+    kind: item
+  - name: Medkit Supplies
+    itemType: other
+    state: available
+    quantity: 3
+    cost: 50
+    notes: Refills for a basic medkit.
+    id: 2215554e-c4b9-4f07-9a81-5227e7e6026c
+    kind: item

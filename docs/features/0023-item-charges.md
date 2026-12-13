@@ -33,7 +33,7 @@ play.
 
 ## Open Questions
 
-- [ ] Should a Consumable's Consume action spend a charge instead of a unit of quantity when it has
+- [ ] Should a Consumable's Use action spend a charge instead of a unit of quantity when it has
   Charges?
 - [ ] Should refilling cost nuyen (e.g. buying another NO2 canister)?
 
@@ -72,6 +72,6 @@ type EntityWithCharges = {
 
 ## Related Features
 
-- [`docs/features/0021-item-states.md`](./0021-item-states.md) — Consumables and their Consume action
+- [`docs/features/0021-item-states.md`](./0021-item-states.md) — Consumables and their Use action
 - [`docs/features/archive/0013-entity-card-migration.md`](./archive/0013-entity-card-migration.md) — why
   firearm ammo isn't a shared track

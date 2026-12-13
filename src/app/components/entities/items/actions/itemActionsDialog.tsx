@@ -36,7 +36,7 @@ const actionDisplay: Record<ItemAction, { label: string, icon: RemixiconComponen
   [ItemAction.extract]: { label: "Extract", icon: Icons.item.state.extract },
   [ItemAction.stash]: { label: "Stash", icon: RiArchive2Line },
   [ItemAction.unstash]: { label: "Unstash", icon: RiInboxUnarchiveLine },
-  [ItemAction.consume]: { label: "Consume", icon: Icons.item.state.consume },
+  [ItemAction.use]: { label: "Use", icon: Icons.item.state.use },
   [ItemAction.endEffect]: { label: "End Effect", icon: Icons.item.state.endEffect },
   [ItemAction.bond]: { label: "Bond", icon: Icons.item.bond },
   [ItemAction.unbond]: { label: "Unbond", icon: Icons.item.unbond },
