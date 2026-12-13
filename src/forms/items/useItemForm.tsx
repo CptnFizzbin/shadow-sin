@@ -17,11 +17,11 @@ interface ItemFormOptions<TData extends ItemData = ItemData> {
   defaultValues: TData
   onSubmit: (item: TData, meta: GearSubmitMeta) => void
   /**
-   * Suggests a `cost` from the item's other values. Whenever a field in `costDrivers` changes, the
+   * Suggests a `cost` from the item's other values. Whenever a field in `drivers` changes, the
    * form's `cost` is refilled with the suggestion; the user can still overwrite it afterwards.
    */
   suggestCost?: {
-    drivers: readonly string[]
+    drivers: ReadonlyArray<keyof TData & string>
     getCost: (item: TData) => number
   }
 }
@@ -85,7 +85,7 @@ export const useItemForm = <TData extends ItemData>({
     onSubmitMeta: defaultGearSubmitMeta,
     listeners: suggestCost && {
       onChange: ({ formApi, fieldApi }) => {
-        if (!suggestCost.drivers.includes(fieldApi.name)) return
+        if (!(suggestCost.drivers as readonly string[]).includes(fieldApi.name)) return
         formApi.setFieldValue("cost", suggestCost.getCost(formApi.state.values as TData) as never)
       },
     },
