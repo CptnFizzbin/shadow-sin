@@ -7,7 +7,6 @@ import type { LicenseData } from "#data/items/licenseData.ts"
 import type { SinData } from "#data/items/sinData.ts"
 import { isSinData } from "#data/items/sinData.ts"
 import { useLicenseForm } from "#forms/items/types/licenses/useLicenseForm.tsx"
-import { getLicenseCost } from "#rules/items/licenseUtils.ts"
 import type { AnyDialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 import { useDialog } from "#ui/dialog/useDialog.tsx"
 
@@ -41,17 +40,13 @@ export const LicenseFormDialog: FC<LicenseFormDialogProps> = ({
       ctrl={ctrl}
       wizard={wizard}
       onDelete={onDelete}
-      getCost={(l) => {
-        const licenseValues = l as LicenseData
-        return getLicenseCost(licenseValues.isReal, licenseValues.rating ?? 0)
-      }}
       ratingMax={6}
       parentItemFilter={(item: ItemData) => isSinData(item)}
       parentItemLabel="SIN"
       parentItemRequired
       options={{
         hasRating: true,
-        showCost: false,
+        showCost: true,
         showAvailability: false,
       }}
       slots={{
