@@ -8,8 +8,9 @@ import { ItemType } from "#data/items/itemType.ts"
 import type { FocusData } from "#data/items/magicalData.ts"
 import { MagicalType } from "#data/items/magicalData.ts"
 import { FocusType } from "#data/magic/focusData.ts"
+import { isNewItem } from "#state/runner/items/items.actions.ts"
 
-import { getItemActions, getItemActionTargetState, getItemStateDisplayLabel, ItemAction } from "./itemActions.ts"
+import { createItemCopy, getItemActions, getItemActionTargetState, getItemStateDisplayLabel, ItemAction } from "./itemActions.ts"
 
 const makeItem = (overrides: Partial<ItemData> = {}): ItemData => ({
   kind: EntityKind.item,
@@ -34,6 +35,7 @@ describe.concurrent("getItemActions", () => {
       ItemAction.stash,
       ItemAction.attack,
       ItemAction.edit,
+      ItemAction.duplicate,
       ItemAction.sell,
       ItemAction.delete,
     ])
@@ -116,7 +118,7 @@ describe.concurrent("getItemActions", () => {
     const actions = getItemActions(item, { isAttachment: false, isViewer: true })
 
     // Assert
-    expect(actions).toEqual([ItemAction.unstash, ItemAction.edit, ItemAction.sell, ItemAction.delete])
+    expect(actions).toEqual([ItemAction.unstash, ItemAction.edit, ItemAction.duplicate, ItemAction.sell, ItemAction.delete])
   })
 
   it("never offers an Attachment a state more active than its parent's", () => {
@@ -204,5 +206,21 @@ describe.concurrent("getItemActionTargetState", () => {
 
     // Assert
     expect(actions).toContain(ItemAction.use)
+  })
+})
+
+describe.concurrent("createItemCopy", () => {
+  it("makes an unsaved, copy-named Item without the original's Attachments", () => {
+    // Arrange
+    const parentId = crypto.randomUUID() as UUID
+    const item = makeItem({ items: { parentId, childIds: [crypto.randomUUID() as UUID] } })
+
+    // Act
+    const copy = createItemCopy(item)
+
+    // Assert
+    expect(copy.name).toBe("Ares Predator V (copy)")
+    expect(isNewItem(copy)).toBe(true)
+    expect(copy.items).toEqual({ parentId, childIds: [] })
   })
 })

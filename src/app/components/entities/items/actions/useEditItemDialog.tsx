@@ -33,7 +33,8 @@ import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 
 /**
  * Opens the edit form that matches an Item's type and saves the result, so any Item can be
- * edited without the caller knowing which form it needs. Render `outlet` once.
+ * edited without the caller knowing which form it needs. Render `outlet` once. `open` resolves to
+ * the saved Item (with its id, when it was newly added), or nothing when the form was dismissed.
  */
 export function useEditItemDialog() {
   const dispatch = useRunnerStoreDispatch()
@@ -90,9 +91,18 @@ export function useEditItemDialog() {
     }
   }
 
-  const open = async (item: ItemData) => {
+  const open = async (item: ItemData): Promise<ItemData | undefined> => {
     const saved = await openForm(item)
-    if (saved) dispatch(isNewItem(saved) ? Actions.item.addItem(saved) : Actions.item.setItem(saved))
+    if (!saved) return undefined
+
+    if (!isNewItem(saved)) {
+      dispatch(Actions.item.setItem(saved))
+      return saved
+    }
+
+    const addAction = Actions.item.addItem(saved)
+    dispatch(addAction)
+    return addAction.payload
   }
 
   return {

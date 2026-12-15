@@ -3,14 +3,17 @@ import type { FC, PropsWithChildren } from "react"
 import { useWeaponAttackDialog } from "#app/components/entities/items/types/weapons/dialogs/weaponAttackDialog.tsx"
 import { useRunProgramDialog } from "#app/components/system/matrix/dialogs/runProgramDialog.tsx"
 import { useFocusBonding } from "#app/hooks/items/types/magical/useFocusBonding.tsx"
+import type { UUID } from "#common/uuid/uuidUtils.ts"
 import { isFocusData } from "#data/items/magicalData.ts"
 import type { ProgramData } from "#data/items/programData.ts"
 import type { WeaponData } from "#data/items/weaponData.ts"
+import { ItemSelectors } from "#state/runner/items/items.selector.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
+import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { useConfirmDialog } from "#ui/dialog/confirmDialog.tsx"
 
-import { getItemActionTargetState, ItemAction } from "./itemActions.ts"
+import { createItemCopy, getItemActionTargetState, ItemAction } from "./itemActions.ts"
 import { useItemActionsDialog } from "./itemActionsDialog.tsx"
 import type { ItemActionsDialogOpenOptions } from "./itemActionsDialogContext.ts"
 import { ItemActionsDialogContext } from "./itemActionsDialogContext.ts"
@@ -24,6 +27,7 @@ import { useEditItemDialog } from "./useEditItemDialog.tsx"
  */
 export const ItemActionsDialogProvider: FC<PropsWithChildren> = ({ children }) => {
   const dispatch = useRunnerStoreDispatch()
+  const allItems = useRunnerSelector(ItemSelectors.selectAll)
   const itemActionsDialog = useItemActionsDialog()
   const editItemDialog = useEditItemDialog()
   const sellItemDialog = useSellItemDialog()
@@ -31,6 +35,17 @@ export const ItemActionsDialogProvider: FC<PropsWithChildren> = ({ children }) =
   const runProgramDialog = useRunProgramDialog()
   const confirmDialog = useConfirmDialog()
   const focusBonding = useFocusBonding()
+
+  const copyAttachments = (sourceId: UUID, copyId: UUID) => {
+    for (const childId of allItems[sourceId]?.items.childIds ?? []) {
+      const child = allItems[childId]
+      if (!child) continue
+
+      const addAction = Actions.item.addItem({ ...child, items: { parentId: copyId, childIds: [] } })
+      dispatch(addAction)
+      copyAttachments(childId, addAction.payload.id)
+    }
+  }
 
   const open = async ({ item, onEdit, onRemoved }: ItemActionsDialogOpenOptions) => {
     const action = await itemActionsDialog.open({ item })
@@ -76,6 +91,12 @@ export const ItemActionsDialogProvider: FC<PropsWithChildren> = ({ children }) =
         if (onEdit) onEdit()
         else await editItemDialog.open(item)
         break
+
+      case ItemAction.duplicate: {
+        const saved = await editItemDialog.open(createItemCopy(item))
+        if (saved) copyAttachments(item.id, saved.id)
+        break
+      }
 
       case ItemAction.sell:
         if (await sellItemDialog.open({ item })) onRemoved?.()

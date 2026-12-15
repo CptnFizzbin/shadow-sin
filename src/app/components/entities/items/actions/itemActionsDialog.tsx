@@ -11,6 +11,7 @@ import {
   RiCloseCircleLine,
   RiDeleteBinLine,
   RiEditLine,
+  RiFileCopyLine,
   RiHandCoinLine,
   RiInboxUnarchiveLine,
 } from "@remixicon/react"
@@ -43,6 +44,7 @@ const actionDisplay: Record<ItemAction, { label: string, icon: RemixiconComponen
   [ItemAction.attack]: { label: "Attack", icon: Icons.item.attack },
   [ItemAction.run]: { label: "Run", icon: Icons.item.run },
   [ItemAction.edit]: { label: "Edit", icon: RiEditLine },
+  [ItemAction.duplicate]: { label: "Duplicate", icon: RiFileCopyLine },
   [ItemAction.sell]: { label: "Sell", icon: RiHandCoinLine },
   [ItemAction.delete]: { label: "Delete", icon: RiDeleteBinLine },
 }
