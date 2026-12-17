@@ -78,7 +78,7 @@ Problems this addresses, as of the current Gear page:
 
 ## Open Questions
 
-None remain; the design is ready for `/to-prd`.
+None remain; the design is ready for `/to-spec`.
 
 ## Constraints
 

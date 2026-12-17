@@ -1,5 +1,7 @@
 # The repo becomes a monorepo: `packages/client` and `packages/server`
 
+**Status:** accepted; not implemented — `packages/client` and `packages/server` don't exist yet
+
 ShadowSIN is gaining a C# server (`api.shadowsin.app`, see `docs/features/0003-gm-table.md`) that
 stores `RunnerData` as the client defines and migrates it. We're restructuring this repo into a
 monorepo: the existing React SPA moves to `packages/client`, and the new server lives in

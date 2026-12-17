@@ -3,6 +3,10 @@
 > **Status:** Implemented — the container layout is replaced by the sections in
 > [`0022-src-sections.md`](./0022-src-sections.md)
 >
+> **Not authoritative:** the container definitions and the `components/` domain unification below describe a
+> layout that was not built as written. [`0022-src-sections.md`](./0022-src-sections.md) → "Placement rules" holds
+> the rules that bind.
+>
 > **GitHub Issues / PRs:**
 > - [#614](https://github.com/CptnFizzbin/shadow-sin/pull/614) — the mechanical renames/moves this
 >   doc describes (all containers, all phases).
