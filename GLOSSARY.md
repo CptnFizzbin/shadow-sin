@@ -639,7 +639,7 @@ _Avoid_: creator, creation mode
 
 **Editor**:
 The mode for making non-gameplay changes to an existing Runner — correcting or restructuring it after it has been
-built. It reuses the Builder's screens.
+built.
 _Avoid_: edit mode, builder
 
 **Viewer**:

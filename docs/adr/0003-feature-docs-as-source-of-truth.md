@@ -1,6 +1,6 @@
 # Feature docs as the canonical source of truth for planned features
 
-**Status:** accepted; `/to-prd` and PRD Issues are now `/to-spec` and spec Issues — see
+**Status:** accepted; the skill is `/to-spec` and its Issues are spec Issues, not `/to-prd` and PRD Issues — see
 [`CONTRIBUTING.md`](../../CONTRIBUTING.md)
 
 Feature design lives in `docs/features/` markdown files, not in GitHub Issues. This keeps

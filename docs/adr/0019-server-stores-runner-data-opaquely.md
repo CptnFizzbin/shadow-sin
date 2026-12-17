@@ -1,6 +1,6 @@
 # The server stores `RunnerData` as an opaque document with a fixed envelope
 
-**Status:** accepted; not implemented — the server it describes doesn't exist yet
+**Status:** accepted; the work is tracked in [`docs/features/0003-gm-table.md`](../features/0003-gm-table.md)
 
 `api.shadowsin.app` stores each cloud Runner's `RunnerData` as the JSON the client sent. It
 understands only a small, fixed envelope of top-level fields, which both sides agree on: `id` (a
