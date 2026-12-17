@@ -1,11 +1,11 @@
+import type { DialogHistory } from "@cptn-fizzbin/dialog-ctrl"
+import { DialogCtrlProvider } from "@cptn-fizzbin/dialog-ctrl"
 import type { RouterHistory } from "@tanstack/react-router"
 import { useRouter } from "@tanstack/react-router"
 import type { FC, PropsWithChildren } from "react"
 import { useMemo } from "react"
 
 import { markOverlayClosed, markOverlayOpened } from "#common/overlay/openOverlayTracker.ts"
-import type { DialogHistory } from "@cptn-fizzbin/dialog-ctrl"
-import { DialogCtrlProvider } from "@cptn-fizzbin/dialog-ctrl"
 
 /**
  * Adapts a TanStack Router history to the `DialogHistory` that dialogs use to close on the

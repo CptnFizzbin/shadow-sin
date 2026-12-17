@@ -1,7 +1,7 @@
 # Dialog
 
-**Location:** `src/ui/dialog/` (MUI components) and `packages/dialog-ctrl/` (the headless controller package
-`@cptn-fizzbin/dialog-ctrl`)
+**Location:** `src/ui/dialog/` (MUI components) and the headless controller package `@cptn-fizzbin/dialog-ctrl`
+(its own repo, `CptnFizzbin/dialog-ctrl`, installed as a git dependency)
 **Import:** `import { Dialog, ControlledDialog } from "#ui/dialog/dialog.tsx"`
 
 A compound modal dialog that wraps MUI's dialog family and enforces a consistent look across the application. Dialogs
