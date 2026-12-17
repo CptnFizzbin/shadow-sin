@@ -635,7 +635,12 @@ The Player rolls real dice and enters the result; the app still works out the po
 **Builder**:
 The mode for creating and restructuring a Runner — metatype, awakening, attribute allocation,
 quality selection — against their creation budget.
-_Avoid_: editor, creator, creation mode
+_Avoid_: creator, creation mode
+
+**Editor**:
+The mode for making non-gameplay changes to an existing Runner — correcting or restructuring it after it has been
+built.
+_Avoid_: edit mode, builder
 
 **Viewer**:
 The play-time mode for an existing Runner: tracking damage, rolling dice, spending Edge, and

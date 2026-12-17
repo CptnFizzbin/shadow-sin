@@ -1,5 +1,8 @@
 # Feature docs as the canonical source of truth for planned features
 
+**Status:** accepted; the skill is `/to-spec` and its Issues are spec Issues, not `/to-prd` and PRD Issues — see
+[`CONTRIBUTING.md`](../../CONTRIBUTING.md)
+
 Feature design lives in `docs/features/` markdown files, not in GitHub Issues. This keeps
 collaborative design (with humans and agents) version-controlled and repo-accessible, rather
 than fragmented across GitHub comment threads.

@@ -1,6 +1,6 @@
 # An Item's state is one field whose allowed values its type decides
 
-**Status:** proposed
+**Status:** implemented
 
 **Supersedes:** [ADR-0006](./0006-item-state-scope.md), along with the "Equip becomes universal, opt-in per Item"
 part of [feature 0012](../features/0012-item-stashing.md).
