@@ -1,5 +1,8 @@
 # Dialogs are declared locally; there is no global dialog registry
 
+**Status:** accepted; the field `useDialog` returns is named `outlet`, where this ADR says `dialog` — see
+[`src/app/components/AGENTS.md`](../../src/app/components/AGENTS.md)
+
 `DialogApi` + `DialogApiProvider` let any component open a dialog via `dialogApi.open(factory)`
 without declaring its JSX locally — the dialog was mounted into a Tanstack Store keyed map and
 rendered by whichever `DialogApiProvider` sat above it. This worked, but a dialog opened this way

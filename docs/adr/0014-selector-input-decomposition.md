@@ -1,6 +1,6 @@
 # Selector input decomposition
 
-**Status:** proposed
+**Status:** implemented
 
 **Supersedes:** [ADR-0013](./0013-unify-runner-state-access.md) (deprecated) — see its Postmortem
 section for the full account. In short: ADR-0013 tried to unify Runner and entity-relative state

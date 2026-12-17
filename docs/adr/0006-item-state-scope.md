@@ -1,5 +1,7 @@
 # `ItemData._state` scope: Stash/Equip bookkeeping only, no general mirror
 
+**Status:** superseded by [ADR-0021](./0021-item-state-single-field.md)
+
 `equipped` and `stashed` are plain top-level fields on `ItemData` — not nested under `_state`.
 `_state` holds a single field, `equipOnUnstash?: boolean`: internal bookkeeping the gear reducer
 uses to make Stash and Equip interact correctly, not a general internal mirror of the two public
