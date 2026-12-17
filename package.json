@@ -31,7 +31,7 @@
     "fixtures:fix": "yarn fixtures:update"
   },
   "dependencies": {
-    "@cptn-fizzbin/dialog-ctrl": "https://github.com/CptnFizzbin/dialog-ctrl.git#commit=bdcec0deaad22a89f7071311bf7b52385499b599",
+    "@cptn-fizzbin/dialog-ctrl": "https://github.com/CptnFizzbin/dialog-ctrl.git#commit=e804e68d54ef581d17518a9b1084c99997cbf40b",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@mui/icons-material": "9.6.0",
