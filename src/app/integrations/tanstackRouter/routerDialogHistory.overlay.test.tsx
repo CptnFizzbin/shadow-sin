@@ -1,10 +1,10 @@
+import { useDialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 import { createMemoryHistory, createRootRoute, createRouter, RouterProvider } from "@tanstack/react-router"
 import { fireEvent, render, screen } from "@testing-library/react"
 import type { FC } from "react"
 import { describe, expect, it } from "vitest"
 
 import { isAnyOverlayOpen } from "#common/overlay/openOverlayTracker.ts"
-import { useDialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 
 import { RouterDialogHistoryProvider } from "./routerDialogHistory.tsx"
 

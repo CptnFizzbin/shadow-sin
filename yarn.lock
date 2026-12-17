@@ -366,13 +366,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cptn-fizzbin/dialog-ctrl@workspace:*, @cptn-fizzbin/dialog-ctrl@workspace:packages/dialog-ctrl":
-  version: 0.0.0-use.local
-  resolution: "@cptn-fizzbin/dialog-ctrl@workspace:packages/dialog-ctrl"
+"@cptn-fizzbin/dialog-ctrl@https://github.com/CptnFizzbin/dialog-ctrl.git#commit=bdcec0deaad22a89f7071311bf7b52385499b599":
+  version: 0.0.0
+  resolution: "@cptn-fizzbin/dialog-ctrl@https://github.com/CptnFizzbin/dialog-ctrl.git#commit=bdcec0deaad22a89f7071311bf7b52385499b599"
   peerDependencies:
     react: ^19.0.0
-  languageName: unknown
-  linkType: soft
+  checksum: 10c0/84b19d3dc06c30594c218a1a4738c4492cd69116f31d55d944689877dd5c8730c9bacd33768e8cdce5214826137315ef531d766b707763ea885f801207aaded3
+  languageName: node
+  linkType: hard
 
 "@dword-design/defaults@npm:^1.1.2":
   version: 1.1.9
@@ -7850,7 +7851,7 @@ __metadata:
   resolution: "shadow-sin@workspace:."
   dependencies:
     "@babel/core": "npm:^8.1.5"
-    "@cptn-fizzbin/dialog-ctrl": "workspace:*"
+    "@cptn-fizzbin/dialog-ctrl": "https://github.com/CptnFizzbin/dialog-ctrl.git#commit=bdcec0deaad22a89f7071311bf7b52385499b599"
     "@dword-design/eslint-plugin-import-alias": "npm:^8.1.8"
     "@emotion/react": "npm:^11.14.0"
     "@emotion/styled": "npm:^11.14.1"
