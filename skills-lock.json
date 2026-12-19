@@ -1,77 +1,113 @@
 {
-  "version": 2,
   "skills": {
     "domain-modeling": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/domain-modeling/SKILL.md",
-      "computedHash": "b78689833404148c769077355e12dbe5ad996a158a1e21e58ddf169e439d9d8c"
+      "commit": "8fc78d7127bae458d672fe795533703b9164846c",
+      "computedHash": "daaff549da4c137fd7038f21e8851a2ccfa5d269b53c80d2c9f8b7209bf4db27",
+      "installMode": "copy",
+      "ref": "claude/exciting-darwin-g53wok",
+      "skillPath": "skills/domain-modeling/SKILL.md",
+      "source": "CptnFizzbin/agent-skills",
+      "sourceType": "github"
     },
     "fallow": {
-      "source": "fallow-rs/fallow-skills",
-      "sourceType": "github",
-      "skillPath": "fallow/skills/fallow/SKILL.md",
-      "computedHash": "7cba9b83c67d4bab1c5aa30fe1855078270226b6a27aa506b8c6e72927b138f0"
+      "commit": "8fc78d7127bae458d672fe795533703b9164846c",
+      "computedHash": "7cba9b83c67d4bab1c5aa30fe1855078270226b6a27aa506b8c6e72927b138f0",
+      "installMode": "copy",
+      "ref": "claude/exciting-darwin-g53wok",
+      "skillPath": "skills/fallow/SKILL.md",
+      "source": "CptnFizzbin/agent-skills",
+      "sourceType": "github"
     },
     "grill-me": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/productivity/grill-me/SKILL.md",
-      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9"
+      "commit": "8fc78d7127bae458d672fe795533703b9164846c",
+      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
+      "installMode": "copy",
+      "ref": "claude/exciting-darwin-g53wok",
+      "skillPath": "skills/grill-me/SKILL.md",
+      "source": "CptnFizzbin/agent-skills",
+      "sourceType": "github"
     },
     "grill-with-docs": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
-      "computedHash": "02e258f41d210f9b2e7cce9faf62b3c59e8fcebe5d2736369c3cd07d471324f8"
+      "commit": "8fc78d7127bae458d672fe795533703b9164846c",
+      "computedHash": "02e258f41d210f9b2e7cce9faf62b3c59e8fcebe5d2736369c3cd07d471324f8",
+      "installMode": "copy",
+      "ref": "claude/exciting-darwin-g53wok",
+      "skillPath": "skills/grill-with-docs/SKILL.md",
+      "source": "CptnFizzbin/agent-skills",
+      "sourceType": "github"
     },
     "grilling": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/productivity/grilling/SKILL.md",
-      "computedHash": "485451958784497cd4c4dbea13cb5bbb579da58fac0d0e45f3bcb310fab68ac7"
+      "commit": "8fc78d7127bae458d672fe795533703b9164846c",
+      "computedHash": "485451958784497cd4c4dbea13cb5bbb579da58fac0d0e45f3bcb310fab68ac7",
+      "installMode": "copy",
+      "ref": "claude/exciting-darwin-g53wok",
+      "skillPath": "skills/grilling/SKILL.md",
+      "source": "CptnFizzbin/agent-skills",
+      "sourceType": "github"
     },
     "handoff": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/productivity/handoff/SKILL.md",
-      "computedHash": "f60a2c3688379b7a306b3a7b8dd4120eab39da44c74fa2cb62d6424935f04aa7"
+      "commit": "8fc78d7127bae458d672fe795533703b9164846c",
+      "computedHash": "1b0bcb3a4fc86b2fd3ced50146d519ae7a244097b56c9ae5c806e81654fddafb",
+      "installMode": "copy",
+      "ref": "claude/exciting-darwin-g53wok",
+      "skillPath": "skills/handoff/SKILL.md",
+      "source": "CptnFizzbin/agent-skills",
+      "sourceType": "github"
     },
     "implement": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/implement/SKILL.md",
-      "computedHash": "560465496ad0669329993bfdd0604e5c93b5c2446309a76f486040010b063908"
+      "commit": "8fc78d7127bae458d672fe795533703b9164846c",
+      "computedHash": "560465496ad0669329993bfdd0604e5c93b5c2446309a76f486040010b063908",
+      "installMode": "copy",
+      "ref": "claude/exciting-darwin-g53wok",
+      "skillPath": "skills/implement/SKILL.md",
+      "source": "CptnFizzbin/agent-skills",
+      "sourceType": "github"
     },
     "prototype": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/prototype/SKILL.md",
-      "computedHash": "1e3ba2202a5b77b8aa50bc4447432331d6e42590e53ec0935689662cfed199ca"
+      "commit": "8fc78d7127bae458d672fe795533703b9164846c",
+      "computedHash": "1e3ba2202a5b77b8aa50bc4447432331d6e42590e53ec0935689662cfed199ca",
+      "installMode": "copy",
+      "ref": "claude/exciting-darwin-g53wok",
+      "skillPath": "skills/prototype/SKILL.md",
+      "source": "CptnFizzbin/agent-skills",
+      "sourceType": "github"
     },
     "tdd": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/tdd/SKILL.md",
-      "computedHash": "e3e0f78ff1c2d52ffefa0378baa1e80e129d359288cf9a56f4e59afcd2aac86c"
+      "commit": "8fc78d7127bae458d672fe795533703b9164846c",
+      "computedHash": "e3e0f78ff1c2d52ffefa0378baa1e80e129d359288cf9a56f4e59afcd2aac86c",
+      "installMode": "copy",
+      "ref": "claude/exciting-darwin-g53wok",
+      "skillPath": "skills/tdd/SKILL.md",
+      "source": "CptnFizzbin/agent-skills",
+      "sourceType": "github"
     },
     "to-questionnaire": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/productivity/to-questionnaire/SKILL.md",
-      "computedHash": "0bcb2b31a45a3d176daa07c16d6532ee7819b802de081090c3fa856702767b13"
+      "commit": "8fc78d7127bae458d672fe795533703b9164846c",
+      "computedHash": "0bcb2b31a45a3d176daa07c16d6532ee7819b802de081090c3fa856702767b13",
+      "installMode": "copy",
+      "ref": "claude/exciting-darwin-g53wok",
+      "skillPath": "skills/to-questionnaire/SKILL.md",
+      "source": "CptnFizzbin/agent-skills",
+      "sourceType": "github"
     },
     "to-spec": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/to-spec/SKILL.md",
-      "computedHash": "eb934b5eda9523c7853a2741544bd4721ee1bea471f5a04f8397827f67bdbdda"
+      "commit": "8fc78d7127bae458d672fe795533703b9164846c",
+      "computedHash": "eb934b5eda9523c7853a2741544bd4721ee1bea471f5a04f8397827f67bdbdda",
+      "installMode": "copy",
+      "ref": "claude/exciting-darwin-g53wok",
+      "skillPath": "skills/to-spec/SKILL.md",
+      "source": "CptnFizzbin/agent-skills",
+      "sourceType": "github"
     },
     "to-tickets": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/to-tickets/SKILL.md",
-      "computedHash": "17496514c92954f68eacdf2b1221e2ddb39fa231b83f03c70bc7d4422f704b2d"
+      "commit": "8fc78d7127bae458d672fe795533703b9164846c",
+      "computedHash": "17496514c92954f68eacdf2b1221e2ddb39fa231b83f03c70bc7d4422f704b2d",
+      "installMode": "copy",
+      "ref": "claude/exciting-darwin-g53wok",
+      "skillPath": "skills/to-tickets/SKILL.md",
+      "source": "CptnFizzbin/agent-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
