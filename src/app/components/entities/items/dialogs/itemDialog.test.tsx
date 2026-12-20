@@ -1,3 +1,4 @@
+import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react"
 import type { FC } from "react"
 import { useMemo } from "react"
@@ -10,7 +11,6 @@ import { ItemType } from "#data/items/itemType.ts"
 import { itemDefaults, useItemForm } from "#forms/items/useItemForm.tsx"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { fillNameAndClickSave, renderInBuilder, renderWithProviders } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 
 import type { ItemDialogProps } from "./itemDialog.tsx"
 import { ItemDialog } from "./itemDialog.tsx"

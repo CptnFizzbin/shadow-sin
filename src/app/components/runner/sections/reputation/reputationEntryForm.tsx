@@ -1,3 +1,4 @@
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
 import Button from "@mui/material/Button"
 import ButtonGroup from "@mui/material/ButtonGroup"
 import Stack from "@mui/material/Stack"
@@ -11,7 +12,6 @@ import { ReputationStatType } from "#data/reputation/reputationLedgerEntry.ts"
 import { useAppForm } from "#forms/tanstackForm/useAppForm.ts"
 import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
-import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
 
 type ReputationEntryFormProps = ControlledDialogProps<void> & (

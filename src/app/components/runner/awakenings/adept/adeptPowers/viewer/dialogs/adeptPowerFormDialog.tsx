@@ -1,3 +1,5 @@
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 import Box from "@mui/material/Box"
 import Button from "@mui/material/Button"
 import Stack from "@mui/material/Stack"
@@ -6,9 +8,7 @@ import type { FC } from "react"
 import { AdeptPowerFormFields } from "#app/components/runner/awakenings/adept/adeptPowers/viewer/form/adeptPowerFormFields.tsx"
 import type { AdeptPowerData } from "#data/powers/adeptPowerData.ts"
 import { useAdeptPowerForm } from "#forms/adeptPowers/useAdeptPowerForm.ts"
-import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
 
 interface AdeptPowerFormDialogProps extends ControlledDialogProps<AdeptPowerData> {
   power?: AdeptPowerData

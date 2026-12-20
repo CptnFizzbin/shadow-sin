@@ -1,3 +1,5 @@
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 import Button from "@mui/material/Button"
 import Divider from "@mui/material/Divider"
 import Typography from "@mui/material/Typography"
@@ -6,9 +8,7 @@ import type { FC } from "react"
 import { Fragment, useState } from "react"
 
 import type { GameEffectData } from "#data/gameEffects/gameEffectData.ts"
-import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
 
 import { GameEffectRow } from "./gameEffectRow.tsx"
 import { useGameEffectWizardDialog } from "./gameEffectWizard.tsx"

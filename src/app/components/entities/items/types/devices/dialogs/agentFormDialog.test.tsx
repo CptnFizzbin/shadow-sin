@@ -5,7 +5,7 @@ import type { AgentData } from "#data/items/agentData.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import { ProgramType } from "#data/items/programData.ts"
 import { fillNameAndClickSave, renderInBuilder } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
+import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 
 import { AgentFormDialog } from "./agentFormDialog.tsx"
 

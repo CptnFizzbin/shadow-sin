@@ -5,7 +5,7 @@ import { EntityKind } from "#data/entities/entityKind.ts"
 import type { ArmorData } from "#data/items/armorData.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import { renderInBuilder } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
+import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 
 import { ArmorFormDialog } from "./armorFormDialog.tsx"
 

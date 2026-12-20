@@ -1,11 +1,11 @@
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 import Button from "@mui/material/Button"
 import Typography from "@mui/material/Typography"
 import type { FC } from "react"
 
 import type { RunnerData } from "#data/runner/runnerData.ts"
-import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
 
 type ImportConflictChoice = "overwrite" | "create-new" | "cancel"
 

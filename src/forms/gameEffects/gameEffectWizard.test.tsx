@@ -1,3 +1,4 @@
+import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 import { fireEvent, screen, waitFor } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
@@ -5,7 +6,6 @@ import type { GameEffectData } from "#data/gameEffects/gameEffectData.ts"
 import { GameEffectType } from "#data/gameEffects/gameEffectType.ts"
 import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import { renderWithProviders } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 
 import { GameEffectWizardDialog } from "./gameEffectWizard.tsx"
 

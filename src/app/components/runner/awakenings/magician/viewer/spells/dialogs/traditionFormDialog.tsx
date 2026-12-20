@@ -1,3 +1,5 @@
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 import Box from "@mui/material/Box"
 import Button from "@mui/material/Button"
 import InputAdornment from "@mui/material/InputAdornment"
@@ -8,9 +10,7 @@ import type { FC } from "react"
 import type { TraditionData } from "#data/magic/traditionData.ts"
 import { drainAttributeSelectOptions, spiritTypeSelectOptions } from "#data/magic/traditionData.ts"
 import { useTraditionForm } from "#forms/magician/spells/useTraditionForm.ts"
-import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
 import { Label } from "#ui/text/label.tsx"
 
 interface TraditionFormDialogProps extends ControlledDialogProps<TraditionData> {

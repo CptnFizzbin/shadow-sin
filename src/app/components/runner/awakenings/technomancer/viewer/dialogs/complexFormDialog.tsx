@@ -1,3 +1,5 @@
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 import Stack from "@mui/material/Stack"
 import type { FC } from "react"
 import { z } from "zod"
@@ -7,9 +9,7 @@ import { EntityKind } from "#data/entities/entityKind.ts"
 import type { ComplexFormData } from "#data/magic/complexFormData.ts"
 import { GameEffectsFieldGroup } from "#forms/gameEffects/gameEffectsFieldGroup.tsx"
 import { useAppForm } from "#forms/tanstackForm/useAppForm.ts"
-import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { FormDialog } from "#ui/dialog/formDialog.tsx"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
 
 interface ComplexFormDialogProps extends ControlledDialogProps<ComplexFormData> {
   form?: ComplexFormData

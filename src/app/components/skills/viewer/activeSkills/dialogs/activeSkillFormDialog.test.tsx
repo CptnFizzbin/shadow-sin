@@ -1,3 +1,4 @@
+import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 import { fireEvent, screen, within } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
@@ -6,7 +7,6 @@ import { runnerDataFactory } from "#data/runner/runnerData.factory.ts"
 import type { ActiveSkillData } from "#data/skills/activeSkillData.ts"
 import { SkillKey } from "#data/skills/skillKey.ts"
 import { renderWithProviders } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 
 import { ActiveSkillFormDialog } from "./activeSkillFormDialog.tsx"
 

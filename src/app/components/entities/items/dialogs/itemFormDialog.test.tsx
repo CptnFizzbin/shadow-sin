@@ -1,10 +1,10 @@
+import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 import { waitFor } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import type { ItemData } from "#data/items/itemData.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import { fillNameAndClickSave, renderInBuilder } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 
 import { ItemFormDialog } from "./itemFormDialog.tsx"
 

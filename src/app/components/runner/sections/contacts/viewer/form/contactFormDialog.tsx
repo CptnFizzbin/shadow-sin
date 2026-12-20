@@ -1,3 +1,5 @@
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 import Button from "@mui/material/Button"
 import Stack from "@mui/material/Stack"
 import type { FC } from "react"
@@ -5,9 +7,7 @@ import { useId } from "react"
 
 import type { ContactData } from "#data/contacts/contactData.ts"
 import { contactFieldMap, useContactForm } from "#forms/contacts/useContactForm.tsx"
-import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
 
 import { ContactFormFields } from "./contactFormFields.tsx"
 

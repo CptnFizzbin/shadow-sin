@@ -6,8 +6,8 @@ import { GearFormLicenseSection } from "#app/components/entities/items/types/lic
 import type { UUID } from "#common/uuid/uuidUtils.ts"
 import type { DrugData } from "#data/items/consumableData.ts"
 import { drugFieldMap, useDrugForm } from "#forms/items/types/consumables/useDrugForm.tsx"
-import type { AnyDialogCtrl } from "#ui/dialog/dialogCtrl.ts"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
+import type { AnyDialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 
 interface DrugFormDialogProps {
   ctrl: AnyDialogCtrl

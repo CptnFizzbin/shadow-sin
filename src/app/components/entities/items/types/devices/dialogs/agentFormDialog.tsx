@@ -7,8 +7,8 @@ import type { UUID } from "#common/uuid/uuidUtils.ts"
 import type { AgentData } from "#data/items/agentData.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import { agentFieldMap, useAgentForm } from "#forms/items/types/devices/useAgentForm.tsx"
-import type { AnyDialogCtrl } from "#ui/dialog/dialogCtrl.ts"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
+import type { AnyDialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 
 interface AgentFormDialogProps {
   ctrl: AnyDialogCtrl
