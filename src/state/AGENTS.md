@@ -2,7 +2,7 @@
 
 Runner state lives here, in one Redux Toolkit store per open Runner — not in React state or Context values. The
 store's shape, how it's created, and its selector/dispatch hooks are defined in this directory; see
-`docs/adr/0016-unify-redux-state.md` for the design and `docs/features/0022-src-sections.md` →
+`docs/adr/0029-one-store-per-open-runner.md` for the design and `docs/features/0022-src-sections.md` →
 "Placement rules" for what belongs in this section.
 
 - Every write goes through a dispatched action and the domain reducers — never replace state wholesale from outside
@@ -11,9 +11,10 @@ store's shape, how it's created, and its selector/dispatch hooks are defined in 
   (`src/state/runner/runnerStore.dispatch.ts`) — the one Runner dispatch hook. Don't add a parallel
   `useDispatch.withTypes` hook for the Runner store (#711).
 - A cascade (removing or fixing state that a change left dangling) belongs in the slice reducer that owns both
-  sides when one does. When no single slice can see both sides, it runs as a post-pass in the Runner's root reducer,
-  after the domain reducers: a pure function of the state before and after the action that returns the new state
-  untouched when there is nothing to fix.
+  sides when one does. When no single slice can see both sides, it runs as a post-pass after the domain reducers, in
+  the reducer that combines both sides: the Runner's root reducer when both are inside the Runner, the `RunnerState`
+  reducer when one side is the Item catalog. Either way it is a pure function of the state before and after the action
+  that returns the new state untouched when there is nothing to fix.
 - Store instances are stable — never re-create one on every render.
 - When adding a slice, follow the layout of an existing sibling domain folder rather than inventing a new shape.
 - Small ad hoc UI stores (dice, Karma-spend staging, ...) are not part of the Runner store (`src/state/runner/`):
