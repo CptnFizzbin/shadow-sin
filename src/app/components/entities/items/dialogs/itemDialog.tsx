@@ -1,3 +1,4 @@
+import type { AnyDialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 import Box from "@mui/material/Box"
 import Button from "@mui/material/Button"
 import Divider from "@mui/material/Divider"
@@ -34,7 +35,6 @@ import { Actions } from "#state/runner/runnerStore.actions.ts"
 import { useRunnerStoreDispatch } from "#state/runner/runnerStore.dispatch.ts"
 import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
-import type { AnyDialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 import { Label } from "#ui/text/label.tsx"
 
 import { useBuyQuantityDialog } from "./buyQuantityDialog.tsx"

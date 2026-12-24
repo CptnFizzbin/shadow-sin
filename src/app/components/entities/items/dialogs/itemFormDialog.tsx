@@ -1,3 +1,5 @@
+import type { AnyDialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 import type { FC } from "react"
 
 import { GearFormLicenseSection } from "#app/components/entities/items/types/licenses/gearFormLicenseSection.tsx"
@@ -5,8 +7,6 @@ import type { UUID } from "#common/uuid/uuidUtils.ts"
 import type { ItemData } from "#data/items/itemData.ts"
 import { ItemType } from "#data/items/itemType.ts"
 import { itemDefaults, useItemForm } from "#forms/items/useItemForm.tsx"
-import type { AnyDialogCtrl } from "#ui/dialog/dialogCtrl.ts"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
 
 import { ItemDialog } from "./itemDialog.tsx"
 

@@ -1,3 +1,5 @@
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 import Stack from "@mui/material/Stack"
 import Table from "@mui/material/Table"
 import TableBody from "@mui/material/TableBody"
@@ -10,9 +12,7 @@ import { DicePool } from "#app/components/system/dicePool/dicePool.tsx"
 import type { ContactData } from "#data/contacts/contactData.ts"
 import { ContactPoolSelectors } from "#state/runner/dicePool/contactPools.selector.ts"
 import { useRunnerSelector } from "#state/runner/runnerStore.selector.ts"
-import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { DetailDialog } from "#ui/dialog/detailDialog.tsx"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
 import { Label } from "#ui/text/label.tsx"
 
 const hitLevels: [string, string][] = [

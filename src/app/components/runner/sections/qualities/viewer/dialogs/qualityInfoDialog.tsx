@@ -1,12 +1,12 @@
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
 import type { FC } from "react"
 
 import type { QualityData } from "#data/qualities/qualityData.ts"
 import { bookOptions } from "#data/source/sourceData.ts"
-import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { DetailDialog } from "#ui/dialog/detailDialog.tsx"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
 import { Label } from "#ui/text/label.tsx"
 import { MarkdownText } from "#ui/text/markdownText.tsx"
 

@@ -1,3 +1,4 @@
+import { useCloseOnBrowserBack } from "@cptn-fizzbin/dialog-ctrl"
 import type { DialogProps as MuiDialogProps } from "@mui/material/Dialog"
 import MuiDialog from "@mui/material/Dialog"
 import Divider from "@mui/material/Divider"
@@ -8,7 +9,6 @@ import { Children, isValidElement } from "react"
 import { DialogActions } from "./dialogActions.tsx"
 import { DialogContent } from "./dialogContent.tsx"
 import { DialogTitle } from "./dialogTitle.tsx"
-import { useCloseOnBrowserBack } from "./useCloseOnBrowserBack.ts"
 
 function isElementType<TProps>(type: FC<TProps>) {
   return (item: ReactNode): item is ReactElement<TProps> => {

@@ -1,3 +1,4 @@
+import { useDialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 import Chip from "@mui/material/Chip"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
@@ -9,7 +10,6 @@ import type { CritterPowerData, RollType } from "#data/powers/critterPowerData.t
 import { bookOptions } from "#data/source/sourceData.ts"
 import { computeSpiritPowerPool } from "#rules/magic/spiritPowerPool.ts"
 import { DetailDialog } from "#ui/dialog/detailDialog.tsx"
-import { useDialogCtrl } from "#ui/dialog/useDialogCtrl.ts"
 
 const ROLL_TYPE_COLORS: Record<RollType, "warning" | "info" | "default"> = {
   Opposed: "warning",

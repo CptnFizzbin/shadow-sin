@@ -1,3 +1,5 @@
+import type { ControlledDialogProps } from "@cptn-fizzbin/dialog-ctrl"
+import { useDialog } from "@cptn-fizzbin/dialog-ctrl"
 import Box from "@mui/material/Box"
 import Button from "@mui/material/Button"
 import FormControl from "@mui/material/FormControl"
@@ -9,9 +11,7 @@ import MuiTextField from "@mui/material/TextField"
 import type { FC } from "react"
 import { useState } from "react"
 
-import type { ControlledDialogProps } from "#ui/dialog/controlledDialogProps.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
-import { useDialog } from "#ui/dialog/useDialog.tsx"
 
 const CUSTOM_SENTINEL = "__custom__"
 

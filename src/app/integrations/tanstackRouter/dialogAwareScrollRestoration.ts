@@ -1,6 +1,5 @@
+import { isDialogBackGuardState } from "@cptn-fizzbin/dialog-ctrl"
 import type { ParsedLocation } from "@tanstack/react-router"
-
-import { isDialogBackGuardState } from "#ui/dialog/dialogBackGuard.ts"
 
 /**
  * Creates a router `scrollRestoration` callback that leaves the scroll position alone when a

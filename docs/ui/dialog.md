@@ -1,14 +1,13 @@
 # Dialog
 
 **Location:** `src/ui/dialog/` (MUI components) and the headless controller package `@cptn-fizzbin/dialog-ctrl`
-(its own repo, `CptnFizzbin/dialog-ctrl`, installed as a git dependency)
+(its own repo, `CptnFizzbin/dialog-ctrl`, published separately)
 **Import:** `import { Dialog, ControlledDialog } from "#ui/dialog/dialog.tsx"`
 
 A compound modal dialog that wraps MUI's dialog family and enforces a consistent look across the application. Dialogs
 are always full-width; use `maxWidth` to control how wide they can grow.
 
-The `#ui/dialog/` re-exports of the headless controller are deprecated aliases of `@cptn-fizzbin/dialog-ctrl`; import
-from the package.
+The headless controller is imported from `@cptn-fizzbin/dialog-ctrl`, not from `#ui/dialog/`.
 
 Dialogs are controlled by a `DialogCtrl<TReturn>` — a small object with `open()`, `close(value?)`, `save(value)`, and
 `result()`. No provider is needed to open a dialog, and there is no global registry or per-scope mounting to get right: a `ctrl` is created

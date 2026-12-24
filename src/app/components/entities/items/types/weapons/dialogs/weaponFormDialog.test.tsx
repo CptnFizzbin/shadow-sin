@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest"
 import { ItemType } from "#data/items/itemType.ts"
 import type { WeaponData } from "#data/items/weaponData.ts"
 import { renderInBuilder } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
+import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 
 import { WeaponFormDialog } from "./weaponFormDialog.tsx"
 

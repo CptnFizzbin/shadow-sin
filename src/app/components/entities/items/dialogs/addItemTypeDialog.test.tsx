@@ -1,3 +1,4 @@
+import { DialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 import { fireEvent, screen, waitFor } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
@@ -5,7 +6,6 @@ import { GearSection } from "#app/components/entities/items/viewer/gearSectionTy
 import { VehicleCategory } from "#data/items/vehicleData.ts"
 import { WeaponType } from "#data/items/weaponData.ts"
 import { renderWithProviders } from "#testUtils/renderUtils.tsx"
-import { DialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 
 import type { AddItemSelection } from "./addItemSelection.ts"
 import { AddItemTypeDialog } from "./addItemTypeDialog.tsx"

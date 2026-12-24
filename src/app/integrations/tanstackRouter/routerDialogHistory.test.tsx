@@ -1,3 +1,4 @@
+import { useCloseOnBrowserBack } from "@cptn-fizzbin/dialog-ctrl"
 import type { RouterHistory } from "@tanstack/react-router"
 import {
   createBrowserHistory,
@@ -10,8 +11,6 @@ import { act, fireEvent, render, screen } from "@testing-library/react"
 import type { FC } from "react"
 import { StrictMode, useState } from "react"
 import { describe, expect, it } from "vitest"
-
-import { useCloseOnBrowserBack } from "#ui/dialog/useCloseOnBrowserBack.ts"
 
 import { RouterDialogHistoryProvider } from "./routerDialogHistory.tsx"
 

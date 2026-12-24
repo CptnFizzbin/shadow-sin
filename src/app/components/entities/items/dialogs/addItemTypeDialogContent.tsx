@@ -1,9 +1,9 @@
+import type { AnyDialogCtrl } from "@cptn-fizzbin/dialog-ctrl"
 import Button from "@mui/material/Button"
 import type { FC } from "react"
 
 import type { GearSection } from "#app/components/entities/items/viewer/gearSectionTypes.ts"
 import { ControlledDialog, Dialog } from "#ui/dialog/dialog.tsx"
-import type { AnyDialogCtrl } from "#ui/dialog/dialogCtrl.ts"
 
 import { AddItemCategoryStep } from "./addItemCategoryStep.tsx"
 import { sectionHasSubtypeStep } from "./addItemSelection.ts"
