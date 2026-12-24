@@ -11,11 +11,9 @@ import { itemsRootReducer } from "./items/items.state.ts"
 import { runnerRootReducer } from "./runner/runnerStore.reducer.ts"
 
 /**
- * The single Redux state shape for one open Runner — Viewer, Builder, and Editor all read/write
- * through the same store instance (see ADR-0016). Despite the "app-wide" feel of a singleton
- * Redux store, this is always scoped to whichever Runner is currently open, not to the app as a
- * whole — there's a fresh store per mount of the Viewer/Builder/Editor route, not one shared for
- * the app's lifetime.
+ * The Redux state shape shared by the Viewer, Builder and Editor. Each mount of one of them gets its
+ * own store holding the one Runner it opens; `items` is that Runner's canonical Item catalog (see
+ * ADR-0029).
  */
 export interface RunnerState {
   mode: "viewer" | "editor" | "builder"
